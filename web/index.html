@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Communications</title>
-<meta name="description" content="Digital Communications: an undergraduate course in seven modules, with lecture notes, a student workbook, a formula reference and laboratory sheets.">
+<title>Communication Systems</title>
+<meta name="description" content="Communication Systems: an undergraduate course in six modules on amplitude and angle modulation, random processes and noise, taught from one interactive document.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta property="og:title" content="Digital Communications">
-<meta property="og:description" content="An undergraduate course in seven modules, with lecture notes, a student workbook, a formula reference and laboratory sheets.">
+<meta property="og:title" content="Communication Systems">
+<meta property="og:description" content="An undergraduate course in six modules on amplitude and angle modulation, random processes and noise, taught from one interactive document.">
 <meta property="og:type" content="website">
 <style>
 /* The cover page. One pinned frame tells Figure 1 (web/fig.js) in three steps while the title, the
-   caption and the timeline change with it; the modules and the documents follow. DESIGN.md, "The
+   caption and the timeline change with it; the modules follow. DESIGN.md, "The
    public cover page", records the decisions. */
 :root{
   --bg:#070C13; --bg-2:#0B121B; --panel:#101924;
@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-o
 <!-- GoatCounter: counts visits to this cover page and clicks on its links, without cookies.
      The course artifact and the notes make no request of their own. -->
 <script data-goatcounter="https://huguryildiz-courses.goatcounter.com/count"
-        data-goatcounter-settings='{"path":"/digital-communications/"}' async src="https://gc.zgo.at/count.js"></script>
+        data-goatcounter-settings='{"path":"/communication-systems/"}' async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -199,111 +199,85 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-o
 
       <div class="inner">
         <header class="top">
-          <a class="brand" href="#track"><img src="icon.svg" alt="" width="26" height="26"><span class="label">Digital Communications</span></a>
+          <a class="brand" href="#track"><img src="icon.svg" alt="" width="26" height="26"><span class="label">Communication Systems</span></a>
           <nav class="nav" aria-label="Site">
-            <a class="label dot" href="#modules">Seven modules</a>
-            <a class="label dot" href="#documents">Documents</a>
+            <a class="label dot" href="#modules">Six modules</a>
           </nav>
         </header>
 
         <div class="body">
           <div class="copy">
-            <p class="chapter label">Figure 1 · section 2.4</p>
+            <p class="chapter label">Figure 1 · section 2.3</p>
             <div class="titles">
-              <h1 data-s="0">Digital<br><em>Communications.</em></h1>
-              <h2 data-s="1" aria-hidden="true">Through<br><em>the noise.</em></h2>
-              <h2 data-s="2" aria-hidden="true">How often<br><em>it is wrong.</em></h2>
+              <h1 data-s="0">Communication<br><em>Systems.</em></h1>
+              <h2 data-s="1" aria-hidden="true">On a<br><em>carrier.</em></h2>
+              <h2 data-s="2" aria-hidden="true">What it<br><em>costs.</em></h2>
             </div>
             <div class="rule" aria-hidden="true"></div>
             <div class="caps" aria-live="polite">
-              <p data-s="0">Each bit leaves as a Manchester pulse: a 1 rises in the middle of its cell, a 0 falls. Scroll to send them.</p>
-              <p data-s="1">The channel adds white Gaussian noise. As E<sub>b</sub>/N<sub>0</sub> falls, the received waveform gets rough and the bits get harder to read back.</p>
-              <p data-s="2">For antipodal signals the bit error probability is P<sub>b</sub> = Q(&radic;(2E<sub>b</sub>/N<sub>0</sub>)). From 4 dB to 10 dB it falls by more than three orders of magnitude.</p>
+              <p data-s="0">A message m(t) is the signal to be sent. Here it is one tone, cos 2&pi;f<sub>m</sub>t. Scroll to send it.</p>
+              <p data-s="1">Conventional AM puts it on a carrier: u(t) = A<sub>c</sub>[1 + a m(t)] cos 2&pi;f<sub>c</sub>t. While a &le; 1 the envelope traces the message.</p>
+              <p data-s="2">The carrier takes power but carries no message. For one tone the sidebands get &eta; = a<sup>2</sup>/(2 + a<sup>2</sup>) of it: one third at best.</p>
             </div>
             <div class="actions">
-              <a class="btn" href="Digital_Communications.html" data-goatcounter-click="/digital-communications/open/Digital_Communications">Open the course
+              <a class="btn" href="Communication_Systems.html" data-goatcounter-click="/communication-systems/open/Communication_Systems">Open the course
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></a>
-              <a class="link" href="#documents">Open the PDFs</a>
+              <a class="link" href="#modules">See the modules</a>
             </div>
           </div>
 
           <figure class="fig">
             <canvas id="plot" data-pad="40,16,24,40" data-glow role="img"
-              aria-label="Twelve bits as a Manchester waveform, the same waveform with Gaussian noise added, then the bit error probability against Eb/N0."></canvas>
+              aria-label="A one-tone message, the same message as the envelope of an AM carrier with a rising modulation index, then the power efficiency of AM against the modulation index."></canvas>
             <figcaption class="tag"><span class="plus" aria-hidden="true">+</span>
-              <span class="label"><b id="tag-t">s(t)</b><small id="tag-s">Manchester code · 1 of 12 bits</small></span></figcaption>
+              <span class="label"><b id="tag-t">m(t)</b><small id="tag-s">one tone · 1 of 3 periods</small></span></figcaption>
           </figure>
         </div>
 
         <footer class="foot">
           <div class="count" aria-hidden="true"><span id="cnt">01</span><span>/ 03</span></div>
           <div class="line">
-            <div class="line__head"><span class="label">Digital Communications · Figure 1</span><span class="label" id="pct">0%</span></div>
+            <div class="line__head"><span class="label">Communication Systems · Figure 1</span><span class="label" id="pct">0%</span></div>
             <div class="line__track"><div class="line__fill" id="fill"></div><div class="line__knob" id="knob"></div></div>
             <div class="line__marks">
-              <button class="label" data-go="0" style="left:0%">Symbols</button>
-              <button class="label" data-go=".36" style="left:36%">Channel</button>
-              <button class="label" data-go=".68" style="left:68%">Error rate</button>
-              <button class="label" data-go="1" style="left:100%">Documents</button>
+              <button class="label" data-go="0" style="left:0%">Message</button>
+              <button class="label" data-go=".36" style="left:36%">Carrier</button>
+              <button class="label" data-go=".68" style="left:68%">Efficiency</button>
+              <button class="label" data-go="1" style="left:100%">Modules</button>
             </div>
           </div>
-          <a class="gh" href="https://github.com/huguryildiz/digital-communications" target="_blank" rel="noopener" aria-label="The course on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a class="gh" href="https://github.com/huguryildiz/communication-systems" target="_blank" rel="noopener" aria-label="The course on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         </footer>
       </div>
-      <span class="side label" aria-hidden="true">Seven modules · 2026</span>
+      <span class="side label" aria-hidden="true">Six modules · 2026</span>
     </div>
   </section>
 
   <div class="wrap">
     <div class="facts">
-      <div><b data-fact="modules">7</b><span class="label">modules</span></div>
-      <div><b data-fact="scenes">392</b><span class="label">scenes</span></div>
-      <div><b data-fact="labs">30</b><span class="label">laboratories</span></div>
-      <div><b data-fact="questions">180</b><span class="label">worked questions</span></div>
+      <div><b data-fact="modules">6</b><span class="label">modules</span></div>
+      <div><b data-fact="scenes">409</b><span class="label">scenes</span></div>
+      <div><b data-fact="labs">31</b><span class="label">laboratories</span></div>
+      <div><b data-fact="questions">150</b><span class="label">worked questions</span></div>
     </div>
 
     <section class="sec" id="modules" aria-labelledby="mods-h">
       <div class="sec__head">
-        <div><p class="label">The course</p><h2 id="mods-h">Seven <em>modules.</em></h2></div>
-        <p>A transmitter is given a symbol and sends a waveform. A channel adds noise to it. A receiver observes the sum and decides which symbol was sent. Each module is about one part of that chain.</p>
+        <div><p class="label">The course</p><h2 id="mods-h">Six <em>modules.</em></h2></div>
+        <p>A transmitter puts a message on a carrier. A channel adds noise to it. A receiver takes the message off again. Each module is about one part of that chain, and the course keeps asking what each method costs in bandwidth and power.</p>
       </div>
       <ol class="mods">
-        <li><span class="n">0</span><div><h3>Why digital communications?</h3><p>What the whole subject asks, why digits are sent at all, and what that costs.</p></div></li>
-        <li><span class="n">1</span><div><h3>The transition from analog to digital</h3><p>Sampling, quantization and PCM: turning a continuous signal into a finite alphabet, and what the rounding costs.</p></div></li>
-        <li><span class="n">2</span><div><h3>Baseband transmission of digital signals</h3><p>The matched filter, the decision and its error, intersymbol interference, and the Nyquist pulse.</p></div></li>
-        <li><span class="n">3</span><div><h3>Geometric representation of signal waveforms</h3><p>Signals as vectors and constellations. Once distance means something, the receiver follows.</p></div></li>
-        <li><span class="n">4</span><div><h3>The optimal receiver in AWGN</h3><p>The observation, the decision rule, decision regions and the union bound on the error probability.</p></div></li>
-        <li><span class="n">5</span><div><h3>Digital modulation methods</h3><p>The binary schemes, PSK, QAM and FSK, each measured by the same distance as the last module.</p></div></li>
-        <li><span class="n">6</span><div><h3>An introduction to information theory</h3><p>Entropy, source coding and channel capacity: the limit that no scheme above can pass.</p></div></li>
+        <li><span class="n">0</span><div><h3>Introduction</h3><p>What a communication system is, the parts every one of them has, and why a message is put on a carrier at all.</p></div></li>
+        <li><span class="n">1</span><div><h3>Signals and linear systems</h3><p>Fourier series and transform, power and energy, filters and bandwidth, and the lowpass equivalent of a bandpass signal.</p></div></li>
+        <li><span class="n">2</span><div><h3>Amplitude modulation</h3><p>DSB, conventional AM, SSB and VSB, the circuits that make and undo them, and frequency-division multiplexing.</p></div></li>
+        <li><span class="n">3</span><div><h3>Angle modulation</h3><p>Phase and frequency modulation, Bessel functions and Carson's rule, and the receivers that read the phase back.</p></div></li>
+        <li><span class="n">4</span><div><h3>Probability and random processes</h3><p>Random variables, stationary processes, power spectral density, Gaussian and white noise, and bandpass noise.</p></div></li>
+        <li><span class="n">5</span><div><h3>Noise in analog communication</h3><p>The signal-to-noise ratio each modulation method delivers, the FM threshold, and the noise of a chain of amplifiers.</p></div></li>
       </ol>
     </section>
 
-    <section class="sec" id="documents" aria-labelledby="docs-h">
-      <div class="sec__head">
-        <div><p class="label">On paper</p><h2 id="docs-h">Three <em>documents.</em></h2></div>
-        <p>Typeset from the same sources as the course, as PDFs.</p>
-      </div>
-      <ul class="docs">
-        <li><a class="doc" href="Lecture_Notes.pdf" data-goatcounter-click="/digital-communications/open/Lecture_Notes" target="_blank" rel="noopener">
-          <div class="doc__img"><img class="page" src="img/ln_page.jpg" alt=""><img class="cover" src="img/ln_cover.jpg" alt=""></div>
-          <span class="label">PDF · 255 pp · 13.6 MB</span><h3>Lecture notes</h3>
-          <p>The six chapters written out as a book, in the order the lectures take them.</p>
-          <span class="doc__go">Open</span></a></li>
-        <li><a class="doc" href="Student_Workbook.pdf" data-goatcounter-click="/digital-communications/open/Student_Workbook" target="_blank" rel="noopener">
-          <div class="doc__img"><img class="page" src="img/wb_page.jpg" alt="" loading="lazy"><img class="cover" src="img/wb_cover.jpg" alt="" loading="lazy"></div>
-          <span class="label">PDF · 108 pp · 5.4 MB</span><h3>Student workbook</h3>
-          <p>The practice questions, with room to work.</p>
-          <span class="doc__go">Open</span></a></li>
-        <li><a class="doc" href="Formula_Reference.pdf" data-goatcounter-click="/digital-communications/open/Formula_Reference" target="_blank" rel="noopener">
-          <div class="doc__img"><img class="page" src="img/fr_page.jpg" alt="" loading="lazy"><img class="cover" src="img/fr_cover.jpg" alt="" loading="lazy"></div>
-          <span class="label">PDF · 13 pp · 593 KB</span><h3>Formula reference</h3>
-          <p>Every result the course uses, on the fewest pages it fits on.</p>
-          <span class="doc__go">Open</span></a></li>
-      </ul>
-    </section>
-
     <footer class="end"><span>&copy; 2026 Huseyin Ugur Yildiz &middot; <a href="https://huguryildiz.com/">huguryildiz.com</a> &middot; <a href="https://huguryildiz.com/terms/">Privacy</a></span>
-      <a class="gh" href="https://github.com/huguryildiz/digital-communications" target="_blank" rel="noopener" aria-label="The course on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
+      <a class="gh" href="https://github.com/huguryildiz/communication-systems" target="_blank" rel="noopener" aria-label="The course on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a></footer>
   </div>
 </main>
 
@@ -317,22 +291,16 @@ window.onFig = function (f) {
   document.getElementById('fill').style.width = pc;
   document.getElementById('knob').style.left = pc;
   document.querySelectorAll('.line__marks button').forEach(function (b, i) { b.classList.toggle('on', i === f.s); });
-  document.getElementById('tag-t').textContent = ['s(t)', 'r(t)', 'Pb'][f.s];
-  var sup = { '-': '\u207b', 0: '\u2070', 1: '\u00b9', 2: '\u00b2', 3: '\u00b3', 4: '\u2074', 5: '\u2075', 6: '\u2076', 7: '\u2077', 8: '\u2078', 9: '\u2079' };
-  function sci(x) {
-    var e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e);
-    if (m >= 9.995) { m = 1; e++; }
-    return m.toFixed(2) + ' \u00d7 10' + String(e).split('').map(function (c) { return sup[c]; }).join('');
-  }
-  document.getElementById('tag-s').textContent = f.s === 0 ? 'Manchester code \u00b7 ' + f.bits + ' of ' + f.nbits + ' bits'
-    : f.s === 1 ? 'white Gaussian noise \u00b7 Eb/N\u2080 = ' + f.db.toFixed(1) + ' dB'
-    : 'antipodal \u00b7 ' + sci(f.pb) + ' at ' + f.db.toFixed(1) + ' dB';
+  document.getElementById('tag-t').textContent = ['m(t)', 'u(t)', '\u03b7'][f.s];
+  document.getElementById('tag-s').textContent = f.s === 0 ? 'one tone \u00b7 ' + f.periods + ' of ' + f.nperiods + ' periods'
+    : f.s === 1 ? 'conventional AM \u00b7 a = ' + f.a.toFixed(2)
+    : 'one tone \u00b7 \u03b7 = ' + (100 * f.eta).toFixed(1) + ' % at a = ' + f.a.toFixed(2);
 };
 document.querySelectorAll('.line__marks button').forEach(function (b) {
   b.addEventListener('click', function () {
     var t = document.getElementById('track'), span = t.offsetHeight - window.innerHeight;
     var go = +b.dataset.go;
-    var y = go >= 1 ? document.getElementById('documents').offsetTop : t.offsetTop + go * span + 2;
+    var y = go >= 1 ? document.getElementById('modules').offsetTop : t.offsetTop + go * span + 2;
     window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 });

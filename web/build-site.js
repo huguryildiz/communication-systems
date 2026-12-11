@@ -35,6 +35,12 @@ const ROOT  = path.join(__dirname, '..');
 const DIST  = path.join(ROOT, 'dist');
 const SITE  = path.join(ROOT, 'site');
 
+/* The lecture notes and the printed editions are not written yet. Until they are,
+   the site publishes the artifact and the cover alone: the notes are not built,
+   no edition or PDF is copied, and the cover carries no document cards. Set this
+   to true once notes/src holds the chapters and dist/ holds the three PDFs. */
+const DOCUMENTS = false;
+
 const log = m => console.log(m);
 const fail = m => { throw new Error('build-site: ' + m); };
 
@@ -47,8 +53,10 @@ function run(cwd, script) {
 
 log('Building the pipeline');
 run(path.join(ROOT, 'build'), 'build.js');      /* → dist/Communication_Systems.html */
-run(path.join(ROOT, 'notes'), 'build.js');      /* → dist/Lecture_Notes.html       */
-run(path.join(ROOT, 'notes'), 'editions.js');   /* → the four printed editions     */
+if (DOCUMENTS) {
+  run(path.join(ROOT, 'notes'), 'build.js');    /* → dist/Lecture_Notes.html       */
+  run(path.join(ROOT, 'notes'), 'editions.js'); /* → the four printed editions     */
+}
 
 /* ------------------------------------------------- 2. scanning primitives */
 
@@ -176,8 +184,8 @@ art = art.replace(MODULE_RE, (whole, open, name, mid, body, close) => {
    transform that silently stops matching is caught. No scene carries an
    instructor block yet; the transform is kept for the first one that does. */
 if (seen < 20) fail('found only ' + seen + ' content modules in the built artifact');
-if (srcFields < 200) fail('found only ' + srcFields + ' src fields');
-if (teachFields < 100) fail('found only ' + teachFields + ' teaching notes');
+if (srcFields < 140) fail('found only ' + srcFields + ' src fields');
+if (teachFields < 140) fail('found only ' + teachFields + ' teaching notes');
 
 /* The edition. The artifact has no edition control any more: it is built as
    the instructor copy and the one line that fixes that is turned over here,
@@ -270,17 +278,21 @@ const sanitiseEdition = name => {
   log('  · ' + name + '  ' + (html.length / 1048576).toFixed(2) + ' MB  (sanitised: ' + hits + ' removed)');
 };
 
-copy(path.join(DIST, 'Lecture_Notes.html'), 'Lecture_Notes.html');
-sanitiseEdition('Student_Workbook.html');
-sanitiseEdition('Formula_Reference.html');
-sanitiseEdition('Laboratory_Sheets.html');
+if (DOCUMENTS) {
+  copy(path.join(DIST, 'Lecture_Notes.html'), 'Lecture_Notes.html');
+  sanitiseEdition('Student_Workbook.html');
+  sanitiseEdition('Formula_Reference.html');
+  sanitiseEdition('Laboratory_Sheets.html');
+}
 
 /* The lecture notes, student workbook and formula reference PDFs are published
    as tracked deliverables. The instructor edition and the laboratory sheets PDF
    remain local. */
-copy(path.join(DIST, 'Lecture_Notes.pdf'), 'Lecture_Notes.pdf');
-copy(path.join(DIST, 'Student_Workbook.pdf'), 'Student_Workbook.pdf');
-copy(path.join(DIST, 'Formula_Reference.pdf'), 'Formula_Reference.pdf');
+if (DOCUMENTS) {
+  copy(path.join(DIST, 'Lecture_Notes.pdf'), 'Lecture_Notes.pdf');
+  copy(path.join(DIST, 'Student_Workbook.pdf'), 'Student_Workbook.pdf');
+  copy(path.join(DIST, 'Formula_Reference.pdf'), 'Formula_Reference.pdf');
+}
 
 /* The cover page, the hero background, Figure 1, and the cover and inside
    page of each PDF, rendered from the PDFs themselves. The label over each download
@@ -299,15 +311,17 @@ let labels = 0;
 const index = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace(
   /(<a class="doc" href="([^"]+\.pdf)"[\s\S]*?<span class="label">)[^<]*(<\/span>)/g,
   (m, head, pdf, tail) => { labels++; return head + pdfLabel(path.join(SITE, pdf)) + tail; });
-if (labels !== 3) fail('expected 3 PDF labels on the cover page, found ' + labels);
+if (labels !== (DOCUMENTS ? 3 : 0)) fail('expected ' + (DOCUMENTS ? 3 : 0) + ' PDF labels on the cover page, found ' + labels);
 fs.writeFileSync(path.join(SITE, 'index.html'), index);
 log('  · index.html  (' + labels + ' PDF labels from the PDFs)');
 for (const f of ['backdrop.js', 'fig.js'])
   copy(path.join(__dirname, f), f);
 copy(path.join(ROOT, 'assets', 'icon.svg'), 'icon.svg');
-fs.mkdirSync(path.join(SITE, 'img'));
-for (const f of fs.readdirSync(path.join(__dirname, 'img')).filter(f => f.endsWith('.jpg')))
-  copy(path.join(__dirname, 'img', f), path.join('img', f));
+if (DOCUMENTS) {
+  fs.mkdirSync(path.join(SITE, 'img'));
+  for (const f of fs.readdirSync(path.join(__dirname, 'img')).filter(f => f.endsWith('.jpg')))
+    copy(path.join(__dirname, 'img', f), path.join('img', f));
+}
 
 /* The Python runtime for the code pages' Run button, fetched and checked
    against pinned hashes by web/pyodide.js. */
@@ -320,9 +334,11 @@ const published = fs.readdirSync(SITE, { recursive: true }).filter(f => !f.start
 const forbidden = published.filter(f => /instructor/i.test(f));
 if (forbidden.length) fail('instructor material reached the site: ' + forbidden.join(', '));
 
-const workbook = fs.readFileSync(path.join(SITE, 'Student_Workbook.html'), 'utf8');
-if (/Teaching note|Not for distribution/i.test(workbook))
-  fail('the student workbook carries instructor material');
+if (DOCUMENTS) {
+  const workbook = fs.readFileSync(path.join(SITE, 'Student_Workbook.html'), 'utf8');
+  if (/Teaching note|Not for distribution/i.test(workbook))
+    fail('the student workbook carries instructor material');
+}
 
 /* A scan that does not depend on how a field was written: every published
    HTML and JS file is read as text, and a string-valued src or teach field in

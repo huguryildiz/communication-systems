@@ -17,6 +17,8 @@ const fs = require('fs');
 const SITE = path.join(__dirname, '..', 'site');
 const url = f => 'file://' + path.join(SITE, f);
 const problems = [];
+/* The documents are published only once the notes exist (DOCUMENTS in build-site.js). */
+const DOCS = fs.existsSync(path.join(SITE, 'Lecture_Notes.pdf'));
 const note = m => console.log('  ' + m);
 
 (async () => {
@@ -183,7 +185,7 @@ const note = m => console.log('  ' + m);
       imgs: [...a.querySelectorAll('img')].filter(i => i.complete && i.naturalWidth > 0).length
     })));
     note('cover cards ' + cards.length + ' · with both images ' + cards.filter(c => c.imgs === 2).length);
-    if (cards.length !== 3) problems.push('the cover shows ' + cards.length + ' document cards, not 3');
+    if (cards.length !== (DOCS ? 3 : 0)) problems.push('the cover shows ' + cards.length + ' document cards, not ' + (DOCS ? 3 : 0));
     for (const c of cards) {
       if (/instructor/i.test(c.href)) problems.push('a cover card links the instructor edition');
       if (!/\.pdf$/i.test(c.href) || !c.newTab) problems.push('the ' + c.href + ' card is not a PDF that opens in a new tab');
@@ -205,7 +207,7 @@ const note = m => console.log('  ' + m);
     'Formula_Reference.html': 12000,
     'Laboratory_Sheets.html': 18000
   };
-  for (const f of Object.keys(FLOOR)) {
+  for (const f of DOCS ? Object.keys(FLOOR) : []) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
     const errors = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
