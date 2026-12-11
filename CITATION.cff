@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this course material, please cite it as below."
+title: "Communication Systems"
+type: software
+authors:
+  - family-names: "Yıldız"
+    given-names: "Hüseyin Uğur"
+url: "https://communication-systems.huguryildiz.com/"
+repository-code: "https://github.com/huguryildiz/communication-systems"
+license: CC-BY-NC-SA-4.0
+version: "0.1"
+keywords:
+  - communication systems
+  - engineering education
+  - open educational resources
+  - amplitude modulation
+  - frequency modulation
+  - random processes
