@@ -1359,7 +1359,7 @@ const SC = [
       ask:{key:'m3-ex-nb', choices:['$20$ W','$200$ W','$400$ W'], answer:1,
         why:'The amplitude is fixed at $20$, so $P=20^2/2=200$ W, whatever the phase.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Simplify the phase', tex:'\\begin{aligned}0.5\\sin x\\cos x&=0.25\\sin2x\\\\\\phi(t)&=0.25\\sin(3000\\pi t)\\end{aligned}',
+      {t:'eq', label:'Step 1 · Power and phase', tex:'\\begin{aligned}P&=\\frac{20^2}{2}=200\\ \\text{W}\\\\0.5\\sin x\\cos x&=0.25\\sin2x\\\\\\phi(t)&=0.25\\sin(3000\\pi t)\\end{aligned}',
         note:'Use $\\sin2x=2\\sin x\\cos x$. So $f_m=1.5$ kHz and $\\beta=0.25$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Peak frequency deviation', tex:'\\begin{aligned}f_i(t)-f_c&=\\frac{1}{2\\pi}\\,\\frac{d\\phi}{dt}=\\frac{0.25\\times3000\\pi}{2\\pi}\\cos(3000\\pi t)\\\\&=375\\cos(3000\\pi t)\\ \\text{Hz}\\\\\\Delta f_{\\max}&=375\\ \\text{Hz}=\\beta f_m\\end{aligned}'}]},
@@ -1381,7 +1381,7 @@ const SC = [
     {t:'eq', label:'Step 3 · Small-angle form', tex:'s(t)\\approx20\\cos(2\\pi f_ct)-20(0.25)\\sin(3000\\pi t)\\sin(2\\pi f_ct)',
       note:'Use Step 2 of the narrowband slide with $\\phi(t)=0.25\\sin(3000\\pi t)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Product to sum', tex:'\\begin{aligned}\\sin a\\sin b&=\\tfrac12\\bigl[\\cos(a-b)-\\cos(a+b)\\bigr]\\\\s(t)&\\approx20\\cos(2\\pi f_ct)+2.5\\cos\\bigl(2\\pi(f_c+f_m)t\\bigr)\\\\&\\quad-2.5\\cos\\bigl(2\\pi(f_c-f_m)t\\bigr)\\end{aligned}',
+      {t:'eq', label:'Step 4 · Product to sum', tex:'\\begin{aligned}\\sin a\\sin b&=\\tfrac12\\bigl[\\cos(a-b)-\\cos(a+b)\\bigr]\\\\-5\\sin a\\sin b&=-2.5\\cos(a-b)+2.5\\cos(a+b)\\\\s(t)&\\approx20\\cos(2\\pi f_ct)+2.5\\cos\\bigl(2\\pi(f_c+f_m)t\\bigr)\\\\&\\quad-2.5\\cos\\bigl(2\\pi(f_c-f_m)t\\bigr)\\end{aligned}',
         note:'Take $a=2\\pi f_ct$ and $b=3000\\pi t$. The term $-5\\sin b\\sin a$ gives $+2.5$ at $f_c+f_m$ and $-2.5$ at $f_c-f_m$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Check', html:'Power of the three cosines: $\\tfrac{20^2}{2}+2\\cdot\\tfrac{2.5^2}{2}=200+6.25=206.25$ W. The true power is $200$ W. The $3\\,\\%$ excess is the error of $\\sin\\phi\\approx\\phi$ and $\\cos\\phi\\approx1$.'}]},
@@ -1461,24 +1461,39 @@ REAL_ANGLE,
   ]}
 ]},
 
-{ id:'m3-bessel-fn', module:'M3', nav:'Bessel functions', title:'Bessel functions',
-  objective:'Derive the symmetry of the Bessel functions and their small-index form, and read their zeros.',
-  keywords:'bessel function plot symmetry negative order minus one to the n small beta approximation carrier null zero 2.405 5.520',
-  slide:true, steps:3, blocks:[
+{ id:'m3-bessel-fn', module:'M3', nav:'Bessel functions (1/2)', title:'Bessel functions (1/2)',
+  objective:'Derive the symmetry of the Bessel functions in their order from the integral that defines them.',
+  keywords:'bessel function plot symmetry negative order minus one to the n substitution periodic integrand lower sideband sign',
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
-  {t:'title', text:'Bessel Functions'},
+  {t:'title', text:'Bessel Functions (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
       caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=(-1)^nJ_n(\\beta)\\end{aligned}',
-      note:'Substitute $u=\\pi-v$ in the integral for $J_{-n}$. Then $\\sin u=\\sin v$, and $e^{jn\\pi}=(-1)^n$ comes out of the integral.'},
+    {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u+nu)}\\,du\\\\&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=e^{jn\\pi}\\,\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v-nv)}\\,dv=(-1)^nJ_n(\\beta)\\end{aligned}',
+      note:'Put $u=\\pi-v$, so $\\sin u=\\sin v$ and $du=-dv$. The limits run from $\\pi$ to $-\\pi$, and the two minus signs cancel. The integrand has period $2\\pi$, so the last integral is $J_n$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Small index', tex:'J_n(\\beta)\\approx\\frac{\\beta^n}{2^n\\,n!},\\qquad J_0\\approx1,\\quad J_1\\approx\\frac{\\beta}{2}',
-        note:'For $\\beta\\ll1$ only the carrier and the first pair of lines matter. This is the narrowband wave of Section 3.1.'}]},
+      {t:'note', kind:'err', head:'Common error', html:'Give the line at $f_c-f_m$ the sign of $J_1$. It is $J_{-1}=-J_1$: every odd line below the carrier is negated.'}]}
+  ]}
+]},
+
+{ id:'m3-bessel-fn-b', module:'M3', nav:'Bessel functions (2/2)', title:'Bessel functions (2/2)',
+  objective:'Derive the small-index form of the Bessel functions, and read their zeros from the plot.',
+  keywords:'bessel function small beta approximation j0 approximately 1 j1 approximately beta over 2 carrier null zero 2.405 5.520',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'title', text:'Bessel Functions (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figBessel,
+      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+  ], right:[
+    {t:'eq', label:'Step 2 · Small index', tex:'\\begin{aligned}e^{j\\beta\\sin u}&\\approx1+j\\beta\\sin u,\\qquad \\beta\\ll1\\\\J_0(\\beta)&\\approx\\frac{1}{2\\pi}\\int_0^{2\\pi}(1+j\\beta\\sin u)\\,du=1\\\\J_1(\\beta)&\\approx\\frac{j\\beta}{2\\pi}\\int_0^{2\\pi}\\sin u\\,e^{-ju}\\,du=\\frac{j\\beta}{2\\pi}(-j\\pi)=\\frac{\\beta}{2}\\end{aligned}',
+      note:'Keep the first two terms of the exponential series. The constant term of $J_1$ integrates $e^{-ju}$ over a period, which gives $0$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 3 · The general small-index form', tex:'J_n(\\beta)\\approx\\frac{\\beta^n}{2^n\\,n!},\\qquad \\beta\\ll1',
+        note:'The term in $\\beta^n$ of the same series gives the general form. For $\\beta\\ll1$ only the carrier and the first pair of lines matter.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Give the line at $f_c-f_m$ the sign of $J_1$. It is $J_{-1}=-J_1$: every odd line below the carrier is negated.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\beta=0.2$.<div class="nsep"></div>About how large is the first sideband next to the carrier?',
         ask:{key:'m3-bessel-fn', choices:['$0.01$','$0.1$','$0.2$'], answer:1,
           why:'$J_1/J_0\\approx(\\beta/2)/1=0.1$. The exact ratio is $0.0995/0.990=0.1005$.'}}]}
@@ -1524,7 +1539,7 @@ REAL_ANGLE,
       note:'Divide the power of lines $-k$ to $k$ by $A_c^2/2$. The symmetry $J_{-n}^2=J_n^2$ gives the factor $2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Carson\'s rule for a tone', tex:'B_c=2(\\beta+1)f_m',
-        note:'Keep the lines with $|n|\\le\\beta+1$. For a whole-number $\\beta$ they hold over $99\\,\\%$ of the power, and about $96\\,\\%$ at worst for $\\beta\\le10$.'}]},
+        note:'Keep the lines with $|n|\\le\\beta+1$. For a whole-number $\\beta$ up to $9$ they hold at least $99\\,\\%$ of the power. Over all $\\beta\\le10$ the worst case is about $96\\,\\%$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Two limits', html:'For $\\beta\\ll1$, $B_c\\approx2f_m$: the narrowband case. For $\\beta\\gg1$, $B_c\\approx2\\beta f_m=2\\Delta f_{\\max}$: the frequency sweeps the band.'}]},
     {t:'reveal', at:3, items:[
@@ -1550,7 +1565,7 @@ REAL_ANGLE,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Find $\\beta$ and write $u(t)$ as a sum of lines.</li><li>Tabulate $J_n(1.5)$, each amplitude and each power.</li><li>Keep the lines at or above the threshold, with their signs.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 1 · The wave as lines', tex:'\\begin{aligned}u(t)&=50\\cos\\bigl(2\\pi\\,10^7t+1.5\\sin(2\\pi\\,5000\\,t)\\bigr)\\\\&=\\sum_{n=-\\infty}^{\\infty}50J_n(1.5)\\cos\\bigl(2\\pi(10^7+5000n)t\\bigr)\\end{aligned}',
+      {t:'eq', label:'Step 1 · The wave as lines', tex:'\\begin{aligned}\\beta&=\\frac{\\Delta f_{\\max}}{f_m}=\\frac{7500}{5000}=1.5\\\\u(t)&=50\\cos\\bigl(2\\pi\\,10^7t+1.5\\sin(2\\pi\\,5000\\,t)\\bigr)\\\\&=\\sum_{n=-\\infty}^{\\infty}50J_n(1.5)\\cos\\bigl(2\\pi(10^7+5000n)t\\bigr)\\end{aligned}',
         note:'The FM phase of $4\\cos$ is $(k_fa/f_m)\\sin$, so a sine with peak $\\beta$. Step 4 of the line spectrum then gives the sum.'}]}
   ]}
 ]},
@@ -1566,7 +1581,7 @@ REAL_ANGLE,
       caption:'The power of each line, $(50J_n)^2/2$. The amber line is $5\\,\\%$ of the carrier power, $62.5$ W. Cyan lines reach it and grey ones do not.'}
   ], right:[
     {t:'eq', label:'Step 2 · Tabulate the lines', tex:'\\begin{array}{c|cccc}n&0&\\pm1&\\pm2&\\pm3\\\\\\hline J_n(1.5)&0.5118&\\pm0.5579&0.2321&\\pm0.0610\\\\50J_n&25.59&\\pm27.90&11.60&\\pm3.05\\\\P_n\\ (\\text{W})&327.5&389.1&67.3&4.65\\end{array}',
-      note:'For $n<0$ the sign comes from $J_{-n}=(-1)^nJ_n$: negative for odd $n$, positive for even $n$. Each power is $(50J_n)^2/2$.'},
+      note:'Read $J_n(1.5)$ from a Bessel table or its series, e.g. $J_0(1.5)=1-0.5625+0.07910-0.00494+0.00017=0.5118$. For $n<0$ use $J_{-n}=(-1)^nJ_n$. Each power is $(50J_n)^2/2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · The threshold', tex:'\\begin{aligned}P_c&=\\frac{50^2}{2}=1250\\ \\text{W}\\\\0.05\\,P_c&=62.5\\ \\text{W}\\end{aligned}',
         note:'Lines $0$, $\\pm1$ and $\\pm2$ reach it: $67.3\\ \\text{W}\\ge62.5$ W only just. Lines $\\pm3$ at $4.65$ W do not.'}]}
@@ -1721,7 +1736,7 @@ REAL_BESSEL,
   ], right:[
     {t:'note', kind:'ok', head:'Solution', html:'$u(t)=100\\cos\\bigl(2\\pi(f_c+3000)t+1.5\\sin(4000\\pi t)\\bigr)$, $\\Delta f_{\\max}=6$ kHz, $P_u=100^2/2=5000$ W, and $B_c=2(\\beta+1)W=2(4)(2)=16$ kHz.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · What the mean does', tex:'f_i(t)=f_c+3000+3000\\cos(4000\\pi t)\\ \\text{Hz}',
+      {t:'eq', label:'Step 4 · Mean, power and bandwidth', tex:'\\begin{aligned}f_i(t)&=f_c+3000+3000\\cos(4000\\pi t)\\ \\text{Hz}\\\\P_u&=\\frac{100^2}{2}=5000\\ \\text{W}\\\\B_c&=2(\\beta+1)W=2(3+1)(2)=16\\ \\text{kHz}\\end{aligned}',
         note:'The mean of $3$ V moves the centre to $f_c+3$ kHz. About that centre the wave is a tone FM with $\\beta=3000/2000=1.5$. Its own Carson band, $2(1.5+1)(2)=10$ kHz, lies inside the rule\'s $16$ kHz.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Take $\\Delta f_{\\max}=k_f(3)=3$ kHz from the tone alone. The peak deviation uses the peak of the whole message, $6$ V, so $\\Delta f_{\\max}=6$ kHz.'}]}
@@ -1766,10 +1781,10 @@ REAL_BESSEL,
       note:'$\\phi(t)$ repeats every $T=1$ ms, so the complex envelope has lines at $f_c+n$ kHz.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The envelope on each half', tex:'e^{j\\phi(t)}=\\begin{cases}e^{j2\\pi(4000)t},&0\\le t<T/2\\\\[2pt]e^{-j2\\pi(4000)t},&T/2\\le t<T\\end{cases}',
-        note:'On the first half $\\phi=-2\\pi+8000\\pi t$, and $e^{-j2\\pi}=1$. On the second half $\\phi=2\\pi-8000\\pi(t-T/2)$, and $e^{j4\\pi}=1$.'}]},
+        note:'On the first half $\\phi=-2\\pi+8000\\pi t$, and $e^{-j2\\pi}=1$. On the second half $\\phi=2\\pi-8000\\pi(t-T/2)=6\\pi-8000\\pi t$, and $e^{j6\\pi}=1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 5 · The two integrals', tex:'\\begin{aligned}c_n&=\\frac1T\\int_0^{T/2}e^{j2\\pi(4-n)t/T}\\,dt+\\frac1T\\int_{T/2}^{T}e^{-j2\\pi(4+n)t/T}\\,dt\\\\&=\\frac{(-1)^n-1}{j2\\pi(4-n)}+\\frac{(-1)^n-1}{j2\\pi(4+n)},\\qquad n\\ne\\pm4\\end{aligned}',
-        note:'Evaluate each exponential at its limits, using $e^{\\pm j\\pi(4\\mp n)}=(-1)^n$. For even $n$ both terms vanish. At $n=4$ the first integrand is $1$, so $c_4=\\tfrac12$. At $n=-4$ the second one is, so $c_{-4}=\\tfrac12$.'}]}
+      {t:'eq', label:'Step 5 · The two integrals', tex:'\\begin{aligned}c_n&=\\frac1T\\int_0^{T/2}e^{j2\\pi(4-n)t/T}\\,dt+\\frac1T\\int_{T/2}^{T}e^{-j2\\pi(4+n)t/T}\\,dt\\\\&=\\Bigl[\\frac{e^{j2\\pi(4-n)t/T}}{j2\\pi(4-n)}\\Bigr]_0^{T/2}+\\Bigl[\\frac{e^{-j2\\pi(4+n)t/T}}{-j2\\pi(4+n)}\\Bigr]_{T/2}^{T}\\\\&=\\frac{(-1)^n-1}{j2\\pi(4-n)}+\\frac{(-1)^n-1}{j2\\pi(4+n)},\\qquad n\\ne\\pm4\\end{aligned}',
+        note:'The $\\tfrac1T$ cancels the $T$ of the chain rule. At the limits, $e^{\\pm j\\pi(4\\mp n)}=(-1)^n$. For even $n$ both terms vanish. At $n=4$ the first integrand is $1$, so $c_4=\\tfrac12$. At $n=-4$ the second one is, so $c_{-4}=\\tfrac12$.'}]}
   ]}
 ]},
 
@@ -1827,7 +1842,7 @@ REAL_CARSON,
     {t:'fig', frame:true, grow:true, svg:figVco,
       caption:'A VCO with $f_c=10$ MHz, $C_0=100$ pF and $k_0=0.5$ pF/V. Inside $|m|\\le2$ V (shaded) the exact curve and the straight line agree to within $0.4$ kHz.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Frequency of the tuned circuit', tex:'\\begin{aligned}f_i(t)&=\\frac{1}{2\\pi\\sqrt{L_0\\bigl(C_0+k_0m(t)\\bigr)}}\\\\&=\\frac{f_c}{\\sqrt{1+\\epsilon(t)}},\\qquad\\epsilon(t)=\\frac{k_0}{C_0}m(t)\\end{aligned}',
+    {t:'eq', label:'Step 1 · Frequency of the tuned circuit', tex:'\\begin{aligned}f_i(t)&=\\frac{1}{2\\pi\\sqrt{L_0\\bigl(C_0+k_0m(t)\\bigr)}}=\\frac{1}{2\\pi\\sqrt{L_0C_0}\\sqrt{1+\\epsilon(t)}}\\\\&=\\frac{f_c}{\\sqrt{1+\\epsilon(t)}},\\qquad\\epsilon(t)=\\frac{k_0}{C_0}m(t)\\end{aligned}',
       note:'The varactor gives $C(t)=C_0+k_0m(t)$. Factor $C_0$ out of the root and use $f_c=1/(2\\pi\\sqrt{L_0C_0})$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · A small change', tex:'\\begin{aligned}\\frac{1}{\\sqrt{1+\\epsilon}}&\\approx1-\\frac{\\epsilon}{2},\\qquad|\\epsilon|\\ll1\\\\f_i(t)&\\approx f_c-\\frac{f_ck_0}{2C_0}\\,m(t)\\end{aligned}',
@@ -1856,7 +1871,7 @@ REAL_CARSON,
         note:'A nonlinearity makes harmonics of the whole angle, and a bandpass filter at $nf_c$ keeps the $n$th. The phase is multiplied by $n$, so $\\Delta f$ and $\\beta$ are too.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Mixer', tex:'u(t)=A_c\\cos\\bigl(2\\pi(nf_c-f_{LO})t+n\\phi(t)\\bigr)',
-        note:'Multiply by $\\cos(2\\pi f_{LO}t)$ and keep the difference term. The carrier moves, but the phase $n\\phi(t)$ does not change.'}]},
+        note:'Multiply by $2\\cos(2\\pi f_{LO}t)$ and keep the difference term. The carrier moves, but the phase $n\\phi(t)$ does not change.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The narrowband stage has $\\Delta f=20$ Hz. The output needs $\\Delta f=80$ kHz.<div class="nsep"></div>What is $n$?',
         ask:{key:'m3-indirect', choices:['$400$','$4000$','$40\\,000$'], answer:1,
@@ -1931,7 +1946,7 @@ REAL_CARSON,
         note:'A DC term of $16$ V, plus FM at $f_c=3$ MHz with $\\beta=3$ and $f_m=5$ kHz.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Line spectrum', tex:'y(t)=16+16\\sum_{n}J_n(3)\\cos\\bigl(2\\pi(3\\times10^6+5000n)t\\bigr)',
-        note:'Lines every $5$ kHz about $3$ MHz, of height $16|J_n(3)|$: $4.16$, $5.42$, $7.78$, $4.95$ and $2.11$ for $n=0$ to $4$.'}]}
+        note:'Lines every $5$ kHz about $3$ MHz, of height $16|J_n(3)|$, with $J_n(3)$ from a Bessel table: $4.16$, $5.42$, $7.78$, $4.95$ and $2.11$ for $n=0$ to $4$.'}]}
   ]}
 ]},
 
@@ -1945,7 +1960,7 @@ REAL_CARSON,
     {t:'fig', frame:true, grow:true, svg:figDblB,
       caption:'The filter passes $3.007$ to $3.013$ MHz. Only the line $n=2$, at $3.010$ MHz, falls inside.'}
   ], right:[
-    {t:'eq', label:'Step 4 · What the filter keeps', tex:'\\begin{aligned}3.01\\;\\text{MHz}&=3\\;\\text{MHz}+2(5\\;\\text{kHz})\\\\z(t)&=16J_2(3)\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\\\&=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\end{aligned}',
+    {t:'eq', label:'Step 4 · Bandwidth and what the filter keeps', tex:'\\begin{aligned}B_c&=2(3+1)(5\\;\\text{kHz})=40\\;\\text{kHz}\\\\3.01\\;\\text{MHz}&=3\\;\\text{MHz}+2(5\\;\\text{kHz})\\\\z(t)&=16J_2(3)\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\\\&=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\end{aligned}',
       note:'The neighbours at $3.005$ and $3.015$ MHz lie outside the $\\pm3$ kHz window.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$z(t)=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)$. The FM part of $y(t)$ has lines without end, so its exact bandwidth is unbounded. Carson gives $2(3+1)(5)=40$ kHz. $z(t)$ is one sinusoid, so its bandwidth is zero.'}]},
@@ -1994,8 +2009,8 @@ REAL_CARSON,
     {t:'eq', label:'Step 1 · One tuned circuit', tex:'|H_1(f)|=\\frac{1}{\\sqrt{1+\\bigl((f-f_1)/b\\bigr)^2}}',
       note:'Its rising side has a slope, but the slope changes quickly. It is straight over only a small part of the band.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|\\\\D(f_c+x)&=-D(f_c-x)\\end{aligned}',
-        note:'With $f_1$ and $f_2$ placed symmetrically about $f_c$, $D$ is odd. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'}]},
+      {t:'eq', label:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|=h(f-f_1)-h(f-f_2)\\\\D(f_c-x)&=h(-x-d)-h(-x+d)=h(x+d)-h(x-d)=-D(f_c+x)\\end{aligned}',
+        note:'Here $f_{1,2}=f_c\\pm d$ and $h(y)=1/\\sqrt{1+(y/b)^2}$ is even, so $D$ is odd. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Module 5 measures what that costs.'}]},
     {t:'reveal', at:3, items:[
@@ -2005,12 +2020,12 @@ REAL_CARSON,
   ]}
 ]},
 
-{ id:'m3-pll', module:'M3', nav:'The phase-locked loop (1/3)', title:'The phase-locked loop (1/3)',
+{ id:'m3-pll', module:'M3', nav:'The phase-locked loop (1/4)', title:'The phase-locked loop (1/4)',
   objective:'Write the VCO phase and the phase comparator output of a PLL, and reduce the loop to its linear model.',
   keywords:'phase locked loop pll vco phase comparator multiplier loop filter phase error sin small lock linearized model k_v control voltage',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (1/3)'},
+  {t:'title', text:'The Phase-Locked Loop (1/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPll,
       caption:'A phase comparator, a loop filter and a VCO in a loop. The loop pulls the VCO until its phase follows the input phase.'}
@@ -2018,33 +2033,45 @@ REAL_CARSON,
     {t:'eq', label:'Step 1 · VCO phase', tex:'\\begin{aligned}f_v(t)&=f_c+k_v\\,v(t)\\\\\\phi_v(t)&=2\\pi k_v\\int_0^tv(\\tau)\\,d\\tau\\end{aligned}',
       note:'The VCO is an FM modulator driven by $v(t)$. With $v=0$ it runs at $f_c$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Phase comparator', tex:'e(t)=\\tfrac12A_vA_c\\sin\\bigl(\\phi(t)-\\phi_v(t)\\bigr)',
-        note:'Multiply $u(t)$ by $y_v(t)$, using $-\\cos a\\sin b=\\tfrac12\\bigl[\\sin(a-b)-\\sin(a+b)\\bigr]$. Drop the term at $2f_c$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · Small phase error', tex:'\\sin\\phi_e(t)\\approx\\phi_e(t)=\\phi(t)-\\phi_v(t),\\qquad|\\phi_e|\\ll1',
-        note:'When the loop tracks well, the phase error stays small and $\\sin\\phi_e\\approx\\phi_e$. The loop is then linear. This is the linearized PLL.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A VCO has $k_v=10$ kHz/V.<div class="nsep"></div>What control voltage holds it at $f_c+25$ kHz?',
         ask:{key:'m3-pll', choices:['$0.4$ V','$2.5$ V','$25$ V'], answer:1,
           why:'$f_v-f_c=k_vv$, so $v=25/10=2.5$ V.'}}]}
   ]}
 ]},
 
-{ id:'m3-pll-b', module:'M3', nav:'The phase-locked loop (2/3)', title:'The phase-locked loop (2/3)',
+{ id:'m3-pll-cmp', module:'M3', nav:'The phase-locked loop (2/4)', title:'The phase-locked loop (2/4)',
+  objective:'Find the phase comparator output from the VCO output, and linearise the loop for a small phase error.',
+  keywords:'phase-locked loop phase comparator vco output product to sum small phase error linearized pll',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'title', text:'The Phase-Locked Loop (2/4)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figPll,
+      caption:'A phase comparator, a loop filter and a VCO in a loop. The loop pulls the VCO until its phase follows the input phase.'}
+  ], right:[
+    {t:'eq', label:'Step 2 · Phase comparator', tex:'\\begin{aligned}y_v(t)&=-A_v\\sin\\bigl(2\\pi f_ct+\\phi_v(t)\\bigr)\\\\u\\,y_v&=\\tfrac12A_cA_v\\bigl[\\sin(\\phi-\\phi_v)-\\sin(4\\pi f_ct+\\phi+\\phi_v)\\bigr]\\\\e(t)&=\\tfrac12A_vA_c\\sin\\bigl(\\phi(t)-\\phi_v(t)\\bigr)\\end{aligned}',
+        note:'Use $-\\cos a\\sin b=\\tfrac12\\bigl[\\sin(a-b)-\\sin(a+b)\\bigr]$. The minus sign of $y_v$ gives $+\\sin(\\phi-\\phi_v)$. Drop the term at $2f_c$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 3 · Small phase error', tex:'\\sin\\phi_e(t)\\approx\\phi_e(t)=\\phi(t)-\\phi_v(t),\\qquad|\\phi_e|\\ll1',
+        note:'When the loop tracks well, the phase error stays small and $\\sin\\phi_e\\approx\\phi_e$. The loop is then linear. This is the linearized PLL.'}]}
+  ]}
+]},
+
+{ id:'m3-pll-b', module:'M3', nav:'The phase-locked loop (3/4)', title:'The phase-locked loop (3/4)',
   objective:'Write the error equation of the linearized loop and solve it in the frequency domain.',
   keywords:'phase locked loop linearized model error equation fourier transform loop filter G(f) phase error transfer control voltage loop gain K',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (2/3)'},
+  {t:'title', text:'The Phase-Locked Loop (3/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPllLin,
       caption:'The linearized loop. The comparator becomes a subtraction, and the VCO becomes an integrator with gain $2\\pi k_v$.'}
   ], right:[
     {t:'eq', label:'Step 4 · Error equation', tex:'\\begin{aligned}\\phi_e(t)&=\\phi(t)-2\\pi k_v\\int_0^tv(\\tau)\\,d\\tau\\\\\\frac{d\\phi_e}{dt}+2\\pi k_v\\,v(t)&=\\frac{d\\phi}{dt}\\end{aligned}',
-      note:'Substitute $\\phi_v$ from Step 1 and differentiate. The loop filter gives $v=g*\\phi_e$.'},
+      note:'Substitute $\\phi_v$ from Step 1 and differentiate. The loop filter gives $v=g*\\phi_e$, with the gain $\\tfrac12A_vA_c$ taken into $g$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 5 · Fourier transform', tex:'\\begin{aligned}j2\\pi f\\,\\Phi_e+2\\pi k_vG\\,\\Phi_e&=j2\\pi f\\,\\Phi\\\\V=G\\,\\Phi_e&=\\frac{G(f)}{1+k_vG(f)/(jf)}\\,\\Phi(f)\\end{aligned}',
-        note:'Solve the first line for $\\Phi_e$, then multiply by $G$.'}]},
+      {t:'eq', label:'Step 5 · Fourier transform', tex:'\\begin{aligned}j2\\pi f\\,\\Phi_e+2\\pi k_vG\\,\\Phi_e&=j2\\pi f\\,\\Phi\\\\\\Phi_e&=\\frac{j2\\pi f}{j2\\pi f+2\\pi k_vG(f)}\\,\\Phi(f)=\\frac{\\Phi(f)}{1+k_vG(f)/(jf)}\\\\V=G\\,\\Phi_e&=\\frac{G(f)}{1+k_vG(f)/(jf)}\\,\\Phi(f)\\end{aligned}',
+        note:'Use $d/dt\\leftrightarrow j2\\pi f$ and $g*\\phi_e\\leftrightarrow G\\Phi_e$. Divide through by $j2\\pi f$, then multiply by $G$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The loop filter is a constant gain $g=2$ V/rad, and $k_v=10$ kHz/V.<div class="nsep"></div>What is the loop gain $K=k_vg$?',
         ask:{key:'m3-pll-b', choices:['$5$ kHz','$20$ kHz','$0.2$ kHz'], answer:1,
@@ -2052,21 +2079,21 @@ REAL_CARSON,
   ]}
 ]},
 
-{ id:'m3-pll-c', module:'M3', nav:'The phase-locked loop (3/3)', title:'The phase-locked loop (3/3)',
+{ id:'m3-pll-c', module:'M3', nav:'The phase-locked loop (4/4)', title:'The phase-locked loop (4/4)',
   objective:'Show that the control voltage of a PLL with a large loop gain is the message, and what a finite loop gain does.',
   keywords:'phase locked loop large loop gain control voltage k_f over k_v m(t) demodulated constant loop filter first order lowpass corner K tracking',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (3/3)'},
+  {t:'title', text:'The Phase-Locked Loop (4/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$K=20$ kHz','$K=1$ kHz']}, svg:figPllOut,
       caption:'A constant loop filter, a $1$ kHz tone and $k_f/k_v=3$. Dashed: $3m(t)$. With $K\\gg W$ the output follows it. With $K=W$ it falls to $0.71$ and lags by $45^\\circ$.'}
   ], right:[
-    {t:'eq', label:'Step 6 · Large loop gain', tex:'\\begin{aligned}\\Bigl|\\frac{k_vG(f)}{jf}\\Bigr|\\gg1:\\quad V(f)&\\approx\\frac{jf}{k_v}\\Phi(f)\\\\v(t)&=\\frac{1}{2\\pi k_v}\\frac{d\\phi}{dt}=\\frac{k_f}{k_v}m(t)\\end{aligned}',
-      note:'The condition must hold for $|f|<W$. For FM, $\\phi\'(t)=2\\pi k_fm(t)$.'},
+    {t:'eq', label:'Step 6 · Large loop gain', tex:'\\begin{aligned}\\Bigl|\\frac{k_vG(f)}{jf}\\Bigr|\\gg1:\\quad V(f)&\\approx\\frac{jf}{k_v}\\Phi(f)=\\frac{1}{2\\pi k_v}\\,j2\\pi f\\,\\Phi(f)\\\\v(t)&=\\frac{1}{2\\pi k_v}\\frac{d\\phi}{dt}=\\frac{k_f}{k_v}m(t)\\end{aligned}',
+      note:'Put the $2\\pi$ back to use $d/dt\\leftrightarrow j2\\pi f$. The condition must hold for $|f|<W$. For FM, $\\phi\'(t)=2\\pi k_fm(t)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 7 · A constant loop filter', tex:'G(f)=g:\\qquad V(f)=\\frac{jf/k_v}{1+jf/K}\\,\\Phi(f),\\qquad K=k_vg',
-        note:'This is $(k_f/k_v)m(t)$ through a first-order lowpass with corner $K$. It follows $m(t)$ when $K\\gg W$. For a slow message $\\sin\\phi_e\\approx k_fm(t)/K$, so a small error also needs $\\Delta f_{\\max}\\ll K$.'}]},
+      {t:'eq', label:'Step 7 · A constant loop filter', tex:'\\begin{aligned}V(f)&=\\frac{g}{1+K/(jf)}\\,\\Phi(f)=\\frac{g\\,jf}{jf+K}\\,\\Phi(f)\\\\&=\\frac{jf/k_v}{1+jf/K}\\,\\Phi(f),\\qquad G(f)=g,\\ K=k_vg\\end{aligned}',
+        note:'Multiply top and bottom by $jf$, then divide by $K$, using $g/K=1/k_v$. This is $(k_f/k_v)m(t)$ through a first-order lowpass with corner $K$. It follows $m(t)$ when $K\\gg W$. For a slow message $\\sin\\phi_e\\approx k_fm(t)/K$, so a small error also needs $\\Delta f_{\\max}\\ll K$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A PLL with $k_v=10$ kHz/V demodulates FM with $k_f=30$ kHz/V.<div class="nsep"></div>What is $v(t)$?',
         ask:{key:'m3-pll-c', choices:['$m(t)/3$','$3m(t)$','$30m(t)$'], answer:1,
@@ -2168,12 +2195,12 @@ REAL_MOD,
   ]}
 ]},
 
-{ id:'m3-limiter', module:'M3', nav:'The limiter', title:'The limiter',
+{ id:'m3-limiter', module:'M3', nav:'The limiter (1/2)', title:'The limiter (1/2)',
   objective:'Show that a hard limiter followed by a bandpass filter removes amplitude changes from an FM wave.',
   keywords:'limiter hard limiting sign function square wave fourier series odd harmonics 4 over pi bandpass filter constant amplitude fm',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
-  {t:'title', text:'The Limiter'},
+  {t:'title', text:'The Limiter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLimiter,
       caption:'An FM wave whose amplitude changes by $\\pm40\\,\\%$ (dashed). The limiter keeps only its sign. The bandpass filter returns a sinusoid of constant amplitude with the same angle.'}
@@ -2181,12 +2208,24 @@ REAL_MOD,
     {t:'eq', label:'Step 1 · Hard limiting', tex:'\\operatorname{sgn}\\bigl(A(t)\\cos\\theta(t)\\bigr)=\\operatorname{sgn}\\bigl(\\cos\\theta(t)\\bigr),\\qquad A(t)>0',
       note:'A positive amplitude does not change the sign, so $A(t)$ disappears.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Fourier series in the angle', tex:'\\operatorname{sgn}(\\cos\\theta)=\\frac{4}{\\pi}\\Bigl(\\cos\\theta-\\frac13\\cos3\\theta+\\frac15\\cos5\\theta-\\cdots\\Bigr)',
-        note:'As a function of $\\theta$, the output is a square wave of period $2\\pi$. Its series has only odd harmonics.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · Bandpass filter at the IF', tex:'v(t)=\\frac{4}{\\pi}\\cos\\theta(t)',
-        note:'The term $\\cos3\\theta$ sits near $3f_{IF}$, so the filter removes it. The output keeps the angle and has constant amplitude.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Fourier series in the angle', tex:'\\begin{aligned}\\operatorname{sgn}(\\cos\\theta)&=\\frac{4}{\\pi}\\Bigl(\\cos\\theta-\\frac13\\cos3\\theta+\\frac15\\cos5\\theta-\\cdots\\Bigr)\\\\a_1&=\\frac1\\pi\\int_{-\\pi}^{\\pi}\\operatorname{sgn}(\\cos\\theta)\\cos\\theta\\,d\\theta=\\frac1\\pi\\int_{-\\pi}^{\\pi}|\\cos\\theta|\\,d\\theta=\\frac4\\pi\\end{aligned}',
+        note:'As a function of $\\theta$, the output is a square wave of period $2\\pi$ with only odd harmonics. The filter keeps the fundamental, so compute its coefficient $a_1$.'}]}
+  ]}
+]},
+
+{ id:'m3-limiter-b', module:'M3', nav:'The limiter (2/2)', title:'The limiter (2/2)',
+  objective:'Filter the limiter output at the IF and find the constant-amplitude FM wave it leaves.',
+  keywords:'limiter bandpass filter if constant amplitude four over pi fundamental fm receiver',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'title', text:'The Limiter (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figLimiter,
+      caption:'An FM wave whose amplitude changes by $\\pm40\\,\\%$ (dashed). The limiter keeps only its sign. The bandpass filter returns a sinusoid of constant amplitude with the same angle.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Bandpass filter at the IF', tex:'v(t)=\\frac{4}{\\pi}\\cos\\theta(t)',
+        note:'The term $\\cos3\\theta$ sits near $3f_{IF}$, so the filter removes it. The output keeps the angle and has constant amplitude.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'An FM wave $A(t)\\cos\\theta(t)$ with $0.6\\le A(t)\\le1.4$ enters the limiter and its filter.<div class="nsep"></div>What is the output amplitude?',
       ask:{key:'m3-limiter', choices:['$0.6$ to $1.4$','$1$','$4/\\pi\\approx1.27$'], answer:2,
         why:'After limiting, the fundamental of the square wave has amplitude $4/\\pi$, whatever $A(t)$ was.'}}]}

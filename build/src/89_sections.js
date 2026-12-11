@@ -111,7 +111,7 @@ CONTENT.SECTIONS = {
         'm3-ex-fm','m3-ex-fm-b','m3-ex-fm-c','m3-narrow','m3-ex-nb','m3-ex-nb-b',
         'm3-real-angle','m3-lab-angle','m3-code-angle'] },
     { n:'3.2', title:'Angle modulation by a tone', ids:[
-        'm3-bessel','m3-bessel-b','m3-bessel-fn','m3-power','m3-effbw',
+        'm3-bessel','m3-bessel-b','m3-bessel-fn','m3-bessel-fn-b','m3-power','m3-effbw',
         'm3-ex-bes','m3-ex-bes-b','m3-ex-bes-c','m3-fmpm-bw',
         'm3-real-bessel','m3-lab-bessel','m3-code-bessel'] },
     { n:'3.3', title:'Angle modulation by an arbitrary message', ids:[
@@ -119,10 +119,10 @@ CONTENT.SECTIONS = {
         'm3-real-carson','m3-lab-carson','m3-code-carson'] },
     { n:'3.4', title:'Modulators and demodulators', ids:[
         'm3-vco','m3-indirect','m3-ex-arm','m3-ex-arm-b','m3-ex-dbl','m3-ex-dbl-b',
-        'm3-disc','m3-balanced','m3-pll','m3-pll-b','m3-pll-c',
+        'm3-disc','m3-balanced','m3-pll','m3-pll-cmp','m3-pll-b','m3-pll-c',
         'm3-real-mod','m3-lab-demod','m3-code-mod'] },
     { n:'3.5', title:'FM radio broadcasting', ids:[
-        'm3-fmband','m3-fmrx','m3-ex-fmrx','m3-limiter','m3-stereo','m3-stereo-rx',
+        'm3-fmband','m3-fmrx','m3-ex-fmrx','m3-limiter','m3-limiter-b','m3-stereo','m3-stereo-rx',
         'm3-ex-stereo','m3-ex-stereo-b',
         'm3-real-fm','m3-lab-stereo','m3-code-fm'] },
     { n:'3.6', title:'Summary',                          ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
@@ -132,7 +132,7 @@ CONTENT.SECTIONS = {
     { n:'4.0', title:'Opening',                          ids:['m4-open'] },
     { n:'4.1', title:'Review of probability', ids:[
         'm4-prob','m4-bayes','m4-ex-bsc','m4-ex-bsc-b','m4-rv','m4-gauss','m4-ex-gauss','m4-ex-gauss-b',
-        'm4-func','m4-joint','m4-ex-cov','m4-ex-cov-b','m4-clt',
+        'm4-func','m4-func-b','m4-joint','m4-ex-cov','m4-ex-cov-b','m4-clt',
         'm4-real-prob','m4-lab-prob','m4-code-prob'] },
     { n:'4.2', title:'Random processes and their averages', ids:[
         'm4-rp','m4-mean','m4-ex-phase','m4-ex-phase-b','m4-ex-amp','m4-ex-amp-b',
@@ -149,7 +149,7 @@ CONTENT.SECTIONS = {
         'm4-gproc','m4-ex-gproc','m4-ex-gproc-b','m4-thermal','m4-white','m4-ex-white','m4-ex-white-b',
         'm4-real-white','m4-lab-white','m4-code-white'] },
     { n:'4.6', title:'Filtered noise and bandpass noise', ids:[
-        'm4-filtered','m4-ex-rc','m4-ex-rc-b','m4-bpnoise','m4-iq-psd','m4-ex-bpf','m4-ex-bpf-b','m4-ex-bpf-c',
+        'm4-filtered','m4-ex-rc','m4-ex-rc-b','m4-bpnoise','m4-iq-psd','m4-iq-psd-b','m4-ex-bpf','m4-ex-bpf-b','m4-ex-bpf-c',
         'm4-real-bp','m4-lab-bp','m4-code-bp'] },
     { n:'4.7', title:'Summary',                          ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
   ],
@@ -157,7 +157,7 @@ CONTENT.SECTIONS = {
   M5: [
     { n:'5.0', title:'Opening',                          ids:['m5-open'] },
     { n:'5.1', title:'Noise in baseband and DSB-SC systems', ids:[
-        'm5-model','m5-baseband','m5-ex-base','m5-ex-base-b','m5-dsb-rx','m5-dsb-snr',
+        'm5-model','m5-baseband','m5-ex-base','m5-ex-base-b','m5-dsb-rx','m5-dsb-snr','m5-dsb-snr-b',
         'm5-ex-dsb','m5-ex-dsb-b','m5-ex-dsb-c',
         'm5-real-dsb','m5-lab-dsb','m5-code-dsb'] },
     { n:'5.2', title:'Noise in SSB and conventional AM', ids:[
@@ -165,7 +165,7 @@ CONTENT.SECTIONS = {
         'm5-ex-power','m5-ex-power-b','m5-ex-power-c',
         'm5-real-am','m5-lab-am','m5-code-am'] },
     { n:'5.3', title:'Noise in angle modulation', ids:[
-        'm5-angle-rx','m5-angle-noise','m5-fm-psd','m5-fm-power','m5-fm-snr','m5-bw-trade',
+        'm5-angle-rx','m5-angle-rx-b','m5-angle-noise','m5-angle-noise-b','m5-fm-psd','m5-fm-power','m5-fm-snr','m5-fm-snr-b','m5-bw-trade',
         'm5-ex-fm','m5-ex-fm-b',
         'm5-real-fm','m5-lab-fm','m5-code-fm'] },
     { n:'5.4', title:'Threshold, pre-emphasis and de-emphasis', ids:[
@@ -263,7 +263,7 @@ CONTENT.BOOK = {
   /* 4.2.1 angle modulation by a sinusoidal signal: the Bessel expansion,
      the symmetry and small-index form, the effective bandwidth, and the
      dependence on the tone's amplitude and frequency. */
-  'm3-bessel':'4.2.1', 'm3-bessel-b':'4.2.1', 'm3-bessel-fn':'4.2.1', 'm3-power':'4.2.1', 'm3-effbw':'4.2.1',
+  'm3-bessel':'4.2.1', 'm3-bessel-b':'4.2.1', 'm3-bessel-fn':'4.2.1', 'm3-bessel-fn-b':'4.2.1', 'm3-power':'4.2.1', 'm3-effbw':'4.2.1',
   'm3-ex-bes':'4.2.1', 'm3-ex-bes-b':'4.2.1', 'm3-ex-bes-c':'4.2.1', 'm3-fmpm-bw':'4.2.1',
   'm3-real-bessel':'4.2.1', 'm3-lab-bessel':'4.2.1', 'm3-code-bessel':'4.2.1',
   /* 4.2.2 angle modulation by an arbitrary message: Carson's rule for a
@@ -275,11 +275,11 @@ CONTENT.BOOK = {
      VCO, the indirect method, FM-to-AM discriminators and the PLL. */
   'm3-vco':'4.3', 'm3-indirect':'4.3', 'm3-ex-arm':'4.3', 'm3-ex-arm-b':'4.3',
   'm3-ex-dbl':'4.3', 'm3-ex-dbl-b':'4.3', 'm3-disc':'4.3', 'm3-balanced':'4.3',
-  'm3-pll':'4.3', 'm3-pll-b':'4.3', 'm3-pll-c':'4.3',
+  'm3-pll':'4.3', 'm3-pll-cmp':'4.3', 'm3-pll-b':'4.3', 'm3-pll-c':'4.3',
   'm3-real-mod':'4.3', 'm3-lab-demod':'4.3', 'm3-code-mod':'4.3',
   /* 4.4 FM radio broadcasting: the band plan, the superheterodyne receiver
      with its limiter, and FM stereo. */
-  'm3-fmband':'4.4', 'm3-fmrx':'4.4', 'm3-ex-fmrx':'4.4', 'm3-limiter':'4.4',
+  'm3-fmband':'4.4', 'm3-fmrx':'4.4', 'm3-ex-fmrx':'4.4', 'm3-limiter':'4.4', 'm3-limiter-b':'4.4',
   'm3-stereo':'4.4', 'm3-stereo-rx':'4.4', 'm3-ex-stereo':'4.4', 'm3-ex-stereo-b':'4.4',
   'm3-real-fm':'4.4', 'm3-lab-stereo':'4.4', 'm3-code-fm':'4.4',
   /* Chapter 5 of the textbook. 5.1.1 sample space and probability, 5.1.2
@@ -289,7 +289,7 @@ CONTENT.BOOK = {
      (with the Rayleigh example), 5.1.6 sums of random variables. */
   'm4-prob':'5.1.1, 5.1.2', 'm4-bayes':'5.1.2', 'm4-ex-bsc':'5.1.2', 'm4-ex-bsc-b':'5.1.2',
   'm4-rv':'5.1.3, 5.1.4', 'm4-gauss':'5.1.3', 'm4-ex-gauss':'5.1.3', 'm4-ex-gauss-b':'5.1.3',
-  'm4-func':'5.1.4', 'm4-joint':'5.1.5', 'm4-ex-cov':'5.1.5', 'm4-ex-cov-b':'5.1.5', 'm4-clt':'5.1.6',
+  'm4-func':'5.1.4', 'm4-func-b':'5.1.4', 'm4-joint':'5.1.5', 'm4-ex-cov':'5.1.5', 'm4-ex-cov-b':'5.1.5', 'm4-clt':'5.1.6',
   'm4-real-prob':'5.1.3, 5.1.5, 5.1.6', 'm4-lab-prob':'5.1.6', 'm4-code-prob':'5.1.2, 5.1.3, 5.1.6',
   /* 5.2 random processes, 5.2.1 statistical averages (mean, autocorrelation,
      the random-phase examples). */
@@ -317,7 +317,7 @@ CONTENT.BOOK = {
   'm4-real-white':'5.3.1, 5.3.2', 'm4-lab-white':'5.3.2', 'm4-code-white':'5.3.1, 5.3.2',
   /* 5.3.3 filtered noise: the noise-equivalent bandwidth, the bandpass
      representation and the properties of its in-phase and quadrature parts. */
-  'm4-filtered':'5.3.3', 'm4-ex-rc':'5.3.3', 'm4-ex-rc-b':'5.3.3', 'm4-bpnoise':'5.3.3', 'm4-iq-psd':'5.3.3',
+  'm4-filtered':'5.3.3', 'm4-ex-rc':'5.3.3', 'm4-ex-rc-b':'5.3.3', 'm4-bpnoise':'5.3.3', 'm4-iq-psd':'5.3.3', 'm4-iq-psd-b':'5.3.3',
   'm4-ex-bpf':'5.3.3', 'm4-ex-bpf-b':'5.3.3', 'm4-ex-bpf-c':'5.3.3',
   'm4-real-bp':'5.3.3', 'm4-lab-bp':'5.3.3', 'm4-code-bp':'5.3.3',
   /* Chapter 6 of the textbook: 6.1 the receiver of an AM system, 6.1.1 the
@@ -325,7 +325,7 @@ CONTENT.BOOK = {
      noise-limiting filter is set up in 6.1 and again for angle modulation
      in 6.2. */
   'm5-model':'6.1, 6.2', 'm5-baseband':'6.1.1', 'm5-ex-base':'6.1.1', 'm5-ex-base-b':'6.1.1',
-  'm5-dsb-rx':'6.1.2', 'm5-dsb-snr':'6.1.2', 'm5-ex-dsb':'6.1.2', 'm5-ex-dsb-b':'6.1.2', 'm5-ex-dsb-c':'6.1.2',
+  'm5-dsb-rx':'6.1.2', 'm5-dsb-snr':'6.1.2', 'm5-dsb-snr-b':'6.1.2', 'm5-ex-dsb':'6.1.2', 'm5-ex-dsb-b':'6.1.2', 'm5-ex-dsb-c':'6.1.2',
   'm5-real-dsb':'6.1.1, 6.1.2', 'm5-lab-dsb':'6.1.2', 'm5-code-dsb':'6.1.1, 6.1.2',
   /* 6.1.3 SSB, 6.1.4 conventional AM with both detectors and the threshold;
      the transmitter-power example closes 6.1.4. */
@@ -335,8 +335,8 @@ CONTENT.BOOK = {
   'm5-real-am':'6.1.3, 6.1.4', 'm5-lab-am':'6.1.4', 'm5-code-am':'6.1.4',
   /* 6.2 angle modulation: the phasor at high SNR, the phase noise, the
      output spectra, powers and SNR, and the bandwidth ratio (6.2.23). */
-  'm5-angle-rx':'6.2', 'm5-angle-noise':'6.2', 'm5-fm-psd':'6.2', 'm5-fm-power':'6.2',
-  'm5-fm-snr':'6.2', 'm5-bw-trade':'6.2', 'm5-ex-fm':'6.2', 'm5-ex-fm-b':'6.2',
+  'm5-angle-rx':'6.2', 'm5-angle-rx-b':'6.2', 'm5-angle-noise':'6.2', 'm5-angle-noise-b':'6.2', 'm5-fm-psd':'6.2', 'm5-fm-power':'6.2',
+  'm5-fm-snr':'6.2', 'm5-fm-snr-b':'6.2', 'm5-bw-trade':'6.2', 'm5-ex-fm':'6.2', 'm5-ex-fm-b':'6.2',
   'm5-real-fm':'6.2', 'm5-lab-fm':'6.2', 'm5-code-fm':'6.2',
   /* 6.2.1 the threshold and design at threshold, 6.2.2 pre-emphasis and
      de-emphasis with the noise-reduction factor. */

@@ -368,7 +368,7 @@ CHECKS += [
     {"name": "4.5 m4-ex-gproc-b: sqrt(10.94) = 3.31", "stated": 3.31, "derive": lambda: math.sqrt(8 + 8 / math.e), "tol": 1e-3},
     {"name": "4.5 m4-ex-gproc-b: P(Y > 8) = 0.0349 (simulated pair)", "stated": 0.0349, "derive": _gp_pair_tail, "tol": 2e-2},
     {"name": "4.5 m4-ex-gproc-b: P(Y > 8) = 0.0349 (integrated density)", "stated": 0.0349, "derive": lambda: _gtail(8, 2, math.sqrt(8 + 8 / math.e)), "tol": 2e-3},
-    {"name": "4.5 m4-ex-gproc-b: argument 6/sqrt(10.94) = 1.81", "stated": 1.81, "derive": lambda: 6 / math.sqrt(8 + 8 / math.e), "tol": 3e-3},
+    {"name": "4.5 m4-ex-gproc-b: argument 6/sqrt(10.94) = 1.814", "stated": 1.814, "derive": lambda: 6 / math.sqrt(8 + 8 / math.e), "tol": 3e-3},
     {"name": "4.5 m4-ex-gproc-b: independent version Q(2.12) = 0.017", "stated": 0.017, "derive": lambda: _gtail(8, 2, math.sqrt(8)), "tol": 1e-2},
     {"name": "4.5 m4-thermal: 90 % point at 300 K is 1.3e12 Hz", "stated": 1.3e12,
      "derive": lambda: optimize.brentq(lambda f: _thermal_ratio(f, 300) - 0.9, 1e9, 1e14), "tol": 5e-3},

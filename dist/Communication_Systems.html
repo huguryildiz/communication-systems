@@ -20017,7 +20017,7 @@ const SC = [
       ask:{key:'m3-ex-nb', choices:['$20$ W','$200$ W','$400$ W'], answer:1,
         why:'The amplitude is fixed at $20$, so $P=20^2/2=200$ W, whatever the phase.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Simplify the phase', tex:'\\begin{aligned}0.5\\sin x\\cos x&=0.25\\sin2x\\\\\\phi(t)&=0.25\\sin(3000\\pi t)\\end{aligned}',
+      {t:'eq', label:'Step 1 · Power and phase', tex:'\\begin{aligned}P&=\\frac{20^2}{2}=200\\ \\text{W}\\\\0.5\\sin x\\cos x&=0.25\\sin2x\\\\\\phi(t)&=0.25\\sin(3000\\pi t)\\end{aligned}',
         note:'Use $\\sin2x=2\\sin x\\cos x$. So $f_m=1.5$ kHz and $\\beta=0.25$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Peak frequency deviation', tex:'\\begin{aligned}f_i(t)-f_c&=\\frac{1}{2\\pi}\\,\\frac{d\\phi}{dt}=\\frac{0.25\\times3000\\pi}{2\\pi}\\cos(3000\\pi t)\\\\&=375\\cos(3000\\pi t)\\ \\text{Hz}\\\\\\Delta f_{\\max}&=375\\ \\text{Hz}=\\beta f_m\\end{aligned}'}]},
@@ -20039,7 +20039,7 @@ const SC = [
     {t:'eq', label:'Step 3 · Small-angle form', tex:'s(t)\\approx20\\cos(2\\pi f_ct)-20(0.25)\\sin(3000\\pi t)\\sin(2\\pi f_ct)',
       note:'Use Step 2 of the narrowband slide with $\\phi(t)=0.25\\sin(3000\\pi t)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Product to sum', tex:'\\begin{aligned}\\sin a\\sin b&=\\tfrac12\\bigl[\\cos(a-b)-\\cos(a+b)\\bigr]\\\\s(t)&\\approx20\\cos(2\\pi f_ct)+2.5\\cos\\bigl(2\\pi(f_c+f_m)t\\bigr)\\\\&\\quad-2.5\\cos\\bigl(2\\pi(f_c-f_m)t\\bigr)\\end{aligned}',
+      {t:'eq', label:'Step 4 · Product to sum', tex:'\\begin{aligned}\\sin a\\sin b&=\\tfrac12\\bigl[\\cos(a-b)-\\cos(a+b)\\bigr]\\\\-5\\sin a\\sin b&=-2.5\\cos(a-b)+2.5\\cos(a+b)\\\\s(t)&\\approx20\\cos(2\\pi f_ct)+2.5\\cos\\bigl(2\\pi(f_c+f_m)t\\bigr)\\\\&\\quad-2.5\\cos\\bigl(2\\pi(f_c-f_m)t\\bigr)\\end{aligned}',
         note:'Take $a=2\\pi f_ct$ and $b=3000\\pi t$. The term $-5\\sin b\\sin a$ gives $+2.5$ at $f_c+f_m$ and $-2.5$ at $f_c-f_m$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Check', html:'Power of the three cosines: $\\tfrac{20^2}{2}+2\\cdot\\tfrac{2.5^2}{2}=200+6.25=206.25$ W. The true power is $200$ W. The $3\\,\\%$ excess is the error of $\\sin\\phi\\approx\\phi$ and $\\cos\\phi\\approx1$.'}]},
@@ -20119,24 +20119,39 @@ REAL_ANGLE,
   ]}
 ]},
 
-{ id:'m3-bessel-fn', module:'M3', nav:'Bessel functions', title:'Bessel functions',
-  objective:'Derive the symmetry of the Bessel functions and their small-index form, and read their zeros.',
-  keywords:'bessel function plot symmetry negative order minus one to the n small beta approximation carrier null zero 2.405 5.520',
-  slide:true, steps:3, blocks:[
+{ id:'m3-bessel-fn', module:'M3', nav:'Bessel functions (1/2)', title:'Bessel functions (1/2)',
+  objective:'Derive the symmetry of the Bessel functions in their order from the integral that defines them.',
+  keywords:'bessel function plot symmetry negative order minus one to the n substitution periodic integrand lower sideband sign',
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
-  {t:'title', text:'Bessel Functions'},
+  {t:'title', text:'Bessel Functions (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
       caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=(-1)^nJ_n(\\beta)\\end{aligned}',
-      note:'Substitute $u=\\pi-v$ in the integral for $J_{-n}$. Then $\\sin u=\\sin v$, and $e^{jn\\pi}=(-1)^n$ comes out of the integral.'},
+    {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u+nu)}\\,du\\\\&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=e^{jn\\pi}\\,\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v-nv)}\\,dv=(-1)^nJ_n(\\beta)\\end{aligned}',
+      note:'Put $u=\\pi-v$, so $\\sin u=\\sin v$ and $du=-dv$. The limits run from $\\pi$ to $-\\pi$, and the two minus signs cancel. The integrand has period $2\\pi$, so the last integral is $J_n$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Small index', tex:'J_n(\\beta)\\approx\\frac{\\beta^n}{2^n\\,n!},\\qquad J_0\\approx1,\\quad J_1\\approx\\frac{\\beta}{2}',
-        note:'For $\\beta\\ll1$ only the carrier and the first pair of lines matter. This is the narrowband wave of Section 3.1.'}]},
+      {t:'note', kind:'err', head:'Common error', html:'Give the line at $f_c-f_m$ the sign of $J_1$. It is $J_{-1}=-J_1$: every odd line below the carrier is negated.'}]}
+  ]}
+]},
+
+{ id:'m3-bessel-fn-b', module:'M3', nav:'Bessel functions (2/2)', title:'Bessel functions (2/2)',
+  objective:'Derive the small-index form of the Bessel functions, and read their zeros from the plot.',
+  keywords:'bessel function small beta approximation j0 approximately 1 j1 approximately beta over 2 carrier null zero 2.405 5.520',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'title', text:'Bessel Functions (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figBessel,
+      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+  ], right:[
+    {t:'eq', label:'Step 2 · Small index', tex:'\\begin{aligned}e^{j\\beta\\sin u}&\\approx1+j\\beta\\sin u,\\qquad \\beta\\ll1\\\\J_0(\\beta)&\\approx\\frac{1}{2\\pi}\\int_0^{2\\pi}(1+j\\beta\\sin u)\\,du=1\\\\J_1(\\beta)&\\approx\\frac{j\\beta}{2\\pi}\\int_0^{2\\pi}\\sin u\\,e^{-ju}\\,du=\\frac{j\\beta}{2\\pi}(-j\\pi)=\\frac{\\beta}{2}\\end{aligned}',
+      note:'Keep the first two terms of the exponential series. The constant term of $J_1$ integrates $e^{-ju}$ over a period, which gives $0$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 3 · The general small-index form', tex:'J_n(\\beta)\\approx\\frac{\\beta^n}{2^n\\,n!},\\qquad \\beta\\ll1',
+        note:'The term in $\\beta^n$ of the same series gives the general form. For $\\beta\\ll1$ only the carrier and the first pair of lines matter.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Give the line at $f_c-f_m$ the sign of $J_1$. It is $J_{-1}=-J_1$: every odd line below the carrier is negated.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'$\\beta=0.2$.<div class="nsep"></div>About how large is the first sideband next to the carrier?',
         ask:{key:'m3-bessel-fn', choices:['$0.01$','$0.1$','$0.2$'], answer:1,
           why:'$J_1/J_0\\approx(\\beta/2)/1=0.1$. The exact ratio is $0.0995/0.990=0.1005$.'}}]}
@@ -20182,7 +20197,7 @@ REAL_ANGLE,
       note:'Divide the power of lines $-k$ to $k$ by $A_c^2/2$. The symmetry $J_{-n}^2=J_n^2$ gives the factor $2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Carson\'s rule for a tone', tex:'B_c=2(\\beta+1)f_m',
-        note:'Keep the lines with $|n|\\le\\beta+1$. For a whole-number $\\beta$ they hold over $99\\,\\%$ of the power, and about $96\\,\\%$ at worst for $\\beta\\le10$.'}]},
+        note:'Keep the lines with $|n|\\le\\beta+1$. For a whole-number $\\beta$ up to $9$ they hold at least $99\\,\\%$ of the power. Over all $\\beta\\le10$ the worst case is about $96\\,\\%$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Two limits', html:'For $\\beta\\ll1$, $B_c\\approx2f_m$: the narrowband case. For $\\beta\\gg1$, $B_c\\approx2\\beta f_m=2\\Delta f_{\\max}$: the frequency sweeps the band.'}]},
     {t:'reveal', at:3, items:[
@@ -20208,7 +20223,7 @@ REAL_ANGLE,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Method', html:'<ol class="steps"><li>Find $\\beta$ and write $u(t)$ as a sum of lines.</li><li>Tabulate $J_n(1.5)$, each amplitude and each power.</li><li>Keep the lines at or above the threshold, with their signs.</li></ol>'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 1 · The wave as lines', tex:'\\begin{aligned}u(t)&=50\\cos\\bigl(2\\pi\\,10^7t+1.5\\sin(2\\pi\\,5000\\,t)\\bigr)\\\\&=\\sum_{n=-\\infty}^{\\infty}50J_n(1.5)\\cos\\bigl(2\\pi(10^7+5000n)t\\bigr)\\end{aligned}',
+      {t:'eq', label:'Step 1 · The wave as lines', tex:'\\begin{aligned}\\beta&=\\frac{\\Delta f_{\\max}}{f_m}=\\frac{7500}{5000}=1.5\\\\u(t)&=50\\cos\\bigl(2\\pi\\,10^7t+1.5\\sin(2\\pi\\,5000\\,t)\\bigr)\\\\&=\\sum_{n=-\\infty}^{\\infty}50J_n(1.5)\\cos\\bigl(2\\pi(10^7+5000n)t\\bigr)\\end{aligned}',
         note:'The FM phase of $4\\cos$ is $(k_fa/f_m)\\sin$, so a sine with peak $\\beta$. Step 4 of the line spectrum then gives the sum.'}]}
   ]}
 ]},
@@ -20224,7 +20239,7 @@ REAL_ANGLE,
       caption:'The power of each line, $(50J_n)^2/2$. The amber line is $5\\,\\%$ of the carrier power, $62.5$ W. Cyan lines reach it and grey ones do not.'}
   ], right:[
     {t:'eq', label:'Step 2 · Tabulate the lines', tex:'\\begin{array}{c|cccc}n&0&\\pm1&\\pm2&\\pm3\\\\\\hline J_n(1.5)&0.5118&\\pm0.5579&0.2321&\\pm0.0610\\\\50J_n&25.59&\\pm27.90&11.60&\\pm3.05\\\\P_n\\ (\\text{W})&327.5&389.1&67.3&4.65\\end{array}',
-      note:'For $n<0$ the sign comes from $J_{-n}=(-1)^nJ_n$: negative for odd $n$, positive for even $n$. Each power is $(50J_n)^2/2$.'},
+      note:'Read $J_n(1.5)$ from a Bessel table or its series, e.g. $J_0(1.5)=1-0.5625+0.07910-0.00494+0.00017=0.5118$. For $n<0$ use $J_{-n}=(-1)^nJ_n$. Each power is $(50J_n)^2/2$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 3 · The threshold', tex:'\\begin{aligned}P_c&=\\frac{50^2}{2}=1250\\ \\text{W}\\\\0.05\\,P_c&=62.5\\ \\text{W}\\end{aligned}',
         note:'Lines $0$, $\\pm1$ and $\\pm2$ reach it: $67.3\\ \\text{W}\\ge62.5$ W only just. Lines $\\pm3$ at $4.65$ W do not.'}]}
@@ -20379,7 +20394,7 @@ REAL_BESSEL,
   ], right:[
     {t:'note', kind:'ok', head:'Solution', html:'$u(t)=100\\cos\\bigl(2\\pi(f_c+3000)t+1.5\\sin(4000\\pi t)\\bigr)$, $\\Delta f_{\\max}=6$ kHz, $P_u=100^2/2=5000$ W, and $B_c=2(\\beta+1)W=2(4)(2)=16$ kHz.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · What the mean does', tex:'f_i(t)=f_c+3000+3000\\cos(4000\\pi t)\\ \\text{Hz}',
+      {t:'eq', label:'Step 4 · Mean, power and bandwidth', tex:'\\begin{aligned}f_i(t)&=f_c+3000+3000\\cos(4000\\pi t)\\ \\text{Hz}\\\\P_u&=\\frac{100^2}{2}=5000\\ \\text{W}\\\\B_c&=2(\\beta+1)W=2(3+1)(2)=16\\ \\text{kHz}\\end{aligned}',
         note:'The mean of $3$ V moves the centre to $f_c+3$ kHz. About that centre the wave is a tone FM with $\\beta=3000/2000=1.5$. Its own Carson band, $2(1.5+1)(2)=10$ kHz, lies inside the rule\'s $16$ kHz.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Take $\\Delta f_{\\max}=k_f(3)=3$ kHz from the tone alone. The peak deviation uses the peak of the whole message, $6$ V, so $\\Delta f_{\\max}=6$ kHz.'}]}
@@ -20424,10 +20439,10 @@ REAL_BESSEL,
       note:'$\\phi(t)$ repeats every $T=1$ ms, so the complex envelope has lines at $f_c+n$ kHz.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The envelope on each half', tex:'e^{j\\phi(t)}=\\begin{cases}e^{j2\\pi(4000)t},&0\\le t<T/2\\\\[2pt]e^{-j2\\pi(4000)t},&T/2\\le t<T\\end{cases}',
-        note:'On the first half $\\phi=-2\\pi+8000\\pi t$, and $e^{-j2\\pi}=1$. On the second half $\\phi=2\\pi-8000\\pi(t-T/2)$, and $e^{j4\\pi}=1$.'}]},
+        note:'On the first half $\\phi=-2\\pi+8000\\pi t$, and $e^{-j2\\pi}=1$. On the second half $\\phi=2\\pi-8000\\pi(t-T/2)=6\\pi-8000\\pi t$, and $e^{j6\\pi}=1$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 5 · The two integrals', tex:'\\begin{aligned}c_n&=\\frac1T\\int_0^{T/2}e^{j2\\pi(4-n)t/T}\\,dt+\\frac1T\\int_{T/2}^{T}e^{-j2\\pi(4+n)t/T}\\,dt\\\\&=\\frac{(-1)^n-1}{j2\\pi(4-n)}+\\frac{(-1)^n-1}{j2\\pi(4+n)},\\qquad n\\ne\\pm4\\end{aligned}',
-        note:'Evaluate each exponential at its limits, using $e^{\\pm j\\pi(4\\mp n)}=(-1)^n$. For even $n$ both terms vanish. At $n=4$ the first integrand is $1$, so $c_4=\\tfrac12$. At $n=-4$ the second one is, so $c_{-4}=\\tfrac12$.'}]}
+      {t:'eq', label:'Step 5 · The two integrals', tex:'\\begin{aligned}c_n&=\\frac1T\\int_0^{T/2}e^{j2\\pi(4-n)t/T}\\,dt+\\frac1T\\int_{T/2}^{T}e^{-j2\\pi(4+n)t/T}\\,dt\\\\&=\\Bigl[\\frac{e^{j2\\pi(4-n)t/T}}{j2\\pi(4-n)}\\Bigr]_0^{T/2}+\\Bigl[\\frac{e^{-j2\\pi(4+n)t/T}}{-j2\\pi(4+n)}\\Bigr]_{T/2}^{T}\\\\&=\\frac{(-1)^n-1}{j2\\pi(4-n)}+\\frac{(-1)^n-1}{j2\\pi(4+n)},\\qquad n\\ne\\pm4\\end{aligned}',
+        note:'The $\\tfrac1T$ cancels the $T$ of the chain rule. At the limits, $e^{\\pm j\\pi(4\\mp n)}=(-1)^n$. For even $n$ both terms vanish. At $n=4$ the first integrand is $1$, so $c_4=\\tfrac12$. At $n=-4$ the second one is, so $c_{-4}=\\tfrac12$.'}]}
   ]}
 ]},
 
@@ -20485,7 +20500,7 @@ REAL_CARSON,
     {t:'fig', frame:true, grow:true, svg:figVco,
       caption:'A VCO with $f_c=10$ MHz, $C_0=100$ pF and $k_0=0.5$ pF/V. Inside $|m|\\le2$ V (shaded) the exact curve and the straight line agree to within $0.4$ kHz.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Frequency of the tuned circuit', tex:'\\begin{aligned}f_i(t)&=\\frac{1}{2\\pi\\sqrt{L_0\\bigl(C_0+k_0m(t)\\bigr)}}\\\\&=\\frac{f_c}{\\sqrt{1+\\epsilon(t)}},\\qquad\\epsilon(t)=\\frac{k_0}{C_0}m(t)\\end{aligned}',
+    {t:'eq', label:'Step 1 · Frequency of the tuned circuit', tex:'\\begin{aligned}f_i(t)&=\\frac{1}{2\\pi\\sqrt{L_0\\bigl(C_0+k_0m(t)\\bigr)}}=\\frac{1}{2\\pi\\sqrt{L_0C_0}\\sqrt{1+\\epsilon(t)}}\\\\&=\\frac{f_c}{\\sqrt{1+\\epsilon(t)}},\\qquad\\epsilon(t)=\\frac{k_0}{C_0}m(t)\\end{aligned}',
       note:'The varactor gives $C(t)=C_0+k_0m(t)$. Factor $C_0$ out of the root and use $f_c=1/(2\\pi\\sqrt{L_0C_0})$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · A small change', tex:'\\begin{aligned}\\frac{1}{\\sqrt{1+\\epsilon}}&\\approx1-\\frac{\\epsilon}{2},\\qquad|\\epsilon|\\ll1\\\\f_i(t)&\\approx f_c-\\frac{f_ck_0}{2C_0}\\,m(t)\\end{aligned}',
@@ -20514,7 +20529,7 @@ REAL_CARSON,
         note:'A nonlinearity makes harmonics of the whole angle, and a bandpass filter at $nf_c$ keeps the $n$th. The phase is multiplied by $n$, so $\\Delta f$ and $\\beta$ are too.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · Mixer', tex:'u(t)=A_c\\cos\\bigl(2\\pi(nf_c-f_{LO})t+n\\phi(t)\\bigr)',
-        note:'Multiply by $\\cos(2\\pi f_{LO}t)$ and keep the difference term. The carrier moves, but the phase $n\\phi(t)$ does not change.'}]},
+        note:'Multiply by $2\\cos(2\\pi f_{LO}t)$ and keep the difference term. The carrier moves, but the phase $n\\phi(t)$ does not change.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The narrowband stage has $\\Delta f=20$ Hz. The output needs $\\Delta f=80$ kHz.<div class="nsep"></div>What is $n$?',
         ask:{key:'m3-indirect', choices:['$400$','$4000$','$40\\,000$'], answer:1,
@@ -20589,7 +20604,7 @@ REAL_CARSON,
         note:'A DC term of $16$ V, plus FM at $f_c=3$ MHz with $\\beta=3$ and $f_m=5$ kHz.'}]},
     {t:'reveal', at:3, items:[
       {t:'eq', label:'Step 3 · Line spectrum', tex:'y(t)=16+16\\sum_{n}J_n(3)\\cos\\bigl(2\\pi(3\\times10^6+5000n)t\\bigr)',
-        note:'Lines every $5$ kHz about $3$ MHz, of height $16|J_n(3)|$: $4.16$, $5.42$, $7.78$, $4.95$ and $2.11$ for $n=0$ to $4$.'}]}
+        note:'Lines every $5$ kHz about $3$ MHz, of height $16|J_n(3)|$, with $J_n(3)$ from a Bessel table: $4.16$, $5.42$, $7.78$, $4.95$ and $2.11$ for $n=0$ to $4$.'}]}
   ]}
 ]},
 
@@ -20603,7 +20618,7 @@ REAL_CARSON,
     {t:'fig', frame:true, grow:true, svg:figDblB,
       caption:'The filter passes $3.007$ to $3.013$ MHz. Only the line $n=2$, at $3.010$ MHz, falls inside.'}
   ], right:[
-    {t:'eq', label:'Step 4 · What the filter keeps', tex:'\\begin{aligned}3.01\\;\\text{MHz}&=3\\;\\text{MHz}+2(5\\;\\text{kHz})\\\\z(t)&=16J_2(3)\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\\\&=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\end{aligned}',
+    {t:'eq', label:'Step 4 · Bandwidth and what the filter keeps', tex:'\\begin{aligned}B_c&=2(3+1)(5\\;\\text{kHz})=40\\;\\text{kHz}\\\\3.01\\;\\text{MHz}&=3\\;\\text{MHz}+2(5\\;\\text{kHz})\\\\z(t)&=16J_2(3)\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\\\&=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)\\end{aligned}',
       note:'The neighbours at $3.005$ and $3.015$ MHz lie outside the $\\pm3$ kHz window.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$z(t)=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)$. The FM part of $y(t)$ has lines without end, so its exact bandwidth is unbounded. Carson gives $2(3+1)(5)=40$ kHz. $z(t)$ is one sinusoid, so its bandwidth is zero.'}]},
@@ -20652,8 +20667,8 @@ REAL_CARSON,
     {t:'eq', label:'Step 1 · One tuned circuit', tex:'|H_1(f)|=\\frac{1}{\\sqrt{1+\\bigl((f-f_1)/b\\bigr)^2}}',
       note:'Its rising side has a slope, but the slope changes quickly. It is straight over only a small part of the band.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|\\\\D(f_c+x)&=-D(f_c-x)\\end{aligned}',
-        note:'With $f_1$ and $f_2$ placed symmetrically about $f_c$, $D$ is odd. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'}]},
+      {t:'eq', label:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|=h(f-f_1)-h(f-f_2)\\\\D(f_c-x)&=h(-x-d)-h(-x+d)=h(x+d)-h(x-d)=-D(f_c+x)\\end{aligned}',
+        note:'Here $f_{1,2}=f_c\\pm d$ and $h(y)=1/\\sqrt{1+(y/b)^2}$ is even, so $D$ is odd. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Module 5 measures what that costs.'}]},
     {t:'reveal', at:3, items:[
@@ -20663,12 +20678,12 @@ REAL_CARSON,
   ]}
 ]},
 
-{ id:'m3-pll', module:'M3', nav:'The phase-locked loop (1/3)', title:'The phase-locked loop (1/3)',
+{ id:'m3-pll', module:'M3', nav:'The phase-locked loop (1/4)', title:'The phase-locked loop (1/4)',
   objective:'Write the VCO phase and the phase comparator output of a PLL, and reduce the loop to its linear model.',
   keywords:'phase locked loop pll vco phase comparator multiplier loop filter phase error sin small lock linearized model k_v control voltage',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (1/3)'},
+  {t:'title', text:'The Phase-Locked Loop (1/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPll,
       caption:'A phase comparator, a loop filter and a VCO in a loop. The loop pulls the VCO until its phase follows the input phase.'}
@@ -20676,33 +20691,45 @@ REAL_CARSON,
     {t:'eq', label:'Step 1 · VCO phase', tex:'\\begin{aligned}f_v(t)&=f_c+k_v\\,v(t)\\\\\\phi_v(t)&=2\\pi k_v\\int_0^tv(\\tau)\\,d\\tau\\end{aligned}',
       note:'The VCO is an FM modulator driven by $v(t)$. With $v=0$ it runs at $f_c$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Phase comparator', tex:'e(t)=\\tfrac12A_vA_c\\sin\\bigl(\\phi(t)-\\phi_v(t)\\bigr)',
-        note:'Multiply $u(t)$ by $y_v(t)$, using $-\\cos a\\sin b=\\tfrac12\\bigl[\\sin(a-b)-\\sin(a+b)\\bigr]$. Drop the term at $2f_c$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · Small phase error', tex:'\\sin\\phi_e(t)\\approx\\phi_e(t)=\\phi(t)-\\phi_v(t),\\qquad|\\phi_e|\\ll1',
-        note:'When the loop tracks well, the phase error stays small and $\\sin\\phi_e\\approx\\phi_e$. The loop is then linear. This is the linearized PLL.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A VCO has $k_v=10$ kHz/V.<div class="nsep"></div>What control voltage holds it at $f_c+25$ kHz?',
         ask:{key:'m3-pll', choices:['$0.4$ V','$2.5$ V','$25$ V'], answer:1,
           why:'$f_v-f_c=k_vv$, so $v=25/10=2.5$ V.'}}]}
   ]}
 ]},
 
-{ id:'m3-pll-b', module:'M3', nav:'The phase-locked loop (2/3)', title:'The phase-locked loop (2/3)',
+{ id:'m3-pll-cmp', module:'M3', nav:'The phase-locked loop (2/4)', title:'The phase-locked loop (2/4)',
+  objective:'Find the phase comparator output from the VCO output, and linearise the loop for a small phase error.',
+  keywords:'phase-locked loop phase comparator vco output product to sum small phase error linearized pll',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'title', text:'The Phase-Locked Loop (2/4)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figPll,
+      caption:'A phase comparator, a loop filter and a VCO in a loop. The loop pulls the VCO until its phase follows the input phase.'}
+  ], right:[
+    {t:'eq', label:'Step 2 · Phase comparator', tex:'\\begin{aligned}y_v(t)&=-A_v\\sin\\bigl(2\\pi f_ct+\\phi_v(t)\\bigr)\\\\u\\,y_v&=\\tfrac12A_cA_v\\bigl[\\sin(\\phi-\\phi_v)-\\sin(4\\pi f_ct+\\phi+\\phi_v)\\bigr]\\\\e(t)&=\\tfrac12A_vA_c\\sin\\bigl(\\phi(t)-\\phi_v(t)\\bigr)\\end{aligned}',
+        note:'Use $-\\cos a\\sin b=\\tfrac12\\bigl[\\sin(a-b)-\\sin(a+b)\\bigr]$. The minus sign of $y_v$ gives $+\\sin(\\phi-\\phi_v)$. Drop the term at $2f_c$.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 3 · Small phase error', tex:'\\sin\\phi_e(t)\\approx\\phi_e(t)=\\phi(t)-\\phi_v(t),\\qquad|\\phi_e|\\ll1',
+        note:'When the loop tracks well, the phase error stays small and $\\sin\\phi_e\\approx\\phi_e$. The loop is then linear. This is the linearized PLL.'}]}
+  ]}
+]},
+
+{ id:'m3-pll-b', module:'M3', nav:'The phase-locked loop (3/4)', title:'The phase-locked loop (3/4)',
   objective:'Write the error equation of the linearized loop and solve it in the frequency domain.',
   keywords:'phase locked loop linearized model error equation fourier transform loop filter G(f) phase error transfer control voltage loop gain K',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (2/3)'},
+  {t:'title', text:'The Phase-Locked Loop (3/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPllLin,
       caption:'The linearized loop. The comparator becomes a subtraction, and the VCO becomes an integrator with gain $2\\pi k_v$.'}
   ], right:[
     {t:'eq', label:'Step 4 · Error equation', tex:'\\begin{aligned}\\phi_e(t)&=\\phi(t)-2\\pi k_v\\int_0^tv(\\tau)\\,d\\tau\\\\\\frac{d\\phi_e}{dt}+2\\pi k_v\\,v(t)&=\\frac{d\\phi}{dt}\\end{aligned}',
-      note:'Substitute $\\phi_v$ from Step 1 and differentiate. The loop filter gives $v=g*\\phi_e$.'},
+      note:'Substitute $\\phi_v$ from Step 1 and differentiate. The loop filter gives $v=g*\\phi_e$, with the gain $\\tfrac12A_vA_c$ taken into $g$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 5 · Fourier transform', tex:'\\begin{aligned}j2\\pi f\\,\\Phi_e+2\\pi k_vG\\,\\Phi_e&=j2\\pi f\\,\\Phi\\\\V=G\\,\\Phi_e&=\\frac{G(f)}{1+k_vG(f)/(jf)}\\,\\Phi(f)\\end{aligned}',
-        note:'Solve the first line for $\\Phi_e$, then multiply by $G$.'}]},
+      {t:'eq', label:'Step 5 · Fourier transform', tex:'\\begin{aligned}j2\\pi f\\,\\Phi_e+2\\pi k_vG\\,\\Phi_e&=j2\\pi f\\,\\Phi\\\\\\Phi_e&=\\frac{j2\\pi f}{j2\\pi f+2\\pi k_vG(f)}\\,\\Phi(f)=\\frac{\\Phi(f)}{1+k_vG(f)/(jf)}\\\\V=G\\,\\Phi_e&=\\frac{G(f)}{1+k_vG(f)/(jf)}\\,\\Phi(f)\\end{aligned}',
+        note:'Use $d/dt\\leftrightarrow j2\\pi f$ and $g*\\phi_e\\leftrightarrow G\\Phi_e$. Divide through by $j2\\pi f$, then multiply by $G$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The loop filter is a constant gain $g=2$ V/rad, and $k_v=10$ kHz/V.<div class="nsep"></div>What is the loop gain $K=k_vg$?',
         ask:{key:'m3-pll-b', choices:['$5$ kHz','$20$ kHz','$0.2$ kHz'], answer:1,
@@ -20710,21 +20737,21 @@ REAL_CARSON,
   ]}
 ]},
 
-{ id:'m3-pll-c', module:'M3', nav:'The phase-locked loop (3/3)', title:'The phase-locked loop (3/3)',
+{ id:'m3-pll-c', module:'M3', nav:'The phase-locked loop (4/4)', title:'The phase-locked loop (4/4)',
   objective:'Show that the control voltage of a PLL with a large loop gain is the message, and what a finite loop gain does.',
   keywords:'phase locked loop large loop gain control voltage k_f over k_v m(t) demodulated constant loop filter first order lowpass corner K tracking',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
-  {t:'title', text:'The Phase-Locked Loop (3/3)'},
+  {t:'title', text:'The Phase-Locked Loop (4/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$K=20$ kHz','$K=1$ kHz']}, svg:figPllOut,
       caption:'A constant loop filter, a $1$ kHz tone and $k_f/k_v=3$. Dashed: $3m(t)$. With $K\\gg W$ the output follows it. With $K=W$ it falls to $0.71$ and lags by $45^\\circ$.'}
   ], right:[
-    {t:'eq', label:'Step 6 · Large loop gain', tex:'\\begin{aligned}\\Bigl|\\frac{k_vG(f)}{jf}\\Bigr|\\gg1:\\quad V(f)&\\approx\\frac{jf}{k_v}\\Phi(f)\\\\v(t)&=\\frac{1}{2\\pi k_v}\\frac{d\\phi}{dt}=\\frac{k_f}{k_v}m(t)\\end{aligned}',
-      note:'The condition must hold for $|f|<W$. For FM, $\\phi\'(t)=2\\pi k_fm(t)$.'},
+    {t:'eq', label:'Step 6 · Large loop gain', tex:'\\begin{aligned}\\Bigl|\\frac{k_vG(f)}{jf}\\Bigr|\\gg1:\\quad V(f)&\\approx\\frac{jf}{k_v}\\Phi(f)=\\frac{1}{2\\pi k_v}\\,j2\\pi f\\,\\Phi(f)\\\\v(t)&=\\frac{1}{2\\pi k_v}\\frac{d\\phi}{dt}=\\frac{k_f}{k_v}m(t)\\end{aligned}',
+      note:'Put the $2\\pi$ back to use $d/dt\\leftrightarrow j2\\pi f$. The condition must hold for $|f|<W$. For FM, $\\phi\'(t)=2\\pi k_fm(t)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 7 · A constant loop filter', tex:'G(f)=g:\\qquad V(f)=\\frac{jf/k_v}{1+jf/K}\\,\\Phi(f),\\qquad K=k_vg',
-        note:'This is $(k_f/k_v)m(t)$ through a first-order lowpass with corner $K$. It follows $m(t)$ when $K\\gg W$. For a slow message $\\sin\\phi_e\\approx k_fm(t)/K$, so a small error also needs $\\Delta f_{\\max}\\ll K$.'}]},
+      {t:'eq', label:'Step 7 · A constant loop filter', tex:'\\begin{aligned}V(f)&=\\frac{g}{1+K/(jf)}\\,\\Phi(f)=\\frac{g\\,jf}{jf+K}\\,\\Phi(f)\\\\&=\\frac{jf/k_v}{1+jf/K}\\,\\Phi(f),\\qquad G(f)=g,\\ K=k_vg\\end{aligned}',
+        note:'Multiply top and bottom by $jf$, then divide by $K$, using $g/K=1/k_v$. This is $(k_f/k_v)m(t)$ through a first-order lowpass with corner $K$. It follows $m(t)$ when $K\\gg W$. For a slow message $\\sin\\phi_e\\approx k_fm(t)/K$, so a small error also needs $\\Delta f_{\\max}\\ll K$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A PLL with $k_v=10$ kHz/V demodulates FM with $k_f=30$ kHz/V.<div class="nsep"></div>What is $v(t)$?',
         ask:{key:'m3-pll-c', choices:['$m(t)/3$','$3m(t)$','$30m(t)$'], answer:1,
@@ -20826,12 +20853,12 @@ REAL_MOD,
   ]}
 ]},
 
-{ id:'m3-limiter', module:'M3', nav:'The limiter', title:'The limiter',
+{ id:'m3-limiter', module:'M3', nav:'The limiter (1/2)', title:'The limiter (1/2)',
   objective:'Show that a hard limiter followed by a bandpass filter removes amplitude changes from an FM wave.',
   keywords:'limiter hard limiting sign function square wave fourier series odd harmonics 4 over pi bandpass filter constant amplitude fm',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
-  {t:'title', text:'The Limiter'},
+  {t:'title', text:'The Limiter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLimiter,
       caption:'An FM wave whose amplitude changes by $\\pm40\\,\\%$ (dashed). The limiter keeps only its sign. The bandpass filter returns a sinusoid of constant amplitude with the same angle.'}
@@ -20839,12 +20866,24 @@ REAL_MOD,
     {t:'eq', label:'Step 1 · Hard limiting', tex:'\\operatorname{sgn}\\bigl(A(t)\\cos\\theta(t)\\bigr)=\\operatorname{sgn}\\bigl(\\cos\\theta(t)\\bigr),\\qquad A(t)>0',
       note:'A positive amplitude does not change the sign, so $A(t)$ disappears.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Fourier series in the angle', tex:'\\operatorname{sgn}(\\cos\\theta)=\\frac{4}{\\pi}\\Bigl(\\cos\\theta-\\frac13\\cos3\\theta+\\frac15\\cos5\\theta-\\cdots\\Bigr)',
-        note:'As a function of $\\theta$, the output is a square wave of period $2\\pi$. Its series has only odd harmonics.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · Bandpass filter at the IF', tex:'v(t)=\\frac{4}{\\pi}\\cos\\theta(t)',
-        note:'The term $\\cos3\\theta$ sits near $3f_{IF}$, so the filter removes it. The output keeps the angle and has constant amplitude.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Fourier series in the angle', tex:'\\begin{aligned}\\operatorname{sgn}(\\cos\\theta)&=\\frac{4}{\\pi}\\Bigl(\\cos\\theta-\\frac13\\cos3\\theta+\\frac15\\cos5\\theta-\\cdots\\Bigr)\\\\a_1&=\\frac1\\pi\\int_{-\\pi}^{\\pi}\\operatorname{sgn}(\\cos\\theta)\\cos\\theta\\,d\\theta=\\frac1\\pi\\int_{-\\pi}^{\\pi}|\\cos\\theta|\\,d\\theta=\\frac4\\pi\\end{aligned}',
+        note:'As a function of $\\theta$, the output is a square wave of period $2\\pi$ with only odd harmonics. The filter keeps the fundamental, so compute its coefficient $a_1$.'}]}
+  ]}
+]},
+
+{ id:'m3-limiter-b', module:'M3', nav:'The limiter (2/2)', title:'The limiter (2/2)',
+  objective:'Filter the limiter output at the IF and find the constant-amplitude FM wave it leaves.',
+  keywords:'limiter bandpass filter if constant amplitude four over pi fundamental fm receiver',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'title', text:'The Limiter (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figLimiter,
+      caption:'An FM wave whose amplitude changes by $\\pm40\\,\\%$ (dashed). The limiter keeps only its sign. The bandpass filter returns a sinusoid of constant amplitude with the same angle.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · Bandpass filter at the IF', tex:'v(t)=\\frac{4}{\\pi}\\cos\\theta(t)',
+        note:'The term $\\cos3\\theta$ sits near $3f_{IF}$, so the filter removes it. The output keeps the angle and has constant amplitude.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'An FM wave $A(t)\\cos\\theta(t)$ with $0.6\\le A(t)\\le1.4$ enters the limiter and its filter.<div class="nsep"></div>What is the output amplitude?',
       ask:{key:'m3-limiter', choices:['$0.6$ to $1.4$','$1$','$4/\\pi\\approx1.27$'], answer:2,
         why:'After limiting, the fundamental of the square wave has amplitude $4/\\pi$, whatever $A(t)$ was.'}}]}
@@ -22292,12 +22331,12 @@ const SC = [
   ]}
 ]},
 
-{ id:'m4-func', module:'M4', nav:'A function of a random variable', title:'A function of a random variable',
+{ id:'m4-func', module:'M4', nav:'A function of a random variable (1/2)', title:'A function of a random variable (1/2)',
   objective:'Derive the density of Y = aX + b from its CDF, and show that a linear function of a Gaussian is Gaussian.',
   keywords:'function of a random variable linear transformation y = ax + b cdf method density gaussian mean variance properties',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 4 · Probability review'},
-  {t:'title', text:'A Function of a Random Variable'},
+  {t:'title', text:'A Function of a Random Variable (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLinear,
       live:{controls:[{k:'a', label:'Gain $a$', min:0.5, max:3, step:0.5, v:2, show:v=>'$'+v.toFixed(1)+'$'}]},
@@ -22308,10 +22347,23 @@ const SC = [
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Differentiate', tex:'f_Y(y)=\\frac{1}{|a|}\\,f_X\\Bigl(\\frac{y-b}{a}\\Bigr)',
         note:'The chain rule gives the factor $1/a$. For $a<0$ the inequality turns over and the factor becomes $1/|a|$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Result · Gaussian in, Gaussian out', tex:'X\\sim\\mathcal N(m,\\sigma^2)\\ \\Longrightarrow\\ aX+b\\sim\\mathcal N(am+b,\\;a^2\\sigma^2)',
-        note:'Put the Gaussian density into Step 2. In general $E[aX+b]=aE[X]+b$ and $\\operatorname{VAR}(aX+b)=a^2\\operatorname{VAR}(X)$.'}]},
-    {t:'reveal', at:3, items:[
+  ]}
+]},
+
+{ id:'m4-func-b', module:'M4', nav:'A function of a random variable (2/2)', title:'A function of a random variable (2/2)',
+  objective:'Put the Gaussian density into the result for Y = aX + b, and read off its mean and variance.',
+  keywords:'function of a random variable linear transformation gaussian in gaussian out mean variance a squared sigma squared',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'title', text:'A Function of a Random Variable (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figLinear,
+      live:{controls:[{k:'a', label:'Gain $a$', min:0.5, max:3, step:0.5, v:2, show:v=>'$'+v.toFixed(1)+'$'}]},
+      caption:'$X\\sim\\mathcal N(0,1)$ (dashed) and $Y=aX+1$ (solid). Move $a$: the density moves to $1$, widens by $a$ and drops by $1/a$.'}
+  ], right:[
+    {t:'eq', label:'Result · Gaussian in, Gaussian out', tex:'\\begin{aligned}f_Y(y)&=\\frac{1}{|a|}\\frac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\frac{((y-b)/a-m)^2}{2\\sigma^2}}\\\\&=\\frac{1}{\\sqrt{2\\pi a^2\\sigma^2}}e^{-\\frac{(y-b-am)^2}{2a^2\\sigma^2}}\\ \\Longrightarrow\\ Y\\sim\\mathcal N(am+b,\\;a^2\\sigma^2)\\end{aligned}',
+      note:'Put the Gaussian density into Step 2 and use $((y-b)/a-m)^2=(y-b-am)^2/a^2$. In general $\\operatorname{VAR}(aX+b)=a^2\\operatorname{VAR}(X)$.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'$X\\sim\\mathcal N(1,4)$ and $Y=-3X+2$.<div class="nsep"></div>What is the distribution of $Y$?',
         ask:{key:'m4-func', choices:['$\\mathcal N(-1,36)$','$\\mathcal N(-1,-12)$','$\\mathcal N(5,36)$'], answer:0,
           why:'Mean $-3(1)+2=-1$, variance $(-3)^2\\times4=36$. A variance is never negative.'}}]}
@@ -22509,8 +22561,8 @@ REAL_PROB,
     {t:'fig', frame:true, grow:true, svg:()=>figExPhase(1),
       caption:'The autocorrelation $R_X(\\tau)=4.5\\cos(2\\pi 60\\tau)$. It depends only on $\\tau=t_1-t_2$ and peaks at $\\tau=0$ with the power $4.5$ V$^2$.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Take the expectation', tex:'\\begin{aligned}R_X(t_1,t_2)&=\\tfrac92\\cos(\\alpha_1-\\alpha_2)+\\tfrac92E[\\cos(\\alpha_1+\\alpha_2+2\\Theta)]\\\\&=4.5\\cos\\bigl(2\\pi 60(t_1-t_2)\\bigr)\\end{aligned}',
-      note:'The first term has no $\\Theta$ in it. The second integrates $\\cos$ over two full periods of $2\\theta$, which gives $0$.'},
+    {t:'eq', label:'Step 3 · Take the expectation', tex:'\\begin{aligned}R_X(t_1,t_2)&=\\tfrac92\\cos(\\alpha_1-\\alpha_2)+\\tfrac92E[\\cos(\\beta+2\\Theta)]\\\\E[\\cos(\\beta+2\\Theta)]&=\\int_0^{2\\pi}\\cos(\\beta+2\\theta)\\,\\frac{d\\theta}{2\\pi}=\\frac{1}{4\\pi}\\bigl[\\sin(\\beta+2\\theta)\\bigr]_0^{2\\pi}=0\\\\R_X(t_1,t_2)&=4.5\\cos\\bigl(2\\pi 60(t_1-t_2)\\bigr)\\end{aligned}',
+      note:'Here $\\beta=\\alpha_1+\\alpha_2$. The first term has no $\\Theta$ in it. The sine takes the same value at both limits.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$m_X(t)=0$ and $R_X(t_1,t_2)=4.5\\cos(2\\pi 60\\tau)$ V$^2$ with $\\tau=t_1-t_2$.<div class="nsep"></div>Check: $R_X(t,t)=4.5$ V$^2$ is the power $A^2/2=9/2$ of a sinusoid of amplitude $3$ V.'}]},
     {t:'reveal', at:2, items:[
@@ -22619,7 +22671,7 @@ REAL_RP,
     {t:'eq', label:'Even in $\\tau$', tex:'\\begin{aligned}R_X(-\\tau)&=E[X(t-\\tau)X(t)]\\\\&=E[X(s)X(s+\\tau)]=R_X(\\tau)\\end{aligned}',
       note:'Put $s=t-\\tau$. For a WSS process only the difference of the two times counts.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Largest at zero', tex:'\\begin{aligned}0&\\le E\\bigl[(X(t)\\pm X(t+\\tau))^2\\bigr]\\\\&=2R_X(0)\\pm2R_X(\\tau)\\ \\Rightarrow\\ |R_X(\\tau)|\\le R_X(0)\\end{aligned}',
+      {t:'eq', label:'Largest at zero', tex:'\\begin{aligned}0&\\le E\\bigl[(X(t)\\pm X(t+\\tau))^2\\bigr]\\\\&=E[X^2(t)]\\pm2E[X(t)X(t+\\tau)]+E[X^2(t+\\tau)]\\\\&=2R_X(0)\\pm2R_X(\\tau)\\ \\Rightarrow\\ |R_X(\\tau)|\\le R_X(0)\\end{aligned}',
         note:'The mean square of any variable is non-negative. Expand the square and take each sign in turn.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'Three candidate functions of $\\tau$.<div class="nsep"></div>Which can be the autocorrelation of a WSS process?',
@@ -22705,7 +22757,7 @@ REAL_RP,
     {t:'fig', frame:true, grow:true, svg:()=>figExDisc(1),
       caption:'$R_X(\\tau)=2\\cos(20\\pi\\tau)$. It depends only on $\\tau$, and $R_X(0)=2$ is the power of a sinusoid of amplitude $2$.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Average the double angle', tex:'\\begin{aligned}E[\\cos(\\beta+2\\Theta)]&=\\tfrac14\\bigl[\\cos\\beta+\\cos(\\beta+\\pi)+\\cos(\\beta+2\\pi)+\\cos(\\beta+3\\pi)\\bigr]\\\\&=\\tfrac14(\\cos\\beta-\\cos\\beta+\\cos\\beta-\\cos\\beta)=0\\end{aligned}',
+    {t:'eq', label:'Step 3 · Average the double angle', tex:'\\begin{aligned}E[\\cos(\\beta+2\\Theta)]&=\\tfrac14\\bigl[\\cos\\beta+\\cos(\\beta+\\pi)+\\cos(\\beta+2\\pi)+\\cos(\\beta+3\\pi)\\bigr]\\\\&=\\tfrac14(\\cos\\beta-\\cos\\beta+\\cos\\beta-\\cos\\beta)=0\\\\R_X(t_1,t_2)&=2\\cos(\\alpha_1-\\alpha_2)+2\\cdot0=2\\cos(20\\pi\\tau)\\end{aligned}',
       note:'Here $\\beta=\\alpha_1+\\alpha_2$. The angle $2\\Theta$ steps by $\\pi$, so the terms cancel in pairs.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · Time average of one sample function', tex:'\\langle 2\\cos(20\\pi t+\\theta_k)\\rangle=0=m_X',
@@ -22863,8 +22915,8 @@ REAL_WSS,
     {t:'eq', label:'Step 1 · Correlate input and output', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=E\\Bigl[X(t_1)\\int X(s)h(t_2-s)\\,ds\\Bigr]\\\\&=\\int R_X(t_1-s)\\,h(t_2-s)\\,ds\\end{aligned}',
       note:'The expectation passes inside the integral. The input is WSS, so $E[X(t_1)X(s)]=R_X(t_1-s)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Substitute $u=t_2-s$', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=\\int R_X(\\tau+u)\\,h(u)\\,du\\\\&=R_X(\\tau)\\star h(-\\tau)\\end{aligned}',
-        note:'Here $\\tau=t_1-t_2$, so the result depends on $\\tau$ only. $X$ and $Y$ are jointly WSS.'}]},
+      {t:'eq', label:'Step 2 · Substitute $u=t_2-s$', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=\\int R_X(\\tau+u)\\,h(u)\\,du=\\int R_X(\\tau-v)\\,h(-v)\\,dv\\\\&=R_X(\\tau)\\star h(-\\tau)\\end{aligned}',
+        note:'Here $\\tau=t_1-t_2$. Put $v=-u$ to see a convolution with the reversed response $h(-\\tau)$. $X$ and $Y$ are jointly WSS.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A white input with $R_X(\\tau)=\\delta(\\tau)$ enters a filter $h(t)$.<div class="nsep"></div>What is $R_{XY}(\\tau)$?',
         ask:{key:'m4-lti-xcorr', choices:['$h(\\tau)$','$h(-\\tau)$','$\\delta(\\tau)$'], answer:1,
@@ -22886,8 +22938,8 @@ REAL_WSS,
     {t:'eq', label:'Step 1 · Write the output at $t_1$', tex:'\\begin{aligned}R_Y(t_1,t_2)&=E\\Bigl[\\int X(s)h(t_1-s)\\,ds\\;Y(t_2)\\Bigr]\\\\&=\\int R_{XY}(s-t_2)\\,h(t_1-s)\\,ds\\end{aligned}',
       note:'Expand $Y(t_1)$ only, and use the cross-correlation of the previous slide.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Recognise two convolutions', tex:'R_Y(\\tau)=R_{XY}(\\tau)\\star h(\\tau)=R_X(\\tau)\\star h(\\tau)\\star h(-\\tau)',
-        note:'Put $v=s-t_2$. The integral is a convolution in $\\tau=t_1-t_2$. A WSS input gives a WSS output.'}]},
+      {t:'eq', label:'Step 2 · Recognise two convolutions', tex:'\\begin{aligned}R_Y(\\tau)&=\\int R_{XY}(v)\\,h(\\tau-v)\\,dv=R_{XY}(\\tau)\\star h(\\tau)\\\\&=R_X(\\tau)\\star h(\\tau)\\star h(-\\tau)\\end{aligned}',
+        note:'Put $v=s-t_2$, so $t_1-s=\\tau-v$. The integral is a convolution in $\\tau=t_1-t_2$. A WSS input gives a WSS output.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$R_X(\\tau)=\\delta(\\tau)$ and $h(t)=1$ on $[0,1]$, zero elsewhere.<div class="nsep"></div>What is $R_Y(0)$?',
         ask:{key:'m4-lti-acf', choices:['$1$','$\\tfrac12$','$2$'], answer:0,
@@ -22928,7 +22980,7 @@ REAL_WSS,
       caption:'A flat input spectrum over $|f|<1$ kHz, an RC lowpass with a $300$ Hz corner, and their product $S_Y(f)$. Step through the three.'}
   ], right:[
     {t:'eq', label:'Transform the output autocorrelation', tex:'\\begin{aligned}S_Y(f)&=\\mathcal F[R_X\\star h\\star h(-\\tau)]=S_X(f)H(f)H^*(f)\\\\&=S_X(f)\\,|H(f)|^2\\end{aligned}',
-      note:'A convolution becomes a product. For a real $h$, $\\mathcal F[h(-\\tau)]=H^*(f)$.'},
+      note:'A convolution becomes a product. For a real $h$, put $u=-\\tau$: $\\mathcal F[h(-\\tau)]=\\int h(u)e^{j2\\pi fu}du=H^*(f)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Cross-spectrum', tex:'S_{XY}(f)=\\mathcal F[R_X(\\tau)\\star h(-\\tau)]=S_X(f)\\,H^*(f)',
         note:'The cross-spectrum keeps the phase of the filter. The output spectrum $S_Y$ loses it.'}]},
@@ -22953,7 +23005,7 @@ REAL_WSS,
     {t:'eq', label:'Transform the four terms', tex:'\\begin{aligned}S_Z(f)&=S_X(f)+S_Y(f)+S_{XY}(f)+S_{YX}(f)\\\\&=S_X(f)+S_Y(f)+2\\operatorname{Re}[S_{XY}(f)]\\end{aligned}',
       note:'Transform $R_Z=R_X+R_Y+R_{XY}+R_{YX}$. Since $R_{YX}(\\tau)=R_{XY}(-\\tau)$, $S_{YX}=S_{XY}^*$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example · a delayed copy', tex:'\\begin{aligned}S_Z(f)&=S_X(f)\\,\\bigl|1+e^{-j2\\pi fT}\\bigr|^2\\\\&=2S_X(f)(1+\\cos 2\\pi fT)\\end{aligned}',
+      {t:'eq', label:'Example · a delayed copy', tex:'\\begin{aligned}S_Z(f)&=S_X(f)\\,\\bigl|1+e^{-j2\\pi fT}\\bigr|^2=S_X(f)\\bigl(1+e^{-j2\\pi fT}\\bigr)\\bigl(1+e^{j2\\pi fT}\\bigr)\\\\&=2S_X(f)(1+\\cos 2\\pi fT)\\end{aligned}',
         note:'$Z$ is $X$ through $H(f)=1+e^{-j2\\pi fT}$. The cross terms make the ripple. Without them $S_Z$ would be $2S_X$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$Z(t)=X(t)+X(t-T)$ with $T=1$ ms.<div class="nsep"></div>What is $S_Z(f)$ at $f=500$ Hz?',
@@ -22979,7 +23031,7 @@ REAL_WSS,
       {t:'eq', label:'Step 1 · The output mean', tex:'m_Y=m_X\\,H(0)=0\\cdot1=0',
         note:'The area of $h$ is $H(0)=\\tfrac1T\\cdot T=1$, and the input mean is $0$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The frequency response', tex:'\\begin{aligned}H(f)&=\\frac1T\\int_0^Te^{-j2\\pi ft}\\,dt=\\frac{1-e^{-j2\\pi fT}}{j2\\pi fT}\\\\&=\\mathrm{sinc}(fT)\\,e^{-j\\pi fT}\\end{aligned}',
+      {t:'eq', label:'Step 2 · The frequency response', tex:'\\begin{aligned}H(f)&=\\frac1T\\int_0^Te^{-j2\\pi ft}\\,dt=\\frac1T\\Bigl[\\frac{e^{-j2\\pi ft}}{-j2\\pi f}\\Bigr]_0^T=\\frac{1-e^{-j2\\pi fT}}{j2\\pi fT}\\\\&=\\frac{e^{-j\\pi fT}\\bigl(e^{j\\pi fT}-e^{-j\\pi fT}\\bigr)}{j2\\pi fT}=\\mathrm{sinc}(fT)\\,e^{-j\\pi fT}\\end{aligned}',
         note:'Factor out $e^{-j\\pi fT}$ and use $e^{jx}-e^{-jx}=2j\\sin x$. Here $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
   ]}
 ]},
@@ -22995,8 +23047,8 @@ REAL_WSS,
       caption:'$S_X(f)=4T\\,\\mathrm{sinc}^2(fT)$ (dashed) and $S_Y(f)=4T\\,\\mathrm{sinc}^4(fT)$ (green), with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$ and $T=1$ ms. The filter removes the side lobes.'},
     {t:'legend', items:[['mid','$S_X(f)$',true],['out','$S_Y(f)$']], at:'tr'}
   ], right:[
-    {t:'eq', label:'Step 3 · The input spectrum', tex:'S_X(f)=\\mathcal F\\bigl[4\\Lambda(\\tau/T)\\bigr]=4T\\,\\mathrm{sinc}^2(fT)',
-      note:'The triangle of half-width $T$ is a rectangle of width $T$ convolved with itself, scaled by $\\tfrac1T$. Its transform is $T\\,\\mathrm{sinc}^2(fT)$.'},
+    {t:'eq', label:'Step 3 · The input spectrum', tex:'\\begin{aligned}\\Lambda(t)\\leftrightarrow\\mathrm{sinc}^2(f)\\ &\\Longrightarrow\\ \\Lambda(\\tau/T)\\leftrightarrow T\\,\\mathrm{sinc}^2(fT)\\\\S_X(f)&=\\mathcal F\\bigl[4\\Lambda(\\tau/T)\\bigr]=4T\\,\\mathrm{sinc}^2(fT)\\end{aligned}',
+      note:'Stretching time by $T$ squeezes frequency by $T$ and multiplies the transform by $T$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The output spectrum', tex:'\\begin{aligned}S_Y(f)&=S_X(f)\\,|H(f)|^2=4T\\,\\mathrm{sinc}^2(fT)\\cdot\\mathrm{sinc}^2(fT)\\\\&=4T\\,\\mathrm{sinc}^4(fT)\\end{aligned}',
         note:'The phase factor $e^{-j\\pi fT}$ has magnitude $1$, so it drops out of $|H(f)|^2$.'}]}
@@ -23013,8 +23065,8 @@ REAL_WSS,
     {t:'fig', frame:true, grow:true, svg:()=>figExInteg(2),
       caption:'The green area under $S_Y(f)$ is the output power, $\\tfrac83$ V$^2$. Almost all of it lies inside $|f|<1$ kHz.'}
   ], right:[
-    {t:'eq', label:'Step 5 · The area by Parseval', tex:'\\begin{aligned}E[Y^2]&=\\int_{-\\infty}^{\\infty}4T\\,\\mathrm{sinc}^4(fT)\\,df=4\\int_{-\\infty}^{\\infty}\\Lambda^2(u)\\,du\\\\&=4\\cdot2\\int_0^1(1-u)^2du=4\\cdot\\tfrac23=\\tfrac83\\end{aligned}',
-      note:'Put $u=fT$. Parseval turns $\\int\\mathrm{sinc}^4$ into $\\int\\Lambda^2$, since $\\mathrm{sinc}^2\\leftrightarrow\\Lambda$.'},
+    {t:'eq', label:'Step 5 · The area by Parseval', tex:'\\begin{aligned}E[Y^2]&=\\int_{-\\infty}^{\\infty}4T\\,\\mathrm{sinc}^4(fT)\\,df=4\\int_{-\\infty}^{\\infty}\\mathrm{sinc}^4(u)\\,du=4\\int_{-\\infty}^{\\infty}\\Lambda^2(t)\\,dt\\\\&=4\\cdot2\\int_0^1(1-t)^2dt=8\\Bigl[-\\frac{(1-t)^3}{3}\\Bigr]_0^1=\\frac83\\end{aligned}',
+      note:'Put $u=fT$, $df=du/T$. Parseval turns $\\int\\mathrm{sinc}^4$ into $\\int\\Lambda^2$, since $\\mathrm{sinc}^2\\leftrightarrow\\Lambda$, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$m_Y=0$, $H(f)=\\mathrm{sinc}(fT)e^{-j\\pi fT}$, $S_Y(f)=4T\\,\\mathrm{sinc}^4(fT)$ and $E[Y^2]=\\tfrac83=2.67$ V$^2$.<div class="nsep"></div>Check: $\\frac1T\\int_{-T}^{T}(1-\\tfrac{|\\tau|}{T})R_X(\\tau)\\,d\\tau=\\frac4T\\cdot\\frac{2T}{3}=\\frac83$.'}]},
     {t:'reveal', at:2, items:[
@@ -23082,8 +23134,8 @@ REAL_PSD,
       {t:'eq', label:'Step 1 · One sample', tex:'\\begin{aligned}C_X(\\tau)&=R_X(\\tau)-m_X^2=4e^{-2|\\tau|}\\\\P(X(0)>5)&=Q\\Bigl(\\frac{5-1}{2}\\Bigr)=Q(2)=0.0228\\end{aligned}',
         note:'The covariance $C_X$ removes the mean. Its value at $0$ is the variance $4$, so $\\sigma=2$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The sum of two samples', tex:'\\begin{aligned}E[Y]&=1+1=2\\\\\\operatorname{VAR}(Y)&=C_X(0)+C_X(0)+2C_X(0.5)\\\\&=4+4+8e^{-1}=10.94\\end{aligned}',
-        note:'$X(0)$ and $X(0.5)$ are jointly Gaussian, so their sum is Gaussian. The covariance term uses $\\tau=0.5$.'}]}
+      {t:'eq', label:'Step 2 · The sum of two samples', tex:'\\begin{aligned}E[Y]&=1+1=2\\\\\\operatorname{VAR}(Y)&=\\operatorname{VAR}(X_1)+\\operatorname{VAR}(X_2)+2\\operatorname{COV}(X_1,X_2)\\\\&=C_X(0)+C_X(0)+2C_X(0.5)\\\\&=4+4+8e^{-1}=10.94\\end{aligned}',
+        note:'Here $X_1=X(0)$ and $X_2=X(0.5)$, jointly Gaussian, so their sum is Gaussian. The covariance is $C_X(0.5)=4e^{-1}=1.47$.'}]}
   ]}
 ]},
 
@@ -23097,10 +23149,10 @@ REAL_PSD,
     {t:'fig', frame:true, grow:true, svg:()=>figExGproc(1),
       caption:'The tail of $Y$ above $8$ (red area). The dashed curve leaves out the covariance term and gives a tail half as large.'}
   ], right:[
-    {t:'eq', label:'Step 3 · The tail of the sum', tex:'\\begin{aligned}P(Y>8)&=Q\\Bigl(\\frac{8-2}{\\sqrt{10.94}}\\Bigr)=Q(1.81)\\\\&=0.0349\\end{aligned}',
+    {t:'eq', label:'Step 3 · The tail of the sum', tex:'\\begin{aligned}P(Y>8)&=Q\\Bigl(\\frac{8-2}{\\sqrt{10.94}}\\Bigr)=Q(1.814)\\\\&=0.0349\\end{aligned}',
       note:'Standardise with the mean $2$ and the standard deviation $\\sqrt{10.94}=3.31$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution', html:'$P(X(0)>5)=Q(2)=0.0228$. $Y\\sim\\mathcal N(2,\\,10.94)$ and $P(Y>8)=Q(1.81)=0.0349$.<div class="nsep"></div>Check: a seeded simulation of the two correlated samples gives the same tail.'}]},
+      {t:'note', kind:'ok', head:'Solution', html:'$P(X(0)>5)=Q(2)=0.0228$. $Y\\sim\\mathcal N(2,\\,10.94)$ and $P(Y>8)=Q(1.814)=0.0349$.<div class="nsep"></div>Check: a seeded simulation of the two correlated samples gives the same tail.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Keep $2C_X(0.5)$. Treating the samples as independent gives $\\operatorname{VAR}(Y)=8$ and $P(Y>8)=Q(2.12)=0.017$, half the true value.'}]}
   ]}
@@ -23163,11 +23215,11 @@ REAL_PSD,
       ask:{key:'m4-ex-white', choices:['$5$ kHz','$10$ kHz'], answer:1,
         why:'The passband runs from $-5$ kHz to $+5$ kHz in the two-sided picture, $10$ kHz in all.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Spectrum and power', tex:'\\begin{aligned}S_Y(f)&=\\frac{N_0}{2}|H(f)|^2=10^{-8},\\ |f|<5\\text{ kHz}\\\\P_Y&=10^{-8}\\times10^{4}=10^{-4}\\ \\text{W}\\end{aligned}',
-        note:'The area of a rectangle of height $N_0/2$ and width $2W$ is $N_0W$.'}]},
+      {t:'eq', label:'Step 1 · Spectrum and power', tex:'\\begin{aligned}S_Y(f)&=\\frac{N_0}{2}|H(f)|^2=10^{-8},\\ |f|<5\\text{ kHz}\\\\P_Y&=\\int_{-W}^{W}\\frac{N_0}{2}\\,df=\\frac{N_0}{2}\\cdot2W=10^{-8}\\times10^{4}=10^{-4}\\ \\text{W}\\end{aligned}',
+        note:'Integrate over both sides, $-W<f<W$. The area of a rectangle of height $N_0/2$ and width $2W$ is $N_0W$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The autocorrelation', tex:'R_Y(\\tau)=\\mathcal F^{-1}[S_Y(f)]=N_0W\\,\\mathrm{sinc}(2W\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)',
-        note:'The inverse transform of a rectangle of width $2W$ is a sinc, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
+      {t:'eq', label:'Step 2 · The autocorrelation', tex:'\\begin{aligned}R_Y(\\tau)&=\\int_{-W}^{W}\\frac{N_0}{2}e^{j2\\pi f\\tau}\\,df=\\frac{N_0}{2}\\cdot\\frac{\\sin(2\\pi W\\tau)}{\\pi\\tau}\\\\&=N_0W\\,\\mathrm{sinc}(2W\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)\\end{aligned}',
+        note:'Integrate the exponential, then multiply and divide by $2W$. Here $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
   ]}
 ]},
 
@@ -23179,7 +23231,7 @@ REAL_PSD,
   {t:'title', text:'Worked Example: White Noise Through a Lowpass Filter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExWhite(1),
-      caption:'$R_Y(\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)$ W. Its zeros sit at multiples of $0.1$ ms: samples that far apart are uncorrelated.'}
+      caption:'$R_Y(\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)$ W. Its zeros sit at multiples of $0.1$ ms, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Samples that far apart are uncorrelated.'}
   ], right:[
     {t:'eq', label:'Step 3 · A Gaussian tail', tex:'\\begin{aligned}\\sigma&=\\sqrt{10^{-4}}=0.01\\ \\text{V}\\\\P(Y>0.02)&=Q\\Bigl(\\frac{0.02}{0.01}\\Bigr)=Q(2)=0.0228\\end{aligned}',
       note:'A filter keeps noise Gaussian. The output has zero mean and variance $P_Y$.'},
@@ -23266,8 +23318,10 @@ REAL_WHITE,
     {t:'fig', frame:true, grow:true, svg:()=>figExRc(1),
       caption:'$R_Y(\\tau)=5e^{-|\\tau|/RC}\\;\\mu$W with $RC=0.1$ ms. Its peak $R_Y(0)=5\\;\\mu$W is the output power.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Power and autocorrelation', tex:'\\begin{aligned}P_Y&=N_0B_{neq}H_{\\max}^2=2\\times10^{-9}\\times2500=5\\ \\mu\\text{W}\\\\R_Y(\\tau)&=\\frac{N_0}{4RC}e^{-|\\tau|/RC}\\end{aligned}',
-      note:'The inverse transform of $\\frac{N_0/2}{1+(2\\pi fRC)^2}$ is a two-sided exponential with time constant $RC$.'},
+    {t:'eq', label:'Step 3 · The output power', tex:'P_Y=N_0B_{neq}H_{\\max}^2=2\\times10^{-9}\\times2500=5\\ \\mu\\text{W}',
+      note:'Use the noise bandwidth of Step 2 and $H_{\\max}=1$.'},
+    {t:'eq', label:'Step 4 · The autocorrelation', tex:'\\begin{aligned}e^{-|\\tau|/RC}&\\leftrightarrow\\frac{2RC}{1+(2\\pi fRC)^2}\\\\S_Y(f)=\\frac{N_0/2}{1+(2\\pi fRC)^2}&=\\frac{N_0}{4RC}\\cdot\\frac{2RC}{1+(2\\pi fRC)^2}\\\\R_Y(\\tau)&=\\frac{N_0}{4RC}e^{-|\\tau|/RC}=5\\times10^{-6}e^{-|\\tau|/RC}\\end{aligned}',
+      note:'Write $S_Y$ as a constant times the known pair. The constant $\\tfrac{N_0}{4RC}$ carries over to $R_Y$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$B_{neq}=2.5$ kHz, $P_Y=5\\;\\mu$W and $R_Y(\\tau)=5e^{-|\\tau|/0.1\\,\\text{ms}}\\;\\mu$W.<div class="nsep"></div>Check: $R_Y(0)=\\frac{2\\times10^{-9}}{4\\times10^{-4}}=5\\;\\mu$W.'}]},
     {t:'reveal', at:2, items:[
@@ -23310,11 +23364,32 @@ REAL_WHITE,
       note:'Each copy brings one of the two bands of $S_n$ down to zero frequency.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Two filters', tex:'\\begin{aligned}H_1:\\ |f\\mp f_c|<W&\\ \\Rightarrow\\ S_{n_I}=N_0,\\ \\ P=2N_0W\\\\H_2:\\ f_c<|f|<f_c+W&\\ \\Rightarrow\\ S_{n_I}=\\tfrac{N_0}{2},\\ \\ P=N_0W\\end{aligned}',
-        note:'In both cases $P_{n_I}$ equals $P_n$, the area of the two bands of $S_n$.'}]},
+        note:'For $H_2$ the copy $S_n(f+f_c)$ covers $0<f<W$ and $S_n(f-f_c)$ covers $-W<f<0$. They do not overlap, so the height stays $N_0/2$. In both cases $P_{n_I}=P_n$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'White noise of density $N_0/2$ passes $H_1$, a band of width $2W$ about $f_c$.<div class="nsep"></div>What is $P_n$?',
         ask:{key:'m4-iq-psd', choices:['$2N_0W$','$N_0W$','$4N_0W$'], answer:0,
           why:'Two bands, each of width $2W$ and height $N_0/2$: $2\\cdot2W\\cdot N_0/2=2N_0W$.'}}]}
+  ]}
+]},
+
+{ id:'m4-iq-psd-b', module:'M4', nav:'Shift and add (derivation)', title:'Shift and add (derivation)',
+  objective:'Derive the spectrum of the in-phase part from the mixer output, and show that the in-phase part carries the full power of the bandpass noise.',
+  keywords:'shift and add derivation mixer lowpass in phase part time average cyclostationary autocorrelation spectrum power p n i equals p n',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'title', text:'Shift and Add (derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$S_n$','shift','add','one-sided band']}, svg:figIqPsd,
+      caption:'Shift $S_n$ by $\\pm f_c$ and keep $|f|<W$. A band of width $2W$ about $f_c$ adds to $N_0$. The last frame, a band from $f_c$ to $f_c+W$, gives $N_0/2$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Mix down', tex:'2n(t)\\cos(2\\pi f_ct)=n_I(t)+n_I(t)\\cos(4\\pi f_ct)-n_Q(t)\\sin(4\\pi f_ct)',
+      note:'Put $n=n_I\\cos(2\\pi f_ct)-n_Q\\sin(2\\pi f_ct)$ and use the double-angle forms. A lowpass filter keeps $n_I$ alone.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Average over one period', tex:'\\begin{aligned}\\bar R_Z(\\tau)&=\\frac1{T_c}\\int_0^{T_c}4R_n(\\tau)\\cos\\bigl(2\\pi f_c(t+\\tau)\\bigr)\\cos(2\\pi f_ct)\\,dt\\\\&=2R_n(\\tau)\\cos(2\\pi f_c\\tau)\\\\\\bar S_Z(f)&=\\mathcal F\\bigl[2R_n(\\tau)\\cos(2\\pi f_c\\tau)\\bigr]=S_n(f-f_c)+S_n(f+f_c)\\end{aligned}',
+        note:'$Z=2n\\cos$ is cyclostationary, so take its time average as on the cyclostationary slide. A cosine shifts the spectrum by $\\pm f_c$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Filter and integrate', tex:'\\begin{aligned}S_{n_I}(f)&=S_n(f-f_c)+S_n(f+f_c),\\qquad |f|<W\\\\P_{n_I}&=\\int_{-W}^{W}\\bigl[S_n(f-f_c)+S_n(f+f_c)\\bigr]df=\\int_{-\\infty}^{\\infty}S_n(f)\\,df=P_n\\end{aligned}',
+        note:'The lowpass filter removes the copies at $\\pm2f_c$. The two shifted bands are the two bands of $S_n$, so $P_{n_I}=P_n$.'}]}
   ]}
 ]},
 
@@ -23368,7 +23443,7 @@ REAL_WHITE,
     {t:'eq', label:'Step 4 · Add and integrate', tex:'\\begin{aligned}S_{n_I}(f)&=\\frac{N_0}{2}\\cdot\\frac{(f+W)+(W-f)}{2W}=\\frac{N_0}{2},\\ \\ |f|<W\\\\P_{n_I}&=\\frac{N_0}{2}\\cdot2W=N_0W=2\\times10^{-4}\\ \\text{W}\\end{aligned}',
       note:'The $f$ terms cancel. $n_Q(t)$ has the same spectrum and power.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution', html:'$P_n=2\\times10^{-4}$ W. $S_{n_I}=S_{n_Q}=10^{-8}$ W/Hz on $|f|<10$ kHz, so $P_{n_I}=P_{n_Q}=2\\times10^{-4}$ W.<div class="nsep"></div>Check: $P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so $n_I$ and $n_Q$ are not independent.'}]},
+      {t:'note', kind:'ok', head:'Solution', html:'$P_n=2\\times10^{-4}$ W. $S_{n_I}=S_{n_Q}=10^{-8}$ W/Hz on $|f|<10$ kHz, so $P_{n_I}=P_{n_Q}=2\\times10^{-4}$ W.<div class="nsep"></div>Check: $P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so the property that makes $n_I$ and $n_Q$ uncorrelated does not apply here.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Do not halve the power for each part. $P_{n_I}=P_n$, not $P_n/2=10^{-4}$ W.'}]}
   ]}
@@ -24817,25 +24892,37 @@ const SC = [
   ]}
 ]},
 
-{ id:'m5-dsb-snr', module:'M5', nav:'Output SNR of DSB-SC', title:'Output SNR of DSB-SC',
+{ id:'m5-dsb-snr', module:'M5', nav:'Output SNR of DSB-SC (1/2)', title:'Output SNR of DSB-SC (1/2)',
   objective:'Derive the output signal-to-noise ratio of coherent DSB-SC and compare it with the baseband system.',
   keywords:'dsb-sc output snr signal power noise power bandpass noise 2 w n0 in phase power quarter received power equal to baseband',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
-  {t:'title', text:'Output SNR of DSB-SC'},
+  {t:'title', text:'Output SNR of DSB-SC (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
-      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has density $N_0$ on $|f|<W$, and the output noise $\\tfrac12n_I$ has $N_0/4$.'}
+      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has $N_0$ on $|f|<W$, and $\\tfrac12n_I$ has $N_0/4$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Signal and noise power', tex:'\\begin{aligned}P_o&=E\\bigl[(\\tfrac12A_cm)^2\\bigr]=\\tfrac{A_c^2}{4}P_m\\\\P_n&=\\int_{||f|-f_c|<W}\\tfrac{N_0}{2}\\,df=\\tfrac{N_0}{2}\\cdot4W=2N_0W\\end{aligned}',
-      note:'The filter passes two bands of width $2W$, at $\\pm f_c$.'},
+    {t:'eq', label:'Step 1 · Signal and noise power', tex:'\\begin{aligned}P_o&=E\\bigl[(\\tfrac12A_cm)^2\\bigr]=\\tfrac{A_c^2}{4}P_m\\\\P_n&=\\int_{||f|-f_c|<W}\\tfrac{N_0}{2}\\,df=\\tfrac{N_0}{2}\\cdot4W=2N_0W\\\\P_R&=E\\bigl[A_c^2m^2(t)\\cos^2(2\\pi f_ct)\\bigr]=\\tfrac{A_c^2}{2}P_m\\end{aligned}',
+      note:'The filter passes two bands of width $2W$, at $\\pm f_c$. The average of $\\cos^2$ is $\\tfrac12$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Output noise power', tex:'P_{n_o}=E\\bigl[(\\tfrac12n_I)^2\\bigr]=\\tfrac14P_{n_I}=\\tfrac14P_n=\\tfrac12N_0W',
         note:'The in-phase part carries the full power of the bandpass noise, $P_{n_I}=P_n$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Key result · DSB-SC', result:true, tex:'\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{A_c^2P_m/4}{N_0W/2}=\\frac{P_R}{N_0W}=\\Bigl(\\frac{S}{N}\\Bigr)_b',
-        note:'Here $P_R=A_c^2P_m/2$. Coherent DSB-SC does exactly as well as baseband.'}]},
-    {t:'reveal', at:3, items:[
+  ]}
+]},
+
+{ id:'m5-dsb-snr-b', module:'M5', nav:'Output SNR of DSB-SC (2/2)', title:'Output SNR of DSB-SC (2/2)',
+  objective:'Divide the output signal power by the output noise power, and compare coherent DSB-SC with baseband.',
+  keywords:'dsb-sc output snr coherent receiver baseband snr p r over n0 w key result',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'title', text:'Output SNR of DSB-SC (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
+      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has $N_0$ on $|f|<W$, and $\\tfrac12n_I$ has $N_0/4$.'}
+  ], right:[
+    {t:'eq', label:'Key result · DSB-SC', result:true, tex:'\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{A_c^2P_m/4}{N_0W/2}=\\frac{P_R}{N_0W}=\\Bigl(\\frac{S}{N}\\Bigr)_b',
+      note:'Use $A_c^2P_m=2P_R$ from Step 1. Coherent DSB-SC does exactly as well as baseband.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'Baseband and coherent DSB-SC receive the same $P_R$ in the same noise.<div class="nsep"></div>Which output SNR is larger?',
         ask:{key:'m5-dsb-snr', choices:['baseband','DSB-SC','they are equal'], answer:2,
           why:'DSB-SC collects twice the noise in $2W$, but both sidebands add the message coherently. The ratio stays $P_R/(N_0W)$.'}}]}
@@ -25007,8 +25094,8 @@ REAL_DSB,
     {t:'fig', frame:true, grow:true, svg:figAmEta,
       caption:'$10\\log_{10}\\eta$ against $a$ for a tone ($P_{m_n}=0.5$, green), music ($0.2$, dashed) and speech ($0.1$, dotted). Speech at $a=0.9$ loses $11.3$ dB (red).'}
   ], right:[
-    {t:'eq', label:'Step 4 · Received power', tex:'P_R=\\frac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]',
-      note:'The message has zero mean, so the cross term $2am_n$ averages to zero.'},
+    {t:'eq', label:'Step 4 · Received power', tex:'\\begin{aligned}P_R&=\\tfrac{A_c^2}{2}E\\bigl[(1+am_n)^2\\bigr]=\\tfrac{A_c^2}{2}\\bigl[1+2aE[m_n]+a^2P_{m_n}\\bigr]\\\\&=\\tfrac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]\\end{aligned}',
+      note:'Expand the square. The message has zero mean, $E[m_n]=0$, so the cross term drops.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Key result · Conventional AM', result:true, tex:'\\begin{aligned}\\Bigl(\\frac{S}{N}\\Bigr)_o&=\\frac{a^2P_{m_n}}{1+a^2P_{m_n}}\\cdot\\frac{\\tfrac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]}{N_0W}\\\\&=\\eta\\,\\frac{P_R}{N_0W}=\\eta\\Bigl(\\frac{S}{N}\\Bigr)_b\\end{aligned}',
         note:'Multiply and divide by $1+a^2P_{m_n}$. Since $\\eta<1$, conventional AM is always below baseband.'}]},
@@ -25151,12 +25238,12 @@ REAL_AM,
 ]},
 
 /* ---------------------------------------------------------------- 5.3 ---- */
-{ id:'m5-angle-rx', module:'M5', nav:'The angle receiver with noise', title:'The angle receiver with noise',
+{ id:'m5-angle-rx', module:'M5', nav:'The angle receiver with noise (1/2)', title:'The angle receiver with noise (1/2)',
   objective:'Write the received angle-modulated wave plus noise as one phasor, and find the phase the demodulator sees when the carrier is strong.',
   keywords:'angle modulation fm pm receiver noise phasor envelope phase v n phi n high snr phase perturbation limiter discriminator',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'The Angle Receiver with Noise'},
+  {t:'title', text:'The Angle Receiver with Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
       caption:'The received phasor is the carrier $A_c$ at angle $\\phi$ plus the noise phasor $V_n$. Step on: only the part of $V_n$ across the carrier turns the phase.'}
@@ -25164,24 +25251,39 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Noise as a phasor', tex:'r(t)=A_c\\cos\\bigl(2\\pi f_ct+\\phi\\bigr)+V_n\\cos\\bigl(2\\pi f_ct+\\Phi_n\\bigr)',
       note:'The noise is written with its envelope $V_n=\\sqrt{n_I^2+n_Q^2}$ and phase $\\Phi_n$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · A strong carrier', tex:'V_n\\ll A_c\\ \\Longrightarrow\\ \\theta(t)\\approx\\phi(t)+\\frac{V_n(t)}{A_c}\\sin\\bigl(\\Phi_n(t)-\\phi(t)\\bigr)',
-        note:'The part across the carrier turns the phasor by its length over $A_c$, in radians.'}]},
+      {t:'eq', label:'Step 2 · A strong carrier', tex:'\\begin{aligned}\\theta(t)&=\\phi+\\arctan\\frac{V_n\\sin(\\Phi_n-\\phi)}{A_c+V_n\\cos(\\Phi_n-\\phi)}\\\\&\\approx\\phi+\\frac{V_n}{A_c}\\sin(\\Phi_n-\\phi)\\end{aligned}',
+        note:'Split $V_n$ into a part along the carrier and a part across it. With $V_n\\ll A_c$ the denominator is about $A_c$, and $\\arctan x\\approx x$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The demodulator output', tex:'\\text{PM: }y=k_pm(t)+Y_n(t),\\qquad \\text{FM: }y=k_fm(t)+\\frac{1}{2\\pi}\\frac{dY_n}{dt}',
-        note:'$Y_n$ is the phase error of Step 2. FM returns the phase derivative over $2\\pi$.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A limiter fixes the amplitude of $r(t)$.<div class="nsep"></div>Does the noise part along the carrier reach $y(t)$?',
         ask:{key:'m5-angle-rx', choices:['yes','no'], answer:1,
           why:'That part changes only the length of the phasor, and the detector reads the phase alone.'}}]}
   ]}
 ]},
 
-{ id:'m5-angle-noise', module:'M5', nav:'The phase noise', title:'The phase noise',
+{ id:'m5-angle-rx-b', module:'M5', nav:'The angle receiver with noise (2/2)', title:'The angle receiver with noise (2/2)',
+  objective:'Find the PM and FM demodulator outputs when the received phase carries a small noise term.',
+  keywords:'angle modulation demodulator output pm fm phase derivative discriminator noise y n phase error',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'The Angle Receiver with Noise (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
+      caption:'The received phasor is the carrier $A_c$ at angle $\\phi$ plus the noise phasor $V_n$. Step on: only the part of $V_n$ across the carrier turns the phase.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The PM output', tex:'\\phi=k_pm(t)\\ \\Longrightarrow\\ y(t)=\\theta(t)=k_pm(t)+Y_n(t)',
+      note:'A PM demodulator returns the phase. $Y_n=\\tfrac{V_n}{A_c}\\sin(\\Phi_n-\\phi)$ is the phase error of Step 2.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The FM output', tex:'\\begin{aligned}\\phi&=2\\pi k_f\\!\\int_{-\\infty}^{t}\\!m(\\tau)\\,d\\tau\\\\y(t)&=\\frac{1}{2\\pi}\\frac{d\\theta}{dt}=k_fm(t)+\\frac{1}{2\\pi}\\frac{dY_n}{dt}\\end{aligned}',
+        note:'An FM demodulator returns the phase derivative over $2\\pi$. The derivative of the integral gives back $k_fm(t)$.'}]}
+  ]}
+]},
+
+{ id:'m5-angle-noise', module:'M5', nav:'The phase noise (1/2)', title:'The phase noise (1/2)',
   objective:'Write the phase noise in terms of n_I and n_Q, and find its power spectral density.',
   keywords:'phase noise y n n i n q power spectral density n0 over a c squared carson bandwidth slowly varying phase uncorrelated',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'The Phase Noise'},
+  {t:'title', text:'The Phase Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
       caption:'The receiver filter passes $||f|-f_c|<B_c/2$. Its in-phase and quadrature parts have $N_0$ on $|f|<B_c/2$, and the phase noise has $N_0/A_c^2$.'}
@@ -25189,12 +25291,24 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Expand the sine', tex:'\\begin{aligned}Y_n&=\\frac{V_n}{A_c}\\bigl[\\sin\\Phi_n\\cos\\phi-\\cos\\Phi_n\\sin\\phi\\bigr]\\\\&=\\frac{1}{A_c}\\bigl[n_Q(t)\\cos\\phi(t)-n_I(t)\\sin\\phi(t)\\bigr]\\end{aligned}',
       note:'Expand $\\sin(\\Phi_n-\\phi)$, then use $V_n\\sin\\Phi_n=n_Q$ and $V_n\\cos\\Phi_n=n_I$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Treat the phase as fixed', tex:'S_{Y_n}(f)\\approx\\frac{\\cos^2\\phi\\,S_{n_Q}(f)+\\sin^2\\phi\\,S_{n_I}(f)}{A_c^2}=\\frac{S_{n_I}(f)}{A_c^2}',
-        note:'This holds when $\\phi(t)$ changes slowly against the noise. $n_I$ and $n_Q$ are uncorrelated with equal spectra.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The spectrum', tex:'S_{Y_n}(f)=\\frac{N_0}{A_c^2},\\qquad |f|<\\frac{B_c}{2}',
-        note:'$S_{n_I}=N_0$ there, as two shifted copies of $N_0/2$ add. It is zero outside.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Treat the phase as fixed', tex:'\\begin{aligned}R_{Y_n}(\\tau)&\\approx\\frac{\\cos^2\\phi\\,R_{n_Q}(\\tau)+\\sin^2\\phi\\,R_{n_I}(\\tau)}{A_c^2}\\\\S_{Y_n}(f)&\\approx\\frac{\\cos^2\\phi\\,S_{n_Q}(f)+\\sin^2\\phi\\,S_{n_I}(f)}{A_c^2}=\\frac{S_{n_I}(f)}{A_c^2}\\end{aligned}',
+        note:'Hold $\\phi$ fixed, as it changes slowly against the noise. The cross terms vanish because $n_I$ and $n_Q$ are uncorrelated. Equal spectra and $\\cos^2\\phi+\\sin^2\\phi=1$ remove $\\phi$.'}]},
+  ]}
+]},
+
+{ id:'m5-angle-noise-b', module:'M5', nav:'The phase noise (2/2)', title:'The phase noise (2/2)',
+  objective:'Find the power spectral density of the phase noise from the spectra of n_I and n_Q.',
+  keywords:'phase noise power spectral density n0 over a c squared carson bandwidth in-phase part',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'The Phase Noise (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
+      caption:'The receiver filter passes $||f|-f_c|<B_c/2$. Its in-phase and quadrature parts have $N_0$ on $|f|<B_c/2$, and the phase noise has $N_0/A_c^2$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The spectrum', tex:'S_{Y_n}(f)=\\frac{N_0}{A_c^2},\\qquad |f|<\\frac{B_c}{2}',
+      note:'$S_{n_I}=N_0$ there, as two shifted copies of $N_0/2$ add. It is zero outside.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'$A_c$ is doubled.<div class="nsep"></div>How does $S_{Y_n}$ change?',
         ask:{key:'m5-angle-noise', choices:['$-3$ dB','$-6$ dB','no change'], answer:1,
           why:'$S_{Y_n}=N_0/A_c^2$, so doubling $A_c$ divides it by $4$, or $-6$ dB.'}}]}
@@ -25252,12 +25366,12 @@ REAL_AM,
   ]}
 ]},
 
-{ id:'m5-fm-snr', module:'M5', nav:'Output SNR of PM and FM', title:'Output SNR of PM and FM',
+{ id:'m5-fm-snr', module:'M5', nav:'Output SNR of PM and FM (1/2)', title:'Output SNR of PM and FM (1/2)',
   objective:'Divide the output signal power by the output noise power. Write the output SNR of PM and FM through the index and the baseband SNR.',
   keywords:'output snr pm fm beta p beta f squared normalised message power baseband snr 3 beta squared deviation ratio key result',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'Output SNR of PM and FM'},
+  {t:'title', text:'Output SNR of PM and FM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmGain,
       caption:'The gain over baseband for a tone, $P_{m_n}=0.5$: FM (green) and PM (dashed). DSB-SC is the $0$ dB line, AM at $a=1$ the amber line. At $\\beta=5$, FM gains $15.7$ dB.'}
@@ -25265,12 +25379,24 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Divide signal by noise', tex:'\\text{PM: }\\frac{k_p^2P_M}{2WN_0/A_c^2}=\\frac{k_p^2A_c^2P_M}{2N_0W},\\qquad \\text{FM: }\\frac{k_f^2P_M}{2N_0W^3/(3A_c^2)}=\\frac{3k_f^2A_c^2P_M}{2N_0W^3}',
       note:'Divide the signal power by the noise power of the last slide.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Bring in the indices', tex:'P_M=P_{m_n}(\\max|m|)^2,\\quad \\beta_p=k_p\\max|m|,\\quad \\beta_f=\\frac{k_f\\max|m|}{W},\\quad P_R=\\frac{A_c^2}{2}',
-        note:'An angle-modulated wave has constant amplitude, so its power is $A_c^2/2$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Key result · PM and FM', result:true, tex:'\\text{PM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=\\beta_p^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b,\\qquad \\text{FM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=3\\beta_f^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b',
-        note:'Substitute Step 2 into Step 1. This holds while the carrier is strong, $V_n\\ll A_c$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Bring in the indices', tex:'\\begin{aligned}\\text{PM: }\\frac{k_p^2A_c^2P_M}{2N_0W}&=(k_p\\max|m|)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}=\\beta_p^2P_{m_n}\\frac{P_R}{N_0W}\\\\\\text{FM: }\\frac{3k_f^2A_c^2P_M}{2N_0W^3}&=3\\Bigl(\\frac{k_f\\max|m|}{W}\\Bigr)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}=3\\beta_f^2P_{m_n}\\frac{P_R}{N_0W}\\end{aligned}',
+        note:'Use $P_M=P_{m_n}(\\max|m|)^2$, $\\beta_p=k_p\\max|m|$ and $\\beta_f=k_f\\max|m|/W$. The wave has constant amplitude, so $P_R=A_c^2/2$. For FM, split $W^3=W^2\\cdot W$.'}]},
+  ]}
+]},
+
+{ id:'m5-fm-snr-b', module:'M5', nav:'Output SNR of PM and FM (2/2)', title:'Output SNR of PM and FM (2/2)',
+  objective:'Write the output SNR of PM and FM through the index and the baseband SNR, and read the FM gain.',
+  keywords:'output snr pm fm beta p beta f squared baseband snr 3 beta squared key result deviation',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'Output SNR of PM and FM (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figFmGain,
+      caption:'The gain over baseband for a tone, $P_{m_n}=0.5$: FM (green) and PM (dashed). DSB-SC is the $0$ dB line, AM at $a=1$ the amber line. At $\\beta=5$, FM gains $15.7$ dB.'}
+  ], right:[
+    {t:'eq', label:'Key result · PM and FM', result:true, tex:'\\text{PM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=\\beta_p^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b,\\qquad \\text{FM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=3\\beta_f^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b',
+      note:'Write $P_R/(N_0W)$ as $(S/N)_b$. This holds while the carrier is strong, $V_n\\ll A_c$.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'An FM transmitter doubles its peak deviation, with the same $P_R$ and $W$.<div class="nsep"></div>How does $(S/N)_o$ change?',
         ask:{key:'m5-fm-snr', choices:['$+3$ dB','$+6$ dB','$+9$ dB'], answer:1,
           why:'$\\beta_f$ doubles, and $(S/N)_o$ goes as $\\beta_f^2$: $\\times4$, or $+6$ dB.'}}]}
@@ -25334,8 +25460,8 @@ REAL_AM,
     {t:'eq', label:'Step 3 · FM transmitter power', tex:'\\begin{aligned}P_R&=\\Bigl(\\frac{S}{N}\\Bigr)_bN_0W=4167\\times2\\times10^{-10}=8.33\\times10^{-7}\\ \\text{W}\\\\P_T&=10^{7}P_R=8.33\\ \\text{W}\\end{aligned}',
       note:'$N_0W=2\\times10^{-14}\\times10^{4}$. A loss of $70$ dB is a factor $10^7$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · PM with the same index', tex:'\\beta_p^2P_{m_n}=8,\\quad \\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{10^5}{8}=12500,\\quad P_T=25\\ \\text{W}',
-        note:'Same bandwidth, three times the power. Check: $P_R/(N_0B_c)=417$ for FM, so the carrier is strong.'}]},
+      {t:'eq', label:'Step 4 · PM with the same index', tex:'\\begin{aligned}\\Bigl(\\frac{S}{N}\\Bigr)_b&=\\frac{10^5}{\\beta_p^2P_{m_n}}=\\frac{10^5}{8}=12500\\\\P_R&=12500\\times2\\times10^{-10}=2.5\\times10^{-6}\\ \\text{W},\\quad P_T=10^7P_R=25\\ \\text{W}\\\\\\text{FM check: }\\frac{P_R}{N_0B_c}&=\\frac{8.33\\times10^{-7}}{2\\times10^{-14}\\times10^5}=417\\end{aligned}',
+        note:'PM needs the same bandwidth and three times the power. The last line shows the FM carrier is strong.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Drop the $3$ in the FM result and $P_T$ comes out $25$ W. That is the PM answer, not the FM one.'}]}
   ]}
@@ -25427,8 +25553,8 @@ REAL_FM,
       ask:{key:'m5-ex-thresh', choices:['$6$','$7$','$13$'], answer:0,
         why:'$2(\\beta+1)\\times5\\le70$ gives $\\beta+1\\le7$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Index and gain', tex:'\\beta=6,\\qquad 3\\beta^2P_{m_n}=3\\times36\\times0.25=27\\ \\ (14.3\\ \\text{dB})',
-        note:'The largest index gives the largest gain inside the band.'}]},
+      {t:'eq', label:'Step 1 · Index and gain', tex:'\\begin{aligned}2(\\beta+1)W\\le70\\ \\text{kHz}\\ &\\Rightarrow\\ \\beta+1\\le\\frac{70}{2\\times5}=7\\ \\Rightarrow\\ \\beta=6\\\\3\\beta^2P_{m_n}&=3\\times36\\times0.25=27\\ \\ (14.3\\ \\text{dB})\\end{aligned}',
+        note:'The bandwidth $2(\\beta+1)W$ limits the index. The largest index gives the largest gain inside the band.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Baseband SNR and the threshold', tex:'\\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{10^4}{27}=370.4\\ \\ (25.7\\ \\text{dB})\\ >\\ 20(6+1)=140',
         note:'The link sits $4.2$ dB above its threshold of $21.5$ dB, so the FM result holds.'}]}
@@ -25448,8 +25574,8 @@ REAL_FM,
     {t:'eq', label:'Step 3 · With the bandwidth limit', tex:'\\begin{aligned}P_R&=370.4\\times N_0W=370.4\\times5\\times10^{-7}=1.85\\times10^{-4}\\ \\text{W}\\\\P_T&=10^{5}P_R=18.5\\ \\text{W}\\end{aligned}',
       note:'$N_0W=10^{-10}\\times5000$. A loss of $50$ dB is a factor $10^5$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Without it: design at threshold', tex:'\\begin{aligned}60\\beta^2(\\beta+1)\\times0.25&=10^4\\ \\Longrightarrow\\ \\beta=8.41\\\\P_T&=10^5\\times20(9.41)\\times5\\times10^{-7}=9.4\\ \\text{W}\\end{aligned}',
-        note:'Solve $15\\beta^3+15\\beta^2=10^4$ numerically. The bandwidth grows to $2(9.41)(5)=94$ kHz.'}]},
+      {t:'eq', label:'Step 4 · Without it: design at threshold', tex:'\\begin{aligned}60\\beta^2(\\beta+1)\\times0.25&=10^4\\ \\Longrightarrow\\ \\beta=8.415\\\\\\text{Check: }15(8.415)^3+15(8.415)^2&=1.00\\times10^4\\\\P_T&=10^5\\times20(9.415)\\times5\\times10^{-7}=9.4\\ \\text{W}\\end{aligned}',
+        note:'Solve $15\\beta^3+15\\beta^2=10^4$ numerically. The bandwidth grows to $2(9.415)(5)=94$ kHz.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Skip the threshold check. For a $30$ dB target with $\\beta=6$, $(S/N)_b=37$ falls below $140$, and the FM result no longer holds.'}]}
   ]}
@@ -25647,10 +25773,10 @@ REAL_PRE,
       ask:{key:'m5-ex-cmp', choices:['$1563$','$3125$','$6250$'], answer:1,
         why:'$P_R=5\\times10^{3}\\times10^{-8}=5\\times10^{-5}$ W and $N_0W=1.6\\times10^{-8}$ W.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Baseband SNR', tex:'\\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{P_R}{N_0W}=\\frac{5\\times10^{-5}}{2\\times10^{-12}\\times8000}=3125\\ \\ (34.9\\ \\text{dB})',
+      {t:'eq', label:'Step 1 · Received power and baseband SNR', tex:'\\begin{aligned}P_R&=P_T\\cdot10^{-80/10}=5\\times10^{3}\\times10^{-8}=5\\times10^{-5}\\ \\text{W}\\\\\\Bigl(\\frac{S}{N}\\Bigr)_b&=\\frac{P_R}{N_0W}=\\frac{5\\times10^{-5}}{2\\times10^{-12}\\times8000}=3125\\ \\ (34.9\\ \\text{dB})\\end{aligned}',
         note:'This is also the SSB output SNR, in $8$ kHz of the channel.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Conventional AM', tex:'\\eta=\\frac{0.81\\times0.2}{1+0.162}=0.139,\\qquad \\Bigl(\\frac{S}{N}\\Bigr)_o=0.139\\times3125=436\\ \\ (26.4\\ \\text{dB})',
+      {t:'eq', label:'Step 2 · Conventional AM', tex:'\\eta=\\frac{0.81\\times0.2}{1+0.162}=0.1394,\\qquad \\Bigl(\\frac{S}{N}\\Bigr)_o=0.1394\\times3125=435.6\\ \\ (26.4\\ \\text{dB})',
         note:'AM uses $16$ kHz and loses $8.6$ dB against SSB.'}]}
   ]}
 ]},
@@ -25810,8 +25936,8 @@ REAL_CMP,
     {t:'eq', label:'Step 1 · Two stages', tex:'P_{n_o}=G_1G_2kB(T+T_{e1})+G_2kBT_{e2}',
       note:'Stage 1 sees the source and its own noise. Stage 2 adds $kBT_{e2}$, amplified by $G_2$ only.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Refer it to the input', tex:'P_{n_o}=G_1G_2kB\\Bigl(T+T_{e1}+\\frac{T_{e2}}{G_1}\\Bigr)\\ \\Longrightarrow\\ T_e=T_{e1}+\\frac{T_{e2}}{G_1}',
-        note:'Take out $G_1G_2kB$. Divide by $T_0$ and add $1$ to get $F=F_1+(F_2-1)/G_1$.'}]},
+      {t:'eq', label:'Step 2 · Refer it to the input', tex:'\\begin{aligned}P_{n_o}&=G_1G_2kB\\Bigl(T+T_{e1}+\\frac{T_{e2}}{G_1}\\Bigr)\\ \\Longrightarrow\\ T_e=T_{e1}+\\frac{T_{e2}}{G_1}\\\\F&=1+\\frac{T_e}{T_0}=\\Bigl(1+\\frac{T_{e1}}{T_0}\\Bigr)+\\frac{1}{G_1}\\,\\frac{T_{e2}}{T_0}=F_1+\\frac{F_2-1}{G_1}\\end{aligned}',
+        note:'Take out $G_1G_2kB$. Then divide by $T_0$, add $1$, and use $T_{ei}=(F_i-1)T_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · Friis formula', result:true, tex:'F=F_1+\\frac{F_2-1}{G_1}+\\frac{F_3-1}{G_1G_2}+\\cdots',
         note:'Gains are ratios, not dB. A low-noise first stage with high gain sets the noise of the whole chain.'}]},
@@ -25836,7 +25962,7 @@ REAL_CMP,
       ask:{key:'m5-ex-friis', choices:['$20$','$100$','$1000$'], answer:1,
         why:'$10^{20/10}=100$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Ratios', tex:'F_1=1.413,\\ G_1=100;\\quad F_2=3.981,\\ G_2=0.251;\\quad F_3=10',
+      {t:'eq', label:'Step 1 · Ratios', tex:'\\begin{aligned}F_1&=10^{1.5/10}=1.413,&G_1&=10^{20/10}=100\\\\F_2&=10^{6/10}=3.981,&G_2&=10^{-6/10}=0.251\\\\F_3&=10^{10/10}=10\\end{aligned}',
         note:'Every gain and figure is a ratio $10^{x/10}$ before Friis is used.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Friis', tex:'\\begin{aligned}F&=1.413+\\frac{2.981}{100}+\\frac{9}{100\\times0.251}=1.413+0.030+0.358\\\\&=1.801\\ \\ (2.55\\ \\text{dB}),\\qquad T_e=0.801\\times290=232\\ \\text{K}\\end{aligned}',
@@ -25854,7 +25980,7 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.413}{0.251}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
       note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},
@@ -25973,7 +26099,7 @@ REAL_CMP,
     {t:'eq', label:'Step 3 · One amplifier at the end', tex:'\\begin{aligned}P_T&=\\Bigl(\\frac{S}{N}\\Bigr)_oLF_aN_0B\\\\P_{T,\\text{dBW}}&=35+360+6-167.0=234.0\\ \\text{dBW}\\end{aligned}',
       note:'Solve the one-segment result for $P_T$, then add the dB values.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Twenty repeaters', tex:'\\begin{aligned}KL_sF_a&=20\\times63.1\\times3.98=5024\\ \\ (37.0\\ \\text{dB})\\\\P_{T,\\text{dBW}}&=35+37.0-167.0=-95.0\\ \\text{dBW}\\end{aligned}',
+      {t:'eq', label:'Step 4 · Twenty repeaters', tex:'\\begin{aligned}KL_sF_a&=20\\times63.1\\times3.981=5024\\ \\ (37.0\\ \\text{dB})\\\\P_{T,\\text{dBW}}&=35+37.0-167.0=-95.0\\ \\text{dBW}\\end{aligned}',
         note:'As a ratio, $P_T=10^{3.5}\\times5024\\times2\\times10^{-17}=3.18\\times10^{-10}$ W, or $318$ pW.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Result', html:'Repeaters lower the power needed by $329$ dB. One amplifier at the end would need $2.5\\times10^{23}$ W.'}]}
@@ -26287,7 +26413,7 @@ CONTENT.SECTIONS = {
         'm3-ex-fm','m3-ex-fm-b','m3-ex-fm-c','m3-narrow','m3-ex-nb','m3-ex-nb-b',
         'm3-real-angle','m3-lab-angle','m3-code-angle'] },
     { n:'3.2', title:'Angle modulation by a tone', ids:[
-        'm3-bessel','m3-bessel-b','m3-bessel-fn','m3-power','m3-effbw',
+        'm3-bessel','m3-bessel-b','m3-bessel-fn','m3-bessel-fn-b','m3-power','m3-effbw',
         'm3-ex-bes','m3-ex-bes-b','m3-ex-bes-c','m3-fmpm-bw',
         'm3-real-bessel','m3-lab-bessel','m3-code-bessel'] },
     { n:'3.3', title:'Angle modulation by an arbitrary message', ids:[
@@ -26295,10 +26421,10 @@ CONTENT.SECTIONS = {
         'm3-real-carson','m3-lab-carson','m3-code-carson'] },
     { n:'3.4', title:'Modulators and demodulators', ids:[
         'm3-vco','m3-indirect','m3-ex-arm','m3-ex-arm-b','m3-ex-dbl','m3-ex-dbl-b',
-        'm3-disc','m3-balanced','m3-pll','m3-pll-b','m3-pll-c',
+        'm3-disc','m3-balanced','m3-pll','m3-pll-cmp','m3-pll-b','m3-pll-c',
         'm3-real-mod','m3-lab-demod','m3-code-mod'] },
     { n:'3.5', title:'FM radio broadcasting', ids:[
-        'm3-fmband','m3-fmrx','m3-ex-fmrx','m3-limiter','m3-stereo','m3-stereo-rx',
+        'm3-fmband','m3-fmrx','m3-ex-fmrx','m3-limiter','m3-limiter-b','m3-stereo','m3-stereo-rx',
         'm3-ex-stereo','m3-ex-stereo-b',
         'm3-real-fm','m3-lab-stereo','m3-code-fm'] },
     { n:'3.6', title:'Summary',                          ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
@@ -26308,7 +26434,7 @@ CONTENT.SECTIONS = {
     { n:'4.0', title:'Opening',                          ids:['m4-open'] },
     { n:'4.1', title:'Review of probability', ids:[
         'm4-prob','m4-bayes','m4-ex-bsc','m4-ex-bsc-b','m4-rv','m4-gauss','m4-ex-gauss','m4-ex-gauss-b',
-        'm4-func','m4-joint','m4-ex-cov','m4-ex-cov-b','m4-clt',
+        'm4-func','m4-func-b','m4-joint','m4-ex-cov','m4-ex-cov-b','m4-clt',
         'm4-real-prob','m4-lab-prob','m4-code-prob'] },
     { n:'4.2', title:'Random processes and their averages', ids:[
         'm4-rp','m4-mean','m4-ex-phase','m4-ex-phase-b','m4-ex-amp','m4-ex-amp-b',
@@ -26325,7 +26451,7 @@ CONTENT.SECTIONS = {
         'm4-gproc','m4-ex-gproc','m4-ex-gproc-b','m4-thermal','m4-white','m4-ex-white','m4-ex-white-b',
         'm4-real-white','m4-lab-white','m4-code-white'] },
     { n:'4.6', title:'Filtered noise and bandpass noise', ids:[
-        'm4-filtered','m4-ex-rc','m4-ex-rc-b','m4-bpnoise','m4-iq-psd','m4-ex-bpf','m4-ex-bpf-b','m4-ex-bpf-c',
+        'm4-filtered','m4-ex-rc','m4-ex-rc-b','m4-bpnoise','m4-iq-psd','m4-iq-psd-b','m4-ex-bpf','m4-ex-bpf-b','m4-ex-bpf-c',
         'm4-real-bp','m4-lab-bp','m4-code-bp'] },
     { n:'4.7', title:'Summary',                          ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
   ],
@@ -26333,7 +26459,7 @@ CONTENT.SECTIONS = {
   M5: [
     { n:'5.0', title:'Opening',                          ids:['m5-open'] },
     { n:'5.1', title:'Noise in baseband and DSB-SC systems', ids:[
-        'm5-model','m5-baseband','m5-ex-base','m5-ex-base-b','m5-dsb-rx','m5-dsb-snr',
+        'm5-model','m5-baseband','m5-ex-base','m5-ex-base-b','m5-dsb-rx','m5-dsb-snr','m5-dsb-snr-b',
         'm5-ex-dsb','m5-ex-dsb-b','m5-ex-dsb-c',
         'm5-real-dsb','m5-lab-dsb','m5-code-dsb'] },
     { n:'5.2', title:'Noise in SSB and conventional AM', ids:[
@@ -26341,7 +26467,7 @@ CONTENT.SECTIONS = {
         'm5-ex-power','m5-ex-power-b','m5-ex-power-c',
         'm5-real-am','m5-lab-am','m5-code-am'] },
     { n:'5.3', title:'Noise in angle modulation', ids:[
-        'm5-angle-rx','m5-angle-noise','m5-fm-psd','m5-fm-power','m5-fm-snr','m5-bw-trade',
+        'm5-angle-rx','m5-angle-rx-b','m5-angle-noise','m5-angle-noise-b','m5-fm-psd','m5-fm-power','m5-fm-snr','m5-fm-snr-b','m5-bw-trade',
         'm5-ex-fm','m5-ex-fm-b',
         'm5-real-fm','m5-lab-fm','m5-code-fm'] },
     { n:'5.4', title:'Threshold, pre-emphasis and de-emphasis', ids:[
@@ -26439,7 +26565,7 @@ CONTENT.BOOK = {
   /* 4.2.1 angle modulation by a sinusoidal signal: the Bessel expansion,
      the symmetry and small-index form, the effective bandwidth, and the
      dependence on the tone's amplitude and frequency. */
-  'm3-bessel':'4.2.1', 'm3-bessel-b':'4.2.1', 'm3-bessel-fn':'4.2.1', 'm3-power':'4.2.1', 'm3-effbw':'4.2.1',
+  'm3-bessel':'4.2.1', 'm3-bessel-b':'4.2.1', 'm3-bessel-fn':'4.2.1', 'm3-bessel-fn-b':'4.2.1', 'm3-power':'4.2.1', 'm3-effbw':'4.2.1',
   'm3-ex-bes':'4.2.1', 'm3-ex-bes-b':'4.2.1', 'm3-ex-bes-c':'4.2.1', 'm3-fmpm-bw':'4.2.1',
   'm3-real-bessel':'4.2.1', 'm3-lab-bessel':'4.2.1', 'm3-code-bessel':'4.2.1',
   /* 4.2.2 angle modulation by an arbitrary message: Carson's rule for a
@@ -26451,11 +26577,11 @@ CONTENT.BOOK = {
      VCO, the indirect method, FM-to-AM discriminators and the PLL. */
   'm3-vco':'4.3', 'm3-indirect':'4.3', 'm3-ex-arm':'4.3', 'm3-ex-arm-b':'4.3',
   'm3-ex-dbl':'4.3', 'm3-ex-dbl-b':'4.3', 'm3-disc':'4.3', 'm3-balanced':'4.3',
-  'm3-pll':'4.3', 'm3-pll-b':'4.3', 'm3-pll-c':'4.3',
+  'm3-pll':'4.3', 'm3-pll-cmp':'4.3', 'm3-pll-b':'4.3', 'm3-pll-c':'4.3',
   'm3-real-mod':'4.3', 'm3-lab-demod':'4.3', 'm3-code-mod':'4.3',
   /* 4.4 FM radio broadcasting: the band plan, the superheterodyne receiver
      with its limiter, and FM stereo. */
-  'm3-fmband':'4.4', 'm3-fmrx':'4.4', 'm3-ex-fmrx':'4.4', 'm3-limiter':'4.4',
+  'm3-fmband':'4.4', 'm3-fmrx':'4.4', 'm3-ex-fmrx':'4.4', 'm3-limiter':'4.4', 'm3-limiter-b':'4.4',
   'm3-stereo':'4.4', 'm3-stereo-rx':'4.4', 'm3-ex-stereo':'4.4', 'm3-ex-stereo-b':'4.4',
   'm3-real-fm':'4.4', 'm3-lab-stereo':'4.4', 'm3-code-fm':'4.4',
   /* Chapter 5 of the textbook. 5.1.1 sample space and probability, 5.1.2
@@ -26465,7 +26591,7 @@ CONTENT.BOOK = {
      (with the Rayleigh example), 5.1.6 sums of random variables. */
   'm4-prob':'5.1.1, 5.1.2', 'm4-bayes':'5.1.2', 'm4-ex-bsc':'5.1.2', 'm4-ex-bsc-b':'5.1.2',
   'm4-rv':'5.1.3, 5.1.4', 'm4-gauss':'5.1.3', 'm4-ex-gauss':'5.1.3', 'm4-ex-gauss-b':'5.1.3',
-  'm4-func':'5.1.4', 'm4-joint':'5.1.5', 'm4-ex-cov':'5.1.5', 'm4-ex-cov-b':'5.1.5', 'm4-clt':'5.1.6',
+  'm4-func':'5.1.4', 'm4-func-b':'5.1.4', 'm4-joint':'5.1.5', 'm4-ex-cov':'5.1.5', 'm4-ex-cov-b':'5.1.5', 'm4-clt':'5.1.6',
   'm4-real-prob':'5.1.3, 5.1.5, 5.1.6', 'm4-lab-prob':'5.1.6', 'm4-code-prob':'5.1.2, 5.1.3, 5.1.6',
   /* 5.2 random processes, 5.2.1 statistical averages (mean, autocorrelation,
      the random-phase examples). */
@@ -26493,7 +26619,7 @@ CONTENT.BOOK = {
   'm4-real-white':'5.3.1, 5.3.2', 'm4-lab-white':'5.3.2', 'm4-code-white':'5.3.1, 5.3.2',
   /* 5.3.3 filtered noise: the noise-equivalent bandwidth, the bandpass
      representation and the properties of its in-phase and quadrature parts. */
-  'm4-filtered':'5.3.3', 'm4-ex-rc':'5.3.3', 'm4-ex-rc-b':'5.3.3', 'm4-bpnoise':'5.3.3', 'm4-iq-psd':'5.3.3',
+  'm4-filtered':'5.3.3', 'm4-ex-rc':'5.3.3', 'm4-ex-rc-b':'5.3.3', 'm4-bpnoise':'5.3.3', 'm4-iq-psd':'5.3.3', 'm4-iq-psd-b':'5.3.3',
   'm4-ex-bpf':'5.3.3', 'm4-ex-bpf-b':'5.3.3', 'm4-ex-bpf-c':'5.3.3',
   'm4-real-bp':'5.3.3', 'm4-lab-bp':'5.3.3', 'm4-code-bp':'5.3.3',
   /* Chapter 6 of the textbook: 6.1 the receiver of an AM system, 6.1.1 the
@@ -26501,7 +26627,7 @@ CONTENT.BOOK = {
      noise-limiting filter is set up in 6.1 and again for angle modulation
      in 6.2. */
   'm5-model':'6.1, 6.2', 'm5-baseband':'6.1.1', 'm5-ex-base':'6.1.1', 'm5-ex-base-b':'6.1.1',
-  'm5-dsb-rx':'6.1.2', 'm5-dsb-snr':'6.1.2', 'm5-ex-dsb':'6.1.2', 'm5-ex-dsb-b':'6.1.2', 'm5-ex-dsb-c':'6.1.2',
+  'm5-dsb-rx':'6.1.2', 'm5-dsb-snr':'6.1.2', 'm5-dsb-snr-b':'6.1.2', 'm5-ex-dsb':'6.1.2', 'm5-ex-dsb-b':'6.1.2', 'm5-ex-dsb-c':'6.1.2',
   'm5-real-dsb':'6.1.1, 6.1.2', 'm5-lab-dsb':'6.1.2', 'm5-code-dsb':'6.1.1, 6.1.2',
   /* 6.1.3 SSB, 6.1.4 conventional AM with both detectors and the threshold;
      the transmitter-power example closes 6.1.4. */
@@ -26511,8 +26637,8 @@ CONTENT.BOOK = {
   'm5-real-am':'6.1.3, 6.1.4', 'm5-lab-am':'6.1.4', 'm5-code-am':'6.1.4',
   /* 6.2 angle modulation: the phasor at high SNR, the phase noise, the
      output spectra, powers and SNR, and the bandwidth ratio (6.2.23). */
-  'm5-angle-rx':'6.2', 'm5-angle-noise':'6.2', 'm5-fm-psd':'6.2', 'm5-fm-power':'6.2',
-  'm5-fm-snr':'6.2', 'm5-bw-trade':'6.2', 'm5-ex-fm':'6.2', 'm5-ex-fm-b':'6.2',
+  'm5-angle-rx':'6.2', 'm5-angle-rx-b':'6.2', 'm5-angle-noise':'6.2', 'm5-angle-noise-b':'6.2', 'm5-fm-psd':'6.2', 'm5-fm-power':'6.2',
+  'm5-fm-snr':'6.2', 'm5-fm-snr-b':'6.2', 'm5-bw-trade':'6.2', 'm5-ex-fm':'6.2', 'm5-ex-fm-b':'6.2',
   'm5-real-fm':'6.2', 'm5-lab-fm':'6.2', 'm5-code-fm':'6.2',
   /* 6.2.1 the threshold and design at threshold, 6.2.2 pre-emphasis and
      de-emphasis with the noise-reduction factor. */

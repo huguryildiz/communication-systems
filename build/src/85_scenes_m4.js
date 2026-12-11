@@ -1173,12 +1173,12 @@ const SC = [
   ]}
 ]},
 
-{ id:'m4-func', module:'M4', nav:'A function of a random variable', title:'A function of a random variable',
+{ id:'m4-func', module:'M4', nav:'A function of a random variable (1/2)', title:'A function of a random variable (1/2)',
   objective:'Derive the density of Y = aX + b from its CDF, and show that a linear function of a Gaussian is Gaussian.',
   keywords:'function of a random variable linear transformation y = ax + b cdf method density gaussian mean variance properties',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 4 · Probability review'},
-  {t:'title', text:'A Function of a Random Variable'},
+  {t:'title', text:'A Function of a Random Variable (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLinear,
       live:{controls:[{k:'a', label:'Gain $a$', min:0.5, max:3, step:0.5, v:2, show:v=>'$'+v.toFixed(1)+'$'}]},
@@ -1189,10 +1189,23 @@ const SC = [
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Differentiate', tex:'f_Y(y)=\\frac{1}{|a|}\\,f_X\\Bigl(\\frac{y-b}{a}\\Bigr)',
         note:'The chain rule gives the factor $1/a$. For $a<0$ the inequality turns over and the factor becomes $1/|a|$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Result · Gaussian in, Gaussian out', tex:'X\\sim\\mathcal N(m,\\sigma^2)\\ \\Longrightarrow\\ aX+b\\sim\\mathcal N(am+b,\\;a^2\\sigma^2)',
-        note:'Put the Gaussian density into Step 2. In general $E[aX+b]=aE[X]+b$ and $\\operatorname{VAR}(aX+b)=a^2\\operatorname{VAR}(X)$.'}]},
-    {t:'reveal', at:3, items:[
+  ]}
+]},
+
+{ id:'m4-func-b', module:'M4', nav:'A function of a random variable (2/2)', title:'A function of a random variable (2/2)',
+  objective:'Put the Gaussian density into the result for Y = aX + b, and read off its mean and variance.',
+  keywords:'function of a random variable linear transformation gaussian in gaussian out mean variance a squared sigma squared',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'title', text:'A Function of a Random Variable (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figLinear,
+      live:{controls:[{k:'a', label:'Gain $a$', min:0.5, max:3, step:0.5, v:2, show:v=>'$'+v.toFixed(1)+'$'}]},
+      caption:'$X\\sim\\mathcal N(0,1)$ (dashed) and $Y=aX+1$ (solid). Move $a$: the density moves to $1$, widens by $a$ and drops by $1/a$.'}
+  ], right:[
+    {t:'eq', label:'Result · Gaussian in, Gaussian out', tex:'\\begin{aligned}f_Y(y)&=\\frac{1}{|a|}\\frac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\frac{((y-b)/a-m)^2}{2\\sigma^2}}\\\\&=\\frac{1}{\\sqrt{2\\pi a^2\\sigma^2}}e^{-\\frac{(y-b-am)^2}{2a^2\\sigma^2}}\\ \\Longrightarrow\\ Y\\sim\\mathcal N(am+b,\\;a^2\\sigma^2)\\end{aligned}',
+      note:'Put the Gaussian density into Step 2 and use $((y-b)/a-m)^2=(y-b-am)^2/a^2$. In general $\\operatorname{VAR}(aX+b)=a^2\\operatorname{VAR}(X)$.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'$X\\sim\\mathcal N(1,4)$ and $Y=-3X+2$.<div class="nsep"></div>What is the distribution of $Y$?',
         ask:{key:'m4-func', choices:['$\\mathcal N(-1,36)$','$\\mathcal N(-1,-12)$','$\\mathcal N(5,36)$'], answer:0,
           why:'Mean $-3(1)+2=-1$, variance $(-3)^2\\times4=36$. A variance is never negative.'}}]}
@@ -1390,8 +1403,8 @@ REAL_PROB,
     {t:'fig', frame:true, grow:true, svg:()=>figExPhase(1),
       caption:'The autocorrelation $R_X(\\tau)=4.5\\cos(2\\pi 60\\tau)$. It depends only on $\\tau=t_1-t_2$ and peaks at $\\tau=0$ with the power $4.5$ V$^2$.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Take the expectation', tex:'\\begin{aligned}R_X(t_1,t_2)&=\\tfrac92\\cos(\\alpha_1-\\alpha_2)+\\tfrac92E[\\cos(\\alpha_1+\\alpha_2+2\\Theta)]\\\\&=4.5\\cos\\bigl(2\\pi 60(t_1-t_2)\\bigr)\\end{aligned}',
-      note:'The first term has no $\\Theta$ in it. The second integrates $\\cos$ over two full periods of $2\\theta$, which gives $0$.'},
+    {t:'eq', label:'Step 3 · Take the expectation', tex:'\\begin{aligned}R_X(t_1,t_2)&=\\tfrac92\\cos(\\alpha_1-\\alpha_2)+\\tfrac92E[\\cos(\\beta+2\\Theta)]\\\\E[\\cos(\\beta+2\\Theta)]&=\\int_0^{2\\pi}\\cos(\\beta+2\\theta)\\,\\frac{d\\theta}{2\\pi}=\\frac{1}{4\\pi}\\bigl[\\sin(\\beta+2\\theta)\\bigr]_0^{2\\pi}=0\\\\R_X(t_1,t_2)&=4.5\\cos\\bigl(2\\pi 60(t_1-t_2)\\bigr)\\end{aligned}',
+      note:'Here $\\beta=\\alpha_1+\\alpha_2$. The first term has no $\\Theta$ in it. The sine takes the same value at both limits.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$m_X(t)=0$ and $R_X(t_1,t_2)=4.5\\cos(2\\pi 60\\tau)$ V$^2$ with $\\tau=t_1-t_2$.<div class="nsep"></div>Check: $R_X(t,t)=4.5$ V$^2$ is the power $A^2/2=9/2$ of a sinusoid of amplitude $3$ V.'}]},
     {t:'reveal', at:2, items:[
@@ -1500,7 +1513,7 @@ REAL_RP,
     {t:'eq', label:'Even in $\\tau$', tex:'\\begin{aligned}R_X(-\\tau)&=E[X(t-\\tau)X(t)]\\\\&=E[X(s)X(s+\\tau)]=R_X(\\tau)\\end{aligned}',
       note:'Put $s=t-\\tau$. For a WSS process only the difference of the two times counts.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Largest at zero', tex:'\\begin{aligned}0&\\le E\\bigl[(X(t)\\pm X(t+\\tau))^2\\bigr]\\\\&=2R_X(0)\\pm2R_X(\\tau)\\ \\Rightarrow\\ |R_X(\\tau)|\\le R_X(0)\\end{aligned}',
+      {t:'eq', label:'Largest at zero', tex:'\\begin{aligned}0&\\le E\\bigl[(X(t)\\pm X(t+\\tau))^2\\bigr]\\\\&=E[X^2(t)]\\pm2E[X(t)X(t+\\tau)]+E[X^2(t+\\tau)]\\\\&=2R_X(0)\\pm2R_X(\\tau)\\ \\Rightarrow\\ |R_X(\\tau)|\\le R_X(0)\\end{aligned}',
         note:'The mean square of any variable is non-negative. Expand the square and take each sign in turn.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'Three candidate functions of $\\tau$.<div class="nsep"></div>Which can be the autocorrelation of a WSS process?',
@@ -1586,7 +1599,7 @@ REAL_RP,
     {t:'fig', frame:true, grow:true, svg:()=>figExDisc(1),
       caption:'$R_X(\\tau)=2\\cos(20\\pi\\tau)$. It depends only on $\\tau$, and $R_X(0)=2$ is the power of a sinusoid of amplitude $2$.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Average the double angle', tex:'\\begin{aligned}E[\\cos(\\beta+2\\Theta)]&=\\tfrac14\\bigl[\\cos\\beta+\\cos(\\beta+\\pi)+\\cos(\\beta+2\\pi)+\\cos(\\beta+3\\pi)\\bigr]\\\\&=\\tfrac14(\\cos\\beta-\\cos\\beta+\\cos\\beta-\\cos\\beta)=0\\end{aligned}',
+    {t:'eq', label:'Step 3 · Average the double angle', tex:'\\begin{aligned}E[\\cos(\\beta+2\\Theta)]&=\\tfrac14\\bigl[\\cos\\beta+\\cos(\\beta+\\pi)+\\cos(\\beta+2\\pi)+\\cos(\\beta+3\\pi)\\bigr]\\\\&=\\tfrac14(\\cos\\beta-\\cos\\beta+\\cos\\beta-\\cos\\beta)=0\\\\R_X(t_1,t_2)&=2\\cos(\\alpha_1-\\alpha_2)+2\\cdot0=2\\cos(20\\pi\\tau)\\end{aligned}',
       note:'Here $\\beta=\\alpha_1+\\alpha_2$. The angle $2\\Theta$ steps by $\\pi$, so the terms cancel in pairs.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · Time average of one sample function', tex:'\\langle 2\\cos(20\\pi t+\\theta_k)\\rangle=0=m_X',
@@ -1744,8 +1757,8 @@ REAL_WSS,
     {t:'eq', label:'Step 1 · Correlate input and output', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=E\\Bigl[X(t_1)\\int X(s)h(t_2-s)\\,ds\\Bigr]\\\\&=\\int R_X(t_1-s)\\,h(t_2-s)\\,ds\\end{aligned}',
       note:'The expectation passes inside the integral. The input is WSS, so $E[X(t_1)X(s)]=R_X(t_1-s)$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Substitute $u=t_2-s$', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=\\int R_X(\\tau+u)\\,h(u)\\,du\\\\&=R_X(\\tau)\\star h(-\\tau)\\end{aligned}',
-        note:'Here $\\tau=t_1-t_2$, so the result depends on $\\tau$ only. $X$ and $Y$ are jointly WSS.'}]},
+      {t:'eq', label:'Step 2 · Substitute $u=t_2-s$', tex:'\\begin{aligned}R_{XY}(t_1,t_2)&=\\int R_X(\\tau+u)\\,h(u)\\,du=\\int R_X(\\tau-v)\\,h(-v)\\,dv\\\\&=R_X(\\tau)\\star h(-\\tau)\\end{aligned}',
+        note:'Here $\\tau=t_1-t_2$. Put $v=-u$ to see a convolution with the reversed response $h(-\\tau)$. $X$ and $Y$ are jointly WSS.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A white input with $R_X(\\tau)=\\delta(\\tau)$ enters a filter $h(t)$.<div class="nsep"></div>What is $R_{XY}(\\tau)$?',
         ask:{key:'m4-lti-xcorr', choices:['$h(\\tau)$','$h(-\\tau)$','$\\delta(\\tau)$'], answer:1,
@@ -1767,8 +1780,8 @@ REAL_WSS,
     {t:'eq', label:'Step 1 · Write the output at $t_1$', tex:'\\begin{aligned}R_Y(t_1,t_2)&=E\\Bigl[\\int X(s)h(t_1-s)\\,ds\\;Y(t_2)\\Bigr]\\\\&=\\int R_{XY}(s-t_2)\\,h(t_1-s)\\,ds\\end{aligned}',
       note:'Expand $Y(t_1)$ only, and use the cross-correlation of the previous slide.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Recognise two convolutions', tex:'R_Y(\\tau)=R_{XY}(\\tau)\\star h(\\tau)=R_X(\\tau)\\star h(\\tau)\\star h(-\\tau)',
-        note:'Put $v=s-t_2$. The integral is a convolution in $\\tau=t_1-t_2$. A WSS input gives a WSS output.'}]},
+      {t:'eq', label:'Step 2 · Recognise two convolutions', tex:'\\begin{aligned}R_Y(\\tau)&=\\int R_{XY}(v)\\,h(\\tau-v)\\,dv=R_{XY}(\\tau)\\star h(\\tau)\\\\&=R_X(\\tau)\\star h(\\tau)\\star h(-\\tau)\\end{aligned}',
+        note:'Put $v=s-t_2$, so $t_1-s=\\tau-v$. The integral is a convolution in $\\tau=t_1-t_2$. A WSS input gives a WSS output.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$R_X(\\tau)=\\delta(\\tau)$ and $h(t)=1$ on $[0,1]$, zero elsewhere.<div class="nsep"></div>What is $R_Y(0)$?',
         ask:{key:'m4-lti-acf', choices:['$1$','$\\tfrac12$','$2$'], answer:0,
@@ -1809,7 +1822,7 @@ REAL_WSS,
       caption:'A flat input spectrum over $|f|<1$ kHz, an RC lowpass with a $300$ Hz corner, and their product $S_Y(f)$. Step through the three.'}
   ], right:[
     {t:'eq', label:'Transform the output autocorrelation', tex:'\\begin{aligned}S_Y(f)&=\\mathcal F[R_X\\star h\\star h(-\\tau)]=S_X(f)H(f)H^*(f)\\\\&=S_X(f)\\,|H(f)|^2\\end{aligned}',
-      note:'A convolution becomes a product. For a real $h$, $\\mathcal F[h(-\\tau)]=H^*(f)$.'},
+      note:'A convolution becomes a product. For a real $h$, put $u=-\\tau$: $\\mathcal F[h(-\\tau)]=\\int h(u)e^{j2\\pi fu}du=H^*(f)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Cross-spectrum', tex:'S_{XY}(f)=\\mathcal F[R_X(\\tau)\\star h(-\\tau)]=S_X(f)\\,H^*(f)',
         note:'The cross-spectrum keeps the phase of the filter. The output spectrum $S_Y$ loses it.'}]},
@@ -1834,7 +1847,7 @@ REAL_WSS,
     {t:'eq', label:'Transform the four terms', tex:'\\begin{aligned}S_Z(f)&=S_X(f)+S_Y(f)+S_{XY}(f)+S_{YX}(f)\\\\&=S_X(f)+S_Y(f)+2\\operatorname{Re}[S_{XY}(f)]\\end{aligned}',
       note:'Transform $R_Z=R_X+R_Y+R_{XY}+R_{YX}$. Since $R_{YX}(\\tau)=R_{XY}(-\\tau)$, $S_{YX}=S_{XY}^*$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Example · a delayed copy', tex:'\\begin{aligned}S_Z(f)&=S_X(f)\\,\\bigl|1+e^{-j2\\pi fT}\\bigr|^2\\\\&=2S_X(f)(1+\\cos 2\\pi fT)\\end{aligned}',
+      {t:'eq', label:'Example · a delayed copy', tex:'\\begin{aligned}S_Z(f)&=S_X(f)\\,\\bigl|1+e^{-j2\\pi fT}\\bigr|^2=S_X(f)\\bigl(1+e^{-j2\\pi fT}\\bigr)\\bigl(1+e^{j2\\pi fT}\\bigr)\\\\&=2S_X(f)(1+\\cos 2\\pi fT)\\end{aligned}',
         note:'$Z$ is $X$ through $H(f)=1+e^{-j2\\pi fT}$. The cross terms make the ripple. Without them $S_Z$ would be $2S_X$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$Z(t)=X(t)+X(t-T)$ with $T=1$ ms.<div class="nsep"></div>What is $S_Z(f)$ at $f=500$ Hz?',
@@ -1860,7 +1873,7 @@ REAL_WSS,
       {t:'eq', label:'Step 1 · The output mean', tex:'m_Y=m_X\\,H(0)=0\\cdot1=0',
         note:'The area of $h$ is $H(0)=\\tfrac1T\\cdot T=1$, and the input mean is $0$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The frequency response', tex:'\\begin{aligned}H(f)&=\\frac1T\\int_0^Te^{-j2\\pi ft}\\,dt=\\frac{1-e^{-j2\\pi fT}}{j2\\pi fT}\\\\&=\\mathrm{sinc}(fT)\\,e^{-j\\pi fT}\\end{aligned}',
+      {t:'eq', label:'Step 2 · The frequency response', tex:'\\begin{aligned}H(f)&=\\frac1T\\int_0^Te^{-j2\\pi ft}\\,dt=\\frac1T\\Bigl[\\frac{e^{-j2\\pi ft}}{-j2\\pi f}\\Bigr]_0^T=\\frac{1-e^{-j2\\pi fT}}{j2\\pi fT}\\\\&=\\frac{e^{-j\\pi fT}\\bigl(e^{j\\pi fT}-e^{-j\\pi fT}\\bigr)}{j2\\pi fT}=\\mathrm{sinc}(fT)\\,e^{-j\\pi fT}\\end{aligned}',
         note:'Factor out $e^{-j\\pi fT}$ and use $e^{jx}-e^{-jx}=2j\\sin x$. Here $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
   ]}
 ]},
@@ -1876,8 +1889,8 @@ REAL_WSS,
       caption:'$S_X(f)=4T\\,\\mathrm{sinc}^2(fT)$ (dashed) and $S_Y(f)=4T\\,\\mathrm{sinc}^4(fT)$ (green), with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$ and $T=1$ ms. The filter removes the side lobes.'},
     {t:'legend', items:[['mid','$S_X(f)$',true],['out','$S_Y(f)$']], at:'tr'}
   ], right:[
-    {t:'eq', label:'Step 3 · The input spectrum', tex:'S_X(f)=\\mathcal F\\bigl[4\\Lambda(\\tau/T)\\bigr]=4T\\,\\mathrm{sinc}^2(fT)',
-      note:'The triangle of half-width $T$ is a rectangle of width $T$ convolved with itself, scaled by $\\tfrac1T$. Its transform is $T\\,\\mathrm{sinc}^2(fT)$.'},
+    {t:'eq', label:'Step 3 · The input spectrum', tex:'\\begin{aligned}\\Lambda(t)\\leftrightarrow\\mathrm{sinc}^2(f)\\ &\\Longrightarrow\\ \\Lambda(\\tau/T)\\leftrightarrow T\\,\\mathrm{sinc}^2(fT)\\\\S_X(f)&=\\mathcal F\\bigl[4\\Lambda(\\tau/T)\\bigr]=4T\\,\\mathrm{sinc}^2(fT)\\end{aligned}',
+      note:'Stretching time by $T$ squeezes frequency by $T$ and multiplies the transform by $T$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · The output spectrum', tex:'\\begin{aligned}S_Y(f)&=S_X(f)\\,|H(f)|^2=4T\\,\\mathrm{sinc}^2(fT)\\cdot\\mathrm{sinc}^2(fT)\\\\&=4T\\,\\mathrm{sinc}^4(fT)\\end{aligned}',
         note:'The phase factor $e^{-j\\pi fT}$ has magnitude $1$, so it drops out of $|H(f)|^2$.'}]}
@@ -1894,8 +1907,8 @@ REAL_WSS,
     {t:'fig', frame:true, grow:true, svg:()=>figExInteg(2),
       caption:'The green area under $S_Y(f)$ is the output power, $\\tfrac83$ V$^2$. Almost all of it lies inside $|f|<1$ kHz.'}
   ], right:[
-    {t:'eq', label:'Step 5 · The area by Parseval', tex:'\\begin{aligned}E[Y^2]&=\\int_{-\\infty}^{\\infty}4T\\,\\mathrm{sinc}^4(fT)\\,df=4\\int_{-\\infty}^{\\infty}\\Lambda^2(u)\\,du\\\\&=4\\cdot2\\int_0^1(1-u)^2du=4\\cdot\\tfrac23=\\tfrac83\\end{aligned}',
-      note:'Put $u=fT$. Parseval turns $\\int\\mathrm{sinc}^4$ into $\\int\\Lambda^2$, since $\\mathrm{sinc}^2\\leftrightarrow\\Lambda$.'},
+    {t:'eq', label:'Step 5 · The area by Parseval', tex:'\\begin{aligned}E[Y^2]&=\\int_{-\\infty}^{\\infty}4T\\,\\mathrm{sinc}^4(fT)\\,df=4\\int_{-\\infty}^{\\infty}\\mathrm{sinc}^4(u)\\,du=4\\int_{-\\infty}^{\\infty}\\Lambda^2(t)\\,dt\\\\&=4\\cdot2\\int_0^1(1-t)^2dt=8\\Bigl[-\\frac{(1-t)^3}{3}\\Bigr]_0^1=\\frac83\\end{aligned}',
+      note:'Put $u=fT$, $df=du/T$. Parseval turns $\\int\\mathrm{sinc}^4$ into $\\int\\Lambda^2$, since $\\mathrm{sinc}^2\\leftrightarrow\\Lambda$, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$m_Y=0$, $H(f)=\\mathrm{sinc}(fT)e^{-j\\pi fT}$, $S_Y(f)=4T\\,\\mathrm{sinc}^4(fT)$ and $E[Y^2]=\\tfrac83=2.67$ V$^2$.<div class="nsep"></div>Check: $\\frac1T\\int_{-T}^{T}(1-\\tfrac{|\\tau|}{T})R_X(\\tau)\\,d\\tau=\\frac4T\\cdot\\frac{2T}{3}=\\frac83$.'}]},
     {t:'reveal', at:2, items:[
@@ -1963,8 +1976,8 @@ REAL_PSD,
       {t:'eq', label:'Step 1 · One sample', tex:'\\begin{aligned}C_X(\\tau)&=R_X(\\tau)-m_X^2=4e^{-2|\\tau|}\\\\P(X(0)>5)&=Q\\Bigl(\\frac{5-1}{2}\\Bigr)=Q(2)=0.0228\\end{aligned}',
         note:'The covariance $C_X$ removes the mean. Its value at $0$ is the variance $4$, so $\\sigma=2$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The sum of two samples', tex:'\\begin{aligned}E[Y]&=1+1=2\\\\\\operatorname{VAR}(Y)&=C_X(0)+C_X(0)+2C_X(0.5)\\\\&=4+4+8e^{-1}=10.94\\end{aligned}',
-        note:'$X(0)$ and $X(0.5)$ are jointly Gaussian, so their sum is Gaussian. The covariance term uses $\\tau=0.5$.'}]}
+      {t:'eq', label:'Step 2 · The sum of two samples', tex:'\\begin{aligned}E[Y]&=1+1=2\\\\\\operatorname{VAR}(Y)&=\\operatorname{VAR}(X_1)+\\operatorname{VAR}(X_2)+2\\operatorname{COV}(X_1,X_2)\\\\&=C_X(0)+C_X(0)+2C_X(0.5)\\\\&=4+4+8e^{-1}=10.94\\end{aligned}',
+        note:'Here $X_1=X(0)$ and $X_2=X(0.5)$, jointly Gaussian, so their sum is Gaussian. The covariance is $C_X(0.5)=4e^{-1}=1.47$.'}]}
   ]}
 ]},
 
@@ -1978,10 +1991,10 @@ REAL_PSD,
     {t:'fig', frame:true, grow:true, svg:()=>figExGproc(1),
       caption:'The tail of $Y$ above $8$ (red area). The dashed curve leaves out the covariance term and gives a tail half as large.'}
   ], right:[
-    {t:'eq', label:'Step 3 · The tail of the sum', tex:'\\begin{aligned}P(Y>8)&=Q\\Bigl(\\frac{8-2}{\\sqrt{10.94}}\\Bigr)=Q(1.81)\\\\&=0.0349\\end{aligned}',
+    {t:'eq', label:'Step 3 · The tail of the sum', tex:'\\begin{aligned}P(Y>8)&=Q\\Bigl(\\frac{8-2}{\\sqrt{10.94}}\\Bigr)=Q(1.814)\\\\&=0.0349\\end{aligned}',
       note:'Standardise with the mean $2$ and the standard deviation $\\sqrt{10.94}=3.31$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution', html:'$P(X(0)>5)=Q(2)=0.0228$. $Y\\sim\\mathcal N(2,\\,10.94)$ and $P(Y>8)=Q(1.81)=0.0349$.<div class="nsep"></div>Check: a seeded simulation of the two correlated samples gives the same tail.'}]},
+      {t:'note', kind:'ok', head:'Solution', html:'$P(X(0)>5)=Q(2)=0.0228$. $Y\\sim\\mathcal N(2,\\,10.94)$ and $P(Y>8)=Q(1.814)=0.0349$.<div class="nsep"></div>Check: a seeded simulation of the two correlated samples gives the same tail.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Keep $2C_X(0.5)$. Treating the samples as independent gives $\\operatorname{VAR}(Y)=8$ and $P(Y>8)=Q(2.12)=0.017$, half the true value.'}]}
   ]}
@@ -2044,11 +2057,11 @@ REAL_PSD,
       ask:{key:'m4-ex-white', choices:['$5$ kHz','$10$ kHz'], answer:1,
         why:'The passband runs from $-5$ kHz to $+5$ kHz in the two-sided picture, $10$ kHz in all.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Spectrum and power', tex:'\\begin{aligned}S_Y(f)&=\\frac{N_0}{2}|H(f)|^2=10^{-8},\\ |f|<5\\text{ kHz}\\\\P_Y&=10^{-8}\\times10^{4}=10^{-4}\\ \\text{W}\\end{aligned}',
-        note:'The area of a rectangle of height $N_0/2$ and width $2W$ is $N_0W$.'}]},
+      {t:'eq', label:'Step 1 · Spectrum and power', tex:'\\begin{aligned}S_Y(f)&=\\frac{N_0}{2}|H(f)|^2=10^{-8},\\ |f|<5\\text{ kHz}\\\\P_Y&=\\int_{-W}^{W}\\frac{N_0}{2}\\,df=\\frac{N_0}{2}\\cdot2W=10^{-8}\\times10^{4}=10^{-4}\\ \\text{W}\\end{aligned}',
+        note:'Integrate over both sides, $-W<f<W$. The area of a rectangle of height $N_0/2$ and width $2W$ is $N_0W$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · The autocorrelation', tex:'R_Y(\\tau)=\\mathcal F^{-1}[S_Y(f)]=N_0W\\,\\mathrm{sinc}(2W\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)',
-        note:'The inverse transform of a rectangle of width $2W$ is a sinc, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
+      {t:'eq', label:'Step 2 · The autocorrelation', tex:'\\begin{aligned}R_Y(\\tau)&=\\int_{-W}^{W}\\frac{N_0}{2}e^{j2\\pi f\\tau}\\,df=\\frac{N_0}{2}\\cdot\\frac{\\sin(2\\pi W\\tau)}{\\pi\\tau}\\\\&=N_0W\\,\\mathrm{sinc}(2W\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)\\end{aligned}',
+        note:'Integrate the exponential, then multiply and divide by $2W$. Here $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'}]}
   ]}
 ]},
 
@@ -2060,7 +2073,7 @@ REAL_PSD,
   {t:'title', text:'Worked Example: White Noise Through a Lowpass Filter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExWhite(1),
-      caption:'$R_Y(\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)$ W. Its zeros sit at multiples of $0.1$ ms: samples that far apart are uncorrelated.'}
+      caption:'$R_Y(\\tau)=10^{-4}\\,\\mathrm{sinc}(10^4\\tau)$ W. Its zeros sit at multiples of $0.1$ ms, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Samples that far apart are uncorrelated.'}
   ], right:[
     {t:'eq', label:'Step 3 · A Gaussian tail', tex:'\\begin{aligned}\\sigma&=\\sqrt{10^{-4}}=0.01\\ \\text{V}\\\\P(Y>0.02)&=Q\\Bigl(\\frac{0.02}{0.01}\\Bigr)=Q(2)=0.0228\\end{aligned}',
       note:'A filter keeps noise Gaussian. The output has zero mean and variance $P_Y$.'},
@@ -2147,8 +2160,10 @@ REAL_WHITE,
     {t:'fig', frame:true, grow:true, svg:()=>figExRc(1),
       caption:'$R_Y(\\tau)=5e^{-|\\tau|/RC}\\;\\mu$W with $RC=0.1$ ms. Its peak $R_Y(0)=5\\;\\mu$W is the output power.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Power and autocorrelation', tex:'\\begin{aligned}P_Y&=N_0B_{neq}H_{\\max}^2=2\\times10^{-9}\\times2500=5\\ \\mu\\text{W}\\\\R_Y(\\tau)&=\\frac{N_0}{4RC}e^{-|\\tau|/RC}\\end{aligned}',
-      note:'The inverse transform of $\\frac{N_0/2}{1+(2\\pi fRC)^2}$ is a two-sided exponential with time constant $RC$.'},
+    {t:'eq', label:'Step 3 · The output power', tex:'P_Y=N_0B_{neq}H_{\\max}^2=2\\times10^{-9}\\times2500=5\\ \\mu\\text{W}',
+      note:'Use the noise bandwidth of Step 2 and $H_{\\max}=1$.'},
+    {t:'eq', label:'Step 4 · The autocorrelation', tex:'\\begin{aligned}e^{-|\\tau|/RC}&\\leftrightarrow\\frac{2RC}{1+(2\\pi fRC)^2}\\\\S_Y(f)=\\frac{N_0/2}{1+(2\\pi fRC)^2}&=\\frac{N_0}{4RC}\\cdot\\frac{2RC}{1+(2\\pi fRC)^2}\\\\R_Y(\\tau)&=\\frac{N_0}{4RC}e^{-|\\tau|/RC}=5\\times10^{-6}e^{-|\\tau|/RC}\\end{aligned}',
+      note:'Write $S_Y$ as a constant times the known pair. The constant $\\tfrac{N_0}{4RC}$ carries over to $R_Y$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$B_{neq}=2.5$ kHz, $P_Y=5\\;\\mu$W and $R_Y(\\tau)=5e^{-|\\tau|/0.1\\,\\text{ms}}\\;\\mu$W.<div class="nsep"></div>Check: $R_Y(0)=\\frac{2\\times10^{-9}}{4\\times10^{-4}}=5\\;\\mu$W.'}]},
     {t:'reveal', at:2, items:[
@@ -2191,11 +2206,32 @@ REAL_WHITE,
       note:'Each copy brings one of the two bands of $S_n$ down to zero frequency.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Two filters', tex:'\\begin{aligned}H_1:\\ |f\\mp f_c|<W&\\ \\Rightarrow\\ S_{n_I}=N_0,\\ \\ P=2N_0W\\\\H_2:\\ f_c<|f|<f_c+W&\\ \\Rightarrow\\ S_{n_I}=\\tfrac{N_0}{2},\\ \\ P=N_0W\\end{aligned}',
-        note:'In both cases $P_{n_I}$ equals $P_n$, the area of the two bands of $S_n$.'}]},
+        note:'For $H_2$ the copy $S_n(f+f_c)$ covers $0<f<W$ and $S_n(f-f_c)$ covers $-W<f<0$. They do not overlap, so the height stays $N_0/2$. In both cases $P_{n_I}=P_n$.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'White noise of density $N_0/2$ passes $H_1$, a band of width $2W$ about $f_c$.<div class="nsep"></div>What is $P_n$?',
         ask:{key:'m4-iq-psd', choices:['$2N_0W$','$N_0W$','$4N_0W$'], answer:0,
           why:'Two bands, each of width $2W$ and height $N_0/2$: $2\\cdot2W\\cdot N_0/2=2N_0W$.'}}]}
+  ]}
+]},
+
+{ id:'m4-iq-psd-b', module:'M4', nav:'Shift and add (derivation)', title:'Shift and add (derivation)',
+  objective:'Derive the spectrum of the in-phase part from the mixer output, and show that the in-phase part carries the full power of the bandpass noise.',
+  keywords:'shift and add derivation mixer lowpass in phase part time average cyclostationary autocorrelation spectrum power p n i equals p n',
+  slide:true, steps:2, blocks:[
+  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'title', text:'Shift and Add (derivation)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$S_n$','shift','add','one-sided band']}, svg:figIqPsd,
+      caption:'Shift $S_n$ by $\\pm f_c$ and keep $|f|<W$. A band of width $2W$ about $f_c$ adds to $N_0$. The last frame, a band from $f_c$ to $f_c+W$, gives $N_0/2$.'}
+  ], right:[
+    {t:'eq', label:'Step 1 · Mix down', tex:'2n(t)\\cos(2\\pi f_ct)=n_I(t)+n_I(t)\\cos(4\\pi f_ct)-n_Q(t)\\sin(4\\pi f_ct)',
+      note:'Put $n=n_I\\cos(2\\pi f_ct)-n_Q\\sin(2\\pi f_ct)$ and use the double-angle forms. A lowpass filter keeps $n_I$ alone.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 2 · Average over one period', tex:'\\begin{aligned}\\bar R_Z(\\tau)&=\\frac1{T_c}\\int_0^{T_c}4R_n(\\tau)\\cos\\bigl(2\\pi f_c(t+\\tau)\\bigr)\\cos(2\\pi f_ct)\\,dt\\\\&=2R_n(\\tau)\\cos(2\\pi f_c\\tau)\\\\\\bar S_Z(f)&=\\mathcal F\\bigl[2R_n(\\tau)\\cos(2\\pi f_c\\tau)\\bigr]=S_n(f-f_c)+S_n(f+f_c)\\end{aligned}',
+        note:'$Z=2n\\cos$ is cyclostationary, so take its time average as on the cyclostationary slide. A cosine shifts the spectrum by $\\pm f_c$.'}]},
+    {t:'reveal', at:2, items:[
+      {t:'eq', label:'Step 3 · Filter and integrate', tex:'\\begin{aligned}S_{n_I}(f)&=S_n(f-f_c)+S_n(f+f_c),\\qquad |f|<W\\\\P_{n_I}&=\\int_{-W}^{W}\\bigl[S_n(f-f_c)+S_n(f+f_c)\\bigr]df=\\int_{-\\infty}^{\\infty}S_n(f)\\,df=P_n\\end{aligned}',
+        note:'The lowpass filter removes the copies at $\\pm2f_c$. The two shifted bands are the two bands of $S_n$, so $P_{n_I}=P_n$.'}]}
   ]}
 ]},
 
@@ -2249,7 +2285,7 @@ REAL_WHITE,
     {t:'eq', label:'Step 4 · Add and integrate', tex:'\\begin{aligned}S_{n_I}(f)&=\\frac{N_0}{2}\\cdot\\frac{(f+W)+(W-f)}{2W}=\\frac{N_0}{2},\\ \\ |f|<W\\\\P_{n_I}&=\\frac{N_0}{2}\\cdot2W=N_0W=2\\times10^{-4}\\ \\text{W}\\end{aligned}',
       note:'The $f$ terms cancel. $n_Q(t)$ has the same spectrum and power.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Solution', html:'$P_n=2\\times10^{-4}$ W. $S_{n_I}=S_{n_Q}=10^{-8}$ W/Hz on $|f|<10$ kHz, so $P_{n_I}=P_{n_Q}=2\\times10^{-4}$ W.<div class="nsep"></div>Check: $P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so $n_I$ and $n_Q$ are not independent.'}]},
+      {t:'note', kind:'ok', head:'Solution', html:'$P_n=2\\times10^{-4}$ W. $S_{n_I}=S_{n_Q}=10^{-8}$ W/Hz on $|f|<10$ kHz, so $P_{n_I}=P_{n_Q}=2\\times10^{-4}$ W.<div class="nsep"></div>Check: $P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so the property that makes $n_I$ and $n_Q$ uncorrelated does not apply here.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Do not halve the power for each part. $P_{n_I}=P_n$, not $P_n/2=10^{-4}$ W.'}]}
   ]}

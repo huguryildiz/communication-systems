@@ -1263,25 +1263,37 @@ const SC = [
   ]}
 ]},
 
-{ id:'m5-dsb-snr', module:'M5', nav:'Output SNR of DSB-SC', title:'Output SNR of DSB-SC',
+{ id:'m5-dsb-snr', module:'M5', nav:'Output SNR of DSB-SC (1/2)', title:'Output SNR of DSB-SC (1/2)',
   objective:'Derive the output signal-to-noise ratio of coherent DSB-SC and compare it with the baseband system.',
   keywords:'dsb-sc output snr signal power noise power bandpass noise 2 w n0 in phase power quarter received power equal to baseband',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
-  {t:'title', text:'Output SNR of DSB-SC'},
+  {t:'title', text:'Output SNR of DSB-SC (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
-      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has density $N_0$ on $|f|<W$, and the output noise $\\tfrac12n_I$ has $N_0/4$.'}
+      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has $N_0$ on $|f|<W$, and $\\tfrac12n_I$ has $N_0/4$.'}
   ], right:[
-    {t:'eq', label:'Step 1 · Signal and noise power', tex:'\\begin{aligned}P_o&=E\\bigl[(\\tfrac12A_cm)^2\\bigr]=\\tfrac{A_c^2}{4}P_m\\\\P_n&=\\int_{||f|-f_c|<W}\\tfrac{N_0}{2}\\,df=\\tfrac{N_0}{2}\\cdot4W=2N_0W\\end{aligned}',
-      note:'The filter passes two bands of width $2W$, at $\\pm f_c$.'},
+    {t:'eq', label:'Step 1 · Signal and noise power', tex:'\\begin{aligned}P_o&=E\\bigl[(\\tfrac12A_cm)^2\\bigr]=\\tfrac{A_c^2}{4}P_m\\\\P_n&=\\int_{||f|-f_c|<W}\\tfrac{N_0}{2}\\,df=\\tfrac{N_0}{2}\\cdot4W=2N_0W\\\\P_R&=E\\bigl[A_c^2m^2(t)\\cos^2(2\\pi f_ct)\\bigr]=\\tfrac{A_c^2}{2}P_m\\end{aligned}',
+      note:'The filter passes two bands of width $2W$, at $\\pm f_c$. The average of $\\cos^2$ is $\\tfrac12$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Output noise power', tex:'P_{n_o}=E\\bigl[(\\tfrac12n_I)^2\\bigr]=\\tfrac14P_{n_I}=\\tfrac14P_n=\\tfrac12N_0W',
         note:'The in-phase part carries the full power of the bandpass noise, $P_{n_I}=P_n$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Key result · DSB-SC', result:true, tex:'\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{A_c^2P_m/4}{N_0W/2}=\\frac{P_R}{N_0W}=\\Bigl(\\frac{S}{N}\\Bigr)_b',
-        note:'Here $P_R=A_c^2P_m/2$. Coherent DSB-SC does exactly as well as baseband.'}]},
-    {t:'reveal', at:3, items:[
+  ]}
+]},
+
+{ id:'m5-dsb-snr-b', module:'M5', nav:'Output SNR of DSB-SC (2/2)', title:'Output SNR of DSB-SC (2/2)',
+  objective:'Divide the output signal power by the output noise power, and compare coherent DSB-SC with baseband.',
+  keywords:'dsb-sc output snr coherent receiver baseband snr p r over n0 w key result',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'title', text:'Output SNR of DSB-SC (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
+      caption:'The filter leaves $N_0/2$ on $\\bigl||f|-f_c\\bigr|<W$. Step back: $n_I$ has $N_0$ on $|f|<W$, and $\\tfrac12n_I$ has $N_0/4$.'}
+  ], right:[
+    {t:'eq', label:'Key result · DSB-SC', result:true, tex:'\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{A_c^2P_m/4}{N_0W/2}=\\frac{P_R}{N_0W}=\\Bigl(\\frac{S}{N}\\Bigr)_b',
+      note:'Use $A_c^2P_m=2P_R$ from Step 1. Coherent DSB-SC does exactly as well as baseband.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'Baseband and coherent DSB-SC receive the same $P_R$ in the same noise.<div class="nsep"></div>Which output SNR is larger?',
         ask:{key:'m5-dsb-snr', choices:['baseband','DSB-SC','they are equal'], answer:2,
           why:'DSB-SC collects twice the noise in $2W$, but both sidebands add the message coherently. The ratio stays $P_R/(N_0W)$.'}}]}
@@ -1453,8 +1465,8 @@ REAL_DSB,
     {t:'fig', frame:true, grow:true, svg:figAmEta,
       caption:'$10\\log_{10}\\eta$ against $a$ for a tone ($P_{m_n}=0.5$, green), music ($0.2$, dashed) and speech ($0.1$, dotted). Speech at $a=0.9$ loses $11.3$ dB (red).'}
   ], right:[
-    {t:'eq', label:'Step 4 · Received power', tex:'P_R=\\frac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]',
-      note:'The message has zero mean, so the cross term $2am_n$ averages to zero.'},
+    {t:'eq', label:'Step 4 · Received power', tex:'\\begin{aligned}P_R&=\\tfrac{A_c^2}{2}E\\bigl[(1+am_n)^2\\bigr]=\\tfrac{A_c^2}{2}\\bigl[1+2aE[m_n]+a^2P_{m_n}\\bigr]\\\\&=\\tfrac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]\\end{aligned}',
+      note:'Expand the square. The message has zero mean, $E[m_n]=0$, so the cross term drops.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Key result · Conventional AM', result:true, tex:'\\begin{aligned}\\Bigl(\\frac{S}{N}\\Bigr)_o&=\\frac{a^2P_{m_n}}{1+a^2P_{m_n}}\\cdot\\frac{\\tfrac{A_c^2}{2}\\bigl[1+a^2P_{m_n}\\bigr]}{N_0W}\\\\&=\\eta\\,\\frac{P_R}{N_0W}=\\eta\\Bigl(\\frac{S}{N}\\Bigr)_b\\end{aligned}',
         note:'Multiply and divide by $1+a^2P_{m_n}$. Since $\\eta<1$, conventional AM is always below baseband.'}]},
@@ -1597,12 +1609,12 @@ REAL_AM,
 ]},
 
 /* ---------------------------------------------------------------- 5.3 ---- */
-{ id:'m5-angle-rx', module:'M5', nav:'The angle receiver with noise', title:'The angle receiver with noise',
+{ id:'m5-angle-rx', module:'M5', nav:'The angle receiver with noise (1/2)', title:'The angle receiver with noise (1/2)',
   objective:'Write the received angle-modulated wave plus noise as one phasor, and find the phase the demodulator sees when the carrier is strong.',
   keywords:'angle modulation fm pm receiver noise phasor envelope phase v n phi n high snr phase perturbation limiter discriminator',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'The Angle Receiver with Noise'},
+  {t:'title', text:'The Angle Receiver with Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
       caption:'The received phasor is the carrier $A_c$ at angle $\\phi$ plus the noise phasor $V_n$. Step on: only the part of $V_n$ across the carrier turns the phase.'}
@@ -1610,24 +1622,39 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Noise as a phasor', tex:'r(t)=A_c\\cos\\bigl(2\\pi f_ct+\\phi\\bigr)+V_n\\cos\\bigl(2\\pi f_ct+\\Phi_n\\bigr)',
       note:'The noise is written with its envelope $V_n=\\sqrt{n_I^2+n_Q^2}$ and phase $\\Phi_n$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · A strong carrier', tex:'V_n\\ll A_c\\ \\Longrightarrow\\ \\theta(t)\\approx\\phi(t)+\\frac{V_n(t)}{A_c}\\sin\\bigl(\\Phi_n(t)-\\phi(t)\\bigr)',
-        note:'The part across the carrier turns the phasor by its length over $A_c$, in radians.'}]},
+      {t:'eq', label:'Step 2 · A strong carrier', tex:'\\begin{aligned}\\theta(t)&=\\phi+\\arctan\\frac{V_n\\sin(\\Phi_n-\\phi)}{A_c+V_n\\cos(\\Phi_n-\\phi)}\\\\&\\approx\\phi+\\frac{V_n}{A_c}\\sin(\\Phi_n-\\phi)\\end{aligned}',
+        note:'Split $V_n$ into a part along the carrier and a part across it. With $V_n\\ll A_c$ the denominator is about $A_c$, and $\\arctan x\\approx x$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The demodulator output', tex:'\\text{PM: }y=k_pm(t)+Y_n(t),\\qquad \\text{FM: }y=k_fm(t)+\\frac{1}{2\\pi}\\frac{dY_n}{dt}',
-        note:'$Y_n$ is the phase error of Step 2. FM returns the phase derivative over $2\\pi$.'}]},
-    {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'A limiter fixes the amplitude of $r(t)$.<div class="nsep"></div>Does the noise part along the carrier reach $y(t)$?',
         ask:{key:'m5-angle-rx', choices:['yes','no'], answer:1,
           why:'That part changes only the length of the phasor, and the detector reads the phase alone.'}}]}
   ]}
 ]},
 
-{ id:'m5-angle-noise', module:'M5', nav:'The phase noise', title:'The phase noise',
+{ id:'m5-angle-rx-b', module:'M5', nav:'The angle receiver with noise (2/2)', title:'The angle receiver with noise (2/2)',
+  objective:'Find the PM and FM demodulator outputs when the received phase carries a small noise term.',
+  keywords:'angle modulation demodulator output pm fm phase derivative discriminator noise y n phase error',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'The Angle Receiver with Noise (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
+      caption:'The received phasor is the carrier $A_c$ at angle $\\phi$ plus the noise phasor $V_n$. Step on: only the part of $V_n$ across the carrier turns the phase.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The PM output', tex:'\\phi=k_pm(t)\\ \\Longrightarrow\\ y(t)=\\theta(t)=k_pm(t)+Y_n(t)',
+      note:'A PM demodulator returns the phase. $Y_n=\\tfrac{V_n}{A_c}\\sin(\\Phi_n-\\phi)$ is the phase error of Step 2.'},
+    {t:'reveal', at:1, items:[
+      {t:'eq', label:'Step 4 · The FM output', tex:'\\begin{aligned}\\phi&=2\\pi k_f\\!\\int_{-\\infty}^{t}\\!m(\\tau)\\,d\\tau\\\\y(t)&=\\frac{1}{2\\pi}\\frac{d\\theta}{dt}=k_fm(t)+\\frac{1}{2\\pi}\\frac{dY_n}{dt}\\end{aligned}',
+        note:'An FM demodulator returns the phase derivative over $2\\pi$. The derivative of the integral gives back $k_fm(t)$.'}]}
+  ]}
+]},
+
+{ id:'m5-angle-noise', module:'M5', nav:'The phase noise (1/2)', title:'The phase noise (1/2)',
   objective:'Write the phase noise in terms of n_I and n_Q, and find its power spectral density.',
   keywords:'phase noise y n n i n q power spectral density n0 over a c squared carson bandwidth slowly varying phase uncorrelated',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'The Phase Noise'},
+  {t:'title', text:'The Phase Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
       caption:'The receiver filter passes $||f|-f_c|<B_c/2$. Its in-phase and quadrature parts have $N_0$ on $|f|<B_c/2$, and the phase noise has $N_0/A_c^2$.'}
@@ -1635,12 +1662,24 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Expand the sine', tex:'\\begin{aligned}Y_n&=\\frac{V_n}{A_c}\\bigl[\\sin\\Phi_n\\cos\\phi-\\cos\\Phi_n\\sin\\phi\\bigr]\\\\&=\\frac{1}{A_c}\\bigl[n_Q(t)\\cos\\phi(t)-n_I(t)\\sin\\phi(t)\\bigr]\\end{aligned}',
       note:'Expand $\\sin(\\Phi_n-\\phi)$, then use $V_n\\sin\\Phi_n=n_Q$ and $V_n\\cos\\Phi_n=n_I$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Treat the phase as fixed', tex:'S_{Y_n}(f)\\approx\\frac{\\cos^2\\phi\\,S_{n_Q}(f)+\\sin^2\\phi\\,S_{n_I}(f)}{A_c^2}=\\frac{S_{n_I}(f)}{A_c^2}',
-        note:'This holds when $\\phi(t)$ changes slowly against the noise. $n_I$ and $n_Q$ are uncorrelated with equal spectra.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 3 · The spectrum', tex:'S_{Y_n}(f)=\\frac{N_0}{A_c^2},\\qquad |f|<\\frac{B_c}{2}',
-        note:'$S_{n_I}=N_0$ there, as two shifted copies of $N_0/2$ add. It is zero outside.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Treat the phase as fixed', tex:'\\begin{aligned}R_{Y_n}(\\tau)&\\approx\\frac{\\cos^2\\phi\\,R_{n_Q}(\\tau)+\\sin^2\\phi\\,R_{n_I}(\\tau)}{A_c^2}\\\\S_{Y_n}(f)&\\approx\\frac{\\cos^2\\phi\\,S_{n_Q}(f)+\\sin^2\\phi\\,S_{n_I}(f)}{A_c^2}=\\frac{S_{n_I}(f)}{A_c^2}\\end{aligned}',
+        note:'Hold $\\phi$ fixed, as it changes slowly against the noise. The cross terms vanish because $n_I$ and $n_Q$ are uncorrelated. Equal spectra and $\\cos^2\\phi+\\sin^2\\phi=1$ remove $\\phi$.'}]},
+  ]}
+]},
+
+{ id:'m5-angle-noise-b', module:'M5', nav:'The phase noise (2/2)', title:'The phase noise (2/2)',
+  objective:'Find the power spectral density of the phase noise from the spectra of n_I and n_Q.',
+  keywords:'phase noise power spectral density n0 over a c squared carson bandwidth in-phase part',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'The Phase Noise (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
+      caption:'The receiver filter passes $||f|-f_c|<B_c/2$. Its in-phase and quadrature parts have $N_0$ on $|f|<B_c/2$, and the phase noise has $N_0/A_c^2$.'}
+  ], right:[
+    {t:'eq', label:'Step 3 · The spectrum', tex:'S_{Y_n}(f)=\\frac{N_0}{A_c^2},\\qquad |f|<\\frac{B_c}{2}',
+      note:'$S_{n_I}=N_0$ there, as two shifted copies of $N_0/2$ add. It is zero outside.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'$A_c$ is doubled.<div class="nsep"></div>How does $S_{Y_n}$ change?',
         ask:{key:'m5-angle-noise', choices:['$-3$ dB','$-6$ dB','no change'], answer:1,
           why:'$S_{Y_n}=N_0/A_c^2$, so doubling $A_c$ divides it by $4$, or $-6$ dB.'}}]}
@@ -1698,12 +1737,12 @@ REAL_AM,
   ]}
 ]},
 
-{ id:'m5-fm-snr', module:'M5', nav:'Output SNR of PM and FM', title:'Output SNR of PM and FM',
+{ id:'m5-fm-snr', module:'M5', nav:'Output SNR of PM and FM (1/2)', title:'Output SNR of PM and FM (1/2)',
   objective:'Divide the output signal power by the output noise power. Write the output SNR of PM and FM through the index and the baseband SNR.',
   keywords:'output snr pm fm beta p beta f squared normalised message power baseband snr 3 beta squared deviation ratio key result',
-  slide:true, steps:3, blocks:[
+  slide:true, steps:1, blocks:[
   {t:'eyebrow', text:'Module 5 · Angle modulation'},
-  {t:'title', text:'Output SNR of PM and FM'},
+  {t:'title', text:'Output SNR of PM and FM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmGain,
       caption:'The gain over baseband for a tone, $P_{m_n}=0.5$: FM (green) and PM (dashed). DSB-SC is the $0$ dB line, AM at $a=1$ the amber line. At $\\beta=5$, FM gains $15.7$ dB.'}
@@ -1711,12 +1750,24 @@ REAL_AM,
     {t:'eq', label:'Step 1 · Divide signal by noise', tex:'\\text{PM: }\\frac{k_p^2P_M}{2WN_0/A_c^2}=\\frac{k_p^2A_c^2P_M}{2N_0W},\\qquad \\text{FM: }\\frac{k_f^2P_M}{2N_0W^3/(3A_c^2)}=\\frac{3k_f^2A_c^2P_M}{2N_0W^3}',
       note:'Divide the signal power by the noise power of the last slide.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Bring in the indices', tex:'P_M=P_{m_n}(\\max|m|)^2,\\quad \\beta_p=k_p\\max|m|,\\quad \\beta_f=\\frac{k_f\\max|m|}{W},\\quad P_R=\\frac{A_c^2}{2}',
-        note:'An angle-modulated wave has constant amplitude, so its power is $A_c^2/2$.'}]},
-    {t:'reveal', at:2, items:[
-      {t:'eq', label:'Key result · PM and FM', result:true, tex:'\\text{PM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=\\beta_p^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b,\\qquad \\text{FM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=3\\beta_f^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b',
-        note:'Substitute Step 2 into Step 1. This holds while the carrier is strong, $V_n\\ll A_c$.'}]},
-    {t:'reveal', at:3, items:[
+      {t:'eq', label:'Step 2 · Bring in the indices', tex:'\\begin{aligned}\\text{PM: }\\frac{k_p^2A_c^2P_M}{2N_0W}&=(k_p\\max|m|)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}=\\beta_p^2P_{m_n}\\frac{P_R}{N_0W}\\\\\\text{FM: }\\frac{3k_f^2A_c^2P_M}{2N_0W^3}&=3\\Bigl(\\frac{k_f\\max|m|}{W}\\Bigr)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}=3\\beta_f^2P_{m_n}\\frac{P_R}{N_0W}\\end{aligned}',
+        note:'Use $P_M=P_{m_n}(\\max|m|)^2$, $\\beta_p=k_p\\max|m|$ and $\\beta_f=k_f\\max|m|/W$. The wave has constant amplitude, so $P_R=A_c^2/2$. For FM, split $W^3=W^2\\cdot W$.'}]},
+  ]}
+]},
+
+{ id:'m5-fm-snr-b', module:'M5', nav:'Output SNR of PM and FM (2/2)', title:'Output SNR of PM and FM (2/2)',
+  objective:'Write the output SNR of PM and FM through the index and the baseband SNR, and read the FM gain.',
+  keywords:'output snr pm fm beta p beta f squared baseband snr 3 beta squared key result deviation',
+  slide:true, steps:1, blocks:[
+  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'title', text:'Output SNR of PM and FM (2/2)'},
+  {t:'cols', ratio:'c-5-7', fill:true, left:[
+    {t:'fig', frame:true, grow:true, svg:figFmGain,
+      caption:'The gain over baseband for a tone, $P_{m_n}=0.5$: FM (green) and PM (dashed). DSB-SC is the $0$ dB line, AM at $a=1$ the amber line. At $\\beta=5$, FM gains $15.7$ dB.'}
+  ], right:[
+    {t:'eq', label:'Key result · PM and FM', result:true, tex:'\\text{PM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=\\beta_p^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b,\\qquad \\text{FM: }\\Bigl(\\frac{S}{N}\\Bigr)_o=3\\beta_f^2P_{m_n}\\Bigl(\\frac{S}{N}\\Bigr)_b',
+      note:'Write $P_R/(N_0W)$ as $(S/N)_b$. This holds while the carrier is strong, $V_n\\ll A_c$.'},
+    {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Given', html:'An FM transmitter doubles its peak deviation, with the same $P_R$ and $W$.<div class="nsep"></div>How does $(S/N)_o$ change?',
         ask:{key:'m5-fm-snr', choices:['$+3$ dB','$+6$ dB','$+9$ dB'], answer:1,
           why:'$\\beta_f$ doubles, and $(S/N)_o$ goes as $\\beta_f^2$: $\\times4$, or $+6$ dB.'}}]}
@@ -1780,8 +1831,8 @@ REAL_AM,
     {t:'eq', label:'Step 3 · FM transmitter power', tex:'\\begin{aligned}P_R&=\\Bigl(\\frac{S}{N}\\Bigr)_bN_0W=4167\\times2\\times10^{-10}=8.33\\times10^{-7}\\ \\text{W}\\\\P_T&=10^{7}P_R=8.33\\ \\text{W}\\end{aligned}',
       note:'$N_0W=2\\times10^{-14}\\times10^{4}$. A loss of $70$ dB is a factor $10^7$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · PM with the same index', tex:'\\beta_p^2P_{m_n}=8,\\quad \\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{10^5}{8}=12500,\\quad P_T=25\\ \\text{W}',
-        note:'Same bandwidth, three times the power. Check: $P_R/(N_0B_c)=417$ for FM, so the carrier is strong.'}]},
+      {t:'eq', label:'Step 4 · PM with the same index', tex:'\\begin{aligned}\\Bigl(\\frac{S}{N}\\Bigr)_b&=\\frac{10^5}{\\beta_p^2P_{m_n}}=\\frac{10^5}{8}=12500\\\\P_R&=12500\\times2\\times10^{-10}=2.5\\times10^{-6}\\ \\text{W},\\quad P_T=10^7P_R=25\\ \\text{W}\\\\\\text{FM check: }\\frac{P_R}{N_0B_c}&=\\frac{8.33\\times10^{-7}}{2\\times10^{-14}\\times10^5}=417\\end{aligned}',
+        note:'PM needs the same bandwidth and three times the power. The last line shows the FM carrier is strong.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Drop the $3$ in the FM result and $P_T$ comes out $25$ W. That is the PM answer, not the FM one.'}]}
   ]}
@@ -1873,8 +1924,8 @@ REAL_FM,
       ask:{key:'m5-ex-thresh', choices:['$6$','$7$','$13$'], answer:0,
         why:'$2(\\beta+1)\\times5\\le70$ gives $\\beta+1\\le7$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Index and gain', tex:'\\beta=6,\\qquad 3\\beta^2P_{m_n}=3\\times36\\times0.25=27\\ \\ (14.3\\ \\text{dB})',
-        note:'The largest index gives the largest gain inside the band.'}]},
+      {t:'eq', label:'Step 1 · Index and gain', tex:'\\begin{aligned}2(\\beta+1)W\\le70\\ \\text{kHz}\\ &\\Rightarrow\\ \\beta+1\\le\\frac{70}{2\\times5}=7\\ \\Rightarrow\\ \\beta=6\\\\3\\beta^2P_{m_n}&=3\\times36\\times0.25=27\\ \\ (14.3\\ \\text{dB})\\end{aligned}',
+        note:'The bandwidth $2(\\beta+1)W$ limits the index. The largest index gives the largest gain inside the band.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Baseband SNR and the threshold', tex:'\\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{10^4}{27}=370.4\\ \\ (25.7\\ \\text{dB})\\ >\\ 20(6+1)=140',
         note:'The link sits $4.2$ dB above its threshold of $21.5$ dB, so the FM result holds.'}]}
@@ -1894,8 +1945,8 @@ REAL_FM,
     {t:'eq', label:'Step 3 · With the bandwidth limit', tex:'\\begin{aligned}P_R&=370.4\\times N_0W=370.4\\times5\\times10^{-7}=1.85\\times10^{-4}\\ \\text{W}\\\\P_T&=10^{5}P_R=18.5\\ \\text{W}\\end{aligned}',
       note:'$N_0W=10^{-10}\\times5000$. A loss of $50$ dB is a factor $10^5$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Without it: design at threshold', tex:'\\begin{aligned}60\\beta^2(\\beta+1)\\times0.25&=10^4\\ \\Longrightarrow\\ \\beta=8.41\\\\P_T&=10^5\\times20(9.41)\\times5\\times10^{-7}=9.4\\ \\text{W}\\end{aligned}',
-        note:'Solve $15\\beta^3+15\\beta^2=10^4$ numerically. The bandwidth grows to $2(9.41)(5)=94$ kHz.'}]},
+      {t:'eq', label:'Step 4 · Without it: design at threshold', tex:'\\begin{aligned}60\\beta^2(\\beta+1)\\times0.25&=10^4\\ \\Longrightarrow\\ \\beta=8.415\\\\\\text{Check: }15(8.415)^3+15(8.415)^2&=1.00\\times10^4\\\\P_T&=10^5\\times20(9.415)\\times5\\times10^{-7}=9.4\\ \\text{W}\\end{aligned}',
+        note:'Solve $15\\beta^3+15\\beta^2=10^4$ numerically. The bandwidth grows to $2(9.415)(5)=94$ kHz.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'err', head:'Common error', html:'Skip the threshold check. For a $30$ dB target with $\\beta=6$, $(S/N)_b=37$ falls below $140$, and the FM result no longer holds.'}]}
   ]}
@@ -2093,10 +2144,10 @@ REAL_PRE,
       ask:{key:'m5-ex-cmp', choices:['$1563$','$3125$','$6250$'], answer:1,
         why:'$P_R=5\\times10^{3}\\times10^{-8}=5\\times10^{-5}$ W and $N_0W=1.6\\times10^{-8}$ W.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Baseband SNR', tex:'\\Bigl(\\frac{S}{N}\\Bigr)_b=\\frac{P_R}{N_0W}=\\frac{5\\times10^{-5}}{2\\times10^{-12}\\times8000}=3125\\ \\ (34.9\\ \\text{dB})',
+      {t:'eq', label:'Step 1 · Received power and baseband SNR', tex:'\\begin{aligned}P_R&=P_T\\cdot10^{-80/10}=5\\times10^{3}\\times10^{-8}=5\\times10^{-5}\\ \\text{W}\\\\\\Bigl(\\frac{S}{N}\\Bigr)_b&=\\frac{P_R}{N_0W}=\\frac{5\\times10^{-5}}{2\\times10^{-12}\\times8000}=3125\\ \\ (34.9\\ \\text{dB})\\end{aligned}',
         note:'This is also the SSB output SNR, in $8$ kHz of the channel.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Conventional AM', tex:'\\eta=\\frac{0.81\\times0.2}{1+0.162}=0.139,\\qquad \\Bigl(\\frac{S}{N}\\Bigr)_o=0.139\\times3125=436\\ \\ (26.4\\ \\text{dB})',
+      {t:'eq', label:'Step 2 · Conventional AM', tex:'\\eta=\\frac{0.81\\times0.2}{1+0.162}=0.1394,\\qquad \\Bigl(\\frac{S}{N}\\Bigr)_o=0.1394\\times3125=435.6\\ \\ (26.4\\ \\text{dB})',
         note:'AM uses $16$ kHz and loses $8.6$ dB against SSB.'}]}
   ]}
 ]},
@@ -2256,8 +2307,8 @@ REAL_CMP,
     {t:'eq', label:'Step 1 · Two stages', tex:'P_{n_o}=G_1G_2kB(T+T_{e1})+G_2kBT_{e2}',
       note:'Stage 1 sees the source and its own noise. Stage 2 adds $kBT_{e2}$, amplified by $G_2$ only.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 2 · Refer it to the input', tex:'P_{n_o}=G_1G_2kB\\Bigl(T+T_{e1}+\\frac{T_{e2}}{G_1}\\Bigr)\\ \\Longrightarrow\\ T_e=T_{e1}+\\frac{T_{e2}}{G_1}',
-        note:'Take out $G_1G_2kB$. Divide by $T_0$ and add $1$ to get $F=F_1+(F_2-1)/G_1$.'}]},
+      {t:'eq', label:'Step 2 · Refer it to the input', tex:'\\begin{aligned}P_{n_o}&=G_1G_2kB\\Bigl(T+T_{e1}+\\frac{T_{e2}}{G_1}\\Bigr)\\ \\Longrightarrow\\ T_e=T_{e1}+\\frac{T_{e2}}{G_1}\\\\F&=1+\\frac{T_e}{T_0}=\\Bigl(1+\\frac{T_{e1}}{T_0}\\Bigr)+\\frac{1}{G_1}\\,\\frac{T_{e2}}{T_0}=F_1+\\frac{F_2-1}{G_1}\\end{aligned}',
+        note:'Take out $G_1G_2kB$. Then divide by $T_0$, add $1$, and use $T_{ei}=(F_i-1)T_0$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Key result · Friis formula', result:true, tex:'F=F_1+\\frac{F_2-1}{G_1}+\\frac{F_3-1}{G_1G_2}+\\cdots',
         note:'Gains are ratios, not dB. A low-noise first stage with high gain sets the noise of the whole chain.'}]},
@@ -2282,7 +2333,7 @@ REAL_CMP,
       ask:{key:'m5-ex-friis', choices:['$20$','$100$','$1000$'], answer:1,
         why:'$10^{20/10}=100$.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Ratios', tex:'F_1=1.413,\\ G_1=100;\\quad F_2=3.981,\\ G_2=0.251;\\quad F_3=10',
+      {t:'eq', label:'Step 1 · Ratios', tex:'\\begin{aligned}F_1&=10^{1.5/10}=1.413,&G_1&=10^{20/10}=100\\\\F_2&=10^{6/10}=3.981,&G_2&=10^{-6/10}=0.251\\\\F_3&=10^{10/10}=10\\end{aligned}',
         note:'Every gain and figure is a ratio $10^{x/10}$ before Friis is used.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Friis', tex:'\\begin{aligned}F&=1.413+\\frac{2.981}{100}+\\frac{9}{100\\times0.251}=1.413+0.030+0.358\\\\&=1.801\\ \\ (2.55\\ \\text{dB}),\\qquad T_e=0.801\\times290=232\\ \\text{K}\\end{aligned}',
@@ -2300,7 +2351,7 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.413}{0.251}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
       note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},
@@ -2419,7 +2470,7 @@ REAL_CMP,
     {t:'eq', label:'Step 3 · One amplifier at the end', tex:'\\begin{aligned}P_T&=\\Bigl(\\frac{S}{N}\\Bigr)_oLF_aN_0B\\\\P_{T,\\text{dBW}}&=35+360+6-167.0=234.0\\ \\text{dBW}\\end{aligned}',
       note:'Solve the one-segment result for $P_T$, then add the dB values.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 4 · Twenty repeaters', tex:'\\begin{aligned}KL_sF_a&=20\\times63.1\\times3.98=5024\\ \\ (37.0\\ \\text{dB})\\\\P_{T,\\text{dBW}}&=35+37.0-167.0=-95.0\\ \\text{dBW}\\end{aligned}',
+      {t:'eq', label:'Step 4 · Twenty repeaters', tex:'\\begin{aligned}KL_sF_a&=20\\times63.1\\times3.981=5024\\ \\ (37.0\\ \\text{dB})\\\\P_{T,\\text{dBW}}&=35+37.0-167.0=-95.0\\ \\text{dBW}\\end{aligned}',
         note:'As a ratio, $P_T=10^{3.5}\\times5024\\times2\\times10^{-17}=3.18\\times10^{-10}$ W, or $318$ pW.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Result', html:'Repeaters lower the power needed by $329$ dB. One amplifier at the end would need $2.5\\times10^{23}$ W.'}]}
