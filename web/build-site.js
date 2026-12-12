@@ -35,11 +35,11 @@ const ROOT  = path.join(__dirname, '..');
 const DIST  = path.join(ROOT, 'dist');
 const SITE  = path.join(ROOT, 'site');
 
-/* The lecture notes and the printed editions are not written yet. Until they are,
-   the site publishes the artifact and the cover alone: the notes are not built,
-   no edition or PDF is copied, and the cover carries no document cards. Set this
-   to true once notes/src holds the chapters and dist/ holds the three PDFs. */
-const DOCUMENTS = false;
+/* The site publishes the lecture notes, the student workbook and the formula
+   reference with the artifact. Set this to false to publish the artifact and the
+   cover alone: the notes are not built, no edition or PDF is copied, and the
+   cover carries no document cards. */
+const DOCUMENTS = true;
 
 const log = m => console.log(m);
 const fail = m => { throw new Error('build-site: ' + m); };
