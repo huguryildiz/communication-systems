@@ -197,15 +197,14 @@ const note = m => console.log('  ' + m);
     await page.close();
   }
 
-  /* --------------------------------------------------- the four editions */
-  /* The floor is per document, because the four differ in length; the
+  /* -------------------------------------------------- the three documents */
+  /* The floor is per document, because the three differ in length; the
      formula reference is mostly typeset mathematics and therefore short in
      plain characters. */
   const FLOOR = {
     'Lecture_Notes.html': 100000,
     'Student_Workbook.html': 45000,
-    'Formula_Reference.html': 12000,
-    'Laboratory_Sheets.html': 18000
+    'Formula_Reference.html': 12000
   };
   for (const f of DOCS ? Object.keys(FLOOR) : []) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });

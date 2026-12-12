@@ -1,16 +1,14 @@
-/* Builds the four document editions that sit beside the lecture notes.
+/* Builds the three document editions that sit beside the lecture notes.
 
-   The first three are generated from the content the artifact already carries —
-   the exam drills, the glossary and the conventions manifest — so a question id
-   means the same thing in every edition, and nothing here is a second copy of
-   anything that would have to be kept in step by hand. The fourth prints
-   `src/cb.js`, the four laboratories, which have no slide counterpart and so
-   are not part of the lecture notes.
+   They are generated from the content the artifact already carries — the exam
+   drills, the glossary and the conventions manifest — so a question id means
+   the same thing in every edition, and nothing here is a second copy of
+   anything that would have to be kept in step by hand. The course has no
+   laboratory sessions, so it prints no laboratory sheets.
 
      Student_Workbook.html    every question, no answers and no solutions
      Instructor_Solutions.html every question with its full solution, plus provenance
      Formula_Reference.html   the conventions, the summary of formulas, the glossary
-     Laboratory_Sheets.html   the four laboratories, each run and measured
      PDF_VERSIONS.md          the version history of the PDFs, as a table
 
    The renderer, the stylesheet and the KaTeX build are the ones the lecture notes
@@ -148,31 +146,31 @@ const B = [
  {t:'page'},
  {t:'h1', text:'Contents', rule:false},
  {t:'p', lead:true, text:'The conventions used throughout the course, every formula it establishes, and every symbol it defines. Nothing here is derived; the derivations are in the lecture notes.'},
- {t:'toc', items:[['1','Conventions','Energy and power, noise, the $Q$ function, sinc, logarithms, and the two expressions every error probability comes from.',''],
+ {t:'toc', items:[['1','Conventions','Energy and power, the Fourier transform in hertz, sinc, correlation, noise, the complex envelope, the $Q$ function, decibels, and the yardstick every analog system is measured against.',''],
    ['2','Summary of formulas','Everything the course establishes, in the order it establishes it.',''],
    ['3','Notation','Every symbol the course defines.','']]},
  {t:'h3', text:'How to read it'},
- {t:'p', text:'Part 1 states the conventions, the two expressions every error probability comes from, and the transform pair Chapters 1 and 2 use. Part 2 is the summary of formulas, in the order the course establishes them. Part 3 defines every symbol. Nothing here is derived: where a result needs an argument, the argument is in the lecture notes chapter named beside it.'},
+ {t:'p', text:'Part 1 states the conventions, the transform pair the course uses and the baseband yardstick for noise. Part 2 is the summary of formulas, in the order the course establishes them. Part 3 defines every symbol. Nothing here is derived: where a result needs an argument, the argument is in the lecture notes chapter named beside it.'},
  {t:'page'},
  {t:'h1', num:'PART 1', text:'Conventions'},
  {t:'p', lead:true, text:'These hold everywhere in the course, without local variation. Half the factor-of-two errors in this subject come from mixing two of them in one line, so where a result depends on one it is restated at that point rather than assumed.'},
  {t:'table', head:['Convention','Statement'], rows:[
-   ['Energy and power','Normalised: the resistance is taken as $1\\\\ \\\\Omega$, so instantaneous power is $|x(t)|^{2}$ and energy is its integral. Signal energy is $E$, energy per bit $E_b$, energy per symbol $E_s$, and $E_s=(\\\\log_2 M)E_b$.'],
-   ['Noise','White and Gaussian with <b>two-sided</b> power spectral density $S_n(f)=N_0/2$. Projected onto an orthonormal basis it gives independent components, each $\\\\mathcal{N}(0,N_0/2)$.'],
-   ['The $Q$ function','$Q(x)=\\\\frac{1}{\\\\sqrt{2\\\\pi}}\\\\int_x^{\\\\infty}e^{-t^{2}/2}dt=\\\\frac12\\\\operatorname{erfc}(x/\\\\sqrt2)$. It is the tail of a standard normal, so $Q(0)=\\\\frac12$ and $Q(-x)=1-Q(x)$.'],
+   ['Energy and power','Normalised: the resistance is taken as $1\\\\ \\\\Omega$, so instantaneous power is $|x(t)|^{2}$. Energy is $\\\\mathcal{E}_x=\\\\int|x(t)|^{2}dt$ and power is the time average $P_x=\\\\lim_{T\\\\to\\\\infty}\\\\frac1T\\\\int_{-T/2}^{T/2}|x(t)|^{2}dt$.'],
+   ['Fourier transform','In hertz, $X(f)=\\\\int x(t)e^{-j2\\\\pi ft}dt$, so no factor of $2\\\\pi$ stands in front of either integral.'],
    ['sinc','Normalised: $\\\\operatorname{sinc}(x)=\\\\sin(\\\\pi x)/(\\\\pi x)$, with zeros at every non-zero integer. Stated again wherever it is used.'],
-   ['Logarithms','$\\\\log$ without a base means base two, and every entropy and every bit count is in bits. Decibels are $10\\\\log_{10}$ of a power or energy ratio.'],
-   ['Signals','$s_i(t)$ is transmitted, $r(t)$ is received, $\\\\{\\\\psi_k(t)\\\\}$ is the orthonormal basis, and boldface $\\\\mathbf{s}_i$ is the point in signal space.'],
-   ['Priors','Symbols are equally likely unless a problem says otherwise, in which case the MAP form is used and the prior term written out.']
+   ['Correlation','$R_X(t_1,t_2)=E[X(t_1)X(t_2)]$. For a stationary process $R_X(\\\\tau)=E[X(t+\\\\tau)X(t)]$ and $R_{XY}(\\\\tau)=E[X(t+\\\\tau)Y(t)]$. The power spectral density is the transform of $R_X(\\\\tau)$.'],
+   ['Noise','White and Gaussian with <b>two-sided</b> power spectral density $S_n(f)=N_0/2$. Bandpass noise is written $n(t)=n_I(t)\\\\cos(2\\\\pi f_ct)-n_Q(t)\\\\sin(2\\\\pi f_ct)$, and each of $n_I$ and $n_Q$ has the power of $n$.'],
+   ['Complex envelope','A bandpass signal is $x(t)=\\\\operatorname{Re}[\\\\tilde{x}(t)e^{j2\\\\pi f_ct}]$ with $\\\\tilde{x}=x_I+jx_Q$, so $x=x_I\\\\cos(2\\\\pi f_ct)-x_Q\\\\sin(2\\\\pi f_ct)$, the same sign as the noise.'],
+   ['The $Q$ function','$Q(x)=\\\\frac{1}{\\\\sqrt{2\\\\pi}}\\\\int_x^{\\\\infty}e^{-t^{2}/2}dt$, the tail of a standard normal, so $Q(0)=\\\\frac12$ and $Q(-x)=1-Q(x)$.'],
+   ['Decibels','Decibels are $10\\\\log_{10}$ of a power ratio.']
  ]},
- {t:'eqbox', cap:'The two expressions the whole course rests on',
-  tex:['P(\\\\mathbf{s}_k\\\\to\\\\mathbf{s}_j)=Q\\\\!\\\\left(\\\\sqrt{\\\\frac{d_{kj}^{2}}{2N_0}}\\\\right)',
-       'P_e\\\\approx N_{\\\\min}\\\\,Q\\\\!\\\\left(\\\\sqrt{\\\\frac{d_{\\\\min}^{2}}{2N_0}}\\\\right)'],
-  after:'The first is exact for two signal points and is where every error probability in Chapters 2, 4 and 5 comes from. The second is its nearest-neighbour extension to $M$ points, and the $2$ in the denominator is the noise variance per dimension being $N_0/2$.'},
- {t:'eqbox', cap:'The Fourier transform pair, as Chapters 1 and 2 use it',
+ {t:'eqbox', cap:'The Fourier transform pair, as the course uses it',
   tex:['X(f)=\\\\int_{-\\\\infty}^{\\\\infty}x(t)e^{-j2\\\\pi ft}\\\\,dt',
        'x(t)=\\\\int_{-\\\\infty}^{\\\\infty}X(f)e^{j2\\\\pi ft}\\\\,df'],
-  after:'Written in hertz rather than in rad/s, so no factor of $2\\\\pi$ appears in front of either integral. Sampling and the Nyquist criterion are both stated in this form.'},
+  after:'Written in hertz rather than in rad/s. Modulation, bandwidth and every spectrum in the course are stated in this form.'},
+ {t:'eqbox', cap:'The yardstick for noise',
+  tex:['\\\\left(\\\\frac{S}{N}\\\\right)_b=\\\\frac{P_R}{N_0W}'],
+  after:'The output signal-to-noise ratio of baseband transmission at received power $P_R$ through a message bandwidth $W$. Chapter 5 measures every modulation method against it.'},
  {t:'page'},
  {t:'h1', num:'PART 2', text:'Summary of formulas'}
 ];
@@ -189,17 +187,6 @@ B.push({t:'raw', html:'<dl class="gloss">' + Object.keys(CONTENT.GLOSS).map(k=>{
 B.push({t:'colophon', doc:'Formula and Notation Reference'});
 renderNotes(B, document.getElementById('doc'));`;
 
-/* -------------------------------------------------------- laboratory sheets */
-/* The contents page, the four laboratories and every figure are `src/cb.js`;
-   this adds the cover and the colophon. With captions on, the figures and the
-   table are numbered by laboratory and listed after the contents, as they are
-   in the lecture notes. */
-const labsheets = `
-renderNotes([
- {t:'cover', kicker:'Signals &middot; Modulation &middot; Noise', text:'Communication Systems', sub:'Laboratory Sheets', foot:'Laboratories 1&ndash;4'},
- {t:'page'}
-].concat(CB, [{t:'colophon', doc:'Laboratory Sheets'}]), document.getElementById('doc'), {captions:true});`;
-
 const OUT = path.join(__dirname, '..', 'dist');
 fs.mkdirSync(OUT, { recursive: true });
 const write = (name, html) => {
@@ -210,8 +197,6 @@ write('Student_Workbook.html', doc('Communication Systems — Student Workbook',
 write('Instructor_Solutions.html', doc('Communication Systems — Instructor Solutions', solutions));
 write('Formula_Reference.html', doc('Communication Systems — Formula and Notation Reference', reference,
   `<script>${g(S('src/ca.js'))}</script>`));
-write('Laboratory_Sheets.html', doc('Communication Systems — Laboratory Sheets', labsheets,
-  `<script>${g(S('src/cb.js'))}</script>`));
 
 /* The version history of the PDFs, as a table beside them. The rows are read
    from DOC_HISTORY in render.js, the list each PDF prints on its last page, so
@@ -219,6 +204,6 @@ write('Laboratory_Sheets.html', doc('Communication Systems — Laboratory Sheets
 const HIST = require('vm').runInNewContext(
   S('src/render.js').match(/window\.DOC_HISTORY\s*=\s*(\[[\s\S]*?\]);/)[1]);
 write('PDF_VERSIONS.md', '# PDF version history\n\n' +
-  'Applies to Lecture_Notes.pdf, Student_Workbook.pdf, Instructor_Solutions.pdf, Formula_Reference.pdf and Laboratory_Sheets.pdf. Newest first.\n\n' +
+  'Applies to Lecture_Notes.pdf, Student_Workbook.pdf, Instructor_Solutions.pdf and Formula_Reference.pdf. Newest first.\n\n' +
   '| Version | Date | Description |\n| --- | --- | --- |\n' +
   HIST.map(r => '| ' + r.join(' | ') + ' |').join('\n') + '\n');

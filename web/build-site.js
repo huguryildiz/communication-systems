@@ -55,7 +55,7 @@ log('Building the pipeline');
 run(path.join(ROOT, 'build'), 'build.js');      /* → dist/Communication_Systems.html */
 if (DOCUMENTS) {
   run(path.join(ROOT, 'notes'), 'build.js');    /* → dist/Lecture_Notes.html       */
-  run(path.join(ROOT, 'notes'), 'editions.js'); /* → the four printed editions     */
+  run(path.join(ROOT, 'notes'), 'editions.js'); /* → the three printed editions    */
 }
 
 /* ------------------------------------------------- 2. scanning primitives */
@@ -282,12 +282,10 @@ if (DOCUMENTS) {
   copy(path.join(DIST, 'Lecture_Notes.html'), 'Lecture_Notes.html');
   sanitiseEdition('Student_Workbook.html');
   sanitiseEdition('Formula_Reference.html');
-  sanitiseEdition('Laboratory_Sheets.html');
 }
 
 /* The lecture notes, student workbook and formula reference PDFs are published
-   as tracked deliverables. The instructor edition and the laboratory sheets PDF
-   remain local. */
+   as tracked deliverables. The instructor edition remains local. */
 if (DOCUMENTS) {
   copy(path.join(DIST, 'Lecture_Notes.pdf'), 'Lecture_Notes.pdf');
   copy(path.join(DIST, 'Student_Workbook.pdf'), 'Student_Workbook.pdf');

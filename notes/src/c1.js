@@ -610,7 +610,8 @@ window.C1 = [
 
 {t:'h1', text:'Contents', rule:false},
 {t:'toc', items:[
- ['1','Signals and linear systems','Five basic signals, the impulse and convolution. The Fourier series and the response of an LTI system to a periodic input. The Fourier transform, its properties and pairs, and the transform of a periodic signal. Ideal and practical filters and four measures of bandwidth. Energy and power and their spectral densities. The Hilbert transform. Bandpass signals, their in-phase and quadrature components, and the complex envelope.','PS CH2.1&ndash;2.7']
+ ['1','Signals and linear systems','Five basic signals, the impulse and convolution. The Fourier series and the response of an LTI system to a periodic input. The Fourier transform, its properties and pairs, and the transform of a periodic signal. Ideal and practical filters and four measures of bandwidth. Energy and power and their spectral densities. The Hilbert transform. Bandpass signals, their in-phase and quadrature components, and the complex envelope.','PS CH2.1&ndash;2.7'],
+ ['A','Summary of formulas','The results each chapter carries forward, as question and answer, one table a chapter, in course order and without derivations.','&mdash;']
 ]},
 
 {t:'h3', text:'Course conventions'},
