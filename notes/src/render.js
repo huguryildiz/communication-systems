@@ -9,7 +9,9 @@
                 catch(e2){ return '<code>'+s+'</code>'; } } };
   const md = t => String(t==null?'':t)
       .replace(/\$\$([^$]+)\$\$/g,(m,a)=>T(a,true))
-      .replace(/\$([^$]+)\$/g,(m,a)=>T(a,false));
+      /* a short formula and the punctuation after it never break apart (.mp in the
+         stylesheet); a longer one is left free to wrap, so it cannot spill on a phone */
+      .replace(/\$([^$]+)\$([.,;:?!)]?)/g,(m,a,p)=>p && a.length<=14 ? '<span class="mp">'+T(a,false)+p+'</span>' : T(a,false)+p);
 
   /* One version history for every printed document, newest first. It is set as
      a table on the last page of each. Add a row here for each new release. */
@@ -18,52 +20,52 @@
   ];
 
   /* Cover artwork in page millimetres (210 x 297), drawn from what the course
-     does to a bit stream. Left: a bit sequence as raised-cosine pulses (teal),
-     the same waveform after the channel adds noise (amber), and the samples
-     the receiver takes at each symbol instant with the bit it decides. Right:
-     a 16-QAM constellation with its decision boundaries and, around every
-     point, the cloud of received values that noise scatters it into.
+     does to a message. Left: a conventional AM wave, the carrier (teal) inside
+     the envelope that traces the message (amber), with the samples of the
+     envelope a detector follows. Right: the AM spectrum around f_c, the carrier
+     line between its lower and upper sidebands, 2W wide.
      Everything is plain vector with constant-opacity strokes and fills, so PDF
      viewers draw the cover at once: fades are stepped opacities, not masks. */
   const COVER_ART = ()=>{
     const f=v=>v.toFixed(2), f3=v=>v.toFixed(3);
-    /* fixed pseudo-random numbers, so every build draws the same noise */
-    const hash=i=>{ const s=Math.sin(i*12.9898+78.233)*43758.5453; return s-Math.floor(s); };
-    const gauss=i=>Math.sqrt(-2*Math.log(1-hash(2*i)*0.999))*Math.cos(2*Math.PI*hash(2*i+1));
     const lerp=(st,t)=>{ for(let i=1;i<st.length;i++) if(t<=st[i][0]){ const [t0,v0]=st[i-1],[t1,v1]=st[i];
       return v0+(v1-v0)*(t-t0)/(t1-t0); } return st[st.length-1][1]; };
     const vw=y=>lerp([[0,.25],[148.5,.6],[237.6,1],[297,.2]],y);                 /* grid fade */
 
-    /* ---- the waveform: bits -> raised-cosine pulses, baseline y0, period T */
-    const bits=[1,0,1,1,0,0,1,0,1,1,0,1], T=8.8, x0=6, y0=206, A=14, beta=.5;
-    const rc=t=>{ const u=t/T; if(Math.abs(u)<1e-9) return 1;
-      const den=1-(2*beta*u)**2; const s=Math.sin(Math.PI*u)/(Math.PI*u);
-      return Math.abs(den)<1e-6 ? s*Math.PI/4 : s*Math.cos(Math.PI*beta*u)/den; };
-    const sx=k=>x0+T*(k+1);
-    const tx=x=>{ let v=0; bits.forEach((b,k)=>{ v+=(b?1:-1)*rc(x-sx(k)); }); return y0-A*v; };
-    const nz=x=>1.6*Math.sin(x*1.1+.4)+1.0*Math.sin(x*2.3+1.1)+.55*Math.sin(x*4.1+2.3);
-    const rx=x=>tx(x)+nz(x);
-    const xEnd=sx(bits.length-1)+T;
-    const hw=x=>lerp([[0,0],[18,1],[xEnd-26,1],[xEnd,0]],x);                   /* side fade */
-    const seg=(g,c,o,w)=>{ let s=''; for(let a=0;a<xEnd-1e-6;a+=2){ const z=Math.min(xEnd,a+2); let d='';
-        for(let x=a;x<=z+1e-6;x+=.4) d+=(d?'L':'M')+f(x)+' '+f(g(x));
-        s+=`<path d="${d}" stroke="${c}" stroke-opacity="${f3(o*hw(a+1))}" stroke-width="${w}"/>`; } return s; };
-    let samples='', labels='';
-    bits.forEach((b,k)=>{ const x=sx(k), y=rx(x), h=hw(x); if(h<.05) return;
-      samples+=`<line x1="${f(x)}" y1="${y0}" x2="${f(x)}" y2="${f(y)}" stroke-opacity="${f3(.7*h)}"/>`+
-               `<circle cx="${f(x)}" cy="${f(y)}" r="0.95" fill-opacity="${f3(h)}"/>`;
-      labels+=`<text x="${f(x)}" y="${y0-A-15}" fill-opacity="${f3(.85*h)}">${b}</text>`; });
+    /* ---- the AM wave: message m, index a, carrier period Tc, baseline y0 */
+    const x0=6, xEnd=124, y0=206, A=11, a=.6, Tc=3.1;
+    const m=x=>.72*Math.sin(2*Math.PI*(x-x0)/52)+.28*Math.sin(2*Math.PI*(x-x0)/21+1.1);
+    const env=x=>A*(1+a*m(x));
+    const up=x=>y0-env(x), lo=x=>y0+env(x);
+    const car=x=>y0-env(x)*Math.cos(2*Math.PI*(x-x0)/Tc);
+    const hw=x=>lerp([[x0,0],[x0+18,1],[xEnd-26,1],[xEnd,0]],x);               /* side fade */
+    const seg=(g,c,o,w,step)=>{ let s=''; for(let p=x0;p<xEnd-1e-6;p+=2){ const z=Math.min(xEnd,p+2); let d='';
+        for(let x=p;x<=z+1e-6;x+=(step||.4)) d+=(d?'L':'M')+f(x)+' '+f(g(x));
+        s+=`<path d="${d}" stroke="${c}" stroke-opacity="${f3(o*hw(p+1))}" stroke-width="${w}"/>`; } return s; };
+    let samples='';
+    for(let k=1;k*7.75+x0<xEnd;k++){ const x=x0+k*7.75, h=hw(x); if(h<.05) continue;
+      samples+=`<line x1="${f(x)}" y1="${y0}" x2="${f(x)}" y2="${f(up(x))}" stroke-opacity="${f3(.55*h)}"/>`+
+               `<circle cx="${f(x)}" cy="${f(up(x))}" r="0.95" fill-opacity="${f3(h)}"/>`; }
 
-    /* ---- the constellation: 16-QAM at spacing d, centred (cx,cy) */
-    const cx=165, cy=y0, d=14, lv=[-1.5,-.5,.5,1.5];
-    let bounds='', clouds='', pts='';
-    [-1,0,1].forEach(k=>{
-      bounds+=`<line x1="${f(cx+k*d)}" y1="${f(cy-2.2*d)}" x2="${f(cx+k*d)}" y2="${f(cy+2.2*d)}"/>`+
-              `<line x1="${f(cx-2.2*d)}" y1="${f(cy+k*d)}" x2="${f(cx+2.2*d)}" y2="${f(cy+k*d)}"/>`; });
-    let n=0;
-    lv.forEach(i=>lv.forEach(q=>{ const px=cx+i*d, py=cy-q*d;
-      for(let m=0;m<40;m++,n++) clouds+=`<circle cx="${f(px+2.1*gauss(n))}" cy="${f(py+2.1*gauss(n+5000))}" r=".34"/>`;
-      pts+=`<circle cx="${f(px)}" cy="${f(py)}" r="1.05"/>`; }));
+    /* ---- the spectrum: carrier at cx, sidebands of half-width W, baseline yb */
+    const cx=165, yb=y0+22, W=17, Hc=46, Hs=21;
+    const band=(c,dir)=>{ let d=`M${f(c)} ${f(yb)}`;
+      for(let k=0;k<=40;k++){ const u=k/40, x=c+dir*u*W, h=Hs*(1-u*u)*(0.55+0.45*Math.cos(Math.PI*u*1.6)**2);
+        d+=`L${f(x)} ${f(yb-h)}`; } return d+`L${f(c+dir*W)} ${f(yb)}Z`; };
+    const spec=`<line x1="${f(cx-2.2*W)}" y1="${f(yb)}" x2="${f(cx+2.2*W)}" y2="${f(yb)}" stroke="#C9D4DE" stroke-opacity=".45" stroke-width=".3"/>`+
+      `<path d="${band(cx,-1)}" fill="#E0B070" fill-opacity=".22" stroke="#E0B070" stroke-width=".5"/>`+
+      `<path d="${band(cx,1)}" fill="#E0B070" fill-opacity=".22" stroke="#E0B070" stroke-width=".5"/>`+
+      `<line x1="${cx}" y1="${f(yb)}" x2="${cx}" y2="${f(yb-Hc)}" stroke="#8AD6E0" stroke-width=".7"/>`+
+      `<path d="M${f(cx-1.6)} ${f(yb-Hc+2.6)}L${cx} ${f(yb-Hc)}L${f(cx+1.6)} ${f(yb-Hc+2.6)}" fill="none" stroke="#8AD6E0" stroke-width=".7"/>`+
+      `<g stroke="#C9D4DE" stroke-opacity=".4" stroke-width=".22" stroke-dasharray="1.2 1.2">`+
+        `<line x1="${f(cx-W)}" y1="${f(yb+12)}" x2="${f(cx-W)}" y2="${f(yb-Hs-8)}"/><line x1="${f(cx+W)}" y1="${f(yb+12)}" x2="${f(cx+W)}" y2="${f(yb-Hs-8)}"/></g>`+
+      `<g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="3.6" fill="#C9D4DE" text-anchor="middle">`+
+        `<text x="${cx}" y="${f(yb+6)}">f<tspan font-size="2.6" dy="1">c</tspan></text>`+
+        `<text x="${f(cx-W/2)}" y="${f(yb-Hs-4)}" fill-opacity=".8">LSB</text><text x="${f(cx+W/2)}" y="${f(yb-Hs-4)}" fill-opacity=".8">USB</text>`+
+        `<text x="${cx}" y="${f(yb+16.5)}" fill-opacity=".7">2W</text></g>`+
+      `<g stroke="#C9D4DE" stroke-opacity=".45" stroke-width=".25" fill="none">`+
+        `<line x1="${f(cx-W)}" y1="${f(yb+11)}" x2="${f(cx+W)}" y2="${f(yb+11)}"/>`+
+        `<path d="M${f(cx-W+1.4)} ${f(yb+10)}L${f(cx-W)} ${f(yb+11)}L${f(cx-W+1.4)} ${f(yb+12)}M${f(cx+W-1.4)} ${f(yb+10)}L${f(cx+W)} ${f(yb+11)}L${f(cx+W-1.4)} ${f(yb+12)}"/></g>`;
 
     let grid='';
     for(let x=0;x<=210;x+=7.5) for(let y=0;y<297;y+=15)
@@ -78,15 +80,13 @@
 <g stroke="#9FB6CC" stroke-width=".18">${grid}</g>
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
 ${seg(()=>y0,'#C9D4DE',.3,.25)}
-${seg(tx,'#6FC3CF',.16,2.2)}
-${seg(tx,'#8AD6E0',1,.55)}
-${seg(rx,'#E0B070',.75,.35)}
+${seg(car,'#6FC3CF',.14,1.6,.15)}
+${seg(car,'#8AD6E0',.95,.4,.15)}
+${seg(up,'#E0B070',.85,.45)}
+${seg(lo,'#E0B070',.85,.45)}
 </g>
 <g stroke="#E09A6A" stroke-width=".35" fill="#F2B48A">${samples}</g>
-<g font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" font-size="3.6" fill="#C9D4DE" text-anchor="middle">${labels}</g>
-<g stroke="#C9D4DE" stroke-opacity=".28" stroke-width=".22" stroke-dasharray="1.2 1.2">${bounds}</g>
-<g fill="#E0B070" fill-opacity=".5">${clouds}</g>
-<g fill="#07111C" stroke="#8AD6E0" stroke-width=".5">${pts}</g>
+${spec}
 </svg>`;
   };
 
@@ -166,8 +166,10 @@ ${seg(rx,'#E0B070',.75,.35)}
        ${b.after?`<div class="after">${md(b.after)}</div>`:''}</div>`,
     box:    b=>{ const i=ico(ICONS[b.kind]?b.kind:'note'), body=md(b.html);
        return `<div class="box ${b.kind||''}">${b.hd?`<span class="t">${i}${md(b.hd)}</span>${body}`:body.replace('<span class="t">','<span class="t">'+i)}</div>`; },
+    /* A label that carries its reason ("Step 2 · …") is set as a heading row
+       above its answer; a short label keeps the narrow column. */
     ex:     b=>`<div class="ex"><div class="h">${ico('ex')}${md(b.hd||'Example')}</div><dl>${
-       b.rows.map(([k,v])=>`<dt>${md(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl></div>`,
+       b.rows.map(([k,v])=>`<dt${/\s[·—]\s/.test(k)?' class="wide"':''}>${md(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl></div>`,
     fig:    b=>{ const c=caption(b,'Figure');
        return `<figure${c.id}>${typeof b.svg==='function'?b.svg():b.svg}
        ${c.html}</figure>`; },

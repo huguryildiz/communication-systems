@@ -481,7 +481,7 @@ const REAL_FT = realGallery({ id:'m1-real-ft', nav:'Spectra around us',
   ],
   notes:[
     {t:'note', kind:'def', head:'Short in time, wide in frequency', html:'The flash of $1$ ms spreads to about $1$ kHz. A pulse $1000$ times shorter, as in radar, spreads $1000$ times wider.'},
-    {t:'note', kind:'def', head:'Sinc spectra', html:'Every pulse with sharp edges has a sinc-shaped spectrum, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Its sidelobes fall slowly, like $1/f$.'},
+    {t:'note', kind:'def', head:'Sinc spectra', html:'A rectangular pulse has a sinc-shaped spectrum, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Its sidelobes fall slowly, like $1/f$, because of the jumps at its edges.'},
     {t:'note', kind:'warn', head:'Moved by a carrier', html:'Multiplying by $\\cos(2\\pi f_ct)$ moves the same shape to $\\pm f_c$ with half the height.'}
   ]});
 
@@ -723,7 +723,7 @@ const REAL_PE = realGallery({ id:'m1-real-pe', nav:'Power and energy around us',
   notes:[
     {t:'note', kind:'def', head:'Average power', html:'A periodic voltage is rated by its power. The rms value $\\sqrt{P_x}$ is the steady voltage that delivers the same power.'},
     {t:'note', kind:'def', head:'Spectra share power', html:'A spectrum says where the power or energy sits. The area under $S_x(f)$ is $P_x$, and a filter scales it by $|H(f)|^2$.'},
-    {t:'note', kind:'warn', head:'Most, not all', html:'A pulse has no finite band. With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$, its main lobe holds most of the energy.'}
+    {t:'note', kind:'warn', head:'Most, not all', html:'A time-limited pulse, such as a rectangle, has no finite band. With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$, its main lobe holds most of the energy.'}
   ]});
 
 /* ======================================================================
@@ -1338,7 +1338,7 @@ REAL_FS,
       caption:'Step through a train of $1$ ms pulses with a growing period. The lines $T_0x_n$ crowd together and fill one curve, $X(f)$.'}
   ], right:[
     {t:'eq', label:'The transform pair', tex:'X(f)=\\int_{-\\infty}^{\\infty}x(t)\\,e^{-j2\\pi ft}\\,\\mathrm{d}t,\\qquad x(t)=\\int_{-\\infty}^{\\infty}X(f)\\,e^{j2\\pi ft}\\,\\mathrm{d}f',
-      note:'A signal that never repeats holds every frequency, so its spectrum is a curve, not lines. We write $x(t)\\leftrightarrow X(f)$. With $\\omega=2\\pi f$ this is the transform in $\\omega$, written in hertz.'},
+      note:'A signal that never repeats is not limited to harmonics, so its spectrum is a curve, not lines. We write $x(t)\\leftrightarrow X(f)$. With $\\omega=2\\pi f$ this is the transform in $\\omega$, written in hertz.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Magnitude and phase', tex:'\\begin{aligned}X(-f)&=\\int_{-\\infty}^{\\infty}x(t)\\,e^{j2\\pi ft}\\,\\mathrm{d}t\\\\&=X^*(f)\\end{aligned}',
         note:'Write $X(f)=|X(f)|\\,e^{j\\angle X(f)}$. For a real $x(t)$ the integrand at $-f$ is the conjugate of that at $f$. So the magnitude is even and the phase is odd.'}]},
