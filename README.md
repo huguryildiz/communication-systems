@@ -131,4 +131,20 @@ redistributed.
 
 ## Citing
 
-The citation metadata is in [`CITATION.cff`](CITATION.cff).
+If you use this material in teaching or research, please cite it. The citation metadata is in
+[`CITATION.cff`](CITATION.cff), and GitHub's **Cite this repository** button in the repository sidebar
+gives it in APA and BibTeX. In BibTeX:
+
+```bibtex
+@misc{yildiz_communication_systems,
+  author       = {Y{\i}ld{\i}z, H{\"u}seyin U{\u{g}}ur},
+  title        = {Communication Systems: An Interactive Lecture Artifact},
+  year         = {2026},
+  version      = {0.1},
+  howpublished = {\url{https://communication-systems.huguryildiz.com/}},
+  note         = {Source: \url{https://github.com/huguryildiz/communication-systems}}
+}
+```
+
+Please cite the version you used. When a new version is released, the version number in
+`CITATION.cff` changes with it.
