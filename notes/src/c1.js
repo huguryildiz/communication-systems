@@ -1,8 +1,7 @@
 /* Course notes — front matter and Chapter 1.
 
    The front matter lives here because Chapter 1 is the first chapter file the
-   builder finds. It moves to `c0.js` when the Chapter 0 notes are written. The
-   contents lists the chapters that exist; it grows as they are added.
+   builder finds. Module 0 is an orientation and has no chapter of its own.
 
    Chapter 1 carries the teaching slides of Module 1 in their order, one h3 to a
    slide, with the step each slide leaves out written back in. A slide split
@@ -611,6 +610,10 @@ window.C1 = [
 {t:'h1', text:'Contents', rule:false},
 {t:'toc', items:[
  ['1','Signals and linear systems','Five basic signals, the impulse and convolution. The Fourier series and the response of an LTI system to a periodic input. The Fourier transform, its properties and pairs, and the transform of a periodic signal. Ideal and practical filters and four measures of bandwidth. Energy and power and their spectral densities. The Hilbert transform. Bandpass signals, their in-phase and quadrature components, and the complex envelope.','PS CH2.1&ndash;2.7'],
+ ['2','Amplitude modulation','The carrier and the modulation property. Double-sideband suppressed-carrier AM, its spectrum, power, coherent demodulation and carrier synchronisation. Conventional AM, the envelope detector, its spectrum, power, efficiency and modulation index. Single-sideband AM by filtering and by the Hilbert transform, and its demodulation. Vestigial-sideband AM and the VSB filter condition. Power-law, switching, balanced and ring modulators, and the choice of detector RC. Frequency-division and quadrature-carrier multiplexing. The superheterodyne receiver and the image frequency.','PS CH3.1&ndash;3.5'],
+ ['3','Angle modulation','The angle of a carrier and the instantaneous frequency. Phase and frequency modulation, their relation, the peak deviations and the modulation indices, and narrowband angle modulation. Angle modulation by a tone: the Bessel line spectrum, the Bessel functions, the constant power and Carson\'s rule. Carson\'s rule for any message, and narrowband against wideband FM. Direct and indirect FM, the discriminator, the balanced discriminator and the phase-locked loop. FM broadcasting: the band plan, the superheterodyne receiver, the limiter and FM stereo.','PS CH4.1&ndash;4.4'],
+ ['4','Probability and random processes','Probability, conditional probability, total probability and Bayes\' rule on a binary channel. Random variables, the CDF, PDF and PMF, mean and variance. The Gaussian variable and $Q(x)$. Functions of a random variable, two random variables, covariance and correlation, sums and the central limit theorem. Random processes, their mean and autocorrelation. Wide-sense stationary and cyclostationary processes, ergodicity in the mean, cross-correlation and sums of processes. Processes through LTI systems and the power spectral density. Gaussian processes, thermal noise and white noise. Filtered noise, the equivalent noise bandwidth, and bandpass noise with its in-phase and quadrature parts.','PS CH5.1&ndash;5.3'],
+ ['5','Noise in analog communication','The receiver model and the output signal-to-noise ratio. Noise in baseband and coherent DSB-SC systems. Noise in SSB, and in conventional AM with coherent and envelope detection, its efficiency and the threshold effect. The phase noise of angle modulation, the output noise spectra of PM and FM, their output SNR and the trade of bandwidth for SNR. The FM threshold, design at threshold, and pre-emphasis and de-emphasis. A comparison of the analog systems by bandwidth, power and implementation. Thermal noise, noise-equivalent bandwidth, effective noise temperature, noise figure and the Friis formula, transmission loss and repeaters.','PS CH6.1&ndash;6.4'],
  ['A','Summary of formulas','The results each chapter carries forward, as question and answer, one table a chapter, in course order and without derivations.','&mdash;']
 ]},
 

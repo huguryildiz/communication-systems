@@ -471,14 +471,14 @@ function figAngleRx(v){
     {t:'text',x:230,y:214,label:'A_c',tex:true,anchor:'middle',fs:16,color:C.in},
     {t:'text',x:150,y:240,label:'\\phi',tex:true,anchor:'middle',fs:15,color:C.muted},
     {t:'arrow',x1:417,y1:120,x2:448,y2:35,color:C.mid},
-    {t:'text',x:452,y:76,label:'V_n',tex:true,anchor:'start',fs:16,color:C.mid}];
+    {t:'text',x:426,y:80,label:'V_n',tex:true,anchor:'end',fs:16,color:C.mid}];
   if(f === 0) return P.blocks({w:560,h:290,items:base.concat([
     {t:'arrow',x1:60,y1:250,x2:448,y2:35,color:C.out},
     {t:'text',x:200,y:120,label:'r(t)',tex:true,anchor:'middle',fs:16,color:C.out},
     {t:'text',x:280,y:22,label:'\\text{the noise phasor sits at angle }\\Phi_n',tex:true,anchor:'middle',fs:14,color:C.muted}])});
   return P.blocks({w:560,h:290,items:base.concat([
     {t:'line',d:'M417 120 L471 100',color:C.h,dash:'6 4'},
-    {t:'text',x:486,y:116,label:'V_n\\cos(\\Phi_n-\\phi)',tex:true,anchor:'start',fs:14,color:C.h},
+    {t:'text',x:482,y:144,label:'V_n\\cos(\\Phi_n-\\phi)',tex:true,anchor:'middle',fs:14,color:C.h},
     {t:'line',d:'M471 100 L448 35',color:C.err,dash:'6 4'},
     {t:'text',x:300,y:22,label:'V_n\\sin(\\Phi_n-\\phi)\\text{ turns the phase}',tex:true,anchor:'middle',fs:14,color:C.err}])});
 }
@@ -867,7 +867,7 @@ const REAL_CMP = realGallery({ id:'m5-real-cmp', nav:'Comparing systems around u
   ],
   notes:[
     {t:'note', kind:'def', head:'Bandwidth', html:'SSB is the most frugal. FM uses $2(\\beta+1)$ times the message bandwidth.'},
-    {t:'note', kind:'def', head:'Power', html:'Above threshold, FM needs the least power and AM the most.'},
+    {t:'note', kind:'def', head:'Power', html:'Above threshold and with $3\\beta_f^2P_{m_n}>1$, FM needs the least power and AM the most.'},
     {t:'note', kind:'warn', head:'Simplicity', html:'AM has the simplest receiver, an envelope detector. That is why broadcast AM keeps its carrier.'}
   ]});
 
@@ -1583,7 +1583,7 @@ REAL_DSB,
       {t:'eq', label:'Step 6 · Conventional AM', tex:'\\eta\\cdot100P_T=10^{4}\\ \\Longrightarrow\\ P_T=\\frac{100}{\\eta}=\\frac{100\\times1.32}{0.32}=412.5\\ \\text{W}',
         note:'The bandwidth is $2W=10$ kHz, as for DSB-SC.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $P_{m_n}=0.5$, not $P_M=8$, in $\\eta$. With $P_M$ the efficiency comes out $0.84$ and $P_T=119$ W, far too low.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $P_{m_n}=0.5$, not $P_M=8$, in $\\eta$. With $P_M$ the efficiency comes out $0.837$ and $P_T=119.5$ W, far too low.'}]}
   ]}
 ]},
 
@@ -2016,10 +2016,10 @@ REAL_FM,
       ask:{key:'m5-ex-preemph', choices:['yes','no'], answer:0,
         why:'$20(4+1)=100$, or $20$ dB, which is below $25$ dB.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Corner and ratio', tex:'f_0=\\frac{1}{2\\pi\\times50\\times10^{-6}}=3183\\ \\text{Hz},\\qquad \\frac{W}{f_0}=\\frac{15000}{3183}=4.712',
+      {t:'eq', label:'Step 1 · Corner and ratio', tex:'f_0=\\frac{1}{2\\pi\\times50\\times10^{-6}}=3183\\ \\text{Hz},\\qquad \\frac{W}{f_0}=2\\pi(50\\times10^{-6})(15000)=4.7124',
         note:'$f_0=1/(2\\pi\\tau)$, with $\\tau$ in seconds.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Noise reduction', tex:'\\frac{4.712^3}{3\\,[4.712-\\arctan4.712]}=\\frac{104.6}{3\\times3.351}=10.41\\ \\ (10.2\\ \\text{dB})',
+      {t:'eq', label:'Step 2 · Noise reduction', tex:'\\frac{4.7124^3}{3\\,[4.7124-\\arctan4.7124]}=\\frac{104.6}{3\\times3.351}=10.41\\ \\ (10.2\\ \\text{dB})',
         note:'$\\arctan4.712=1.3617$ rad. Set the calculator to radians.'}]}
   ]}
 ]},
@@ -2124,7 +2124,7 @@ REAL_PRE,
   ], right:[
     {t:'note', kind:'def', head:'Conventional AM', html:'The envelope detector needs no carrier at the receiver. One transmitter serves many cheap receivers, so broadcast AM spends power on the carrier.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'DSB-SC and SSB', html:'A coherent detector loses $\\cos^2\\phi$ of its SNR to a phase error, so the receiver must recover the carrier. SSB also needs a sharp sideband filter.'}]},
+      {t:'note', kind:'warn', head:'DSB-SC and SSB', html:'A phase error costs a DSB-SC detector $\\cos^2\\phi$ of its SNR, so the receiver must recover the carrier. In SSB it mixes in $\\hat m(t)$ and distorts the message. SSB also needs a sharp sideband filter.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'FM', html:'The message is in the phase, so a limiter removes amplitude changes and the transmitter amplifier may be nonlinear.'}]}
   ]}
@@ -2202,7 +2202,7 @@ REAL_CMP,
   {t:'title', text:'Thermal Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThermal,
-      caption:'The noise spectrum of a resistor over its flat value, at $290$ K and at $30$ K. It is flat up to about $kT/h$, far above any radio frequency.'}
+      caption:'The noise spectrum of a resistor over its flat value, at $290$ K and at $30$ K. It is flat while $hf\\ll kT$, which holds at every radio frequency.'}
   ], right:[
     {t:'eq', label:'Step 1 · The noise voltage of a resistor', tex:'S_R(f)=\\frac{2Rh|f|}{e^{h|f|/kT}-1}\\ \\ \\text{V}^2/\\text{Hz}',
       note:'$k=1.38\\times10^{-23}$ J/K is Boltzmann\'s constant, $h=6.63\\times10^{-34}$ J$\\cdot$s Planck\'s constant, and $T$ is in kelvin.'},
@@ -2286,7 +2286,7 @@ REAL_CMP,
         note:'Put $T=T_0$ in the last slide. $F\\ge1$, and a noiseless amplifier has $F=1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · In decibels', tex:'F_{\\text{dB}}=10\\log_{10}F,\\qquad T_e=(F-1)T_0',
-        note:'For $F=6$ dB, $F=3.98$ and $T_e=2.98\\times290=865$ K.'}]},
+        note:'For $F=6$ dB, $F=3.98$ and $T_e=(10^{0.6}-1)\\times290=865$ K.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'An amplifier has $T_e=145$ K.<div class="nsep"></div>What is its noise figure?',
         ask:{key:'m5-noise-fig', choices:['$1.0$ dB','$1.8$ dB','$3.0$ dB'], answer:1,
@@ -2343,7 +2343,7 @@ REAL_CMP,
 
 { id:'m5-ex-friis-b', module:'M5', nav:'Worked example · a receiver front end (2/2)', title:'Worked example: a receiver front end (2/2)',
   objective:'Put the mixer first, find the noise figure again, and see why the low-noise amplifier goes first.',
-  keywords:'worked example friis mixer first noise figure 7.78 db 1448 k order of stages common error adding decibels',
+  keywords:'worked example friis mixer first noise figure 7.77 db 1445 k order of stages common error adding decibels',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Receiver Front End (2/2)'},
@@ -2351,7 +2351,7 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
       note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},

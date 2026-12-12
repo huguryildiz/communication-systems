@@ -18228,7 +18228,7 @@ REAL_VSB,
       caption:'The chosen $RC=20\\,\\mu$s on the logarithmic axis, inside the window and far from both limits.'}
   ], right:[
     {t:'eq', label:'Step 3 · Choose $RC$', tex:'\\sqrt{12.5\\times25}\\ \\mu\\text{s}\\approx17.7\\,\\mu\\text{s},\\qquad RC=20\\,\\mu\\text{s}',
-      note:'Any value inside the window works. A value near its geometric middle sits furthest, in ratio, from both ends.'},
+      note:'For a moderate modulation index, any value well inside the window works. A value near its geometric middle sits furthest, in ratio, from both ends.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · Find $R$', tex:'\\begin{aligned}R&=\\frac{RC}{C}=\\frac{20\\times10^{-6}}{10\\times10^{-9}}\\ \\Omega\\\\&=2000\\ \\Omega=2\\,\\text{k}\\Omega\\end{aligned}',
         note:'Divide the time constant by the given $C=10$ nF.'}]},
@@ -18249,7 +18249,7 @@ REAL_VSB,
     {t:'fig', frame:true, svg:figPll,
       caption:'A coherent demodulator. A phase-locked loop rebuilds the carrier from $r(t)$, with a phase $\\hat\\phi$ close to that of the received carrier.'}
   ], right:[
-    {t:'note', kind:'def', head:'DSB-SC', html:'The receiver needs a carrier in phase with the one sent. A <b>phase-locked loop</b> (PLL) recovers it from $r(t)$, and a product demodulator does the rest.'},
+    {t:'note', kind:'def', head:'DSB-SC', html:'The receiver needs a carrier in phase with the one sent. A carrier-recovery loop built on a <b>phase-locked loop</b> (PLL), such as a Costas loop, recovers it from $r(t)$, and a product demodulator does the rest.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'SSB and VSB', html:'Speech sent by SSB has little power near $f_c$. The transmitter adds a small <b>pilot</b> carrier, and the receiver locks to it. VSB for television sends a large carrier instead.'}]},
     {t:'reveal', at:2, items:[
@@ -18456,7 +18456,7 @@ REAL_MUX,
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The receiver is tuned to $700$ kHz with $f_{IF}=455$ kHz.<div class="nsep"></div>At what frequency is the image?',
         ask:{key:'m2-image', choices:['$245$ kHz','$1155$ kHz','$1610$ kHz'], answer:2,
-          why:'$f_c\'=f_c+2f_{IF}=700+910=1610$ kHz, inside the AM band.'}}]}
+          why:'$f_c\'=f_c+2f_{IF}=700+910=1610$ kHz. A station there would reach the IF together with the wanted one.'}}]}
   ]}
 ]},
 
@@ -18470,7 +18470,7 @@ REAL_MUX,
     {t:'fig', frame:true, grow:true, svg:()=>figExSuperhet({frame:0}),
       caption:'The local oscillator $f_c+455$ kHz (violet) and the image $f_c+910$ kHz (red) across the band. The dots mark the station at $1200$ kHz.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.<div class="nsep"></div>Find $f_{LO}$, the image and the largest RF bandwidth. Where is the image?',
+    {t:'note', kind:'def', head:'Given', html:'An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.<div class="nsep"></div>Find $f_{LO}$, the image and the RF bandwidth the design rule allows. Where is the image?',
       ask:{key:'m2-ex-superhet', choices:['$745$ kHz','$1655$ kHz','$2110$ kHz'], answer:2,
         why:'$f_c\'=f_c+2f_{IF}=1200+910=2110$ kHz.'}},
     {t:'reveal', at:1, items:[
@@ -18480,7 +18480,7 @@ REAL_MUX,
       {t:'eq', label:'Step 2 · The image', tex:'\\begin{aligned}f_c\'&=f_{LO}+f_{IF}=1655+455\\\\&=2110\\ \\text{kHz}\\end{aligned}',
         note:'The image lies $f_{IF}$ above the oscillator. Both stations land at the IF: $1655-1200=455$ and $2110-1655=455$ kHz.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The largest RF bandwidth', tex:'B_{RF}<2f_{IF}=2(455)=910\\ \\text{kHz}',
+      {t:'eq', label:'Step 3 · The RF bandwidth', tex:'B_{RF}<2f_{IF}=2(455)=910\\ \\text{kHz}',
         note:'The RF filter is centred on $f_c$ and must stop the image, $2f_{IF}$ away.'}]}
   ]}
 ]},
@@ -19756,7 +19756,7 @@ const REAL_FM = realGallery({ id:'m3-real-fm', nav:'FM broadcasting around us',
       return a.svg(); }, 'A limiter amplifier: $v_o=\\tanh(10v_i)$, steep near zero and flat beyond. Every input above $0.2$ V gives an output within $4\\,\\%$ of its limit.']
   ],
   notes:[
-    {t:'note', kind:'def', head:'One band, one plan', html:'Each station gets $200$ kHz. Its Carson band of $180$ kHz fits inside, with a small guard on each side.'},
+    {t:'note', kind:'def', head:'One band, one plan', html:'Each station gets $200$ kHz. For a mono $15$ kHz message, its Carson band of $180$ kHz fits inside, with a small guard on each side.'},
     {t:'note', kind:'def', head:'Stereo that mono can hear', html:'The sum $m_L+m_R$ stays below $15$ kHz, where every receiver listens. Stereo receivers also decode the band above it.'},
     {t:'note', kind:'warn', head:'Noise and pre-emphasis', html:'FM noise grows with audio frequency. Lifting the high audio before transmission, and lowering it after detection, reduces that noise.'}
   ]});
@@ -20149,7 +20149,7 @@ REAL_ANGLE,
   {t:'title', text:'Bessel Functions (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
-      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+      caption:'$J_0$ to $J_4$ against $\\beta$. $J_0$ starts at $1$ and the others at $0$. Each higher order rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
     {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u+nu)}\\,du\\\\&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=e^{jn\\pi}\\,\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v-nv)}\\,dv=(-1)^nJ_n(\\beta)\\end{aligned}',
       note:'Put $u=\\pi-v$, so $\\sin u=\\sin v$ and $du=-dv$. The limits run from $\\pi$ to $-\\pi$, and the two minus signs cancel. The integrand has period $2\\pi$, so the last integral is $J_n$.'},
@@ -20166,7 +20166,7 @@ REAL_ANGLE,
   {t:'title', text:'Bessel Functions (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
-      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+      caption:'$J_0$ to $J_4$ against $\\beta$. $J_0$ starts at $1$ and the others at $0$. Each higher order rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
     {t:'eq', label:'Step 2 · Small index', tex:'\\begin{aligned}e^{j\\beta\\sin u}&\\approx1+j\\beta\\sin u,\\qquad \\beta\\ll1\\\\J_0(\\beta)&\\approx\\frac{1}{2\\pi}\\int_0^{2\\pi}(1+j\\beta\\sin u)\\,du=1\\\\J_1(\\beta)&\\approx\\frac{j\\beta}{2\\pi}\\int_0^{2\\pi}\\sin u\\,e^{-ju}\\,du=\\frac{j\\beta}{2\\pi}(-j\\pi)=\\frac{\\beta}{2}\\end{aligned}',
       note:'Keep the first two terms of the exponential series. The constant term of $J_1$ integrates $e^{-ju}$ over a period, which gives $0$.'},
@@ -20645,7 +20645,7 @@ REAL_CARSON,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$z(t)=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)$. The FM part of $y(t)$ has lines without end, so its exact bandwidth is unbounded. Carson gives $2(3+1)(5)=40$ kHz. $z(t)$ is one sinusoid, so its bandwidth is zero.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W, and $7.78^2/2=30.2$ W.'}]},
+      {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W. The line has amplitude $16J_2(3)=7.777$, and $7.777^2/2=30.2$ W.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'}]}
   ]}
@@ -21895,9 +21895,9 @@ function figChain(){
   return P.blocks({w:560,h:300,items:[
     {t:'text',x:6,y:44,label:'n_w(t)',tex:true,anchor:'start',fs:16,color:C.noise},
     {t:'text',x:6,y:72,label:'\\tfrac{N_0}{2}',tex:true,anchor:'start',fs:15,color:C.muted},
-    {t:'arrow',x1:66,y1:50,x2:120,y2:50,color:C.muted},
-    {t:'box',x:120,y:24,w:120,h:52,label:'H(f)\\ \\text{bandpass}',tex:true,fs:15,color:C.h},
-    {t:'arrow',x1:240,y1:50,x2:320,y2:50,label:'n(t)',tex:true,color:C.mid},
+    {t:'arrow',x1:66,y1:50,x2:108,y2:50,color:C.muted},
+    {t:'box',x:108,y:24,w:148,h:52,label:'H(f)\\ \\text{bandpass}',tex:true,fs:15,color:C.h},
+    {t:'arrow',x1:256,y1:50,x2:320,y2:50,label:'n(t)',tex:true,color:C.mid},
     {t:'text',x:148,y:100,label:'\\tfrac{N_0}{2}|H(f)|^2',tex:true,anchor:'start',fs:14,color:C.mid},
     {t:'line',d:'M320 50 V210',color:C.mid},
     {t:'arrow',x1:320,y1:50,x2:372,y2:50,color:C.mid},
@@ -22046,7 +22046,7 @@ const REAL_WSS = realGallery({ id:'m4-real-wss', nav:'Stationary processes aroun
       return a.svg(); }, 'A stream of $\\pm1$ V bits of $1\\;\\mu$s with a random start time is WSS. Its autocorrelation is the triangle $R_X(\\tau)=1-|\\tau|/T_b$ for $|\\tau|<T_b$.'],
     [()=>{ const a=P.Axes(EXO({xr:[0,48],yr:[0,95],xlabel:'t\\;(\\text{h})',ylabel:'m_X(t)\\;(\\text{Gb/s})',xstep:12,yticksOverride:[20,50,80]}));
       a.curve(t=>50 + 30*Math.cos(TAU*(t-20)/24), {color:C.mid, width:2.2, n:300});
-      return a.svg(); }, 'The mean load on a city network, $m_X(t)=50+30\\cos(2\\pi(t-20)/24)$ Gb/s, repeats every $24$ h. The process is cyclostationary, not stationary.']
+      return a.svg(); }, 'The mean load on a city network, $m_X(t)=50+30\\cos(2\\pi(t-20)/24)$ Gb/s, repeats every $24$ h. The process is not stationary. If its autocorrelation also repeats daily, it is cyclostationary.']
   ],
   notes:[
     {t:'note', kind:'def', head:'Wide-sense stationary', html:'Hum, filtered noise and a bit stream have a constant mean and an autocorrelation that depends only on $\\tau$.'},
@@ -22130,7 +22130,7 @@ const REAL_BP = realGallery({ id:'m4-real-bp', nav:'Bandpass noise around us',
       a.area(u=>Math.abs(u) < 100 ? 2 : 0, -200, 200, {color:C.dec.mid});
       a.curve(u=>Math.abs(u) < 100 ? 2 : 0, {color:C.mid, width:2.2, n:800});
       return a.svg(); }, 'After down-conversion the in-phase noise $n_I(t)$ has $S_{n_I}(f)=N_0$ on $|f|<100$ kHz. Its power, $N_0\\times200$ kHz, equals that of $n(t)$.'],
-    [()=>{ const B = BP(); const a=P.Axes(EXO({xr:[0,3],yr:[-3.6,3.6],xlabel:'t\\;(\\mu\\text{s})',ylabel:'n(t)\\;(\\mu\\text{V})',xstep:1,yticksOverride:[-2,2]}));
+    [()=>{ const B = BP(); const a=P.Axes(EXO({xr:[0,3],yr:[-4.8,4.8],xlabel:'t\\;(\\mu\\text{s})',ylabel:'n(t)\\;(\\mu\\text{V})',xstep:1,yticksOverride:[-2,2]}));
       a.curve(t=>B.I(t)*Math.cos(TAU*10*t) - B.Q(t)*Math.sin(TAU*10*t), {color:C.noise, width:1.2, n:1200});
       a.curve(t=>Math.hypot(B.I(t), B.Q(t)), {color:C.mid, width:2, n:300});
       return a.svg(); }, 'Narrowband noise at $10$ MHz looks like a carrier with a slowly wandering envelope $\\sqrt{n_I^2+n_Q^2}$ (violet), which is Rayleigh.'],
@@ -22281,7 +22281,7 @@ const SC = [
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'Five bits, each wrong with probability $0.2$, independently.<div class="nsep"></div>What is $F_X(1)=P(X\\le1)$?',
         ask:{key:'m4-rv', choices:['$0.328$','$0.410$','$0.737$'], answer:2,
-          why:'$P(X=0)+P(X=1)=0.8^5+5(0.2)(0.8)^4=0.328+0.410=0.737$.'}}]}
+          why:'$P(X=0)+P(X=1)=0.8^5+5(0.2)(0.8)^4=0.3277+0.4096=0.7373$.'}}]}
   ]}
 ]},
 
@@ -22349,7 +22349,7 @@ const SC = [
         note:'$Q(-x)=1-Q(x)$ turns the negative argument into a positive one.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$P(X>8)=Q(2)=0.0228$ and $P(-1<X<5)=1-2Q(1)=0.683$.'},
-      {t:'note', kind:'err', head:'Common error', html:'Divide by the variance $9$, not by $\\sigma=3$. That gives $P(X>8)=Q(0.67)=0.25$, eleven times too large.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Divide by the variance $9$ instead of by $\\sigma=3$. That gives $P(X>8)=Q(0.67)=0.25$, eleven times too large.'}]}
   ]}
 ]},
 
@@ -22475,7 +22475,7 @@ const SC = [
     {t:'eq', label:'Step 1 · Mean and variance of the average', tex:'\\begin{aligned}Y&=\\frac1n\\sum_{i=1}^nX_i,\\qquad E[Y]=\\frac1n\\sum_{i=1}^nm=m\\\\\\operatorname{VAR}(Y)&=\\frac{1}{n^2}\\sum_{i=1}^n\\sigma^2=\\frac{\\sigma^2}{n}\\end{aligned}',
       note:'The $X_i$ are independent, each with mean $m$ and variance $\\sigma^2$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Large numbers and the central limit theorem', tex:'\\begin{aligned}&\\lim_{n\\to\\infty}P\\bigl(|Y-m|>\\epsilon\\bigr)=0\\quad\\text{for every }\\epsilon>0\\\\&Y\\ \\longrightarrow\\ \\mathcal N\\Bigl(m,\\frac{\\sigma^2}{n}\\Bigr)\\quad\\text{as } n\\to\\infty\\end{aligned}',
+      {t:'eq', label:'Large numbers and the central limit theorem', tex:'\\begin{aligned}&\\lim_{n\\to\\infty}P\\bigl(|Y-m|>\\epsilon\\bigr)=0\\quad\\text{for every }\\epsilon>0\\\\&Y\\ \\approx\\ \\mathcal N\\Bigl(m,\\frac{\\sigma^2}{n}\\Bigr)\\quad\\text{for large } n\\end{aligned}',
         note:'The average settles on the mean and becomes Gaussian. Thermal noise, a sum of many electron currents, is Gaussian for this reason.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'Twelve independent uniforms on $[0,1]$, each of variance $\\tfrac1{12}$.<div class="nsep"></div>What is the variance of their average?',
@@ -22829,7 +22829,7 @@ REAL_RP,
       note:'Write $X_i=X(t_i)$ and $Y_i=Y(t_i)$. Expectation is linear, so each of the four products averages on its own.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Uncorrelated, zero mean', tex:'R_{XY}=R_{YX}=0\\ \\Rightarrow\\ R_Z(\\tau)=R_X(\\tau)+R_Y(\\tau)',
-        note:'Only then do the powers add. For $Y(t)=X(t-0.1)$ the cross terms are $R_X(\\tau\\pm0.1)$, which are not zero.'}]},
+        note:'These conditions are enough for the powers to add. For $Y(t)=X(t-0.1)$ the cross terms are $R_X(\\tau\\pm0.1)$, which are not zero.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$X(t)$ and $Y(t)$ are uncorrelated with zero mean. Their powers are $3$ W and $2$ W.<div class="nsep"></div>What is the power of $Z=X+Y$?',
         ask:{key:'m4-sum-acf', choices:['$5$ W','$6$ W','between $1$ and $5$ W'], answer:0,
@@ -24122,14 +24122,14 @@ function figAngleRx(v){
     {t:'text',x:230,y:214,label:'A_c',tex:true,anchor:'middle',fs:16,color:C.in},
     {t:'text',x:150,y:240,label:'\\phi',tex:true,anchor:'middle',fs:15,color:C.muted},
     {t:'arrow',x1:417,y1:120,x2:448,y2:35,color:C.mid},
-    {t:'text',x:452,y:76,label:'V_n',tex:true,anchor:'start',fs:16,color:C.mid}];
+    {t:'text',x:426,y:80,label:'V_n',tex:true,anchor:'end',fs:16,color:C.mid}];
   if(f === 0) return P.blocks({w:560,h:290,items:base.concat([
     {t:'arrow',x1:60,y1:250,x2:448,y2:35,color:C.out},
     {t:'text',x:200,y:120,label:'r(t)',tex:true,anchor:'middle',fs:16,color:C.out},
     {t:'text',x:280,y:22,label:'\\text{the noise phasor sits at angle }\\Phi_n',tex:true,anchor:'middle',fs:14,color:C.muted}])});
   return P.blocks({w:560,h:290,items:base.concat([
     {t:'line',d:'M417 120 L471 100',color:C.h,dash:'6 4'},
-    {t:'text',x:486,y:116,label:'V_n\\cos(\\Phi_n-\\phi)',tex:true,anchor:'start',fs:14,color:C.h},
+    {t:'text',x:482,y:144,label:'V_n\\cos(\\Phi_n-\\phi)',tex:true,anchor:'middle',fs:14,color:C.h},
     {t:'line',d:'M471 100 L448 35',color:C.err,dash:'6 4'},
     {t:'text',x:300,y:22,label:'V_n\\sin(\\Phi_n-\\phi)\\text{ turns the phase}',tex:true,anchor:'middle',fs:14,color:C.err}])});
 }
@@ -24518,7 +24518,7 @@ const REAL_CMP = realGallery({ id:'m5-real-cmp', nav:'Comparing systems around u
   ],
   notes:[
     {t:'note', kind:'def', head:'Bandwidth', html:'SSB is the most frugal. FM uses $2(\\beta+1)$ times the message bandwidth.'},
-    {t:'note', kind:'def', head:'Power', html:'Above threshold, FM needs the least power and AM the most.'},
+    {t:'note', kind:'def', head:'Power', html:'Above threshold and with $3\\beta_f^2P_{m_n}>1$, FM needs the least power and AM the most.'},
     {t:'note', kind:'warn', head:'Simplicity', html:'AM has the simplest receiver, an envelope detector. That is why broadcast AM keeps its carrier.'}
   ]});
 
@@ -25234,7 +25234,7 @@ REAL_DSB,
       {t:'eq', label:'Step 6 · Conventional AM', tex:'\\eta\\cdot100P_T=10^{4}\\ \\Longrightarrow\\ P_T=\\frac{100}{\\eta}=\\frac{100\\times1.32}{0.32}=412.5\\ \\text{W}',
         note:'The bandwidth is $2W=10$ kHz, as for DSB-SC.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Use $P_{m_n}=0.5$, not $P_M=8$, in $\\eta$. With $P_M$ the efficiency comes out $0.84$ and $P_T=119$ W, far too low.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Use $P_{m_n}=0.5$, not $P_M=8$, in $\\eta$. With $P_M$ the efficiency comes out $0.837$ and $P_T=119.5$ W, far too low.'}]}
   ]}
 ]},
 
@@ -25667,10 +25667,10 @@ REAL_FM,
       ask:{key:'m5-ex-preemph', choices:['yes','no'], answer:0,
         why:'$20(4+1)=100$, or $20$ dB, which is below $25$ dB.'}},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Step 1 · Corner and ratio', tex:'f_0=\\frac{1}{2\\pi\\times50\\times10^{-6}}=3183\\ \\text{Hz},\\qquad \\frac{W}{f_0}=\\frac{15000}{3183}=4.712',
+      {t:'eq', label:'Step 1 · Corner and ratio', tex:'f_0=\\frac{1}{2\\pi\\times50\\times10^{-6}}=3183\\ \\text{Hz},\\qquad \\frac{W}{f_0}=2\\pi(50\\times10^{-6})(15000)=4.7124',
         note:'$f_0=1/(2\\pi\\tau)$, with $\\tau$ in seconds.'}]},
     {t:'reveal', at:2, items:[
-      {t:'eq', label:'Step 2 · Noise reduction', tex:'\\frac{4.712^3}{3\\,[4.712-\\arctan4.712]}=\\frac{104.6}{3\\times3.351}=10.41\\ \\ (10.2\\ \\text{dB})',
+      {t:'eq', label:'Step 2 · Noise reduction', tex:'\\frac{4.7124^3}{3\\,[4.7124-\\arctan4.7124]}=\\frac{104.6}{3\\times3.351}=10.41\\ \\ (10.2\\ \\text{dB})',
         note:'$\\arctan4.712=1.3617$ rad. Set the calculator to radians.'}]}
   ]}
 ]},
@@ -25775,7 +25775,7 @@ REAL_PRE,
   ], right:[
     {t:'note', kind:'def', head:'Conventional AM', html:'The envelope detector needs no carrier at the receiver. One transmitter serves many cheap receivers, so broadcast AM spends power on the carrier.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'DSB-SC and SSB', html:'A coherent detector loses $\\cos^2\\phi$ of its SNR to a phase error, so the receiver must recover the carrier. SSB also needs a sharp sideband filter.'}]},
+      {t:'note', kind:'warn', head:'DSB-SC and SSB', html:'A phase error costs a DSB-SC detector $\\cos^2\\phi$ of its SNR, so the receiver must recover the carrier. In SSB it mixes in $\\hat m(t)$ and distorts the message. SSB also needs a sharp sideband filter.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'FM', html:'The message is in the phase, so a limiter removes amplitude changes and the transmitter amplifier may be nonlinear.'}]}
   ]}
@@ -25853,7 +25853,7 @@ REAL_CMP,
   {t:'title', text:'Thermal Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThermal,
-      caption:'The noise spectrum of a resistor over its flat value, at $290$ K and at $30$ K. It is flat up to about $kT/h$, far above any radio frequency.'}
+      caption:'The noise spectrum of a resistor over its flat value, at $290$ K and at $30$ K. It is flat while $hf\\ll kT$, which holds at every radio frequency.'}
   ], right:[
     {t:'eq', label:'Step 1 · The noise voltage of a resistor', tex:'S_R(f)=\\frac{2Rh|f|}{e^{h|f|/kT}-1}\\ \\ \\text{V}^2/\\text{Hz}',
       note:'$k=1.38\\times10^{-23}$ J/K is Boltzmann\'s constant, $h=6.63\\times10^{-34}$ J$\\cdot$s Planck\'s constant, and $T$ is in kelvin.'},
@@ -25937,7 +25937,7 @@ REAL_CMP,
         note:'Put $T=T_0$ in the last slide. $F\\ge1$, and a noiseless amplifier has $F=1$.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · In decibels', tex:'F_{\\text{dB}}=10\\log_{10}F,\\qquad T_e=(F-1)T_0',
-        note:'For $F=6$ dB, $F=3.98$ and $T_e=2.98\\times290=865$ K.'}]},
+        note:'For $F=6$ dB, $F=3.98$ and $T_e=(10^{0.6}-1)\\times290=865$ K.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'An amplifier has $T_e=145$ K.<div class="nsep"></div>What is its noise figure?',
         ask:{key:'m5-noise-fig', choices:['$1.0$ dB','$1.8$ dB','$3.0$ dB'], answer:1,
@@ -25994,7 +25994,7 @@ REAL_CMP,
 
 { id:'m5-ex-friis-b', module:'M5', nav:'Worked example · a receiver front end (2/2)', title:'Worked example: a receiver front end (2/2)',
   objective:'Put the mixer first, find the noise figure again, and see why the low-noise amplifier goes first.',
-  keywords:'worked example friis mixer first noise figure 7.78 db 1448 k order of stages common error adding decibels',
+  keywords:'worked example friis mixer first noise figure 7.77 db 1445 k order of stages common error adding decibels',
   slide:true, steps:2, blocks:[
   {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Receiver Front End (2/2)'},
@@ -26002,7 +26002,7 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.98\\times290=1445\\ \\text{K}\\end{aligned}',
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
       note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},

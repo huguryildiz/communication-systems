@@ -215,7 +215,7 @@ CHECKS += [
     {"name": "m5-ex-power AM P_T (W)", "stated": 412.5, "derive": lambda: 100 / _eta(0.8, 0.5), "tol": 1e-3},
     {"name": "m5-ex-power AM gap (dB)", "stated": -6.2, "derive": lambda: _db(_eta(0.8, 0.5)), "tol": 1e-2},
     {"name": "m5-ex-power error eta with P_M", "stated": 0.84, "derive": lambda: 0.64 * 8 / (1 + 0.64 * 8), "tol": 1e-2},
-    {"name": "m5-ex-power error P_T (W)", "stated": 119, "derive": lambda: 100 / (0.64 * 8 / (1 + 0.64 * 8)), "tol": 1e-2},
+    {"name": "m5-ex-power error P_T (W)", "stated": 119.5, "derive": lambda: 100 / (0.64 * 8 / (1 + 0.64 * 8)), "tol": 1e-2},
     # 5.3 angle modulation
     {"name": "m5-angle-noise doubling A_c (dB)", "stated": -6.0, "derive": lambda: _db(_pm_noise(1, 2, 1) / _pm_noise(1, 1, 1)), "tol": 1e-2},
     {"name": "m5-fm-psd 15 vs 1.5 kHz (dB)", "stated": 20, "derive": lambda: _db(15e3 ** 2 / 1.5e3 ** 2)},
@@ -266,7 +266,7 @@ CHECKS += [
     {"name": "m5-preemph-gain 75 us W/f0", "stated": 7.07, "derive": lambda: 15e3 * 2 * math.pi * 75e-6, "tol": 1e-3},
     {"name": "m5-preemph-gain 75 us (dB)", "stated": 13.2, "derive": lambda: _db(_deemph(15e3, 1 / (2 * math.pi * 75e-6))), "tol": 2e-3},
     {"name": "m5-preemph-gain 50 us (dB)", "stated": 10.2, "derive": lambda: _db(_deemph(15e3, 1 / (2 * math.pi * 50e-6))), "tol": 5e-3},
-    {"name": "m5-ex-preemph W/f0", "stated": 4.712, "derive": lambda: 15e3 * 2 * math.pi * 50e-6, "tol": 1e-3},
+    {"name": "m5-ex-preemph W/f0", "stated": 4.7124, "derive": lambda: 15e3 * 2 * math.pi * 50e-6, "tol": 1e-3},
     {"name": "m5-ex-preemph arctan", "stated": 1.3617, "derive": lambda: math.atan(15e3 * 2 * math.pi * 50e-6), "tol": 1e-4},
     {"name": "m5-ex-preemph cube", "stated": 104.6, "derive": lambda: (15e3 * 2 * math.pi * 50e-6) ** 3, "tol": 1e-3},
     {"name": "m5-ex-preemph x - arctan", "stated": 3.351, "derive": lambda: 4.71238898 - math.atan(4.71238898), "tol": 1e-3},

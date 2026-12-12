@@ -715,9 +715,9 @@ function figChain(){
   return P.blocks({w:560,h:300,items:[
     {t:'text',x:6,y:44,label:'n_w(t)',tex:true,anchor:'start',fs:16,color:C.noise},
     {t:'text',x:6,y:72,label:'\\tfrac{N_0}{2}',tex:true,anchor:'start',fs:15,color:C.muted},
-    {t:'arrow',x1:66,y1:50,x2:120,y2:50,color:C.muted},
-    {t:'box',x:120,y:24,w:120,h:52,label:'H(f)\\ \\text{bandpass}',tex:true,fs:15,color:C.h},
-    {t:'arrow',x1:240,y1:50,x2:320,y2:50,label:'n(t)',tex:true,color:C.mid},
+    {t:'arrow',x1:66,y1:50,x2:108,y2:50,color:C.muted},
+    {t:'box',x:108,y:24,w:148,h:52,label:'H(f)\\ \\text{bandpass}',tex:true,fs:15,color:C.h},
+    {t:'arrow',x1:256,y1:50,x2:320,y2:50,label:'n(t)',tex:true,color:C.mid},
     {t:'text',x:148,y:100,label:'\\tfrac{N_0}{2}|H(f)|^2',tex:true,anchor:'start',fs:14,color:C.mid},
     {t:'line',d:'M320 50 V210',color:C.mid},
     {t:'arrow',x1:320,y1:50,x2:372,y2:50,color:C.mid},
@@ -866,7 +866,7 @@ const REAL_WSS = realGallery({ id:'m4-real-wss', nav:'Stationary processes aroun
       return a.svg(); }, 'A stream of $\\pm1$ V bits of $1\\;\\mu$s with a random start time is WSS. Its autocorrelation is the triangle $R_X(\\tau)=1-|\\tau|/T_b$ for $|\\tau|<T_b$.'],
     [()=>{ const a=P.Axes(EXO({xr:[0,48],yr:[0,95],xlabel:'t\\;(\\text{h})',ylabel:'m_X(t)\\;(\\text{Gb/s})',xstep:12,yticksOverride:[20,50,80]}));
       a.curve(t=>50 + 30*Math.cos(TAU*(t-20)/24), {color:C.mid, width:2.2, n:300});
-      return a.svg(); }, 'The mean load on a city network, $m_X(t)=50+30\\cos(2\\pi(t-20)/24)$ Gb/s, repeats every $24$ h. The process is cyclostationary, not stationary.']
+      return a.svg(); }, 'The mean load on a city network, $m_X(t)=50+30\\cos(2\\pi(t-20)/24)$ Gb/s, repeats every $24$ h. The process is not stationary. If its autocorrelation also repeats daily, it is cyclostationary.']
   ],
   notes:[
     {t:'note', kind:'def', head:'Wide-sense stationary', html:'Hum, filtered noise and a bit stream have a constant mean and an autocorrelation that depends only on $\\tau$.'},
@@ -950,7 +950,7 @@ const REAL_BP = realGallery({ id:'m4-real-bp', nav:'Bandpass noise around us',
       a.area(u=>Math.abs(u) < 100 ? 2 : 0, -200, 200, {color:C.dec.mid});
       a.curve(u=>Math.abs(u) < 100 ? 2 : 0, {color:C.mid, width:2.2, n:800});
       return a.svg(); }, 'After down-conversion the in-phase noise $n_I(t)$ has $S_{n_I}(f)=N_0$ on $|f|<100$ kHz. Its power, $N_0\\times200$ kHz, equals that of $n(t)$.'],
-    [()=>{ const B = BP(); const a=P.Axes(EXO({xr:[0,3],yr:[-3.6,3.6],xlabel:'t\\;(\\mu\\text{s})',ylabel:'n(t)\\;(\\mu\\text{V})',xstep:1,yticksOverride:[-2,2]}));
+    [()=>{ const B = BP(); const a=P.Axes(EXO({xr:[0,3],yr:[-4.8,4.8],xlabel:'t\\;(\\mu\\text{s})',ylabel:'n(t)\\;(\\mu\\text{V})',xstep:1,yticksOverride:[-2,2]}));
       a.curve(t=>B.I(t)*Math.cos(TAU*10*t) - B.Q(t)*Math.sin(TAU*10*t), {color:C.noise, width:1.2, n:1200});
       a.curve(t=>Math.hypot(B.I(t), B.Q(t)), {color:C.mid, width:2, n:300});
       return a.svg(); }, 'Narrowband noise at $10$ MHz looks like a carrier with a slowly wandering envelope $\\sqrt{n_I^2+n_Q^2}$ (violet), which is Rayleigh.'],
@@ -1101,7 +1101,7 @@ const SC = [
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'Five bits, each wrong with probability $0.2$, independently.<div class="nsep"></div>What is $F_X(1)=P(X\\le1)$?',
         ask:{key:'m4-rv', choices:['$0.328$','$0.410$','$0.737$'], answer:2,
-          why:'$P(X=0)+P(X=1)=0.8^5+5(0.2)(0.8)^4=0.328+0.410=0.737$.'}}]}
+          why:'$P(X=0)+P(X=1)=0.8^5+5(0.2)(0.8)^4=0.3277+0.4096=0.7373$.'}}]}
   ]}
 ]},
 
@@ -1169,7 +1169,7 @@ const SC = [
         note:'$Q(-x)=1-Q(x)$ turns the negative argument into a positive one.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$P(X>8)=Q(2)=0.0228$ and $P(-1<X<5)=1-2Q(1)=0.683$.'},
-      {t:'note', kind:'err', head:'Common error', html:'Divide by the variance $9$, not by $\\sigma=3$. That gives $P(X>8)=Q(0.67)=0.25$, eleven times too large.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Divide by the variance $9$ instead of by $\\sigma=3$. That gives $P(X>8)=Q(0.67)=0.25$, eleven times too large.'}]}
   ]}
 ]},
 
@@ -1295,7 +1295,7 @@ const SC = [
     {t:'eq', label:'Step 1 · Mean and variance of the average', tex:'\\begin{aligned}Y&=\\frac1n\\sum_{i=1}^nX_i,\\qquad E[Y]=\\frac1n\\sum_{i=1}^nm=m\\\\\\operatorname{VAR}(Y)&=\\frac{1}{n^2}\\sum_{i=1}^n\\sigma^2=\\frac{\\sigma^2}{n}\\end{aligned}',
       note:'The $X_i$ are independent, each with mean $m$ and variance $\\sigma^2$.'},
     {t:'reveal', at:1, items:[
-      {t:'eq', label:'Large numbers and the central limit theorem', tex:'\\begin{aligned}&\\lim_{n\\to\\infty}P\\bigl(|Y-m|>\\epsilon\\bigr)=0\\quad\\text{for every }\\epsilon>0\\\\&Y\\ \\longrightarrow\\ \\mathcal N\\Bigl(m,\\frac{\\sigma^2}{n}\\Bigr)\\quad\\text{as } n\\to\\infty\\end{aligned}',
+      {t:'eq', label:'Large numbers and the central limit theorem', tex:'\\begin{aligned}&\\lim_{n\\to\\infty}P\\bigl(|Y-m|>\\epsilon\\bigr)=0\\quad\\text{for every }\\epsilon>0\\\\&Y\\ \\approx\\ \\mathcal N\\Bigl(m,\\frac{\\sigma^2}{n}\\Bigr)\\quad\\text{for large } n\\end{aligned}',
         note:'The average settles on the mean and becomes Gaussian. Thermal noise, a sum of many electron currents, is Gaussian for this reason.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'Twelve independent uniforms on $[0,1]$, each of variance $\\tfrac1{12}$.<div class="nsep"></div>What is the variance of their average?',
@@ -1649,7 +1649,7 @@ REAL_RP,
       note:'Write $X_i=X(t_i)$ and $Y_i=Y(t_i)$. Expectation is linear, so each of the four products averages on its own.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Uncorrelated, zero mean', tex:'R_{XY}=R_{YX}=0\\ \\Rightarrow\\ R_Z(\\tau)=R_X(\\tau)+R_Y(\\tau)',
-        note:'Only then do the powers add. For $Y(t)=X(t-0.1)$ the cross terms are $R_X(\\tau\\pm0.1)$, which are not zero.'}]},
+        note:'These conditions are enough for the powers to add. For $Y(t)=X(t-0.1)$ the cross terms are $R_X(\\tau\\pm0.1)$, which are not zero.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$X(t)$ and $Y(t)$ are uncorrelated with zero mean. Their powers are $3$ W and $2$ W.<div class="nsep"></div>What is the power of $Z=X+Y$?',
         ask:{key:'m4-sum-acf', choices:['$5$ W','$6$ W','between $1$ and $5$ W'], answer:0,

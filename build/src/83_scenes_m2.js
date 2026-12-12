@@ -2267,7 +2267,7 @@ REAL_VSB,
       caption:'The chosen $RC=20\\,\\mu$s on the logarithmic axis, inside the window and far from both limits.'}
   ], right:[
     {t:'eq', label:'Step 3 · Choose $RC$', tex:'\\sqrt{12.5\\times25}\\ \\mu\\text{s}\\approx17.7\\,\\mu\\text{s},\\qquad RC=20\\,\\mu\\text{s}',
-      note:'Any value inside the window works. A value near its geometric middle sits furthest, in ratio, from both ends.'},
+      note:'For a moderate modulation index, any value well inside the window works. A value near its geometric middle sits furthest, in ratio, from both ends.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 4 · Find $R$', tex:'\\begin{aligned}R&=\\frac{RC}{C}=\\frac{20\\times10^{-6}}{10\\times10^{-9}}\\ \\Omega\\\\&=2000\\ \\Omega=2\\,\\text{k}\\Omega\\end{aligned}',
         note:'Divide the time constant by the given $C=10$ nF.'}]},
@@ -2288,7 +2288,7 @@ REAL_VSB,
     {t:'fig', frame:true, svg:figPll,
       caption:'A coherent demodulator. A phase-locked loop rebuilds the carrier from $r(t)$, with a phase $\\hat\\phi$ close to that of the received carrier.'}
   ], right:[
-    {t:'note', kind:'def', head:'DSB-SC', html:'The receiver needs a carrier in phase with the one sent. A <b>phase-locked loop</b> (PLL) recovers it from $r(t)$, and a product demodulator does the rest.'},
+    {t:'note', kind:'def', head:'DSB-SC', html:'The receiver needs a carrier in phase with the one sent. A carrier-recovery loop built on a <b>phase-locked loop</b> (PLL), such as a Costas loop, recovers it from $r(t)$, and a product demodulator does the rest.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'SSB and VSB', html:'Speech sent by SSB has little power near $f_c$. The transmitter adds a small <b>pilot</b> carrier, and the receiver locks to it. VSB for television sends a large carrier instead.'}]},
     {t:'reveal', at:2, items:[
@@ -2495,7 +2495,7 @@ REAL_MUX,
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The receiver is tuned to $700$ kHz with $f_{IF}=455$ kHz.<div class="nsep"></div>At what frequency is the image?',
         ask:{key:'m2-image', choices:['$245$ kHz','$1155$ kHz','$1610$ kHz'], answer:2,
-          why:'$f_c\'=f_c+2f_{IF}=700+910=1610$ kHz, inside the AM band.'}}]}
+          why:'$f_c\'=f_c+2f_{IF}=700+910=1610$ kHz. A station there would reach the IF together with the wanted one.'}}]}
   ]}
 ]},
 
@@ -2509,7 +2509,7 @@ REAL_MUX,
     {t:'fig', frame:true, grow:true, svg:()=>figExSuperhet({frame:0}),
       caption:'The local oscillator $f_c+455$ kHz (violet) and the image $f_c+910$ kHz (red) across the band. The dots mark the station at $1200$ kHz.'}
   ], right:[
-    {t:'note', kind:'def', head:'Given', html:'An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.<div class="nsep"></div>Find $f_{LO}$, the image and the largest RF bandwidth. Where is the image?',
+    {t:'note', kind:'def', head:'Given', html:'An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.<div class="nsep"></div>Find $f_{LO}$, the image and the RF bandwidth the design rule allows. Where is the image?',
       ask:{key:'m2-ex-superhet', choices:['$745$ kHz','$1655$ kHz','$2110$ kHz'], answer:2,
         why:'$f_c\'=f_c+2f_{IF}=1200+910=2110$ kHz.'}},
     {t:'reveal', at:1, items:[
@@ -2519,7 +2519,7 @@ REAL_MUX,
       {t:'eq', label:'Step 2 · The image', tex:'\\begin{aligned}f_c\'&=f_{LO}+f_{IF}=1655+455\\\\&=2110\\ \\text{kHz}\\end{aligned}',
         note:'The image lies $f_{IF}$ above the oscillator. Both stations land at the IF: $1655-1200=455$ and $2110-1655=455$ kHz.'}]},
     {t:'reveal', at:3, items:[
-      {t:'eq', label:'Step 3 · The largest RF bandwidth', tex:'B_{RF}<2f_{IF}=2(455)=910\\ \\text{kHz}',
+      {t:'eq', label:'Step 3 · The RF bandwidth', tex:'B_{RF}<2f_{IF}=2(455)=910\\ \\text{kHz}',
         note:'The RF filter is centred on $f_c$ and must stop the image, $2f_{IF}$ away.'}]}
   ]}
 ]},

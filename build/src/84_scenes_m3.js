@@ -1076,7 +1076,7 @@ const REAL_FM = realGallery({ id:'m3-real-fm', nav:'FM broadcasting around us',
       return a.svg(); }, 'A limiter amplifier: $v_o=\\tanh(10v_i)$, steep near zero and flat beyond. Every input above $0.2$ V gives an output within $4\\,\\%$ of its limit.']
   ],
   notes:[
-    {t:'note', kind:'def', head:'One band, one plan', html:'Each station gets $200$ kHz. Its Carson band of $180$ kHz fits inside, with a small guard on each side.'},
+    {t:'note', kind:'def', head:'One band, one plan', html:'Each station gets $200$ kHz. For a mono $15$ kHz message, its Carson band of $180$ kHz fits inside, with a small guard on each side.'},
     {t:'note', kind:'def', head:'Stereo that mono can hear', html:'The sum $m_L+m_R$ stays below $15$ kHz, where every receiver listens. Stereo receivers also decode the band above it.'},
     {t:'note', kind:'warn', head:'Noise and pre-emphasis', html:'FM noise grows with audio frequency. Lifting the high audio before transmission, and lowering it after detection, reduces that noise.'}
   ]});
@@ -1469,7 +1469,7 @@ REAL_ANGLE,
   {t:'title', text:'Bessel Functions (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
-      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+      caption:'$J_0$ to $J_4$ against $\\beta$. $J_0$ starts at $1$ and the others at $0$. Each higher order rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
     {t:'eq', label:'Step 1 · Symmetry in n', tex:'\\begin{aligned}J_{-n}(\\beta)&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u+nu)}\\,du\\\\&=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v+n\\pi-nv)}\\,dv\\\\&=e^{jn\\pi}\\,\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j(\\beta\\sin v-nv)}\\,dv=(-1)^nJ_n(\\beta)\\end{aligned}',
       note:'Put $u=\\pi-v$, so $\\sin u=\\sin v$ and $du=-dv$. The limits run from $\\pi$ to $-\\pi$, and the two minus signs cancel. The integrand has period $2\\pi$, so the last integral is $J_n$.'},
@@ -1486,7 +1486,7 @@ REAL_ANGLE,
   {t:'title', text:'Bessel Functions (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
-      caption:'$J_0$ to $J_4$ against $\\beta$. Each starts near zero and rises later than the one before. The red points are the first two zeros of $J_0$.'}
+      caption:'$J_0$ to $J_4$ against $\\beta$. $J_0$ starts at $1$ and the others at $0$. Each higher order rises later than the one before. The red points are the first two zeros of $J_0$.'}
   ], right:[
     {t:'eq', label:'Step 2 · Small index', tex:'\\begin{aligned}e^{j\\beta\\sin u}&\\approx1+j\\beta\\sin u,\\qquad \\beta\\ll1\\\\J_0(\\beta)&\\approx\\frac{1}{2\\pi}\\int_0^{2\\pi}(1+j\\beta\\sin u)\\,du=1\\\\J_1(\\beta)&\\approx\\frac{j\\beta}{2\\pi}\\int_0^{2\\pi}\\sin u\\,e^{-ju}\\,du=\\frac{j\\beta}{2\\pi}(-j\\pi)=\\frac{\\beta}{2}\\end{aligned}',
       note:'Keep the first two terms of the exponential series. The constant term of $J_1$ integrates $e^{-ju}$ over a period, which gives $0$.'},
@@ -1965,7 +1965,7 @@ REAL_CARSON,
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Solution', html:'$z(t)=7.78\\cos\\bigl(2\\pi(3.01\\times10^6)t\\bigr)$. The FM part of $y(t)$ has lines without end, so its exact bandwidth is unbounded. Carson gives $2(3+1)(5)=40$ kHz. $z(t)$ is one sinusoid, so its bandwidth is zero.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W, and $7.78^2/2=30.2$ W.'}]},
+      {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W. The line has amplitude $16J_2(3)=7.777$, and $7.777^2/2=30.2$ W.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'}]}
   ]}
