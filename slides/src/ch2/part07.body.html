@@ -1,0 +1,231 @@
+<section class="slide dark" data-p="">
+ <div class="hd"><p class="eb" style="display:none">Modulators and demodulators</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2.6</p>
+   <p class="op-t" style="margin-top:20px">Modulators and demodulators</p>
+   <p class="op-s">A recap: the receiver each kind of AM needs. The circuits are taught with each kind of AM.</p>
+   <div class="gvs"><p class="gv">PS 3.3</p></div>
+  </div>
+  <p class="bignum">6</p>
+ </div>
+ <aside>Section 2.6: Modulators and demodulators.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.6 · Modulators and demodulators</p></div><h2>Demodulating each kind of AM</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 720px;gap:40px;align-items:center"><div><p class="tx">Conventional AM with <span class="m">a\le1</span> needs only an envelope detector. A wave with a suppressed carrier needs a coherent receiver: a carrier in phase with the one sent.</p><div class="ctl grp"><div class="tbox ctl " style=""><p class="tab">DSB-SC</p><div class="tbody"><p>A Costas loop or a squaring loop recovers the carrier from the received signal <span class="m">r(t)</span>. Each is built on a <b>phase-locked loop</b> (PLL); a product demodulator does the rest.</p></div></div><div class="tbox ctl " style=""><p class="tab">SSB and VSB</p><div class="tbody"><p>Speech by SSB has little power near <span class="m">f_c</span>: the transmitter may add a small <b>pilot</b> carrier, or the receiver is tuned by ear. VSB for television sends a large carrier instead.</p></div></div></div><p class="tx sm f"><b>Example.</b> A TV picture sent as VSB with a large carrier has an envelope that follows the message closely: a diode and an <span class="m">RC</span> circuit are enough.</p></div><div><div class="fg ctl" style=""><svg data-fig="pll" width="720" height="300" viewBox="0 0 720 300" style="display:block" aria-label="A Costas or squaring loop, built on a PLL, rebuilds the carrier from r(t), up to a 180^\circ ambiguity."></svg><p class="cap">A Costas or squaring loop, built on a PLL, rebuilds the carrier from <span class="m">r(t)</span>, up to a <span class="m">180^\circ</span> ambiguity.</p></div></div></div>
+ </div>
+ <aside>PS 3.3. The PLL is treated in Chapter 3.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd"><p class="eb" style="display:none">Multiplexing</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2.7</p>
+   <p class="op-t" style="margin-top:20px">Multiplexing</p>
+   <p class="op-s">Many messages on one channel: side by side in frequency, or two on one carrier in quadrature.</p>
+   <div class="gvs"><p class="gv">PS 3.4</p><p class="gv">PS 3.4.1</p><p class="gv">PS 3.4.2</p></div>
+  </div>
+  <p class="bignum">7</p>
+ </div>
+ <aside>Section 2.7: Multiplexing.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Frequency-division multiplexing</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 640px;gap:36px;align-items:start"><div><p class="tx sm"><b>Multiplexing</b> sends many messages over one channel. <b>Frequency-division multiplexing</b> (FDM) gives each of <span class="m">K</span> messages of bandwidth <span class="m">W</span> its own carrier.</p><p class="tx sm">Adjacent carriers are <span class="m">\Delta f</span> apart: one channel width plus a <b>guard band</b> <span class="m">g</span>, an empty gap that lets real filters separate the channels. Each channel is followed by one guard band.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:38px">\Delta f=\begin{cases}2W+g, &amp; \text{DSB}\\ W+g, &amp; \text{SSB}\end{cases}\qquad B=K\,\Delta f</div></div><div class="tbox ctl " style=""><p class="tab">The receiver</p><div class="tbody"><p>A bank of bandpass filters separates the channels; each output is demodulated and lowpass filtered as one AM signal.</p></div></div></div><p class="tx sm f"><b>Example.</b> Eight messages, <span class="m">W=3</span> kHz, <span class="m">g=1</span> kHz, DSB: <span class="m">\Delta f=2(3)+1=7</span> kHz and <span class="m">B=8(7)=56</span> kHz. SSB: <span class="m">8(3+1)=32</span> kHz.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="fdmD" width="640" height="270" viewBox="0 0 640 270" style="display:block" aria-label="Three DSB channels, W=4 kHz, 2W+g apart; violet: a guard band g=2 kHz."></svg><p class="cap">Three DSB channels, <span class="m">W=4</span> kHz, <span class="m">2W+g</span> apart; violet: a guard band <span class="m">g=2</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="fdmS" width="640" height="270" viewBox="0 0 640 270" style="display:block" aria-label="Three SSB channels, only W+g apart."></svg><p class="cap">Three SSB channels, only <span class="m">W+g</span> apart.</p></div></div></div></div>
+ </div>
+ <aside>PS 3.4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Quadrature-carrier multiplexing</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 740px;gap:40px;align-items:center"><div><p class="tx">Two DSB-SC waves can also share one band. <b>Quadrature-carrier multiplexing</b> (QCM) puts them on the cosine and the sine of the same carrier.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:38px">s(t)=A_cm_1(t)\cos(2\pi f_ct)+A_cm_2(t)\sin(2\pi f_ct)</div><p class="ann">the two carriers are <span class="m">90^\circ</span> apart: <b>quadrature</b></p></div><div class="tbox ctl green" style=""><p class="tab">Bandwidth</p><div class="tbody"><p>Both waves occupy <span class="m">f_c\pm W</span>. Two messages share <span class="m">2W</span>, so each takes <span class="m">W</span>, as with SSB.</p></div></div></div><p class="tx sm f" style="margin-top:12px"><b>Example.</b> Two audio messages with <span class="m">W=5</span> kHz occupy <span class="m">B_T=2W=10</span> kHz together; two DSB-SC waves on separate carriers would need <span class="m">20</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="qcmTx" width="740" height="420" viewBox="0 0 740 420" style="display:block" aria-label="The QCM transmitter: two messages on the cosine and the sine of one carrier."></svg><p class="cap">The QCM transmitter: two messages on the cosine and the sine of one carrier.</p></div></div></div>
+ </div>
+ <aside>PS 3.4.2.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Demodulating QCM</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 620px;gap:32px;align-items:center"><div><p class="tx sm">The receiver for <span class="m">m_1(t)</span> multiplies by a local cosine with phase error <span class="m">\phi</span>, then lowpass filters. Write <span class="m">\theta=2\pi f_ct</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:29px;margin:0">\begin{aligned}u\cos(\theta+\phi)&amp;=A_cm_1\cos\theta\cos(\theta+\phi)+A_cm_2\sin\theta\cos(\theta+\phi)\\&amp;=\tfrac{A_c}{2}m_1\big[\cos\phi+\cos(2\theta+\phi)\big]+\tfrac{A_c}{2}m_2\big[\sin(2\theta+\phi)-\sin\phi\big]\end{aligned}</div><p class="ann" style="margin-top:4px">Product identities for <span class="m">\cos\cos</span> and <span class="m">\sin\cos</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">y_1(t)=\R{\frac{A_c}{2}\big[m_1(t)\cos\phi-m_2(t)\sin\phi\big]}</div><p class="ann" style="margin-top:4px">The lowpass filter removes the terms at <span class="m">2f_c</span>. With <span class="m">\phi=0</span>: <span class="m">\tfrac{A_c}{2}m_1(t)</span>.</p></div></div></div></div><p class="tx sm f ctl">The leak of <span class="m">m_2</span> is <b>crosstalk</b>. For two messages of equal power the ratio of crosstalk to wanted power is <span class="m">\tan^2\phi</span>. <b>Example:</b> <span class="m">\phi=10^\circ</span> gives <span class="m">20\log_{10}(\tan10^\circ)=20\log_{10}0.176=-15.1</span> dB.</p></div><div><div class="fg ctl" style=""><svg data-fig="qcmRx" width="620" height="400" viewBox="0 0 620 400" style="display:block" aria-label="Output y_1(t) (green) for A_c=2, \phi=20^\circ. Dashed: m_1(t); red: crosstalk from m_2(t)."></svg><p class="cap">Output <span class="m">y_1(t)</span> (green) for <span class="m">A_c=2</span>, <span class="m">\phi=20^\circ</span>. Dashed: <span class="m">m_1(t)</span>; red: crosstalk from <span class="m">m_2(t)</span>.</p></div></div></div>
+ </div>
+ <aside>PS 3.4.2.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Example 2.6: crosstalk in QCM</h2><p class="st">Example 2.6 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.6</p></div>
+   <p class="gx">A QCM wave has <span class="m">A_c=2</span>, <span class="m">m_1(t)=3\cos(2\pi\,1000\,t)</span> and <span class="m">m_2(t)=2\cos(2\pi\,3000\,t)</span>. The receiver for <span class="m">m_1</span> multiplies by <span class="m">\cos(2\pi f_ct+\phi)</span> with <span class="m">\phi=15^\circ</span> and lowpass filters.</p>
+   <p class="q on"><b>(a)</b> Find the output <span class="m">y_1(t)</span>.</p><p class="q"><b>(b)</b> Find the crosstalk ratio in decibels.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div><p class="tx sm"><b>Method.</b> Use the QCM output with a phase error, put in the values, compare the amplitudes of the two tones.</p><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">y_1(t)=\frac{A_c}{2}\big[m_1(t)\cos\phi-m_2(t)\sin\phi\big]</div><p class="ann" style="margin-top:4px">The wanted term keeps the shape of <span class="m">m_1</span>, the crosstalk the shape of <span class="m">m_2</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">y_1(t)=3\cos15^\circ\cos(2\pi\,1000\,t)-2\sin15^\circ\cos(2\pi\,3000\,t)</div><p class="ann" style="margin-top:4px">Put in the values; the factor <span class="m">A_c/2</span> is <span class="m">1</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">y_1(t)=\R{2.90\cos(2\pi\,1000\,t)-0.52\cos(2\pi\,3000\,t)}</div><p class="ann" style="margin-top:4px"><span class="m">\cos15^\circ=0.966</span> and <span class="m">\sin15^\circ=0.259</span>: <span class="m">3(0.966)=2.90</span>, <span class="m">2(0.259)=0.52</span>.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 2.6, part 1.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Example 2.6: crosstalk in QCM</h2><p class="st">Example 2.6 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.6</p></div>
+   <p class="gx">A QCM wave has <span class="m">A_c=2</span>, <span class="m">m_1(t)=3\cos(2\pi\,1000\,t)</span> and <span class="m">m_2(t)=2\cos(2\pi\,3000\,t)</span>. The receiver for <span class="m">m_1</span> multiplies by <span class="m">\cos(2\pi f_ct+\phi)</span> with <span class="m">\phi=15^\circ</span> and lowpass filters.</p>
+   <p class="q"><b>(a)</b> Find the output <span class="m">y_1(t)</span>.</p><p class="q on"><b>(b)</b> Find the crosstalk ratio in decibels.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\frac{2\sin15^\circ}{3\cos15^\circ}=0.1786,\qquad20\log_{10}0.1786=\R{-15.0\ \text{dB}}</div><p class="ann" style="margin-top:4px">Use the unrounded amplitudes. Compare amplitudes, so use <span class="m">20\log_{10}</span>, not <span class="m">10\log_{10}</span>.</p></div></div></div><p class="tx sm"><b>Check.</b> The ratio is <span class="m">(2\sin\phi)/(3\cos\phi)=\tfrac23\tan\phi=\tfrac23(0.2679)=0.1786</span>.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center"><div><div class="fg ctl" style=""><svg data-fig="exQ0" width="470" height="226" viewBox="0 0 470 226" style="display:block" aria-label="Lines of y_1 with \phi=0."></svg><p class="cap">Lines of <span class="m">y_1</span> with <span class="m">\phi=0</span>.</p></div></div><div><div class="fg ctl" style=""><svg data-fig="exQ1" width="470" height="226" viewBox="0 0 470 226" style="display:block" aria-label="At \phi=15^\circ: crosstalk line in red."></svg><p class="cap">At <span class="m">\phi=15^\circ</span>: crosstalk line in red.</p></div></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p><span class="m">\tan\phi</span> alone holds only for equal amplitudes; here the ratio is <span class="m">\tfrac23\tan\phi</span>.</p></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 2.6, part 2.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>Planning an FDM band</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">Five music channels with <span class="m">W=7.5</span> kHz share a cable. Each channel is followed by a guard band <span class="m">g=2</span> kHz, and the first carrier is at <span class="m">100</span> kHz.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">\Delta f</span>, the carriers and <span class="m">B</span> for DSB.</p><p class="q on"><b>(b)</b> Find <span class="m">B</span> for SSB and the saving.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\Delta f=2W+g=2(7.5)+2=\R{17\ \text{kHz}}</div><p class="ann" style="margin-top:4px">A DSB channel is <span class="m">2W</span> wide.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_{c,k}=100+17(k-1):\ \R{100,\ 117,\ 134,\ 151,\ 168\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Carriers <span class="m">\Delta f</span> apart.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">B=K\,\Delta f=5(17)=\R{85\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Five channels, each with its guard band.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">B_{\text{SSB}}=5(7.5+2)=\R{47.5\ \text{kHz}},\qquad85-47.5=37.5\ \text{kHz saved}</div><p class="ann" style="margin-top:4px">An SSB channel is <span class="m">W</span> wide; the guard bands stay.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.7 · Multiplexing</p></div><h2>How small must the phase error be?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A QCM link has <span class="m">A_c=4</span>, <span class="m">m_1(t)=\cos(2\pi\,800\,t)</span> and <span class="m">m_2(t)=\cos(2\pi\,2000\,t)</span>. The receiver for <span class="m">m_1</span> has a phase error <span class="m">\phi</span>.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">y_1(t)</span> and the crosstalk ratio for <span class="m">\phi=5^\circ</span>.</p><p class="q on"><b>(b)</b> Find the largest <span class="m">\phi</span> for a crosstalk ratio of <span class="m">-30</span> dB.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:31px;margin:0">\begin{aligned}y_1&amp;=2\big[\cos5^\circ\,m_1-\sin5^\circ\,m_2\big]\\&amp;=\R{1.992\cos(2\pi\,800\,t)-0.174\cos(2\pi\,2000\,t)}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">A_c/2=2</span>; <span class="m">\cos5^\circ=0.9962</span>, <span class="m">\sin5^\circ=0.0872</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:31px;margin:0">20\log_{10}\frac{0.174}{1.992}=20\log_{10}(\tan5^\circ)=20\log_{10}0.0875=\R{-21.2\ \text{dB}}</div><p class="ann" style="margin-top:4px">Equal amplitudes, so the amplitude ratio is <span class="m">\tan\phi</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:27px;margin:0">20\log_{10}|\tan\phi|\le-30\ \Rightarrow\ |\tan\phi|\le10^{-1.5}=0.0316\ \Rightarrow\ \R{|\phi|\le1.81^\circ}</div><p class="ann" style="margin-top:4px">Solve for <span class="m">|\phi|&lt;90^\circ</span>; an error of either sign counts.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd"><p class="eb" style="display:none">AM radio broadcasting</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 2.8</p>
+   <p class="op-t" style="margin-top:20px">AM radio broadcasting</p>
+   <p class="op-s">The superheterodyne receiver: every station moved to one fixed frequency, and the image that comes with it.</p>
+   <div class="gvs"><p class="gv">PS 3.5</p></div>
+  </div>
+  <p class="bignum">8</p>
+ </div>
+ <aside>Section 2.8: AM radio broadcasting.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>The superheterodyne receiver</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 720px;gap:36px;align-items:center"><div><p class="tx sm">A radio must pick one station out of many. The <b>superheterodyne</b> receiver first moves the chosen station to one fixed frequency.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:29px;margin:0">\begin{aligned}\cos(2\pi f_ct)\cos(2\pi f_{LO}t)&amp;=\tfrac12\cos\big(2\pi(f_{LO}-f_c)t\big)\\&amp;\quad+\tfrac12\cos\big(2\pi(f_{LO}+f_c)t\big)\end{aligned}</div><p class="ann" style="margin-top:4px">The <b>mixer</b> multiplies the station by a <b>local oscillator</b> (LO) at <span class="m">f_{LO}</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">f_{LO}-f_c=f_{IF}\ \Rightarrow\ \R{f_{LO}=f_c+f_{IF}},\qquad f_{IF}=455\ \text{kHz}</div><p class="ann" style="margin-top:4px">The LO sits above the station (<b>high-side injection</b>). Tuning moves <span class="m">f_{LO}</span> with <span class="m">f_c</span>, so the difference stays at <span class="m">f_{IF}</span>; the sum <span class="m">2f_c+f_{IF}</span> is filtered out.</p></div></div></div><div class="tbox ctl  f" style=""><p class="tab">The fixed IF stage</p><div class="tbody"><p>The <b>intermediate frequency</b> (IF) amplifier is a fixed filter about <span class="m">10</span> kHz wide, one AM station. An envelope detector follows it.</p></div></div></div><p class="tx sm f" style="margin-top:10px"><b>Example.</b> Tuned to <span class="m">1000</span> kHz: <span class="m">f_{LO}=1000+455=1455</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="superhet" width="720" height="320" viewBox="0 0 720 320" style="display:block" aria-label="Automatic volume control (AVC) sets the IF gain from the detector output."></svg><p class="cap">Automatic volume control (AVC) sets the IF gain from the detector output.</p></div></div></div>
+ </div>
+ <aside>PS 3.5.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>The image frequency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 720px;gap:36px;align-items:center"><div><p class="tx sm">The difference term of the mixer depends only on <span class="m">|f-f_{LO}|</span>. A station on the other side of the oscillator also lands at <span class="m">f_{IF}</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:36px">f_c=f_{LO}-f_{IF},\qquad f_c^{\prime}=f_{LO}+f_{IF}=\R{f_c+2f_{IF}}</div><p class="ann">the <b>image frequency</b>: the IF filter cannot tell it from the wanted one</p></div><p class="tx sm">So the image must be stopped before the mixer, by the radio-frequency (RF) filter centred on <span class="m">f_c</span>. The image lies <span class="m">2f_{IF}</span> away.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:36px">B_c&lt;B_{RF}&lt;2f_{IF}</div><p class="ann">design rule: pass the station of width <span class="m">B_c</span>; keep the RF band well short of the image</p></div><div class="tbox ctl  f" style=""><p class="tab">Two filters</p><div class="tbody"><p>The RF filter can be wide; how far it weakens the image depends on its shape. The narrow filter at the fixed IF removes adjacent channels.</p></div></div></div><p class="tx sm f" style="margin-top:8px"><b>Example.</b> Tuned to <span class="m">700</span> kHz: image at <span class="m">700+910=1610</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="image" width="720" height="420" viewBox="0 0 720 420" style="display:block" aria-label="Tuned to 1000 kHz: IF filter at 455, RF filter around the station, LO at 1455, image at 1910 kHz. Widths not to scale."></svg><p class="cap">Tuned to <span class="m">1000</span> kHz: IF filter at <span class="m">455</span>, RF filter around the station, LO at <span class="m">1455</span>, image at <span class="m">1910</span> kHz. Widths not to scale.</p></div></div></div>
+ </div>
+ <aside>PS 3.5. The upper limit is a conservative design rule; how much the image is weakened also depends on the shape of the RF filter.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Example 2.7: planning a receiver</h2><p class="st">Example 2.7 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.7</p></div>
+   <p class="gx">An AM receiver with <span class="m">f_{IF}=455</span> kHz covers <span class="m">540</span> to <span class="m">1600</span> kHz and is tuned to <span class="m">1200</span> kHz.</p>
+   <p class="q on"><b>(a)</b> Find the oscillator frequency, the image, and the RF bandwidth the design rule allows.</p><p class="q"><b>(b)</b> Find the range the oscillator must cover, above and below the station.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div><p class="tx sm"><b>Method.</b> Put the LO <span class="m">f_{IF}</span> above the station; the image is <span class="m">f_{IF}</span> above the LO; the RF filter must stop it.</p><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_{LO}=f_c+f_{IF}=1200+455=\R{1655\ \text{kHz}}</div><p class="ann" style="margin-top:4px">The difference frequency is then <span class="m">f_{IF}</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_c^{\prime}=f_{LO}+f_{IF}=1655+455=\R{2110\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Both land at the IF: <span class="m">1655-1200=455</span> and <span class="m">2110-1655=455</span> kHz.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">B_c&lt;B_{RF}&lt;2f_{IF}=2(455)=\R{910\ \text{kHz}}</div><p class="ann" style="margin-top:4px">The RF filter is centred on <span class="m">f_c</span>; the image lies <span class="m">2f_{IF}</span> away.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 2.7, part 1.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Example 2.7: planning a receiver</h2><p class="st">Example 2.7 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.7</p></div>
+   <p class="gx">An AM receiver with <span class="m">f_{IF}=455</span> kHz covers <span class="m">540</span> to <span class="m">1600</span> kHz and is tuned to <span class="m">1200</span> kHz.</p>
+   <p class="q"><b>(a)</b> Find the oscillator frequency, the image, and the RF bandwidth the design rule allows.</p><p class="q on"><b>(b)</b> Find the range the oscillator must cover, above and below the station.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">540+455=995,\ \ 1600+455=2055\ \text{kHz},\qquad\frac{2055}{995}=\R{2.07}</div><p class="ann" style="margin-top:4px">Oscillator above the station, over the whole band.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">5</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">540-455=85,\ \ 1600-455=1145\ \text{kHz},\qquad\frac{1145}{85}=\R{13.5}</div><p class="ann" style="margin-top:4px">Oscillator below the station: a far wider ratio.</p></div></div></div><div style="display:grid;grid-template-columns:1fr 520px;gap:20px;align-items:center"><div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Avoid the LO below the station. A tuned circuit needs a capacitor range of the frequency ratio squared: <span class="m">(1145/85)^2\approx181</span> against <span class="m">(2055/995)^2\approx4.3</span>.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="exSup" width="520" height="300" viewBox="0 0 520 300" style="display:block" aria-label="LO f_c+455 (violet), image f_c+910 (red), the other choice f_c-455 (dashed)."></svg><p class="cap">LO <span class="m">f_c+455</span> (violet), image <span class="m">f_c+910</span> (red), the other choice <span class="m">f_c-455</span> (dashed).</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 2.7, part 2.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>A short-wave receiver</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A short-wave receiver uses <span class="m">f_{IF}=1.6</span> MHz with its oscillator above the station. It is tuned to <span class="m">7.2</span> MHz.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">f_{LO}</span> and the image.</p><p class="q on"><b>(b)</b> Find the RF bandwidth the design rule allows.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_{LO}=f_c+f_{IF}=7.2+1.6=\R{8.8\ \text{MHz}}</div><p class="ann" style="margin-top:4px">Oscillator <span class="m">f_{IF}</span> above the station.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_c^{\prime}=f_c+2f_{IF}=7.2+3.2=\R{10.4\ \text{MHz}}</div><p class="ann" style="margin-top:4px">Check: <span class="m">10.4-8.8=1.6=f_{IF}</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">B_c&lt;B_{RF}&lt;2f_{IF}=\R{3.2\ \text{MHz}}</div><p class="ann" style="margin-top:4px">A higher IF puts the image further away, so the RF filter may be wider.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Which station is the image?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A listener with an AM receiver (<span class="m">f_{IF}=455</span> kHz, oscillator above the station) hears a strong station at <span class="m">1560</span> kHz mixed into the wanted one.</p>
+   <p class="q on"><b>(a)</b> To which frequency is the receiver tuned, if <span class="m">1560</span> kHz is its image?</p><p class="q on"><b>(b)</b> Find the oscillator frequency and check.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_c^{\prime}=f_c+2f_{IF}\ \Rightarrow\ f_c=1560-910=\R{650\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Solve the image relation for <span class="m">f_c</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_{LO}=650+455=\R{1105\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Oscillator above the station.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">|650-1105|=455,\qquad|1560-1105|=455\ \text{kHz}</div><p class="ann" style="margin-top:4px">Check: both stations land at the IF.</p></div></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not subtract one <span class="m">f_{IF}</span>: <span class="m">1560-455=1105</span> kHz is the oscillator, not the station.</p></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>

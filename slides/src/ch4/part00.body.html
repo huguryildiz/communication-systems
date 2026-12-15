@@ -1,0 +1,88 @@
+<style>
+/* Chapter 4 deck: text, equation, figure and box sizes on top of the shared academic look */
+.tx{font-size:32px;line-height:1.34;margin:0 0 14px}
+.tx b{color:#1C2A5E}
+.tx.sm{font-size:30px}
+.eqb{margin:6px 0 14px}
+.eqb .M{margin:0}
+.eqb .ann{font-size:26px;line-height:1.28;margin:2px 0 0}
+.nstep .ann{font-size:25px;line-height:1.28}
+.nstep .n{font-size:28px;padding:10px 18px}
+.fg{margin:0}
+.fg .cap{font-size:25px;line-height:1.3;color:#4E5370;margin:6px 0 0}
+.tbox{margin:10px 0 0}
+.tab{font-size:24px;padding:9px 18px}
+.tbody{padding:16px 26px}
+.tbody p{font-size:30px;line-height:1.35}
+.tbox.red .tab{background:#C8102E}
+.tbox.red .tbody{border-color:#C8102E;background:#FDF3F4}
+.card{padding:22px 28px}
+.card h3{font-size:30px;margin:0 0 10px}
+.card p{font-size:29px;line-height:1.35;margin:0 0 8px}
+.stagex{flex:1;display:flex;flex-direction:column}
+.stagex .ex{flex:1;grid-template-columns:600px 1fr;gap:48px}
+.panel .gx{font-size:29px}
+.panel .q{font-size:27px}
+.solv{justify-content:flex-start}
+.ctl.solv{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.op-s{font:400 36px/1.3 'Source Sans 3',Arial,sans-serif;color:#4E5370;margin:28px 0 0;max-width:1150px}
+.tbl2{border-collapse:collapse;width:100%;font-size:27px;line-height:1.3}
+.tbl2 th{text-align:left;background:#1C2A5E;color:#fff;padding:10px 14px;font-weight:700}
+.tbl2 td{padding:9px 14px;border-bottom:1.5px solid #D5D9E6;vertical-align:top}
+.tbl2 td:first-child{font-weight:600;color:#1C2A5E}
+.qk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.qk .card p{font-size:27px}
+.qk .card .a{color:#1E7B4F;font-weight:600}
+.svgl text{font-family:'Source Sans 3',Arial,sans-serif}
+.ctl.fg,.ctl.stepb,.ctl.panel,.ctl.eqb{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tbox{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex-wrap:nowrap;margin:10px 0 0}
+.gal .cap{font-size:23px}
+.ctl.card{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tblw{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.ctl.stepb,.ctl.fg{margin:0}
+.ctl.eqb{margin:6px 0 14px}
+.ctl.grp{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.li{font-size:31px;margin:0 0 10px;gap:18px}
+/* a figure with its caption, a step with its reason, a problem panel and a boxed equation are each one drawing in the converted deck (class ctl) */
+</style>
+
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 4</p>
+   <p class="cv-t" style="margin-top:18px">Probability and<br>Random Processes</p>
+  </div>
+  <p class="bignum">4</p>
+ </div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 5</p></div>
+ <aside>Cover of the Chapter 4 deck: probability, random processes, power spectra, white Gaussian noise and bandpass noise. Textbook Chapter 5.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Probability and Random Processes</p><p class="eb">Conventions</p></div><h2>Course conventions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="justify-content:flex-start;padding-top:8px">
+<div class="ctl tblw"><table class="tbl2" style="font-size:25px"><tr><th>Item</th><th>Convention used in every chapter</th></tr><tr><td>Sinc</td><td><span class="m">\operatorname{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}</span>, with <span class="m">\operatorname{sinc}(0)=1</span>.</td></tr><tr><td>Fourier transform</td><td>Taken in the frequency <span class="m">f</span>, in hertz: <span class="m">X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t</span>. The imaginary unit is <span class="m">j</span>.</td></tr><tr><td>Energy and power</td><td>Delivered to a <span class="m">1\ \Omega</span> resistor. The power of <span class="m">x(t)</span> is the time average of <span class="m">x^2(t)</span>.</td></tr><tr><td>Noise</td><td>White, with <b>two-sided</b> power spectral density <span class="m">N_0/2</span> watts per hertz. Bandpass noise is <span class="m">n(t)=n_I(t)\cos(2\pi f_ct)-n_Q(t)\sin(2\pi f_ct)</span>.</td></tr><tr><td>Cross-correlation</td><td><span class="m">R_{XY}(\tau)=E[X(t+\tau)\,Y(t)]</span>, for jointly wide-sense stationary (WSS) processes.</td></tr><tr><td>Bandwidths</td><td><span class="m">W</span> is the bandwidth of the message; <span class="m">B_T</span> is the bandwidth of the transmitted signal.</td></tr><tr><td>Gaussian tail</td><td><span class="m">Q(x)=\dfrac{1}{\sqrt{2\pi}}\displaystyle\int_x^{\infty}e^{-t^2/2}\,\mathrm{d}t</span>, the area above <span class="m">x</span> under <span class="m">\mathcal N(0,1)</span>.</td></tr><tr><td>Textbook marker</td><td><b>PS 5.2.1</b> points to a section of Proakis and Salehi. Course chapter <span class="m">n</span> is textbook chapter <span class="m">n+1</span>.</td></tr></table></div>
+ </div>
+ <aside>Conventions of the course, the same in every chapter and in the lecture notes.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Probability and Random Processes</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+ <div><p><b>4.1</b>Review of probability</p><p><b>4.2</b>Random processes and their averages</p><p><b>4.3</b>Stationary processes and two processes</p><p><b>4.4</b>LTI systems and the power spectrum</p></div>
+ <div><p><b>4.5</b>Gaussian and white processes</p><p><b>4.6</b>Filtered noise and bandpass noise</p><p><b>4.7</b>Summary</p></div>
+</div>
+ </div>
+ <aside>Chapter 4: sections 4.1 to 4.7. Textbook: Proakis and Salehi, Chapter 5 (PS 5.1 to PS 5.3).</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Probability and Random Processes</p><p class="eb">Probability and Random Processes</p></div><h2>Noise and messages are random signals</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">A noise voltage is never known in advance. A message is not known either, or it would carry no information. So both are <b>random signals</b>.</p><p class="tx">Their averages decide what a system does to them. Two results carry through the chapter:</p><p class="li"><span class="sq">■</span><span>A wide-sense stationary process is described, to second order, by its mean and its autocorrelation <span class="m">R_X(\tau)</span>. Its power spectral density is <span class="m">S_X(f)=\mathcal F[R_X(\tau)]</span>.</span></p><p class="li"><span class="sq">■</span><span>For a WSS input to an LTI filter, <span class="m">S_Y(f)=S_X(f)\,|H(f)|^2</span>.</span></p><p class="tx sm">Thermal noise is white and Gaussian with <span class="m">S_n(f)=N_0/2</span>. A bandpass filter turns it into <span class="m">n_I(t)\cos(2\pi f_ct)-n_Q(t)\sin(2\pi f_ct)</span>: the noise model of Chapter 5.</p></div><div><div class="fg ctl" style=""><svg data-fig="open" width="760" height="600" viewBox="0 0 760 600" style="display:block" aria-label="Three sample functions of a random-phase cosine, their autocorrelation, and a flat spectrum (grey) through a bandpass filter (amber). The output spectrum (green"></svg><p class="cap">Three sample functions of a random-phase cosine, their autocorrelation, and a flat spectrum (grey) through a bandpass filter (amber). The output spectrum (green) follows the squared filter response.</p></div></div></div>
+ </div>
+ <aside>Chapter opening. PS 5.</aside>
+</section>

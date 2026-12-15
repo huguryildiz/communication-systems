@@ -1,0 +1,338 @@
+<style>
+/* Chapter 3 deck: text, equation, figure and box sizes on top of the shared academic look */
+.tx{font-size:34px;line-height:1.36;margin:0 0 16px}
+.tx b{color:#1C2A5E}
+.tx.sm{font-size:30px}
+.eqb{margin:6px 0 14px}
+.eqb .M{margin:0}
+.eqb .ann{font-size:28px;line-height:1.3;margin:2px 0 0}
+.nstep .ann{font-size:27px;line-height:1.3}
+.nstep .n{font-size:28px;padding:10px 18px}
+.fg{margin:0}
+.fg .cap{font-size:25px;line-height:1.3;color:#4E5370;margin:6px 0 0}
+.tbox{margin:10px 0 0}
+.tab{font-size:24px;padding:9px 18px}
+.tbody{padding:16px 26px}
+.tbody p{font-size:30px;line-height:1.35}
+.tbox.red .tab{background:#C8102E}
+.tbox.red .tbody{border-color:#C8102E;background:#FDF3F4}
+.card{padding:22px 28px}
+.card h3{font-size:30px;margin:0 0 10px}
+.card p{font-size:29px;line-height:1.35;margin:0 0 8px}
+.stagex{flex:1;display:flex;flex-direction:column}
+.stagex .ex{flex:1;grid-template-columns:640px 1fr;gap:40px}
+.panel .gx{font-size:26px;line-height:1.28}
+.panel .q{font-size:25px;line-height:1.3;margin:6px 0 0}
+.solv{justify-content:flex-start}
+.op-s{font:400 36px/1.3 'Source Sans 3',Arial,sans-serif;color:#4E5370;margin:28px 0 0;max-width:1150px}
+.tbl2{border-collapse:collapse;width:100%;font-size:27px;line-height:1.3}
+.tbl2 th{text-align:left;background:#1C2A5E;color:#fff;padding:10px 14px;font-weight:700}
+.tbl2 td{padding:9px 14px;border-bottom:1.5px solid #D5D9E6;vertical-align:top}
+.tbl2 td:first-child{font-weight:600;color:#1C2A5E}
+.qk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.qk .card p{font-size:27px}
+.qk .card .a{color:#1E7B4F;font-weight:600}
+.svgl text{font-family:'Source Sans 3',Arial,sans-serif}
+.ctl.fg,.ctl.stepb,.ctl.panel,.ctl.eqb{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tbox{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex-wrap:nowrap;margin:10px 0 0}
+.gal .cap{font-size:23px}
+.ctl.card{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tblw{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.ctl.stepb,.ctl.fg{margin:0}
+.ctl.eqb{margin:6px 0 14px}
+.ctl.solv{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.solv div:has(> div:empty){display:block!important}
+.panel .fg{margin:12px 0 0}
+.panel .fg svg{width:100%;height:auto}
+.panel .fg .cap{font-size:23px}
+/* a figure with its caption, a step with its reason, a problem panel and a boxed equation are each one drawing in the converted deck (class ctl) */
+</style>
+
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 3</p>
+   <p class="cv-t" style="margin-top:18px">Angle<br>Modulation</p>
+  </div>
+  <p class="bignum">3</p>
+ </div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 4</p></div>
+ <aside>Cover of the Chapter 3 deck: angle modulation, textbook Chapter 4.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">Conventions</p></div><h2>Course conventions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage" style="justify-content:flex-start;padding-top:16px">
+<div class="ctl tblw"><table class="tbl2"><tr><th>Item</th><th>Convention used in every chapter</th></tr><tr><td>Sinc</td><td><span class="m">\operatorname{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}</span>, with <span class="m">\operatorname{sinc}(0)=1</span>.</td></tr><tr><td>Fourier transform</td><td>Taken in the frequency <span class="m">f</span>, in hertz: <span class="m">X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t</span>. The imaginary unit is <span class="m">j</span>.</td></tr><tr><td>Energy and power</td><td>Delivered to a <span class="m">1\ \Omega</span> resistor.</td></tr><tr><td>Noise</td><td>White, with <b>two-sided</b> power spectral density <span class="m">N_0/2</span> watts per hertz.</td></tr><tr><td>Bandwidths</td><td><span class="m">W</span> is the bandwidth of the message; <span class="m">B_T</span> is the bandwidth of the transmitted signal. For angle modulation, Carson's estimate of <span class="m">B_T</span> is written <span class="m">B_c</span>.</td></tr><tr><td>Textbook marker</td><td><b>PS 4.2.1</b> points to a section of Proakis and Salehi. Course chapter <span class="m">n</span> is textbook chapter <span class="m">n+1</span>.</td></tr></table></div>
+ </div>
+ <aside>Conventions of the course, the same in every chapter and in the lecture notes.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+ <div><p><b>3.1</b>Representation of FM and PM</p><p><b>3.2</b>Angle modulation by a tone</p><p><b>3.3</b>Angle modulation by an arbitrary message</p></div>
+ <div><p><b>3.4</b>Modulators and demodulators</p><p><b>3.5</b>FM radio broadcasting</p><p><b>3.6</b>Summary</p></div>
+</div>
+ </div>
+ <aside>Sections of Chapter 3. Textbook: Proakis and Salehi, Chapter 4 (PS 4.1 to PS 4.4).</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">Angle Modulation</p></div><h2>The message in the angle of a carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 760px;gap:48px;align-items:center"><div><p class="tx">The message changes the <b>frequency</b> or the <b>phase</b> of a carrier. The amplitude stays fixed.</p><p class="tx">Two results carry through the chapter:</p><p class="li"><span class="sq">■</span><span>In FM the instantaneous frequency is <span class="m">f_c+k_fm(t)</span>. A tone gives an infinite set of lines at <span class="m">f_c+nf_m</span>. Carson's rule gives the band that holds nearly all the power.</span></p><p class="li"><span class="sq">■</span><span>The power is <span class="m">A_c^2/2</span> whatever the message. The receiver reads the frequency, so a limiter can remove noise on the amplitude.</span></p></div><div><div class="fg ctl" style=""><svg data-fig="open" width="760" height="600" viewBox="0 0 760 600" style="display:block" aria-label="A message m(t), its FM wave on a 4 kHz carrier, and the instantaneous frequency f_i(t)=4+2.2\,m(t) kHz. The amplitude never changes."></svg><p class="cap">A message <span class="m">m(t)</span>, its FM wave on a <span class="m">4</span> kHz carrier, and the instantaneous frequency <span class="m">f_i(t)=4+2.2\,m(t)</span> kHz. The amplitude never changes.</p></div></div></div>
+ </div>
+ <aside>Chapter opening.</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd"><p class="eb" style="display:none">Representation of FM and PM</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Angle Modulation</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 3.1</p>
+   <p class="op-t" style="margin-top:20px">Representation of FM and PM</p>
+   <p class="op-s">The angle of a carrier, its instantaneous frequency, and the two rules that tie it to the message.</p>
+   <div class="gvs"><p class="gv">PS 4.1</p></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>Section 3.1: Representation of FM and PM.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>The angle of a carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">An <b>angle-modulated</b> wave keeps its amplitude fixed. The message moves its angle. The <b>total angle</b> <span class="m">\theta(t)</span> is the carrier term <span class="m">2\pi f_ct</span> plus a <b>phase</b> <span class="m">\phi(t)</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:38px">s(t)=A_c\cos\theta(t),\qquad\theta(t)=2\pi f_ct+\phi(t)</div></div><p class="tx sm">A carrier turns its angle by <span class="m">2\pi</span> each cycle. So the rate of growth of the angle, divided by <span class="m">2\pi</span>, is a frequency.</p><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">f_i(t)=\frac{1}{2\pi}\,\frac{\mathrm{d}\theta(t)}{\mathrm{d}t}</div><p class="ann" style="margin-top:4px">Define the <b>instantaneous frequency</b>. For the bare carrier, <span class="m">\theta=2\pi f_ct</span> gives <span class="m">f_i=f_c</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_i(t)=\frac{1}{2\pi}\Big(2\pi f_c+\frac{\mathrm{d}\phi}{\mathrm{d}t}\Big)=f_c+\frac{1}{2\pi}\,\frac{\mathrm{d}\phi(t)}{\mathrm{d}t}</div><p class="ann" style="margin-top:4px">Differentiate the angle term by term. A rising phase adds frequency; a falling phase removes it.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="angle" width="700" height="620" viewBox="0 0 700 620" style="display:block" aria-label="An angle-modulated wave with f_c=4 kHz, its phase and its instantaneous frequency. The cycles bunch up where f_i is high."></svg><p class="cap">An angle-modulated wave with <span class="m">f_c=4</span> kHz, its phase and its instantaneous frequency. The cycles bunch up where <span class="m">f_i</span> is high.</p></div></div></div>
+ </div>
+ <aside>PS 4.1. Example: the phase 2 pi (50) t gives f_i - f_c = 50 Hz, a fixed offset.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Instantaneous frequency as a limit</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">A frequency counts turns of the angle per second. When the rate changes, count over a short time <span class="m">\Delta t</span>, then let <span class="m">\Delta t</span> shrink.</p><div class="nstep" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">f_{\Delta t}(t)=\frac{\theta(t+\Delta t)-\theta(t)}{2\pi\,\Delta t}</div><p class="ann" style="margin-top:4px">The <b>average frequency</b> over <span class="m">(t,t+\Delta t)</span>: the angle gained, in turns of <span class="m">2\pi</span>, over the time taken.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">f_i(t)=\lim_{\Delta t\to0}f_{\Delta t}(t)=\frac{1}{2\pi}\,\frac{\mathrm{d}\theta(t)}{\mathrm{d}t}</div><p class="ann" style="margin-top:4px">The limit of the difference quotient is the derivative.</p></div></div></div><div class="tbox ctl green f" style=""><p class="tab">Phasor view</p><div class="tbody"><p><span class="m">A_ce^{j\theta(t)}</span> is an arrow of length <span class="m">A_c</span> that turns at <span class="m">\theta^{\prime}(t)</span> rad/s. An unmodulated carrier turns at the constant speed <span class="m">2\pi f_c</span>.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="rot" width="700" height="520" viewBox="0 0 700 520" style="display:block" aria-label="The phasor at t and at t+\Delta t. Its length stays A_c; only the angle moves."></svg><p class="cap">The phasor at <span class="m">t</span> and at <span class="m">t+\Delta t</span>. Its length stays <span class="m">A_c</span>; only the angle moves.</p></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Phase and frequency modulation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">Two rules tie the angle to the message <span class="m">m(t)</span>. In <b>phase modulation</b> (PM) the phase follows the message. In <b>frequency modulation</b> (FM) the frequency offset follows it.</p><div class="eqb ctl" style=""><div class="M" style="font-size:38px">\begin{aligned}\text{PM:}\quad\phi(t)&amp;=k_p\,m(t)\\\text{FM:}\quad f_i(t)-f_c&amp;=k_f\,m(t)\end{aligned}</div><p class="ann"><span class="m">k_p</span> is the <b>phase deviation constant</b> (rad/V); <span class="m">k_f</span> is the <b>frequency deviation constant</b> (Hz/V)</p></div><div class="nstep f" style="margin-top:2px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\frac{1}{2\pi}\,\frac{\mathrm{d}\phi}{\mathrm{d}t}=k_f\,m(t)\ \Rightarrow\ \frac{\mathrm{d}\phi}{\mathrm{d}t}=2\pi k_f\,m(t)</div><p class="ann" style="margin-top:4px">The FM rule fixes the frequency. Put it into <span class="m">f_i-f_c=\tfrac{1}{2\pi}\phi'(t)</span> and multiply by <span class="m">2\pi</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\phi(t)=2\pi k_f\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau</div><p class="ann" style="margin-top:4px">Integrate up to <span class="m">t</span>: the phase of an FM wave is the running integral of the message.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="pmfm" width="700" height="600" viewBox="0 0 700 600" style="display:block" aria-label="One message on f_c=4 kHz: the PM wave with k_p=2.5 rad/V and the FM wave with k_f=2.2 kHz/V. Dashed: the bare carrier."></svg><p class="cap">One message on <span class="m">f_c=4</span> kHz: the PM wave with <span class="m">k_p=2.5</span> rad/V and the FM wave with <span class="m">k_f=2.2</span> kHz/V. Dashed: the bare carrier.</p></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>The two waves</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="tx">Put each phase into <span class="m">s(t)=A_c\cos\big(2\pi f_ct+\phi(t)\big)</span>. Both waves have the same amplitude <span class="m">A_c</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:44px">\begin{aligned}s_{PM}(t)&amp;=A_c\cos\big(2\pi f_ct+k_p\,m(t)\big)\\u_{FM}(t)&amp;=A_c\cos\Big(2\pi f_ct+2\pi k_f\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau\Big)\end{aligned}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start"><div><div class="tbox ctl  f" style=""><p class="tab">Example</p><div class="tbody"><p>FM with <span class="m">k_f=100</span> Hz/V and a message of <span class="m">2</span> V from <span class="m">t=0</span> on. For <span class="m">t&gt;0</span>, <span class="m">f_i-f_c=k_fm=100\times2=\R{200\ \text{Hz}}</span>. The phase grows by <span class="m">2\pi(200)</span> rad each second.</p></div></div></div><div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not put <span class="m">k_fm(t)</span> directly into the phase of an FM wave. The phase is <span class="m">2\pi k_f</span> times the <b>integral</b> of <span class="m">m</span>; only <span class="m">f_i-f_c</span> equals <span class="m">k_fm(t)</span>.</p></div></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>FM and PM as one family</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">PM and FM differ only in how the phase is made from the message. Write both phases, then differentiate them.</p><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\phi(t)=\begin{cases}k_p\,m(t),&amp;\text{PM}\\[2pt]2\pi k_f\displaystyle\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau,&amp;\text{FM}\end{cases}</div><p class="ann" style="margin-top:4px">The only difference is the integral.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\frac{\mathrm{d}\phi(t)}{\mathrm{d}t}=\begin{cases}k_p\,\dfrac{\mathrm{d}m(t)}{\mathrm{d}t},&amp;\text{PM}\\[4pt]2\pi k_f\,m(t),&amp;\text{FM}\end{cases}</div><p class="ann" style="margin-top:4px">The derivative of a running integral is its integrand. The frequency of a PM wave follows the <b>slope</b> of the message.</p></div></div></div><div class="tbox ctl green f" style=""><p class="tab">Two routes</p><div class="tbody"><p>FM of <span class="m">m</span> is PM of <span class="m">\int m</span>. PM of <span class="m">m</span> is FM of <span class="m">m'</span>.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="link" width="700" height="600" viewBox="0 0 700 600" style="display:block" aria-label="A \pm1 V square message and its integral (dashed triangle, scaled). PM with k_p=\pi/2 rad/V jumps the phase by \pi rad at each edge. FM switches between two fre"></svg><p class="cap">A <span class="m">\pm1</span> V square message and its integral (dashed triangle, scaled). PM with <span class="m">k_p=\pi/2</span> rad/V jumps the phase by <span class="m">\pi</span> rad at each edge. FM switches between two frequencies.</p></div></div></div>
+ </div>
+ <aside>PS 4.1. Example: a triangle message into a phase modulator gives f_i - f_c = (k_p / 2 pi) m&#x27;(t), a square wave.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>One modulator builds the other</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="tx">An FM modulator and a PM modulator differ by one block in front of them.</p><div class="fg ctl" style=""><svg data-fig="routes" width="1500" height="340" viewBox="0 0 1500 340" style="display:block" aria-label="Top: FM of m is PM of the integral of m. Bottom: PM of m is FM of the derivative of m."></svg><p class="cap">Top: FM of <span class="m">m</span> is PM of the integral of <span class="m">m</span>. Bottom: PM of <span class="m">m</span> is FM of the derivative of <span class="m">m</span>.</p></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start"><div><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:31px;margin:0">\text{PM with }k_p=2\pi k_f:\quad\phi(t)=2\pi k_f\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau</div><p class="ann" style="margin-top:4px">Feed the integral of <span class="m">m</span> into the phase modulator. The result is the FM phase.</p></div></div></div></div><div><div class="nstep f" style="margin-top:6px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:31px;margin:0">\text{FM with }k_f=\frac{k_p}{2\pi}:\quad\phi(t)=k_p\int_{-\infty}^{t}m^{\prime}(\tau)\,\mathrm{d}\tau=k_p\,m(t)</div><p class="ann" style="margin-top:4px">Feed <span class="m">m^{\prime}</span> into the frequency modulator. Take <span class="m">m(-\infty)=0</span>.</p></div></div></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Deviation and the modulation index</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">Two numbers say how far the angle moves. The <b>peak phase deviation</b> <span class="m">\Delta\phi_{\max}</span> is the largest <span class="m">|\phi(t)|</span> in PM. The <b>peak frequency deviation</b> <span class="m">\Delta f_{\max}</span> is the largest <span class="m">|f_i(t)-f_c|</span> in FM.</p><div class="eqb ctl" style=""><div class="M" style="font-size:36px">\Delta\phi_{\max}=k_p\max|m(t)|,\qquad\Delta f_{\max}=k_f\max|m(t)|</div><p class="ann">each rule multiplies <span class="m">m(t)</span> by a constant</p></div><p class="tx sm">A <b>modulation index</b> measures the deviation against a reference. In FM the reference is how fast the message changes: its bandwidth <span class="m">W</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:38px">\beta_p=\Delta\phi_{\max},\qquad\beta_f=\frac{\Delta f_{\max}}{W}</div><p class="ann">both indices have no unit</p></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Use <span class="m">\max|m(t)|</span>, not the largest positive value. A message that reaches <span class="m">3</span> V and <span class="m">-5</span> V has <span class="m">\max|m(t)|=5</span> V.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="dev" width="700" height="420" viewBox="0 0 700 420" style="display:block" aria-label="The instantaneous frequency of a 100 kHz carrier under a 1 kHz tone with \Delta f_{\max}=4 kHz. Amber: how far it swings."></svg><p class="cap">The instantaneous frequency of a <span class="m">100</span> kHz carrier under a <span class="m">1</span> kHz tone with <span class="m">\Delta f_{\max}=4</span> kHz. Amber: how far it swings.</p></div><div class="tbox ctl  f" style="margin-top:18px"><p class="tab">Example</p><div class="tbody"><p>FM with <span class="m">k_f=4</span> kHz/V, a message of peak <span class="m">2</span> V and <span class="m">W=2</span> kHz: <span class="m">\Delta f_{\max}=4\times2=8</span> kHz, so <span class="m">\beta_f=8/2=\R{4}</span>.</p></div></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>A tone in PM and FM (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="tx">A single tone <span class="m">m(t)=a\cos(2\pi f_mt)</span> shows how the two schemes differ. Put the tone into each phase rule in turn.</p><div class="nstep f" style="margin-top:8px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:40px;margin:0">\text{PM:}\quad\phi(t)=k_p\,m(t)=k_pa\cos(2\pi f_mt)</div><p class="ann" style="margin-top:4px">Substitute the tone into the PM rule.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:40px;margin:0">\text{FM:}\quad\phi(t)=2\pi k_f\int^{t}a\cos(2\pi f_m\tau)\,\mathrm{d}\tau</div><p class="ann" style="margin-top:4px">Substitute into the FM rule. Take the antiderivative with no constant: a constant only turns the carrier by a fixed angle.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:40px;margin:0">\phi(t)=2\pi k_fa\,\frac{\sin(2\pi f_mt)}{2\pi f_m}=\frac{k_fa}{f_m}\,\sin(2\pi f_mt)</div><p class="ann" style="margin-top:4px">The antiderivative of <span class="m">\cos(2\pi f_m\tau)</span> is <span class="m">\sin(2\pi f_m\tau)/(2\pi f_m)</span>. The factors <span class="m">2\pi</span> cancel.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:40px;margin:0">\beta_p=k_pa,\qquad\beta_f=\frac{k_fa}{f_m}</div><p class="ann" style="margin-top:4px">Each phase is a sinusoid at <span class="m">f_m</span>; its peak is the index. In FM, <span class="m">\Delta f_{\max}=k_fa</span> and <span class="m">W=f_m</span>, so <span class="m">k_fa/f_m=\Delta f_{\max}/W</span>.</p></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>A tone in PM and FM (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 640px;gap:44px;align-items:start"><div><div class="eqb ctl" style=""><div class="M" style="font-size:34px">s(t)=\begin{cases}A_c\cos\big(2\pi f_ct+\beta_p\cos(2\pi f_mt)\big),&amp;\text{PM}\\[2pt]A_c\cos\big(2\pi f_ct+\beta_f\sin(2\pi f_mt)\big),&amp;\text{FM}\end{cases}</div><p class="ann">with equal indices the two phases differ only in a cosine or a sine: a quarter message period of delay</p></div><div class="tbox ctl green" style=""><p class="tab">The tone frequency</p><div class="tbody"><p>Doubling <span class="m">f_m</span> leaves <span class="m">\beta_p</span> unchanged and halves <span class="m">\beta_f</span>. In FM a faster tone has less time to push the phase before it turns back.</p></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not write <span class="m">\beta_f=k_fa</span>. The FM index divides the frequency swing by <span class="m">f_m</span>; <span class="m">k_fa</span> is <span class="m">\Delta f_{\max}</span> in hertz.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="tone" width="640" height="330" viewBox="0 0 640 330" style="display:block" aria-label="A 1 V tone at 1 kHz; its PM phase (k_p=2 rad/V, solid) and FM phase (k_f=2 kHz/V, dashed, a quarter period late)."></svg><p class="cap">A <span class="m">1</span> V tone at <span class="m">1</span> kHz; its PM phase (<span class="m">k_p=2</span> rad/V, solid) and FM phase (<span class="m">k_f=2</span> kHz/V, dashed, a quarter period late).</p></div><div class="fg ctl" style="margin-top:8px"><svg data-fig="tone2" width="640" height="210" viewBox="0 0 640 210" style="display:block" aria-label="The same two phases for a 2 kHz tone. The PM peak stays 2 rad; the FM peak falls to k_fa/f_m=1 rad."></svg><p class="cap">The same two phases for a <span class="m">2</span> kHz tone. The PM peak stays <span class="m">2</span> rad; the FM peak falls to <span class="m">k_fa/f_m=1</span> rad.</p></div></div></div>
+ </div>
+ <aside>PS 4.1. Example: k_f = 2 kHz/V and a 1 V tone at 1 kHz give a phase peak of 2 rad.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Example 3.1: an FM wave from two tones (1/3)</h2><p class="st">Example 3.1 · part 1 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.1</p></div>
+   <p class="gx">A message <span class="m">m(t)=\cos(6000\pi t)+4\sin(3000\pi t)</span> V frequency-modulates a carrier of amplitude <span class="m">50</span> V at <span class="m">f_c=2</span> MHz, with <span class="m">\beta=2</span>.</p>
+   <p class="q on"><b>(a)</b> Find the message bandwidth <span class="m">W</span> and <span class="m">\max|m(t)|</span>.</p><p class="q"><b>(b)</b> Find <span class="m">k_f</span>, <span class="m">f_i(t)</span> and <span class="m">\Delta f_{\max}</span>.</p><p class="q"><b>(c)</b> Write <span class="m">s(t)</span>.</p><div class="fg ctl" style=""><svg data-fig="exFmB" width="600" height="230" viewBox="0 0 600 230" style="display:block" aria-label="g(s) rises over [-1,1]."></svg><p class="cap"><span class="m">g(s)</span> rises over <span class="m">[-1,1]</span>.</p></div>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\frac{6000\pi}{2\pi}=3000\ \text{Hz},\qquad\frac{3000\pi}{2\pi}=1500\ \text{Hz}\ \Rightarrow\ \R{W=3\ \text{kHz}}</div><p class="ann" style="margin-top:4px">Each tone frequency is its angular rate over <span class="m">2\pi</span>. The higher tone sets <span class="m">W</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\begin{aligned}\cos(6000\pi t)&amp;=1-2\sin^2(3000\pi t)\\m(t)&amp;=1+4s-2s^2=g(s),\quad s=\sin(3000\pi t)\end{aligned}</div><p class="ann" style="margin-top:4px">Use <span class="m">\cos2x=1-2\sin^2x</span> with <span class="m">x=3000\pi t</span>. As <span class="m">t</span> runs, <span class="m">s</span> takes every value in <span class="m">[-1,1]</span>.</p></div></div></div><div style="display:grid;grid-template-columns:1fr 470px;gap:20px;align-items:center"><div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\begin{aligned}g'(s)&amp;=4-4s\ge0\\g(-1)&amp;=-5,\ \ g(1)=3\\\max|m|&amp;=\R{5\ \text{V}}\end{aligned}</div><p class="ann" style="margin-top:4px">The slope is never negative on <span class="m">[-1,1]</span>, so the extremes are at the ends.</p></div></div></div></div><div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 3.1, part 1.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Example 3.1: an FM wave from two tones (2/3)</h2><p class="st">Example 3.1 · part 2 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.1</p></div>
+   <p class="gx">A message <span class="m">m(t)=\cos(6000\pi t)+4\sin(3000\pi t)</span> V frequency-modulates a carrier of amplitude <span class="m">50</span> V at <span class="m">f_c=2</span> MHz, with <span class="m">\beta=2</span>.</p>
+   <p class="q"><b>(a)</b> Find the message bandwidth <span class="m">W</span> and <span class="m">\max|m(t)|</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">k_f</span>, <span class="m">f_i(t)</span> and <span class="m">\Delta f_{\max}</span>.</p><p class="q"><b>(c)</b> Write <span class="m">s(t)</span>.</p><div class="fg ctl" style=""><svg data-fig="exFmC" width="600" height="230" viewBox="0 0 600 230" style="display:block" aria-label="f_i-f_c reaches -6 kHz, but only +3.6 kHz."></svg><p class="cap"><span class="m">f_i-f_c</span> reaches <span class="m">-6</span> kHz, but only <span class="m">+3.6</span> kHz.</p></div>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">k_f=\frac{\beta W}{\max|m(t)|}=\frac{2\times3000}{5}=\R{1200\ \text{Hz/V}}</div><p class="ann" style="margin-top:4px">Rearrange <span class="m">\beta=k_f\max|m(t)|/W</span> for <span class="m">k_f</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">5</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\begin{aligned}f_i(t)&amp;=2\times10^6+1200\cos(6000\pi t)+4800\sin(3000\pi t)\ \text{Hz}\\\Delta f_{\max}&amp;=k_f\max|m(t)|=1200\times5=\R{6\ \text{kHz}}\end{aligned}</div><p class="ann" style="margin-top:4px">Use the FM rule <span class="m">f_i=f_c+k_fm(t)</span>, then the peak deviation.</p></div></div></div><div style="display:grid;grid-template-columns:1fr 470px;gap:20px;align-items:center"><div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Find <span class="m">\max|m(t)|</span> from the extremes, not by adding the amplitudes <span class="m">1+4</span>. The sum gives <span class="m">5</span> V here only because both tones reach their troughs together.</p></div></div></div><div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 3.1, part 2.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Example 3.1: an FM wave from two tones (3/3)</h2><p class="st">Example 3.1 · part 3 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.1</p></div>
+   <p class="gx">A message <span class="m">m(t)=\cos(6000\pi t)+4\sin(3000\pi t)</span> V frequency-modulates a carrier of amplitude <span class="m">50</span> V at <span class="m">f_c=2</span> MHz, with <span class="m">\beta=2</span>.</p>
+   <p class="q"><b>(a)</b> Find the message bandwidth <span class="m">W</span> and <span class="m">\max|m(t)|</span>.</p><p class="q"><b>(b)</b> Find <span class="m">k_f</span>, <span class="m">f_i(t)</span> and <span class="m">\Delta f_{\max}</span>.</p><p class="q on"><b>(c)</b> Write <span class="m">s(t)</span>.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (c)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">6</span><div><div class="ctl stepb"><div class="M" style="font-size:31px;margin:0">\begin{aligned}\phi(t)&amp;=2\pi k_f\int^{t}m(\tau)\,\mathrm{d}\tau\\&amp;=2\pi(1200)\Big[\frac{\sin(6000\pi t)}{6000\pi}-\frac{4\cos(3000\pi t)}{3000\pi}\Big]\\&amp;=0.4\sin(6000\pi t)-3.2\cos(3000\pi t)\end{aligned}</div><p class="ann" style="margin-top:4px">The antiderivative of <span class="m">\cos(bt)</span> is <span class="m">\sin(bt)/b</span>; that of <span class="m">\sin(bt)</span> is <span class="m">-\cos(bt)/b</span>. Coefficients: <span class="m">2400\pi/6000\pi=0.4</span>, <span class="m">9600\pi/3000\pi=3.2</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">7</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">s(t)=\R{50\cos\big(2\pi\cdot2\times10^6t+0.4\sin(6000\pi t)-3.2\cos(3000\pi t)\big)}</div><p class="ann" style="margin-top:4px">Put the phase into the FM wave.</p></div></div></div><p class="tx sm" style="margin-top:12px"><b>Check.</b> <span class="m">\phi'(t)/2\pi=1200[\cos(6000\pi t)+4\sin(3000\pi t)]=k_fm(t)</span>, and <span class="m">\Delta f_{\max}/W=6/3=2=\beta</span>.</p>
+  </div>
+ </div>
+ </div>
+ <aside>Example 3.1, part 3.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Narrowband angle modulation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 700px;gap:44px;align-items:center"><div><p class="tx">When the phase stays small, an angle-modulated wave looks like AM. First expand the cosine of the sum.</p><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s(t)=A_c\cos(2\pi f_ct)\cos\phi(t)-A_c\sin(2\pi f_ct)\sin\phi(t)</div><p class="ann" style="margin-top:4px">Use <span class="m">\cos(x+y)=\cos x\cos y-\sin x\sin y</span> with <span class="m">x=2\pi f_ct</span>, <span class="m">y=\phi(t)</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s(t)\approx A_c\cos(2\pi f_ct)-A_c\,\phi(t)\sin(2\pi f_ct),\qquad|\phi(t)|\ll1</div><p class="ann" style="margin-top:4px">Near zero, <span class="m">\cos\phi\approx1</span> and <span class="m">\sin\phi\approx\phi</span>: the first terms of their power series. This is <b>narrowband</b> angle modulation.</p></div></div></div><div class="tbox ctl green f" style=""><p class="tab">Like AM</p><div class="tbody"><p>A carrier plus a DSB-SC wave, as in conventional AM, but on a sine, not a cosine. Its bandwidth is about twice that of <span class="m">\phi(t)</span>. For narrowband PM of a message with bandwidth <span class="m">W</span>, <span class="m">s(t)</span> occupies <span class="m">2W</span>; so does narrowband FM of a message with no DC term.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="phAM" width="700" height="280" viewBox="0 0 700 280" style="display:block" aria-label="Conventional AM: the two sideband phasors (cyan) add along the carrier (violet), so the length of the sum changes."></svg><p class="cap">Conventional AM: the two sideband phasors (cyan) add along the carrier (violet), so the length of the sum changes.</p></div><div class="fg ctl" style="margin-top:10px"><svg data-fig="phNB" width="700" height="280" viewBox="0 0 700 280" style="display:block" aria-label="Narrowband angle modulation: the sideband phasors add at right angles to the carrier, so the length barely changes."></svg><p class="cap">Narrowband angle modulation: the sideband phasors add at right angles to the carrier, so the length barely changes.</p></div></div></div>
+ </div>
+ <aside>PS 4.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>The narrowband modulator</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center"><div><p class="tx">The narrowband form can be built directly from a carrier, one product modulator and one adder.</p><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s(t)\approx A_c\cos(2\pi f_ct)-\phi(t)\,A_c\sin(2\pi f_ct)</div><p class="ann" style="margin-top:4px">A carrier minus a product of the phase and a carrier shifted by <span class="m">90^\circ</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\text{PM:}\ \phi=k_p\,m(t)\qquad\text{FM:}\ \phi=2\pi k_f\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau</div><p class="ann" style="margin-top:4px">For FM, put an integrator in front of the same circuit.</p></div></div></div><div class="tbox ctl green f" style=""><p class="tab">Where it is used</p><div class="tbody"><p>This circuit holds only while <span class="m">|\phi|\ll1</span>. Indirect FM starts with it and then multiplies the small phase (Section 3.4).</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="nbMod" width="760" height="440" viewBox="0 0 760 440" style="display:block" aria-label="Narrowband FM modulator. Without the integrator it is a narrowband phase modulator."></svg><p class="cap">Narrowband FM modulator. Without the integrator it is a narrowband phase modulator.</p></div></div></div>
+ </div>
+ <aside>PS 4.1 and PS 4.3.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Narrowband FM and AM for one tone</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="tx sm">Send the tone <span class="m">\cos(2\pi f_mt)</span> both ways: AM with index <span class="m">a</span>, and narrowband FM with index <span class="m">\beta</span>.</p><div class="nstep" style="margin-top:2px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">s_{AM}(t)=A_c\cos(2\pi f_ct)+\frac{aA_c}{2}\Big[\cos\big(2\pi(f_c+f_m)t\big)+\cos\big(2\pi(f_c-f_m)t\big)\Big]</div><p class="ann" style="margin-top:4px">Conventional AM: both sidebands have the same sign.</p></div></div></div><div class="nstep f" style="margin-top:6px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">s_{FM}(t)\approx A_c\cos(2\pi f_ct)+\frac{\beta A_c}{2}\Big[\cos\big(2\pi(f_c+f_m)t\big)-\cos\big(2\pi(f_c-f_m)t\big)\Big]</div><p class="ann" style="margin-top:4px">Narrowband FM: the lower sideband is turned by <span class="m">180^\circ</span>. Both waves occupy <span class="m">2f_m</span>.</p></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center"><div><div class="fg ctl" style=""><svg data-fig="cmpAM" width="700" height="215" viewBox="0 0 700 215" style="display:block" aria-label="AM, a=0.2. The carrier line, A_c, is cut off."></svg><p class="cap">AM, <span class="m">a=0.2</span>. The carrier line, <span class="m">A_c</span>, is cut off.</p></div></div><div><div class="fg ctl" style=""><svg data-fig="cmpFM" width="700" height="215" viewBox="0 0 700 215" style="display:block" aria-label="Narrowband FM, \beta=0.2: the lower sideband is negative."></svg><p class="cap">Narrowband FM, <span class="m">\beta=0.2</span>: the lower sideband is negative.</p></div></div></div><div class="tbox ctl  f" style="margin-top:10px"><p class="tab">Example</p><div class="tbody"><p><span class="m">A_c=12</span> V and <span class="m">a=\beta=0.2</span>: both have lines of <span class="m">12</span> V and <span class="m">1.2</span> V in size. AM has <span class="m">+1.2</span> and <span class="m">+1.2</span>; FM has <span class="m">+1.2</span> above and <span class="m">\R{-1.2}</span> V below. Each three-line power is <span class="m">72+1.44=\R{73.44}</span> W.</p></div></div>
+ </div>
+ <aside>PS 4.1. The three-line power of the FM approximation is slightly above A_c^2/2, because cos(phi) was set to 1.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Example 3.2: a narrowband wave (1/2)</h2><p class="st">Example 3.2 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.2</p></div>
+   <p class="gx"><span class="m">s(t)=20\cos\big(2\pi f_ct+0.5\sin(1500\pi t)\cos(1500\pi t)\big)</span> with <span class="m">f_c=500</span> kHz, read as FM.</p>
+   <p class="q on"><b>(a)</b> Find the power and <span class="m">\Delta f_{\max}</span>.</p><p class="q"><b>(b)</b> Decide the type of modulation and find the line spectrum.</p><div class="fg ctl" style="margin-top:6px"><svg data-fig="exNbA" width="600" height="250" viewBox="0 0 600 250" style="display:block" aria-label="The phase never leaves \pm0.25 rad, so the small-angle form applies."></svg><p class="cap">The phase never leaves <span class="m">\pm0.25</span> rad, so the small-angle form applies.</p></div>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (a)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">P=\frac{20^2}{2}=\R{200\ \text{W}}</div><p class="ann" style="margin-top:4px">The amplitude is <span class="m">20</span> whatever the phase.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">0.5\sin x\cos x=0.25\sin2x\ \Rightarrow\ \phi(t)=0.25\sin(3000\pi t)</div><p class="ann" style="margin-top:4px">Use <span class="m">\sin2x=2\sin x\cos x</span> with <span class="m">x=1500\pi t</span>. So <span class="m">f_m=1.5</span> kHz and <span class="m">\beta=0.25</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:29px;margin:0">\begin{aligned}f_i(t)-f_c&amp;=\frac{1}{2\pi}\,\frac{\mathrm{d}\phi}{\mathrm{d}t}=\frac{0.25\times3000\pi}{2\pi}\cos(3000\pi t)\\&amp;=375\cos(3000\pi t)\ \text{Hz}\ \Rightarrow\ \R{\Delta f_{\max}=375\ \text{Hz}}=\beta f_m\end{aligned}</div><p class="ann" style="margin-top:4px">Differentiate the phase and divide by <span class="m">2\pi</span>.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 3.2, part 1.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Example 3.2: a narrowband wave (2/2)</h2><p class="st">Example 3.2 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.2</p></div>
+   <p class="gx"><span class="m">s(t)=20\cos\big(2\pi f_ct+0.5\sin(1500\pi t)\cos(1500\pi t)\big)</span> with <span class="m">f_c=500</span> kHz, read as FM.</p>
+   <p class="q"><b>(a)</b> Find the power and <span class="m">\Delta f_{\max}</span>.</p><p class="q on"><b>(b)</b> Decide the type of modulation and find the line spectrum.</p><div class="fg ctl" style=""><svg data-fig="exNbB" width="600" height="250" viewBox="0 0 600 250" style="display:block" aria-label="The three cosine amplitudes near f_c."></svg><p class="cap">The three cosine amplitudes near <span class="m">f_c</span>.</p></div>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION (b)</p></div><div class="nstep f" style="margin-top:0px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s(t)\approx20\cos(2\pi f_ct)-20(0.25)\sin(3000\pi t)\sin(2\pi f_ct)</div><p class="ann" style="margin-top:4px">Since <span class="m">\beta=0.25\ll1</span>, the wave is narrowband FM. Use the small-angle form.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">5</span><div><div class="ctl stepb"><div class="M" style="font-size:28px;margin:0">\begin{aligned}-5\sin a\sin b&amp;=-2.5\cos(a-b)+2.5\cos(a+b)\\s(t)&amp;\approx20\cos(2\pi f_ct)+2.5\cos\big(2\pi(f_c+f_m)t\big)-2.5\cos\big(2\pi(f_c-f_m)t\big)\end{aligned}</div><p class="ann" style="margin-top:4px">Use <span class="m">\sin a\sin b=\tfrac12[\cos(a-b)-\cos(a+b)]</span> with <span class="m">a=2\pi f_ct</span>, <span class="m">b=3000\pi t</span>.</p></div></div></div><div style="display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center"><div><p class="tx sm">Lines: <span class="m">\R{20}</span>, <span class="m">\R{2.5}</span> and <span class="m">\R{-2.5}</span> at <span class="m">500</span>, <span class="m">501.5</span>, <span class="m">498.5</span> kHz. <b>Check:</b> <span class="m">200+2(2.5^2/2)=206.25</span> W, <span class="m">3\,\%</span> high, mostly because <span class="m">\cos\phi\approx1</span> keeps the full carrier; its exact amplitude is <span class="m">19.69</span> V.</p><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Give the lower sideband a minus sign: <span class="m">-\sin a\sin b=-\tfrac12\cos(a-b)+\tfrac12\cos(a+b)</span>.</p></div></div></div><div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Example 3.2, part 2.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Deviation constant from a measured swing</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">An FM transmitter swings between <span class="m">99.95</span> and <span class="m">100.05</span> MHz when a tone of amplitude <span class="m">2.5</span> V at <span class="m">10</span> kHz drives it.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">\Delta f_{\max}</span>, <span class="m">k_f</span> and <span class="m">\beta_f</span>.</p><p class="q on"><b>(b)</b> Find the <span class="m">k_p</span> of a PM transmitter with the same peak phase for this tone.</p><p class="q on"><b>(c)</b> The tone moves to <span class="m">20</span> kHz. Find both indices.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\Delta f_{\max}=\frac{100.05-99.95}{2}\ \text{MHz}=\R{50\ \text{kHz}}</div><p class="ann" style="margin-top:4px">The swing is symmetric about <span class="m">f_c=100</span> MHz.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">k_f=\frac{\Delta f_{\max}}{a}=\frac{50}{2.5}=\R{20\ \text{kHz/V}},\qquad\beta_f=\frac{50}{10}=\R{5}</div><p class="ann" style="margin-top:4px">Use <span class="m">\Delta f_{\max}=k_fa</span> and <span class="m">\beta_f=\Delta f_{\max}/f_m</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">k_pa=\beta_f=5\ \Rightarrow\ k_p=\frac{5}{2.5}=\R{2\ \text{rad/V}}</div><p class="ann" style="margin-top:4px">The peak phase of the FM wave is <span class="m">\beta_f</span>; in PM it is <span class="m">k_pa</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\beta_f=\frac{50}{20}=\R{2.5},\qquad\beta_p=k_pa=\R{5}</div><p class="ann" style="margin-top:4px">At <span class="m">20</span> kHz the FM index halves; the PM index does not depend on <span class="m">f_m</span>.</p></div></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not halve <span class="m">\Delta f_{\max}</span> when <span class="m">f_m</span> doubles. Only the index <span class="m">k_fa/f_m</span> halves.</p></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>PM of a triangle message</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A triangle message swings between <span class="m">-2</span> and <span class="m">2</span> V with period <span class="m">2</span> ms: it rises for <span class="m">1</span> ms and falls for <span class="m">1</span> ms. It phase-modulates a carrier with <span class="m">k_p=0.5</span> rad/V.</p>
+   <p class="q on"><b>(a)</b> Find the peak phase deviation.</p><p class="q on"><b>(b)</b> Find <span class="m">f_i(t)-f_c</span> and its peak.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\Delta\phi_{\max}=k_p\max|m(t)|=0.5\times2=\R{1\ \text{rad}}</div><p class="ann" style="margin-top:4px">PM: the phase is the message times <span class="m">k_p</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\frac{\mathrm{d}m}{\mathrm{d}t}=\pm\frac{4\ \text{V}}{1\ \text{ms}}=\pm4000\ \text{V/s}</div><p class="ann" style="margin-top:4px">The message rises by <span class="m">4</span> V in <span class="m">1</span> ms, then falls by <span class="m">4</span> V.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_i(t)-f_c=\frac{k_p}{2\pi}\,\frac{\mathrm{d}m}{\mathrm{d}t}=\pm\frac{0.5\times4000}{2\pi}=\R{\pm318.3\ \text{Hz}}</div><p class="ann" style="margin-top:4px">PM moves the frequency with the slope of the message: <span class="m">f_i(t)</span> is a square wave.</p></div></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not read the frequency from the message value in PM. Here <span class="m">f_i-f_c</span> stays at <span class="m">+318.3</span> Hz along the whole rise and jumps to <span class="m">-318.3</span> Hz at the peak, where the slope turns.</p></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation</p><p class="eb">3.1 · Representation of FM and PM</p></div><h2>Lines of a narrowband FM tone</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A tone <span class="m">2\cos(2\pi\,2500\,t)</span> V frequency-modulates <span class="m">8\cos(2\pi f_ct)</span> with <span class="m">k_f=150</span> Hz/V.</p>
+   <p class="q on"><b>(a)</b> Find <span class="m">\beta</span> and decide if the wave is narrowband.</p><p class="q on"><b>(b)</b> Find the three lines and the bandwidth.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\beta=\frac{k_fa}{f_m}=\frac{150\times2}{2500}=\R{0.12}\ll1</div><p class="ann" style="margin-top:4px">The tone index. The phase is <span class="m">0.12\sin(2\pi\,2500\,t)</span>, so the small-angle form applies.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s(t)\approx8\cos(2\pi f_ct)-8(0.12)\sin(2\pi\,2500\,t)\sin(2\pi f_ct)</div><p class="ann" style="margin-top:4px">Narrowband form with <span class="m">\phi(t)=0.12\sin(2\pi\,2500\,t)</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:28px;margin:0">s(t)\approx8\cos(2\pi f_ct)+0.48\cos\big(2\pi(f_c+2500)t\big)-0.48\cos\big(2\pi(f_c-2500)t\big)</div><p class="ann" style="margin-top:4px">Product to sum: each sideband has amplitude <span class="m">A_c\beta/2=8(0.12)/2=0.48</span> V.</p></div></div></div><p class="tx sm" style="margin-top:10px">Lines: <span class="m">\R{8}</span> V at <span class="m">f_c</span> and <span class="m">\R{\pm0.48}</span> V at <span class="m">f_c\pm2.5</span> kHz, so <span class="m">B_T=2f_m=\R{5\ \text{kHz}}</span>.</p><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not give both sidebands the same sign. The lower sideband of narrowband FM is negative; in AM both are positive.</p></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
