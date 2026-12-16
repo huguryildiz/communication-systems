@@ -1,4 +1,4 @@
-"""Recompute every numerical answer on the Chapter 4 slides.
+"""Recompute every numerical answer on the Chapter 5 slides.
 
 Run from the repository root: .venv/bin/python slides/src/ch4/audit.py
 The values shared with the course site and the notes are first checked by the course's own

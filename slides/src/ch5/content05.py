@@ -1,7 +1,7 @@
-# Section 5.5: comparison of analog modulation systems
+# Section 6.5: comparison of analog modulation systems
 part(5)
-S = '5.5 · Comparison of analog modulation systems'
-opener('5.5', 'Comparison of analog modulation systems', 'Three measures rank the systems: the bandwidth they use, the power they need, and the receiver they ask for.', ['PS 6.3'])
+S = '6.5 · Comparison of analog modulation systems'
+opener('6.5', 'Comparison of analog modulation systems', 'Three measures rank the systems: the bandwidth they use, the power they need, and the receiver they ask for.', ['PS 6.3'])
 
 slide(S, 'Bandwidth efficiency',
  cols(p('Three measures compare the analog systems: bandwidth, power and ease of implementation. Bandwidth comes first.')
@@ -14,7 +14,7 @@ slide(S, 'Bandwidth efficiency',
 
 slide(S, 'Power efficiency',
  cols(p(r'The second measure is the output SNR each system gives at the same received power, as a gain over $(S/N)_b$.')
-      + step(1, r'\frac{(S/N)_o}{(S/N)_b}=\begin{cases}1,&\text{DSB-SC, SSB}\\\eta<1,&\text{AM}\\3\beta_f^2P_{m_n},&\text{FM above threshold}\end{cases}', 'The key results of 5.1 to 5.3.', mt=4, size=30)
+      + step(1, r'\frac{(S/N)_o}{(S/N)_b}=\begin{cases}1,&\text{DSB-SC, SSB}\\\eta<1,&\text{AM}\\3\beta_f^2P_{m_n},&\text{FM above threshold}\end{cases}', 'The key results of 6.1 to 6.3.', mt=4, size=30)
       + step(2, r'\frac{P_{T,\text{AM}}}{P_{T,\text{SSB}}}=\frac{1}{\eta},\qquad \frac{P_{T,\text{FM}}}{P_{T,\text{SSB}}}=\frac{1}{3\beta_f^2P_{m_n}}', r'$(S/N)_b$ grows in step with $P_T$, so a system with gain $g$ needs $1/g$ times the power of a system with gain $1$.', size=30)
       + box('Result', r'<p>Above threshold and with $3\beta_f^2P_{m_n}>1$, FM is the most power-efficient and AM the least. FM pays for it in bandwidth. A narrowband FM link with $3\beta_f^2P_{m_n}<1$ is worse than baseband.</p>', 'green'),
       fig('cmpSnr', 640, 400, r'$(S/N)_o$ of a tone against $(S/N)_b$: SSB and DSB-SC (green), AM with $a=1$ (amber, dashed), FM for $\beta=2$ and $\beta=5$, dotted below threshold.')
@@ -33,23 +33,23 @@ slide(S, 'Ease of implementation',
 
 GIV = r'A message with $W=8$ kHz and $P_{m_n}=0.2$ is sent with $P_T=5$ kW over a $120$ kHz channel. The loss is $80$ dB, and $N_0/2=10^{-12}$ W/Hz.'
 FND = [('(a)', r'Find $(S/N)_b$, and $(S/N)_o$ for SSB and for AM with $a=0.9$.'), ('(b)', r'Find $(S/N)_o$ for FM with the largest $\beta$ the channel allows.')]
-example(S, 'Example 5.7: AM, SSB and FM in one channel', 'Example 5.7 · part 1 of 2', 'EXAMPLE 5.7', GIV, FND, [0],
+example(S, 'Example 6.7: AM, SSB and FM in one channel', 'Example 6.7 · part 1 of 2', 'EXAMPLE 6.7', GIV, FND, [0],
  sol('SOLUTION (a)')
  + p(r'<b>Method.</b> Find $(S/N)_b$ once, then multiply it by the gain of each system. For FM, take $\beta$ from Carson and check the threshold first.', 'tx sm')
  + step(1, r'P_R=P_T\cdot10^{-80/10}=5\times10^{3}\times10^{-8}=5\times10^{-5}\ \text{W}', r'$80$ dB is a factor $10^8$.', mt=4, size=28)
  + step(2, r'\Bigl(\frac{S}{N}\Bigr)_b=\frac{5\times10^{-5}}{2\times10^{-12}\times8000}=\R{3125}\quad(\R{34.9\ \text{dB}})', r'$N_0=2\times10^{-12}$ W/Hz. This is also the SSB output SNR, in $8$ kHz of the channel.', size=28)
  + step(3, r'\eta=\frac{0.81\times0.2}{1+0.162}=0.1394,\quad\Bigl(\frac{S}{N}\Bigr)_o=0.1394\times3125=435.6\ (\R{26.4\ \text{dB}})', r'Use $a^2=0.81$. AM uses $16$ kHz and loses $8.6$ dB against SSB.', size=27)
  + err(r'Using $a=0.9$ in $\eta$ instead of $a^2=0.81$: the AM answer is $0.4$ dB too high.'),
- aside='Example 5.7, part 1. PS 6.3.')
+ aside='Example 6.7, part 1. PS 6.3.')
 
-example(S, 'Example 5.7: AM, SSB and FM in one channel', 'Example 5.7 · part 2 of 2', 'EXAMPLE 5.7', GIV, FND, [1],
+example(S, 'Example 6.7: AM, SSB and FM in one channel', 'Example 6.7 · part 2 of 2', 'EXAMPLE 6.7', GIV, FND, [1],
  sol('SOLUTION (b)')
  + step(4, r'2(\beta+1)\times8=120\Rightarrow\R{\beta=6.5},\qquad20(\beta+1)=150<3125', '$13.2$ dB above threshold: the FM result holds.', mt=4, size=28)
  + step(5, r'\Bigl(\frac{S}{N}\Bigr)_o=3\times6.5^2\times0.2\times3125=25.35\times3125=79219\ (\R{49.0\ \text{dB}})', 'FM fills the whole $120$ kHz.', size=27)
  + p(r'<b>Check.</b> FM over AM is $25.35/0.1394=182$, or $22.6$ dB; and $49.0-26.4=22.6$.', 'tx sm')
  + cols(fig('exCmp0', 440, 180, r'The output SNR of each system, same $5$ kW transmitter.'),
         fig('exCmp1', 440, 180, r'FM $(S/N)_o$ against $\beta$ at $(S/N)_b=3125$; the channel limits $\beta$ to $6.5$ (amber).'), '1fr', '1fr', 16, 'start'),
- aside='Example 5.7, part 2.')
+ aside='Example 6.7, part 2.')
 
 GIV = r'A tone with $W=5$ kHz must reach $(S/N)_o=40$ dB over a channel that loses $90$ dB and adds noise with $N_0/2=5\times10^{-15}$ W/Hz.'
 FND = [('(a)', r'Find $P_T$ and $B_T$ for SSB and for AM with $a=1$.'), ('(b)', r'Find $P_T$ and $B_T$ for FM with $\beta_f=4$, and check the threshold.')]
@@ -86,7 +86,7 @@ example(S, 'The baseband SNR each system needs', 'Extra example', 'EXTRA EXAMPLE
 
 tryit(S, 'Try it: comparing analog systems',
  r'<p><b>Shows:</b> the output SNR and the bandwidth of SSB, conventional AM and FM at one received power.</p><p><b>Change:</b> $(S/N)_b$, the AM index $a$, the FM index $\beta$ and the message power.</p><p><b>Predict, then check:</b> SSB sits on the baseband line; AM is below it by $\eta$; FM is above it when $3\beta^2P_{m_n}>1$, until its threshold.</p>',
- [('AM, SSB and FM in one channel', 'Example 5.7 in code', r'$(S/N)_b=34.9$ dB; AM $26.4$, SSB $34.9$, FM $49.0$ dB'),
+ [('AM, SSB and FM in one channel', 'Example 6.7 in code', r'$(S/N)_b=34.9$ dB; AM $26.4$, SSB $34.9$, FM $49.0$ dB'),
   ('Power for one target, three systems', r'$P_T$ of each system for one target', r'SSB $16000$ W; AM $114765$ W; FM $631$ W, above threshold'),
   ('Bandwidth and power efficiency side by side', r'$B_T/W$, $W/B_T$ and the gain of each system', r'SSB $1.0$, $0$ dB; AM $2.0$, $-8.6$ dB; FM $15.0$, $14.0$ dB')],
- aside='Laboratory and code pages of Section 5.5 on the course site.')
+ aside='Laboratory and code pages of Section 6.5 on the course site.')

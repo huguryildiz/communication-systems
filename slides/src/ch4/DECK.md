@@ -1,7 +1,7 @@
-# Chapter 4 deck
+# Chapter 5 deck
 
-- Title: EE 312 · Ch. 4 · Probability and Random Processes
-- Sections: 4.1 to 4.7 (review of probability, random processes and their averages, stationary processes and two processes, LTI systems and the power spectrum, Gaussian and white processes, filtered noise and bandpass noise, summary)
+- Title: EE 312 · Ch. 5 · Probability and Random Processes
+- Sections: 5.1 to 5.7 (review of probability, random processes and their averages, stationary processes and two processes, LTI systems and the power spectrum, Gaussian and white processes, filtered noise and bandpass noise, summary)
 - Textbook: Proakis and Salehi, Chapter 5 (PS 5.1 to PS 5.3)
 - Slides: 95
 - Files: 355 (95 slides, 258 drawings, `deck.json`, `deck.css`); the limit is 512
@@ -37,7 +37,7 @@ The numerical audit runs with the repository virtual environment, from the repos
 ## Converting to Claude Slides
 
 ```sh
-python3 conv/build_slides.py /tmp/deckc4 --deck out/c4.html --title "EE 312 · Ch. 4 · Probability and Random Processes" \
+python3 conv/build_slides.py /tmp/deckc4 --deck out/c4.html --title "EE 312 · Ch. 5 · Probability and Random Processes" \
   --prefix c4 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 

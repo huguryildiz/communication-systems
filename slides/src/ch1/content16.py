@@ -1,7 +1,7 @@
 # Slides added to follow the lecture order. Each one is a single drawing in the converted deck.
-A13 = '1.3 · Fourier transform'
-A14 = '1.4 · Filters and bandwidth'
-A17 = '1.7 · Lowpass and bandpass signals'
+A13 = '2.3 · Fourier transform'
+A14 = '2.4 · Filters and bandwidth'
+A17 = '2.7 · Lowpass and bandpass signals'
 
 
 def title_of(h):
@@ -33,14 +33,14 @@ one('From the series to the transform (derivation)', A13, 'Frequency in hertz, n
     + p('With $\\mathrm{d}\\omega=2\\pi\\,\\mathrm{d}f$ the factor $1/2\\pi$ disappears. The pair is written $g(t)\\leftrightarrow G(f)$, and $G(f)=|G(f)|\\,e^{j\\angle G(f)}$: magnitude spectrum and phase spectrum.', style='margin-top:30px'),
     aside='Transform in f and in omega.', before=True)
 
-one('Example 1.3: the transform of a pulse', A13, 'The pulse spectrum at f = 0 and its zeros',
+one('Example 2.3: the transform of a pulse', A13, 'The pulse spectrum at f = 0 and its zeros',
     p('$X(f)=A\\sin(\\pi fT)/(\\pi f)$ is $0/0$ at $f=0$, so take the limit by L\'Hôpital\'s rule.')
     + st(1, r'X(0)=\lim_{f\to0}\frac{\frac{d}{df}\,A\sin(\pi fT)}{\frac{d}{df}\,\pi f}=\lim_{f\to0}\frac{A\pi T\cos(\pi fT)}{\pi}=\R{AT}', 'Differentiate the numerator and the denominator.')
     + st(2, r'X(f)=0\ \text{when}\ \sin(\pi fT)=0,\ f\ne0:\qquad\R{f=\frac kT},\ k=\pm1,\pm2,\dots', 'Zero crossings.')
     + fig('pulseMag', 1660, 298, 'For $A=2$, $T=1$ ms. $X(f)$ changes sign from lobe to lobe; $|X(f)|$ folds the negative lobes up, and their phase is $\\pm180^\\circ$.', style='margin-top:14px'),
     aside='Value at zero, zero crossings, transform and magnitude.')
 
-one('Example 1.7: a pulse on a carrier', A13, 'The same result by the multiplication property',
+one('Example 2.7: a pulse on a carrier', A13, 'The same result by the multiplication property',
     p('A product in time is a convolution in frequency. The cosine has two impulses, so $X(f)$ is convolved with each of them.')
     + st(1, r'G(f)=X(f)*\tfrac12\big[\delta(f-f_c)+\delta(f+f_c)\big]=\tfrac12X(f)*\delta(f-f_c)+\tfrac12X(f)*\delta(f+f_c)', 'Multiplication property; convolution is linear.')
     + st(2, r'X(f)*\delta(f+f_c)=\int_{-\infty}^{\infty}X(\theta)\,\delta(f+f_c-\theta)\,\mathrm{d}\theta', 'The convolution integral.')
@@ -82,8 +82,8 @@ def _find(mark):
     return next((n, i) for n, sl in PARTS.items() for i, s in enumerate(sl) if mark in s)
 
 
-# Teaching order: 1.7 up to the spectrum of the complex envelope comes before the Hilbert transform.
-# The rest of 1.7 uses the Hilbert transform, so it stays after 1.6.
+# Teaching order: 2.7 up to the spectrum of the complex envelope comes before the Hilbert transform.
+# The rest of 2.7 uses the Hilbert transform, so it stays after 2.6.
 n7, i7 = _find('class="op-t" style="margin-top:20px">Lowpass and bandpass signals<')
 j7 = next(i for i, s in enumerate(PARTS[n7]) if title_of(s) == 'The spectrum of the complex envelope')
 moved = PARTS[n7][i7:j7 + 1]

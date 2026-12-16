@@ -1,20 +1,20 @@
-# Section 3.5: FM radio broadcasting
+# Section 4.5: FM radio broadcasting
 part(5)
-S = '3.5 · FM radio broadcasting'
-opener('3.5', 'FM radio broadcasting', 'The broadcast band, the superheterodyne receiver, the limiter, and stereo that mono receivers can still play.', ['PS 4.4'])
+S = '4.5 · FM radio broadcasting'
+opener('4.5', 'FM radio broadcasting', 'The broadcast band, the superheterodyne receiver, the limiter, and stereo that mono receivers can still play.', ['PS 4.4'])
 
 slide(S, 'The FM broadcast band',
  cols(p('Broadcast FM uses $88$ to $108$ MHz, with carriers $200$ kHz apart. The peak deviation is fixed at $75$ kHz and the audio reaches $W=15$ kHz.')
       + step(1, r'\frac{108-88\ \text{MHz}}{200\ \text{kHz}}=\frac{20\,000}{200}=\R{100}\ \text{channels}', 'Divide the band by the channel spacing.', size=36, mt=4)
       + step(2, r'\beta=\frac{\Delta f_{\max}}{W}=\frac{75}{15}=5,\qquad B_c=2(75+15)=\R{180\ \text{kHz}}', 'Carson\'s rule gives the band of one station.', size=34)
-      + box('Pre-emphasis', '<p>Transmitters lift the high audio frequencies before modulation; receivers lower them again. Chapter 5 shows why this reduces noise.</p>', 'green', f=True),
+      + box('Pre-emphasis', '<p>Transmitters lift the high audio frequencies before modulation; receivers lower them again. Chapter 6 shows why this reduces noise.</p>', 'green', f=True),
       fig('fmBand', 700, 420, 'Six neighbouring stations. Each $200$ kHz channel (amber, dashed) holds a Carson band of $180$ kHz (cyan).')
       + box('Example', '<p>A $200$ kHz channel with a $180$ kHz Carson band leaves $200-180=20$ kHz: $\\R{10}$ kHz of guard on each side.</p>', f=True, style='margin-top:12px'),
       '1fr', '700px', 44),
  aside='PS 4.4. The band, the spacing and the 75 kHz deviation are broadcast standards.')
 
 slide(S, 'The FM superheterodyne receiver',
- cols(p('An FM receiver is a <b>superheterodyne</b>, as the AM receiver of Chapter 2 is. A mixer moves every station to one <b>intermediate frequency</b> (IF), $10.7$ MHz, where one fixed filter selects it.')
+ cols(p('An FM receiver is a <b>superheterodyne</b>, as the AM receiver of Chapter 3 is. A mixer moves every station to one <b>intermediate frequency</b> (IF), $10.7$ MHz, where one fixed filter selects it.')
       + step(1, r'f_{LO}-f_c=f_{IF}=10.7\ \text{MHz}', 'The RF stage and the local oscillator tune together; every station reaches the same $200$ kHz IF filter.', size=36, mt=4)
       + step(2, r'f_{im}=f_{LO}+f_{IF}=f_c+2f_{IF}=f_c+21.4\ \text{MHz}', 'With the oscillator above, a signal at $f_{LO}+f_{IF}$ also mixes down to $f_{IF}$: the <b>image</b>. The RF stage must remove it.', size=34)
       + box('Amplitude carries no message', '<p>In FM the message is in the angle. Any amplitude change is noise or fading, so a limiter removes it before the discriminator.</p>', 'green', f=True),
@@ -23,7 +23,7 @@ slide(S, 'The FM superheterodyne receiver',
       '1fr', '760px', 40),
  aside='PS 4.4. The 10.7 MHz IF is a broadcast standard.')
 
-example(S, 'Example 3.8: tuning an FM receiver', 'Example 3.8', 'EXAMPLE 3.8',
+example(S, 'Example 4.8: tuning an FM receiver', 'Example 4.8', 'EXAMPLE 4.8',
  'A receiver with $f_{IF}=10.7$ MHz and its oscillator above the station tunes to $98.1$ MHz.',
  [('(a)', 'Find $f_{LO}$ and the image.'), ('(b)', 'Find the IF band.')], [0, 1],
  sol('SOLUTION')
@@ -32,7 +32,7 @@ example(S, 'Example 3.8: tuning an FM receiver', 'Example 3.8', 'EXAMPLE 3.8',
  + p('<b>Check.</b> $108.8-98.1=10.7$ MHz and $119.5-108.8=10.7$ MHz.', 'tx sm', style='margin-top:6px')
  + cols(err('Put the image at $f_c+2f_{IF}=119.5$ MHz, not at $f_c-f_{IF}=87.4$ MHz, which is $f_{LO}$ for an oscillator below.'),
         fig('exFmRx', 600, 250, 'Station, oscillator, image and IF.'), '1fr', '460px', 20),
- aside='Example 3.8.')
+ aside='Example 4.8.')
 
 slide(S, 'AM and FM broadcast receivers',
  p('Both broadcast services use the superheterodyne. The numbers differ.', 'tx sm')
@@ -91,22 +91,22 @@ slide(S, 'FM stereo: the decoder',
 
 EX9 = 'A stereo transmitter sends $m_L(t)=\\cos(2\\pi\\,2000\\,t)$ and $m_R(t)=\\cos(2\\pi\\,5000\\,t)$, with a pilot $0.2\\cos(2\\pi\\,19000\\,t)$.'
 Q9 = [('(a)', 'Find the composite $x(t)$, its lines and its bandwidth $W$.'), ('(b)', 'Find what a mono and a stereo receiver play.')]
-example(S, 'Example 3.9: a stereo composite (1/2)', 'Example 3.9 · part 1 of 2', 'EXAMPLE 3.9', EX9, Q9, [0],
+example(S, 'Example 4.9: a stereo composite (1/2)', 'Example 4.9 · part 1 of 2', 'EXAMPLE 4.9', EX9, Q9, [0],
  sol('SOLUTION (a)')
  + step(1, r'\begin{aligned}S(t)&=\cos(2\pi\,2000\,t)+\cos(2\pi\,5000\,t)\\D(t)&=\cos(2\pi\,2000\,t)-\cos(2\pi\,5000\,t)\end{aligned}', 'Add and subtract the channels.', mt=0, size=29)
  + step(2, r'\begin{aligned}D(t)\cos(2\pi\,38\text{k}\,t)&=\tfrac12\cos(2\pi\,36\text{k}\,t)+\tfrac12\cos(2\pi\,40\text{k}\,t)\\&\quad-\tfrac12\cos(2\pi\,33\text{k}\,t)-\tfrac12\cos(2\pi\,43\text{k}\,t)\end{aligned}', 'Use $\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$ on each tone.', size=29)
  + p('Lines: $1$ at $2$ and $5$ kHz; $0.2$ at $19$ kHz; $\\tfrac12$ at $36$, $40$ kHz; $-\\tfrac12$ at $33$, $43$ kHz. The highest gives $\\R{W=43\\ \\text{kHz}}$.', 'tx sm', style='margin-top:8px')
  + fig('exStA', 600, 250, 'The lines of $x(t)$ for $f>0$: sum (cyan), pilot (amber), difference (violet).', style='margin-top:4px'),
- aside='Example 3.9, part 1.')
+ aside='Example 4.9, part 1.')
 
-example(S, 'Example 3.9: a stereo composite (2/2)', 'Example 3.9 · part 2 of 2', 'EXAMPLE 3.9', EX9, Q9, [1],
+example(S, 'Example 4.9: a stereo composite (2/2)', 'Example 4.9 · part 2 of 2', 'EXAMPLE 4.9', EX9, Q9, [1],
  sol('SOLUTION (b)')
  + step(3, r'x(t)\xrightarrow{\ \text{LPF }15\text{ kHz}\ }\R{\cos(2\pi\,2000\,t)+\cos(2\pi\,5000\,t)}', 'Mono: only the lines at $2$ and $5$ kHz pass. Both tones come from one speaker.', mt=0, size=31)
  + step(4, r'2\big[D(t)\cos(2\pi\,38\text{k}\,t)\big]\cos(2\pi\,38\text{k}\,t)=D(t)+D(t)\cos(2\pi\,76\text{k}\,t)\xrightarrow{\ \text{LPF}\ }D(t)', 'Stereo: multiply the band about $38$ kHz by $2\\cos(2\\pi\\,38\\text{k}\\,t)$ and filter.', size=26)
  + step(5, r'L=\tfrac12(S+D)=\R{\cos(2\pi\,2000\,t)},\qquad R=\tfrac12(S-D)=\R{\cos(2\pi\,5000\,t)}', 'The matrix. Check: $L+R=S$, $L-R=D$.', size=30)
  + cols(err('Demodulate the $23$ to $53$ kHz band with the doubled pilot at $38$ kHz, not the $19$ kHz pilot itself.'),
         fig('exStB', 600, 250, 'Decoder outputs over $1$ ms.'), '1fr', '440px', 20),
- aside='Example 3.9, part 2.')
+ aside='Example 4.9, part 2.')
 
 example(S, 'A receiver with its oscillator below', 'Extra example', 'EXTRA EXAMPLE',
  'An FM receiver with $f_{IF}=10.7$ MHz has its local oscillator <b>below</b> the station. It tunes to $100.3$ MHz.',
@@ -126,7 +126,7 @@ example(S, 'A limiter as a frequency tripler', 'Extra example', 'EXTRA EXAMPLE',
  + step(2, r'\text{at }10\ \text{MHz}:\quad v(t)=\frac4\pi\cos\theta(t)=\R{1.273\cos\theta(t)}', 'The fundamental keeps $\\theta$: $f_c=10$ MHz, $\\Delta f=5$ kHz.', size=32)
  + step(3, r'\text{at }30\ \text{MHz}:\quad v(t)=-\frac{4}{3\pi}\cos3\theta(t)=\R{-0.424\cos3\theta(t)}', 'The third harmonic has the angle $3\\theta$: carrier $30$ MHz, deviation $3\\times5=\\R{15\\ \\text{kHz}}$.', size=32)
  + err('Do not keep $\\Delta f=5$ kHz at the third harmonic. Multiplying the angle by $3$ multiplies the deviation by $3$.'),
- aside='Extra example, new numbers. The harmonic at 3 f_c is the frequency multiplier of Section 3.4.')
+ aside='Extra example, new numbers. The harmonic at 3 f_c is the frequency multiplier of Section 4.4.')
 
 example(S, 'The deviation budget of a stereo composite', 'Extra example', 'EXTRA EXAMPLE',
  'A stereo composite $x(t)=S+0.1\\cos(2\\pi\\,19\\text{k}\\,t)+D\\cos(2\\pi\\,38\\text{k}\\,t)$ has $|m_L|,|m_R|\\le0.45$. It drives FM with $k_f=75$ kHz per unit of $x$.',
@@ -143,5 +143,5 @@ tryit(S, 'Try it: FM stereo',
  '<p><b>Shows:</b> the composite spectrum from $0$ to $60$ kHz and the receiver outputs over $1$ ms.</p><p><b>Change:</b> the amplitude and tone of each channel ($1$ to $15$ kHz), and a mono or stereo receiver.</p><p><b>Predict, then check:</b> with tones of $2$ and $5$ kHz the difference lines sit at $33$, $36$, $40$ and $43$ kHz; a mono receiver plays both tones from one speaker.</p>',
  [('The FM band plan', '$100$ carriers from $88.1$ to $107.9$ MHz', '$\\beta=5$, $180$ kHz, guard $10$ kHz each side; lowest image $109.5$ MHz; $0$ images in band'),
   ('A limiter removes the amplitude', '$\\pm40\\,\\%$ ripple, sign, filter', 'envelope $0.60$ to $1.40$ in; $1.27$ to $1.28$ out'),
-  ('A stereo composite', 'Example 3.9, built and decoded', 'lines $+1$, $+1$, $+0.2$, $-0.5$, $+0.5$, $+0.5$, $-0.5$; error in $L$, $R$: $0.000$')],
- aside='Laboratory and code page of Section 3.5 on the course site.')
+  ('A stereo composite', 'Example 4.9, built and decoded', 'lines $+1$, $+1$, $+0.2$, $-0.5$, $+0.5$, $+0.5$, $-0.5$; error in $L$, $R$: $0.000$')],
+ aside='Laboratory and code page of Section 4.5 on the course site.')

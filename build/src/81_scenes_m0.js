@@ -307,26 +307,27 @@ function figModels(v){
 
 
 /* --- course concept map: the nodes form the teaching path, and selecting one
-       names the prerequisite it uses and the next question it unlocks. --- */
+       names the prerequisite it uses and the next question it unlocks. `m` is
+       the module id the nodes are keyed on; `k` is the label drawn for it. --- */
 const COURSE_PATH = CONTENT.COURSE_PATH = [
-  {m:'M1', t:'Signals and systems', label:['Signals and','systems'], s:'Fourier · Hilbert · bandpass',
+  {m:'M1', k:'M2', t:'Signals and systems', label:['Signals and','systems'], s:'Fourier · Hilbert · bandpass',
    dep:'Start here: a message is a signal, and the channel acts on it as a system.',
    add:'Describe a signal by its spectrum, measure its power and bandwidth, and write a bandpass signal through its lowpass equivalent.',
-   next:'Module 2 uses the spectrum to move a message to a carrier frequency.'},
-  {m:'M2', t:'Amplitude modulation', label:['Amplitude','modulation'], s:'DSB · AM · SSB · VSB',
-   dep:'Use the modulation property and the Hilbert transform from Module 1.',
+   next:'Module 3 uses the spectrum to move a message to a carrier frequency.'},
+  {m:'M2', k:'M3', t:'Amplitude modulation', label:['Amplitude','modulation'], s:'DSB · AM · SSB · VSB',
+   dep:'Use the modulation property and the Hilbert transform from Module 2.',
    add:'Put the message on the amplitude of a carrier, find the bandwidth and power of each method, and recover the message.',
-   next:'Module 3 puts the message on the angle of the carrier instead.'},
-  {m:'M3', t:'Angle modulation', label:['Angle','modulation'], s:'FM · PM · Carson · PLL',
-   dep:'Keep the carrier of Module 2 and its spectrum.',
+   next:'Module 4 puts the message on the angle of the carrier instead.'},
+  {m:'M3', k:'M4', t:'Angle modulation', label:['Angle','modulation'], s:'FM · PM · Carson · PLL',
+   dep:'Keep the carrier of Module 3 and its spectrum.',
    add:'Vary the frequency or the phase of the carrier, find the spectrum with Bessel functions, and estimate the bandwidth with Carson\'s rule.',
-   next:'Module 4 builds the model of the noise that every receiver meets.'},
-  {m:'M4', t:'Random processes', label:['Random','processes'], s:'PSD · white · Gaussian',
-   dep:'Use probability and the linear systems of Module 1.',
+   next:'Module 5 builds the model of the noise that every receiver meets.'},
+  {m:'M4', k:'M5', t:'Random processes', label:['Random','processes'], s:'PSD · white · Gaussian',
+   dep:'Use probability and the linear systems of Module 2.',
    add:'Describe noise by its autocorrelation and power spectral density, and pass it through a filter.',
-   next:'Module 5 adds that noise to every modulation method of Modules 2 and 3.'},
-  {m:'M5', t:'Noise in analog systems', label:['Noise in','analog systems'], s:'SNR · threshold · noise figure',
-   dep:'Take every modulator of Modules 2 and 3 and the noise model of Module 4.',
+   next:'Module 6 adds that noise to every modulation method of Modules 3 and 4.'},
+  {m:'M5', k:'M6', t:'Noise in analog systems', label:['Noise in','analog systems'], s:'SNR · threshold · noise figure',
+   dep:'Take every modulator of Modules 3 and 4 and the noise model of Module 5.',
    add:'Find the output signal-to-noise ratio of each method, the FM threshold, and the noise figure of a link.',
    next:'The path closes at the question it began with: which method to use, and at what cost.'}
 ];
@@ -349,7 +350,7 @@ function conceptMap(){
     g.push(`<path class="course-orbit" d="M${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${R},${R} 0 0 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)}"/>`);
   }
   g.push(`<circle class="course-core" cx="${cx}" cy="${cy}" r="92"/>`);
-  g.push(`<text class="course-core-k" x="${cx}" y="${cy-12}" text-anchor="middle">M0</text>`);
+  g.push(`<text class="course-core-k" x="${cx}" y="${cy-12}" text-anchor="middle">M1</text>`);
   g.push(`<text class="course-core-t" x="${cx}" y="${cy+20}" text-anchor="middle">orientation</text>`);
   COURSE_PATH.forEach((n,i)=>{
     const a=ang(i);
@@ -360,17 +361,17 @@ function conceptMap(){
     const lines=n.label||[n.t];
     const title=lines.map((line,j)=>`<text class="course-node-title" ${MAPHALO} x="${x.toFixed(1)}" y="${(y-(lines.length===1?4:18)+j*28).toFixed(1)}" text-anchor="middle">${line}</text>`).join('');
     const idY=y+(lines.length===1?25:40);
-    g.push(`<g class="course-node${i===0?' is-active':''}" style="--i:${i}" data-course-node="${n.m}" role="button" tabindex="0" aria-label="${n.m}: ${n.t}" aria-pressed="${i===0?'true':'false'}">
+    g.push(`<g class="course-node${i===0?' is-active':''}" style="--i:${i}" data-course-node="${n.m}" role="button" tabindex="0" aria-label="${n.k}: ${n.t}" aria-pressed="${i===0?'true':'false'}">
       <circle class="course-node-disc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nodeR}"/>
       ${title}
-      <text class="course-node-id" ${MAPHALO} x="${x.toFixed(1)}" y="${idY.toFixed(1)}" text-anchor="middle">${n.m}</text>
+      <text class="course-node-id" ${MAPHALO} x="${x.toFixed(1)}" y="${idY.toFixed(1)}" text-anchor="middle">${n.k}</text>
     </g>`);
   });
   return `<svg class="course-map-svg" viewBox="190 -10 620 620" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive course map. Select a module to read its place in the course." font-family="var(--sans)">${g.join('')}</svg>`;
 }
 
 function courseMapPanel(){
-  const buttons = COURSE_PATH.map((n,i)=>`<button class="course-path-btn${i===0?' is-active':''}" data-course-node="${n.m}" aria-pressed="${i===0?'true':'false'}">${n.m}</button>`).join('');
+  const buttons = COURSE_PATH.map((n,i)=>`<button class="course-path-btn${i===0?' is-active':''}" data-course-node="${n.m}" aria-pressed="${i===0?'true':'false'}">${n.k}</button>`).join('');
   return `<section class="course-map-panel" data-course-map-panel aria-live="polite">
     <p class="course-map-kicker">THE LEARNING PATH <span>01 / ${String(COURSE_PATH.length).padStart(2,'0')}</span></p>
     <h3>${COURSE_PATH[0].t}</h3>
@@ -387,7 +388,7 @@ const SC = [
 { id:'title', module:'M0', nav:'Title', title:'Communication Systems',
   keywords:'title cover version', steps:0, blocks:[
   {t:'stack', style:'justify-content:center;flex:1;align-items:flex-start', items:[
-    {t:'eyebrow', text:'Interactive learning artifact · Modules 0–5'},
+    {t:'eyebrow', text:'Interactive learning artifact · Modules 1–6'},
     {t:'title', level:1, text:'Communication Systems'},
     {t:'lede', text:'A communication system carries a message across a channel that weakens it, distorts it and adds noise to it. The course studies how a message is put on a carrier, how it is taken off again, and how much noise each method lets through.'},
     {t:'raw', html:()=>`<div style="margin:22px 0 26px;width:1100px;max-width:100%">${figChain()}</div>`}
@@ -397,7 +398,7 @@ const SC = [
   objective:'Name the blocks of a communication system before any mathematics.',
   keywords:'communication system source transmitter channel receiver destination message noise transducer',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'A Communication System'},
   {t:'cols', ratio:'c-7-5', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSystem,
@@ -415,7 +416,7 @@ const SC = [
   keywords:'history telegraph morse telephone bell marconi radio triode de forest armstrong superheterodyne fm am broadcasting television transistor telstar satellite',
   budget:'a timeline of ten dated inventions. There is nothing to compute',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'A Short History'},
   {t:'fig', frame:true, svg:figHistory,
     caption:'Electrical communication began with the telegraph and the telephone on wires. Radio removed the wire, and the triode made weak signals usable.'},
@@ -423,14 +424,14 @@ const SC = [
     {t:'note', kind:'def', head:'Wires first', html:'The telegraph sent a binary code of dots and dashes. The telephone sent the voice itself as an analog signal on a pair of wires.'}
   ], right:[
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Radio', html:'AM broadcasting began in $1920$. The superheterodyne receiver and FM, both by Armstrong, are still used in broadcast radio. Modules 2 and 3 study them.'}]}
+      {t:'note', kind:'ok', head:'Radio', html:'AM broadcasting began in $1920$. The superheterodyne receiver and FM, both by Armstrong, are still used in broadcast radio. Modules 3 and 4 study them.'}]}
   ]}
 ]},
 { id:'m0-problem', module:'M0', nav:'The communication problem', title:'The communication problem',
   objective:'State the question the whole course answers before any machinery is introduced.',
   keywords:'opening analog communication modulation demodulation noise bandwidth power signal to noise ratio',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'The Communication Problem'},
   {t:'cols', ratio:'c-7-5', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figProblem,
@@ -441,14 +442,14 @@ const SC = [
     {t:'reveal', at:1, items:[
       {t:'note', kind:'def', head:'Three costs', html:'Each modulation method is judged by three numbers: the <b>bandwidth</b> it occupies, the <b>power</b> it transmits, and the <b>signal-to-noise ratio</b> of the message it delivers.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'ok', head:'Main result', html:'No method wins on all three. Frequency modulation can buy a higher output signal-to-noise ratio by occupying more bandwidth. Module 5 makes this exact.'}]}
+      {t:'note', kind:'ok', head:'Main result', html:'No method wins on all three. Frequency modulation can buy a higher output signal-to-noise ratio by occupying more bandwidth. Module 6 makes this exact.'}]}
   ]}
 ]},
 { id:'m0-modulation', module:'M0', nav:'Carrier modulation', title:'Carrier modulation',
   objective:'Give the two reasons a message is moved to a carrier frequency before it is transmitted.',
   keywords:'modulation carrier frequency translation antenna length wavelength tenth frequency division sharing spectrum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Carrier Modulation'},
   {t:'cols', ratio:'c-7-5', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figShift,
@@ -468,7 +469,7 @@ const SC = [
   objective:'Name the physical channels and the impairments each one adds to a signal.',
   keywords:'channel wireline twisted pair coaxial cable optical fibre wireless underwater acoustic storage noise attenuation distortion multipath bandwidth power',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Communication Channels'},
   {t:'cols', ratio:'c-7-5', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figChannels,
@@ -487,7 +488,7 @@ const SC = [
   objective:'Read the radio spectrum by band and name the propagation mode that rules each band.',
   keywords:'wireless radio spectrum bands vlf lf mf hf vhf uhf shf ehf ground wave sky wave ionosphere line of sight rain attenuation',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Radio Channels'},
   {t:'fig', frame:true, svg:figBands,
     caption:'The radio spectrum in decades. In VLF the earth and the ionosphere guide the wave. AM radio sits in MF, FM radio and television in VHF and UHF.'},
@@ -503,7 +504,7 @@ const SC = [
   objective:'Write the three channel models the course uses: additive noise, a linear filter, and a time-variant filter.',
   keywords:'channel model additive noise attenuation linear filter convolution impulse response time variant multipath gaussian',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Mathematical Channel Models'},
   {t:'cols', ratio:'c-6-6', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figModels,
@@ -514,7 +515,7 @@ const SC = [
       note:'The factor $a$ is the attenuation. Thermal noise in the receiver is Gaussian, so this is the additive Gaussian noise channel.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Linear filter channel', tex:'r(t)=s(t)\\ast h(t)+n(t)=\\int_{-\\infty}^{\\infty}h(\\tau)\\,s(t-\\tau)\\,\\mathrm{d}\\tau+n(t)',
-        note:'A telephone line is a filter with impulse response $h(t)$. Module 1 studies such filters.'}]},
+        note:'A telephone line is a filter with impulse response $h(t)$. Module 2 studies such filters.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Time-variant filter channel', tex:'r(t)=\\int_{-\\infty}^{\\infty}h(\\tau;t)\\,s(t-\\tau)\\,\\mathrm{d}\\tau+n(t)',
         note:'$h(\\tau;t)$ is the response at time $t$ to an impulse sent at $t-\\tau$. Multipath radio and underwater channels change with time.'}]}
@@ -525,7 +526,7 @@ const SC = [
   keywords:'applications mobile phone cellular wifi router satellite television optical fibre carrier frequency',
   budget:'A gallery of four photographs, one system each. Each caption names the carrier.',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Communication Systems Around Us'},
   {t:'grid', cols:4, gap:'16px 20px', items:[
       [{t:'fig', svg:()=>photo('phone','A hand holding a smartphone on a city street with a cellular mast behind'), caption:'Mobile phones: the handset and the mast exchange signals on UHF carriers.'}],
@@ -537,7 +538,7 @@ const SC = [
     {t:'note', kind:'def', head:'One idea in all four', html:'Each system moves its message to a carrier frequency that its channel passes, and moves it back at the receiver.'}
   ], right:[
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'One set of tools', html:'The spectrum, the modulator, the demodulator and the noise model describe all four. Modules 1 to 5 build these tools.'}]}
+      {t:'note', kind:'def', head:'One set of tools', html:'The spectrum, the modulator, the demodulator and the noise model describe all four. Modules 2 to 6 build these tools.'}]}
   ]}
 ]},
 { id:'m0-books', module:'M0', nav:'Course textbook', title:'Course textbook',
@@ -545,7 +546,7 @@ const SC = [
   keywords:'textbook book reference proakis salehi fundamentals communication systems signals and systems probability digital communications',
   budget:'The book cover with its full reference, and the three neighbouring courses.',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Course Textbook'},
   {t:'cols', ratio:'c-4-8', fill:true, left:[
     {t:'fig', svg:()=>cover('book-proakis-salehi','Cover of Fundamentals of Communication Systems, second edition, by John G. Proakis and Masoud Salehi'),
@@ -560,7 +561,7 @@ const SC = [
   objective:'Give a single mental picture of the dependency structure.',
   keywords:'course map modules overview structure dependencies signals amplitude angle modulation random processes noise',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Course Structure'},
   {t:'cols', ratio:'c-7-5', vcenter:true, left:[
     {t:'fig', svg:conceptMap}
@@ -572,14 +573,14 @@ const SC = [
   objective:'Explain modes, controls, the textbook anchors and the fixed conventions.',
   keywords:'help navigation laser board privacy conventions anchors textbook',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 0 · Orientation'},
+  {t:'eyebrow', text:'Module 1 · Orientation'},
   {t:'title', text:'Using the Course Artifact'},
   {t:'grid', cols:3, gap:'30px 28px', style:'flex:1;min-height:0;grid-auto-rows:1fr;', items:[
     [{t:'note', kind:'def', head:'Navigation', html:'<kbd>→</kbd> or <kbd>space</kbd> gives the next state, and <kbd>←</kbd> goes back one. <kbd>↑</kbd> and <kbd>↓</kbd> move a whole scene, and <kbd>Home</kbd> returns to the title.'}],
     [{t:'note', kind:'def', head:'Keys', html:'<kbd>M</kbd> map, <kbd>/</kbd> search, <kbd>G</kbd> glossary, <kbd>?</kbd> help. <kbd>P</kbd> laser, <kbd>A</kbd> pen on the slide, <kbd>W</kbd> board, <kbd>D</kbd> light or dark.'}],
     [{t:'note', kind:'def', head:'The laser', html:'<kbd>P</kbd> steps the pointer through three states: off, a red dot, and a dot that leaves ink behind it while the button is held. <kbd>C</kbd> clears the ink and <kbd>T</kbd> holds it until you do.'}],
     [{t:'note', kind:'def', head:'Solutions', html:'Every solution stays hidden until you ask for it.'}],
-    [{t:'note', kind:'warn', head:'Textbook anchors', html:'The band above the title gives the course address. An open book and a number such as <b>PS CH3.2.2</b> give the matching section in Proakis and Salehi, <em>Fundamentals of Communication Systems</em>. Course module $2$ is textbook Chapter $3$.'}],
+    [{t:'note', kind:'warn', head:'Textbook anchors', html:'The band above the title gives the course address. An open book and a number such as <b>PS CH3.2.2</b> give the matching section in Proakis and Salehi, <em>Fundamentals of Communication Systems</em>. Course module $3$ is textbook Chapter $3$. Their section numbers differ.'}],
     [{t:'note', kind:'warn', head:'Conventions', html:'$X(f)=\\int x(t)e^{-j2\\pi ft}\\,\\mathrm{d}t$ with $f$ in hertz, and $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Noise is white and Gaussian with two-sided density $N_0/2$.'}]
   ]},
   {t:'note', kind:'ok', head:'Privacy and offline use', html:'The artifact is one file. It uses no network and keeps your progress only on this device. <button class="btn" data-act="reset" style="margin-left:14px">Reset progress</button>'}

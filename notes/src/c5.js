@@ -1,6 +1,6 @@
-/* Course notes — Chapter 5, noise in analog communication.
+/* Course notes — Chapter 6, noise in analog communication.
 
-   Chapter 5 carries the teaching slides of Module 5 in their order, one h3 to
+   Chapter 6 carries the teaching slides of Module 6 in their order, one h3 to
    a slide, with the step each slide leaves out written back in. A slide split
    into parts is one h3 here, and a split worked example is one example. Every
    figure below is drawn from the same data as the slide figure it stands for;
@@ -106,7 +106,7 @@ function figBase(W){
   a.note(W + 0.2, 1.08, '|H(f)|', {tex:true, anchor:W > 6 ? 'end' : 'start', color:C.h, fs:15});
   return a.svg();
 }
-/* Example 5.1: the noise density over |f| < 4 kHz, then (S/N)_b against P_T */
+/* Example 6.1: the noise density over |f| < 4 kHz, then (S/N)_b against P_T */
 function figExBase(part){
   if(!part){
     const a = P.Axes(SZ({xr:[-8,8],yr:[0,2.4],xlabel:'f\\;(\\text{kHz})',ylabel:'S_n(f)\\;(10^{-14}\\,\\text{W/Hz})',xstep:2,yticksOverride:[1,2]}));
@@ -163,7 +163,7 @@ function figDsbNoise(f){
   }
   return a.svg();
 }
-/* Example 5.2: the message spectrum, the filtered noise and n_I, the output spectra in dB */
+/* Example 6.2: the message spectrum, the filtered noise and n_I, the output spectra in dB */
 function figExDsb(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[-6,6],yr:[0,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'S_M(f)\\;(10^{-3}\\,\\text{W/Hz})',xstep:2,yticksOverride:[0.5,1]}));
@@ -306,7 +306,7 @@ function figAmEnvOut(s){
   a.curve(t=>am*Math.cos(TAU*t), {color:C.in, width:2.2, dash:'7 5', n:300});
   return a.svg();
 }
-/* Example 5.3: the message spectrum, (S/N)_o against P_T, the three powers */
+/* Example 6.3: the message spectrum, (S/N)_o against P_T, the three powers */
 function figExPower(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[-7,7],yr:[0,2],xlabel:'f\\;(\\text{kHz})',ylabel:'S_M(f)\\;(10^{-3}\\,\\text{W/Hz})',xstep:1,yticksOverride:[0.8,1.6]}));
@@ -441,7 +441,7 @@ function figBwTrade(){
   a.note(12.6, dB(37.5) - 3, '\\beta=5', {tex:true, anchor:'start', color:C.out, fs:14});
   return a.svg();
 }
-/* Example 5.4: the gains against beta, then (S/N)_o against P_T */
+/* Example 6.4: the gains against beta, then (S/N)_o against P_T */
 function figExFm(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[0,6],yr:[-10,20],xlabel:'\\beta',ylabel:'(S/N)_o/(S/N)_b\\;(\\text{dB})',xstep:1,ystep:5}));
@@ -505,7 +505,7 @@ function figThreshDesign(){
   a.note(3.8, dB(2400) + 2.2, '33.8\\ \\text{dB}', {tex:true, anchor:'end', color:C.err, fs:14});
   return a.svg();
 }
-/* Example 5.5: SNR at threshold against beta, then P_T against beta */
+/* Example 6.5: SNR at threshold against beta, then P_T against beta */
 function figExThresh(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[0,10],yr:[10,50],xlabel:'\\beta',ylabel:'(S/N)_{o,\\text{th}}\\;(\\text{dB})',xstep:2,ystep:10}));
@@ -561,7 +561,7 @@ function figPreGain(){
   a.note(x50 + 0.15, dB(preGain(x50)) - 1.6, '50\\ \\mu\\text{s}', {tex:true, anchor:'start', color:C.h, fs:14});
   return a.svg();
 }
-/* Example 5.6: the noise with and without de-emphasis, then the SNR budget */
+/* Example 6.6: the noise with and without de-emphasis, then the SNR budget */
 function figExPre(part){
   const f0 = 1e3/(TAU*50);
   if(part === 0){
@@ -641,7 +641,7 @@ function figCmpImpl(){
      {t:'arrow',x1:170,y1:200,x2:170,y2:174}],
     row(260, ['\\text{limiter}','\\tfrac{1}{2\\pi}\\tfrac{d\\theta}{dt}','\\text{LPF}'], '\\text{FM}'))});
 }
-/* Example 5.7: the three output SNRs, then FM against beta at (S/N)_b = 3125 */
+/* Example 6.7: the three output SNRs, then FM against beta at (S/N)_b = 3125 */
 function figExCmp(part){
   const snrb = 3125;
   if(part === 0){
@@ -727,7 +727,7 @@ function figNoiseFig(){
   a.note(320, -dB(2) + 0.7, 'F=2,\\ 3\\ \\text{dB}', {tex:true, anchor:'start', color:C.err, fs:14});
   return a.svg();
 }
-/* a cascade: f = 0 the chain, 1 the share of each stage of Example 5.8 in F - 1 */
+/* a cascade: f = 0 the chain, 1 the share of each stage of Example 6.8 in F - 1 */
 function figFriis(f){
   if(f === 0){
     P.hOverride = null;
@@ -746,7 +746,7 @@ function figFriis(f){
   a.stem([[1,0.413],[2,0.0298],[3,0.358]], {color:C.h});
   return a.svg();
 }
-/* Example 5.8: F in dB and T_e for the two orders */
+/* Example 6.8: F in dB and T_e for the two orders */
 function figExFriis(part){
   const Fl = Math.pow(10,0.15), Fm = Math.pow(10,0.6), Gm = Math.pow(10,-0.6);
   const F1 = Fl + (Fm - 1)/100 + 9/(100*Gm), F2 = Fm + (Fl - 1)/Gm + 9/(Gm*100);
@@ -803,7 +803,7 @@ function figLossyLine(f){
     {t:'text',x:280,y:30,label:'K\\ \\text{segments}',tex:true,anchor:'middle',fs:15,color:C.muted},
     {t:'text',x:280,y:180,label:'F=KLF_a-(K-1)\\approx KLF_a',tex:true,anchor:'middle',fs:17,color:C.out}]});
 }
-/* Example 5.9: (S/N)_o against K at P_T = 318 pW, 360 dB of loss, F_a = 6 dB */
+/* Example 6.9: (S/N)_o against K at P_T = 318 pW, 360 dB of loss, F_a = 6 dB */
 function figRepK(){
   const PT = 3.177e-10, N0B = 4e-21*5e3, Fa = Math.pow(10, 0.6);
   const snr = K => dB(PT/((K*Math.pow(10, 36/K)*Fa - (K - 1))*N0B));
@@ -813,7 +813,7 @@ function figRepK(){
   a.note(21, snr(20) + 5, '35\\ \\text{dB at }K=20', {tex:true, anchor:'start', color:C.err, fs:14});
   return a.svg();
 }
-/* Example 5.9: the losses, then P_T in dBW for the two designs */
+/* Example 6.9: the losses, then P_T in dBW for the two designs */
 function figExRep(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[0.4,2.6],yr:[0,400],xlabel:'\\text{span}',ylabel:'L\\;(\\text{dB})',
@@ -869,21 +869,21 @@ function figChain5(){
 
 window.C5 = [
 
-/* ================= CHAPTER 5 ================= */
-{t:'h1', num:'CHAPTER 5', text:'Noise in analog communication'},
+/* ================= CHAPTER 6 ================= */
+{t:'h1', num:'CHAPTER 6', text:'Noise in analog communication'},
 {t:'p', lead:true, text:'Every receiver adds noise to the message it recovers. The output signal-to-noise ratio says how much, and it ranks the systems.'},
 {t:'p', text:'Two results carry through the chapter. DSB-SC and SSB reach the baseband ratio $(S/N)_b=P_R/(N_0W)$. Conventional AM falls short of it by its efficiency $\\eta$.'},
 {t:'p', text:'FM gives $3\\beta_f^2P_{m_n}(S/N)_b$ above a threshold. Bandwidth buys signal-to-noise ratio, and a noisy receiver divides it by its noise figure.'},
 {t:'fig', svg:()=>narrow(figOpen(),64), cap:'An AM wave in noise and its envelope (cyan). Below it, the output noise spectra of PM (flat) and FM (rising as $f^2$). At the foot, the output SNR of DSB-SC and of FM with $\\beta=5$ above its threshold.', short:'Noise at the receiver, the output noise spectra and the output SNR.'},
 
-/* ---------------------------------------------------------------- 5.1 */
-{t:'h2', num:'5.1', text:'Noise in baseband and DSB-SC systems'},
+/* ---------------------------------------------------------------- 6.1 */
+{t:'h2', num:'6.1', text:'Noise in baseband and DSB-SC systems'},
 
 {t:'h3', text:'The receiver and its noise'},
 {t:'p', text:'Every receiver in this chapter has the same front end. White noise joins the received signal, and a bandpass filter limits it. A demodulator and a lowpass filter then recover the message.'},
 {t:'p', text:'The noise $n_w(t)$ is white and Gaussian, with two-sided power spectral density $N_0/2$. The <b>noise-limiting filter</b> is a bandpass filter of width $B_T$, the band of the modulated wave $u(t)$.'},
 {t:'fig', svg:()=>narrow(figRx(),64), cap:'White noise $n_w(t)$ joins the received signal $u(t)$. The bandpass filter keeps the band of $u(t)$, so it passes $u(t)$ whole and leaves bandpass noise $n(t)$.', short:'The receiver model of this chapter.'},
-{t:'p', text:'Chapter 4 wrote bandpass noise through two lowpass parts, the in-phase part $n_I(t)$ and the quadrature part $n_Q(t)$. The filter output is the wave plus that noise.'},
+{t:'p', text:'Chapter 5 wrote bandpass noise through two lowpass parts, the in-phase part $n_I(t)$ and the quadrature part $n_Q(t)$. The filter output is the wave plus that noise.'},
 {t:'eqbox', cap:'The received signal', tex:'r(t)=u(t)+n_I(t)\\cos 2\\pi f_ct-n_Q(t)\\sin 2\\pi f_ct',
  after:'Each of $n_I(t)$ and $n_Q(t)$ has the power $P_n$ of $n(t)$.'},
 {t:'p', text:'The demodulator output $y(t)$ holds a message part and a noise part. The ratio of their powers measures the quality of the system.'},
@@ -905,7 +905,7 @@ window.C5 = [
 ]},
 {t:'p', text:'For example, a baseband system doubles its filter width $W$ while $P_R$ stays the same. The noise power $N_0W$ doubles, so $(S/N)_b$ halves. The change is $10\\log_{10}0.5=-3$ dB.'},
 
-{t:'ex', hd:'Example 5.1 — a baseband link', rows:[
+{t:'ex', hd:'Example 6.1 — a baseband link', rows:[
  ['Given','A baseband system of width $W=4$ kHz has $N_0=2\\times10^{-14}$ W/Hz. The transmitter sends $P_T=200$ W, and the channel attenuates the power by $100$ dB.'],
  ['Find','The baseband SNR $(S/N)_b$, then the transmitter power that gives $30$ dB.'],
  ['Method','Find $P_R$ and $N_0W$ and divide them. Then solve the key result for $P_R$ and undo the attenuation. An attenuation of $L$ dB divides the power by $10^{L/10}$.'],
@@ -918,8 +918,8 @@ window.C5 = [
  ['Check','$10\\log_{10}800=29.0$ dBW, as the decibel route gave. Also $800/200=4$ is $6.0$ dB, the step from $24.0$ to $30$ dB.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExBase(0), cap:'Example 5.1: the noise density $N_0/2=10^{-14}$ W/Hz over the filter band $|f|<4$ kHz. Its shaded area is the output noise power, $8\\times10^{-11}$ W.', short:'Example 5.1: the output noise power.'},
- {svg:()=>figExBase(1), cap:'Example 5.1: $(S/N)_b$ in dB rises $10$ dB for each factor of $10$ in $P_T$. The link reaches $30$ dB at $P_T=800$ W (red).'}
+ {svg:()=>figExBase(0), cap:'Example 6.1: the noise density $N_0/2=10^{-14}$ W/Hz over the filter band $|f|<4$ kHz. Its shaded area is the output noise power, $8\\times10^{-11}$ W.', short:'Example 6.1: the output noise power.'},
+ {svg:()=>figExBase(1), cap:'Example 6.1: $(S/N)_b$ in dB rises $10$ dB for each factor of $10$ in $P_T$. The link reaches $30$ dB at $P_T=800$ W (red).'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $N_0W$, not $\\tfrac{N_0}{2}W$, for the noise power. The one-sided area gives $(S/N)_b=500$ and $P_T=400$ W, a $3$ dB error.'},
 
@@ -960,12 +960,12 @@ window.C5 = [
 {t:'box', kind:'warn', hd:'Equal to baseband', html:'DSB-SC collects twice the noise of baseband, in $2W$. Both sidebands add the message coherently, so the ratio stays $P_R/(N_0W)$.'},
 {t:'p', text:'For example, baseband and coherent DSB-SC receive the same $P_R$ in the same noise. Both give $(S/N)_o=P_R/(N_0W)$, so neither is larger.'},
 
-{t:'ex', hd:'Example 5.2 — a DSB-SC receiver', rows:[
+{t:'ex', hd:'Example 6.2 — a DSB-SC receiver', rows:[
  ['Given','$u(t)=m(t)\\cos(2\\pi f_ct+\\Theta)$ with $R_M(\\tau)=4\\,\\mathrm{sinc}^2(4000\\tau)$, where $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. $\\Theta$ is uniform and independent of $m(t)$. The bandpass filter is $8$ kHz wide, and $N_0/2=2.5\\times10^{-7}$ W/Hz. The receiver multiplies by $\\cos(2\\pi f_ct+\\Theta)$, then keeps $|f|<4$ kHz.'],
  ['Find','The message bandwidth $W$ and the signals $x(t)$, $y(t)$ and $z(t)$ after the filter, the mixer and the lowpass filter. Then the output powers and the output SNR.'],
  ['Method','Transform $R_M$ for the bandwidth and the power. The receiver is the coherent DSB-SC receiver with $A_c=1$ and $\\phi=0$. Then add up the powers.'],
  ['Step 1 · The message spectrum','The pair $\\mathrm{sinc}^2(B\\tau)\\leftrightarrow\\frac1B\\Lambda(f/B)$, with $\\Lambda$ the unit triangle and $B=4000$, gives a triangle. $$\\begin{aligned}S_M(f)&=\\frac{4}{4000}\\Lambda\\Bigl(\\frac{f}{4000}\\Bigr)\\\\&=10^{-3}\\Lambda(f/4000)\\,\\text{W/Hz}\\end{aligned}$$ It ends at $|f|=4$ kHz, so $W=4$ kHz. The power is $P_m=R_M(0)=4$ W.'],
- ['Step 2 · After the bandpass filter','The filter passes $u(t)$ whole. Split the noise about the carrier the receiver uses. $$\\begin{aligned}x(t)&=m(t)\\cos(2\\pi f_ct+\\Theta)\\\\&\\quad+n_I(t)\\cos(2\\pi f_ct+\\Theta)\\\\&\\quad-n_Q(t)\\sin(2\\pi f_ct+\\Theta)\\end{aligned}$$ $n_I$ and $n_Q$ keep the powers of Chapter 4.'],
+ ['Step 2 · After the bandpass filter','The filter passes $u(t)$ whole. Split the noise about the carrier the receiver uses. $$\\begin{aligned}x(t)&=m(t)\\cos(2\\pi f_ct+\\Theta)\\\\&\\quad+n_I(t)\\cos(2\\pi f_ct+\\Theta)\\\\&\\quad-n_Q(t)\\sin(2\\pi f_ct+\\Theta)\\end{aligned}$$ $n_I$ and $n_Q$ keep the powers of Chapter 5.'],
  ['Step 3 · Mixer and lowpass filter','Use $\\cos^2x=\\tfrac12+\\tfrac12\\cos2x$ and $\\sin x\\cos x=\\tfrac12\\sin2x$. $$\\begin{aligned}y(t)&=x(t)\\cos(2\\pi f_ct+\\Theta)\\\\&=\\tfrac12\\bigl[m(t)+n_I(t)\\bigr]+\\text{terms at }2f_c\\\\z(t)&=\\tfrac12m(t)+\\tfrac12n_I(t)\\end{aligned}$$ The lowpass filter removes the terms at $2f_c$.'],
  ['Step 4 · Signal power','The power of a WSS process is its autocorrelation at $\\tau=0$. $$P_o=E\\bigl[(\\tfrac12m)^2\\bigr]=\\tfrac14R_M(0)=\\tfrac14\\times4=1\\,\\text{W}$$'],
  ['Step 5 · Noise power','Count both bands of the filter. Then $P_{n_I}=P_n$, and the factor $\\tfrac12$ in $z(t)$ quarters it. $$\\begin{aligned}P_n&=2\\times2.5\\times10^{-7}\\times8\\times10^{3}\\\\&=4\\times10^{-3}\\,\\text{W}\\\\P_{n_o}&=\\tfrac14P_{n_I}=\\tfrac14\\times4\\times10^{-3}\\\\&=10^{-3}\\,\\text{W}\\end{aligned}$$'],
@@ -974,10 +974,10 @@ window.C5 = [
  ['Check','With a random phase, $P_R=\\tfrac12P_m=2$ W. Also $N_0W=5\\times10^{-7}\\times4000=2\\times10^{-3}$ W. So $P_R/(N_0W)=1000$, as the key result for DSB-SC says.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExDsb(0), cap:'Example 5.2: $S_M(f)=10^{-3}\\Lambda(f/4000)$ W/Hz, a triangle that ends at $W=4$ kHz. Its area is $P_m=R_M(0)=4$ W.', short:'Example 5.2: the message spectrum.'},
- {svg:()=>figExDsb(1), cap:'Example 5.2: the filter output noise $S_n$ is $2.5\\times10^{-7}$ W/Hz on two bands of $8$ kHz. Shifted and added, $S_{n_I}=N_0=5\\times10^{-7}$ W/Hz on $|f|<4$ kHz.', short:'Example 5.2: the noise after the filter and its in-phase part.'}
+ {svg:()=>figExDsb(0), cap:'Example 6.2: $S_M(f)=10^{-3}\\Lambda(f/4000)$ W/Hz, a triangle that ends at $W=4$ kHz. Its area is $P_m=R_M(0)=4$ W.', short:'Example 6.2: the message spectrum.'},
+ {svg:()=>figExDsb(1), cap:'Example 6.2: the filter output noise $S_n$ is $2.5\\times10^{-7}$ W/Hz on two bands of $8$ kHz. Shifted and added, $S_{n_I}=N_0=5\\times10^{-7}$ W/Hz on $|f|<4$ kHz.', short:'Example 6.2: the noise after the filter and its in-phase part.'}
 ]},
-{t:'fig', svg:()=>narrow(figExDsb(2),60), cap:'Example 5.2: the output spectra in dB, the message $\\tfrac14S_M(f)$ (green) and the flat noise $N_0/4$. Their areas are $1$ W and $10^{-3}$ W.', short:'Example 5.2: the output signal and noise spectra.'},
+{t:'fig', svg:()=>narrow(figExDsb(2),60), cap:'Example 6.2: the output spectra in dB, the message $\\tfrac14S_M(f)$ (green) and the flat noise $N_0/4$. Their areas are $1$ W and $10^{-3}$ W.', short:'Example 6.2: the output signal and noise spectra.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use both filter bands, $P_n=2N_0W$, not one band, $P_n=N_0W$. One band halves the noise and claims $33$ dB, $3$ dB too much.'},
 
 {t:'h3', text:'Baseband and DSB-SC noise around us'},
@@ -986,8 +986,8 @@ window.C5 = [
 ...gallery(GAL_DSB),
 {t:'box', kind:'warn', hd:'Bandwidth', html:'Noise power grows with the filter width. A filter wider than the message adds noise and no signal.'},
 
-/* ---------------------------------------------------------------- 5.2 */
-{t:'h2', num:'5.2', text:'Noise in SSB and conventional AM'},
+/* ---------------------------------------------------------------- 6.2 */
+{t:'h2', num:'6.2', text:'Noise in SSB and conventional AM'},
 
 {t:'h3', text:'The SSB receiver with noise'},
 {t:'p', text:'An SSB wave keeps one sideband of the message, so it fills only $W$ next to $f_c$. Its noise-limiting filter covers that band and no more.'},
@@ -1066,7 +1066,7 @@ window.C5 = [
 ]},
 {t:'p', text:'For example, an AM receiver at low SNR switches from an envelope detector to a coherent one. The threshold effect disappears. A coherent demodulator is linear, so its output is $\\tfrac12A_cam_n+\\tfrac12n_I$ at any SNR.'},
 
-{t:'ex', hd:'Example 5.3 — transmitter power for each AM kind', rows:[
+{t:'ex', hd:'Example 6.3 — transmitter power for each AM kind', rows:[
  ['Given','A message has $R_M(\\tau)=8\\,\\mathrm{sinc}^2(5000\\tau)$, with $\\mathrm{sinc}(x)=\\sin(\\pi x)/(\\pi x)$, and $|m(t)|\\le4$. The channel attenuates by $60$ dB and adds noise with $N_0/2=10^{-12}$ W/Hz.'],
  ['Find','$P_T$ and the bandwidth for $(S/N)_o=40$ dB with DSB-SC, with SSB and with conventional AM at $a=0.8$.'],
  ['Method','Transform $R_M$ for $W$ and $P_M$. Write $(S/N)_b$ as a multiple of $P_T$. Each system then multiplies it by its gain: $1$ for DSB-SC and SSB, $\\eta$ for AM.'],
@@ -1081,10 +1081,10 @@ window.C5 = [
  ['Check','AM needs $412.5/100=4.1$ times the power of DSB-SC. That is $1/\\eta=1.32/0.32=4.125$, or $6.2$ dB.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExPower(0), cap:'Example 5.3: $S_M(f)=1.6\\times10^{-3}\\Lambda(f/5000)$ W/Hz. It ends at $W=5$ kHz, and its area is $P_M=8$ W.'},
- {svg:()=>figExPower(1), cap:'Example 5.3: $(S/N)_o$ against $P_T$. DSB-SC and SSB share one line (green), and AM with $a=0.8$ is dashed, $6.2$ dB lower. The red line is the $40$ dB target.'}
+ {svg:()=>figExPower(0), cap:'Example 6.3: $S_M(f)=1.6\\times10^{-3}\\Lambda(f/5000)$ W/Hz. It ends at $W=5$ kHz, and its area is $P_M=8$ W.'},
+ {svg:()=>figExPower(1), cap:'Example 6.3: $(S/N)_o$ against $P_T$. DSB-SC and SSB share one line (green), and AM with $a=0.8$ is dashed, $6.2$ dB lower. The red line is the $40$ dB target.'}
 ]},
-{t:'fig', svg:()=>narrow(figExPower(2),60), cap:'Example 5.3: the transmitter power each system needs for $40$ dB, with its bandwidth above the stem. AM needs $4.1$ times the power of DSB-SC.', short:'Example 5.3: the transmitter power of each system.'},
+{t:'fig', svg:()=>narrow(figExPower(2),60), cap:'Example 6.3: the transmitter power each system needs for $40$ dB, with its bandwidth above the stem. AM needs $4.1$ times the power of DSB-SC.', short:'Example 6.3: the transmitter power of each system.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use $P_{m_n}=0.5$, not $P_M=8$, in $\\eta$. With $P_M$ the efficiency comes out $5.12/6.12=0.837$ and $P_T=119.5$ W, far too low.'},
 
 {t:'h3', text:'SSB and AM noise around us'},
@@ -1093,8 +1093,8 @@ window.C5 = [
 ...gallery(GAL_AM),
 {t:'box', kind:'warn', hd:'Threshold', html:'With no carrier, or a weak one, the envelope detector follows the noise. The message is then lost.'},
 
-/* ---------------------------------------------------------------- 5.3 */
-{t:'h2', num:'5.3', text:'Noise in angle modulation'},
+/* ---------------------------------------------------------------- 6.3 */
+{t:'h2', num:'6.3', text:'Noise in angle modulation'},
 
 {t:'h3', text:'The angle receiver with noise'},
 {t:'p', text:'An angle-modulated wave carries the message in its phase $\\phi(t)$, with a fixed amplitude $A_c$. Its noise-limiting filter passes the Carson band $B_c$.'},
@@ -1136,7 +1136,7 @@ window.C5 = [
 {t:'p', text:'The FM detector differentiates and divides by $2\\pi$. A derivative multiplies the transform by $j2\\pi f$. A filter multiplies a PSD by $|H(f)|^2$.'},
 {t:'eqbox', cap:'Step 2 · The FM differentiator', tex:'\\begin{aligned}\\frac{1}{2\\pi}\\,\\frac{\\mathrm{d}}{\\mathrm{d}t}\\ &\\longleftrightarrow\\ H(f)=\\frac{j2\\pi f}{2\\pi}=jf\\\\|H(f)|^2&=f^2\\end{aligned}'},
 {t:'eqbox', cap:'Step 3 · FM', tex:'S_{n_o}(f)=f^2\\,\\frac{N_0}{A_c^2}=\\frac{N_0f^2}{A_c^2},\\qquad |f|<W',
- after:'High message frequencies get the most noise. Pre-emphasis, in Section 5.4, answers this.'},
+ after:'High message frequencies get the most noise. Pre-emphasis, in Section 6.4, answers this.'},
 {t:'figrow', n:2, items:[
  {svg:()=>figFmPsd(0), cap:'PM: the demodulated noise is flat at $N_0/A_c^2$ on $|f|<B_c/2$. The lowpass filter keeps $|f|<W$ (dashed).'},
  {svg:()=>figFmPsd(1), cap:'FM: the demodulated noise grows as $f^2$. The filter keeps only its lowest part, $|f|<W$.'}
@@ -1157,7 +1157,7 @@ window.C5 = [
 {t:'h3', text:'Output SNR of PM and FM'},
 {t:'p', text:'Divide each signal power by its noise power.'},
 {t:'eqbox', cap:'Step 1 · Divide signal by noise', tex:'\\begin{aligned}\\text{PM:}\\quad\\frac{k_p^2P_M}{2WN_0/A_c^2}&=\\frac{k_p^2A_c^2P_M}{2N_0W}\\\\\\text{FM:}\\quad\\frac{k_f^2P_M}{2N_0W^3/(3A_c^2)}&=\\frac{3k_f^2A_c^2P_M}{2N_0W^3}\\end{aligned}'},
-{t:'p', text:'Now bring in the indices of Chapter 3, $\\beta_p=k_p\\max|m|$ and $\\beta_f=k_f\\max|m|/W$. Write $P_M=P_{m_n}(\\max|m|)^2$. The wave has constant amplitude, so $P_R=A_c^2/2$.'},
+{t:'p', text:'Now bring in the indices of Chapter 4, $\\beta_p=k_p\\max|m|$ and $\\beta_f=k_f\\max|m|/W$. Write $P_M=P_{m_n}(\\max|m|)^2$. The wave has constant amplitude, so $P_R=A_c^2/2$.'},
 {t:'eqbox', cap:'Step 2 · Bring in the indices', tex:'\\begin{aligned}\\text{PM:}\\quad\\frac{k_p^2A_c^2P_M}{2N_0W}&=(k_p\\max|m|)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}\\\\&=\\beta_p^2P_{m_n}\\,\\frac{P_R}{N_0W}\\\\\\text{FM:}\\quad\\frac{3k_f^2A_c^2P_M}{2N_0W^3}&=3\\Bigl(\\frac{k_f\\max|m|}{W}\\Bigr)^2P_{m_n}\\,\\frac{A_c^2/2}{N_0W}\\\\&=3\\beta_f^2P_{m_n}\\,\\frac{P_R}{N_0W}\\end{aligned}',
  after:'For FM, split $W^3=W^2\\cdot W$ and put $W^2$ under $k_f\\max|m|$.'},
 {t:'p', text:'Write $P_R/(N_0W)$ as $(S/N)_b$.'},
@@ -1177,7 +1177,7 @@ window.C5 = [
 {t:'fig', svg:()=>narrow(figBwTrade(),60), cap:'The FM gain for a tone against $\\Omega=B_c/W$ (green), and its large-$\\Omega$ form $\\tfrac34P_{m_n}\\Omega^2$ (thin dashed). SSB and DSB-SC stay at $0$ dB whatever their bandwidth.', short:'The FM gain against the bandwidth ratio.'},
 {t:'p', text:'For example, a tone is sent by FM with $\\beta_f=5$. Then $\\Omega=2(5+1)=12$, and the gain is $3\\times25\\times0.5=37.5$, or $15.7$ dB.'},
 
-{t:'ex', hd:'Example 5.4 — power for an FM link', rows:[
+{t:'ex', hd:'Example 6.4 — power for an FM link', rows:[
  ['Given','A tone with $W=10$ kHz is sent by FM with $\\beta_f=4$. The channel attenuates by $70$ dB and adds noise with $N_0/2=10^{-14}$ W/Hz.'],
  ['Find','$B_c$ and $P_T$ for $(S/N)_o=50$ dB. Then $P_T$ for PM with $\\beta_p=4$.'],
  ['Method','Carson\'s rule gives the band. The gain over baseband gives the $(S/N)_b$ needed. Then $P_R=(S/N)_bN_0W$, and the loss gives $P_T$.'],
@@ -1190,8 +1190,8 @@ window.C5 = [
  ['Check','The FM result needs a strong carrier. In the band $B_c$ the carrier is far above the noise. $$\\frac{P_R}{N_0B_c}=\\frac{8.33\\times10^{-7}}{2\\times10^{-14}\\times10^{5}}=417$$ The two powers differ by $10\\log_{10}3=4.8$ dB, the ratio of the gains $24/8$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExFm(0), cap:'Example 5.4: the gain over baseband for the tone, FM (green) and PM (dashed). At $\\beta=4$, FM gains $13.8$ dB and PM $9.0$ dB.'},
- {svg:()=>figExFm(1), cap:'Example 5.4: $(S/N)_o$ against $P_T$, FM (green) and PM (dashed), $4.8$ dB apart. The red line is the $50$ dB target.'}
+ {svg:()=>figExFm(0), cap:'Example 6.4: the gain over baseband for the tone, FM (green) and PM (dashed). At $\\beta=4$, FM gains $13.8$ dB and PM $9.0$ dB.'},
+ {svg:()=>figExFm(1), cap:'Example 6.4: $(S/N)_o$ against $P_T$, FM (green) and PM (dashed), $4.8$ dB apart. The red line is the $50$ dB target.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use the factor $3$ of the FM result, not the PM form $\\beta^2P_{m_n}$. Without it $P_T$ comes out $25$ W, the PM answer.'},
 
@@ -1201,8 +1201,8 @@ window.C5 = [
 ...gallery(GAL_FM),
 {t:'box', kind:'warn', hd:'Cost', html:'The gain needs the bandwidth $2(\\beta+1)W$. Narrowband FM, with $\\beta<1$, can be worse than baseband.'},
 
-/* ---------------------------------------------------------------- 5.4 */
-{t:'h2', num:'5.4', text:'Threshold, pre-emphasis and de-emphasis'},
+/* ---------------------------------------------------------------- 6.4 */
+{t:'h2', num:'6.4', text:'Threshold, pre-emphasis and de-emphasis'},
 
 {t:'h3', text:'The threshold effect in FM'},
 {t:'p', text:'The FM result needs a strong carrier, $V_n\\ll A_c$. When the noise is as large as the carrier, the receiver fails in a new way.'},
@@ -1228,7 +1228,7 @@ window.C5 = [
 {t:'fig', svg:()=>narrow(figThreshDesign(),60), cap:'The output SNR of a tone when the system sits at its threshold, $30\\beta^2(\\beta+1)$, in dB. At $\\beta=4$ it is $33.8$ dB.', short:'The output SNR at threshold against the index.'},
 {t:'p', text:'For example, a tone is sent by FM with $\\beta=4$, at its threshold. Then $(S/N)_o=60\\times16\\times5\\times0.5=2400$, or $33.8$ dB.'},
 
-{t:'ex', hd:'Example 5.5 — FM design with a threshold', rows:[
+{t:'ex', hd:'Example 6.5 — FM design with a threshold', rows:[
  ['Given','A message with $W=5$ kHz and $P_{m_n}=0.25$ is sent by FM in at most $70$ kHz. The channel loses $50$ dB and adds noise with $N_0/2=0.5\\times10^{-10}$ W/Hz.'],
  ['Find','$P_T$ for $(S/N)_o=40$ dB, then the least $P_T$ without the bandwidth limit.'],
  ['Method','Carson\'s rule bounds $\\beta$. The FM gain gives the $(S/N)_b$ needed, which must pass the threshold. Without the limit, design at the threshold.'],
@@ -1241,8 +1241,8 @@ window.C5 = [
  ['Check','Put $\\beta=8.415$ back: $15(8.415)^3+15(8.415)^2=1.00\\times10^4$. At threshold, $(S/N)_b=20\\times9.415=188.3$ and the gain is $3(8.415)^2(0.25)=53.1$. Their product is $1.00\\times10^4$, the target.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExThresh(0), cap:'Example 5.5: the output SNR at threshold, $15\\beta^2(\\beta+1)$, against $\\beta$. The red line is the $40$ dB target, and the amber line the bandwidth limit $\\beta\\le6$.', short:'Example 5.5: the output SNR at threshold against the index.'},
- {svg:()=>figExThresh(1), cap:'Example 5.5: $P_T$ for $40$ dB against $\\beta$. Left of $\\beta=8.41$ the target sets it, right of it the threshold. The limit gives $18.5$ W, the best design $9.4$ W.'}
+ {svg:()=>figExThresh(0), cap:'Example 6.5: the output SNR at threshold, $15\\beta^2(\\beta+1)$, against $\\beta$. The red line is the $40$ dB target, and the amber line the bandwidth limit $\\beta\\le6$.', short:'Example 6.5: the output SNR at threshold against the index.'},
+ {svg:()=>figExThresh(1), cap:'Example 6.5: $P_T$ for $40$ dB against $\\beta$. Left of $\\beta=8.41$ the target sets it, right of it the threshold. The limit gives $18.5$ W, the best design $9.4$ W.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Check the threshold before using the FM result, not after. For a $30$ dB target with $\\beta=6$, $(S/N)_b=37$ falls below $140$, and the FM result no longer holds.'},
 
@@ -1275,7 +1275,7 @@ window.C5 = [
 {t:'fig', svg:()=>narrow(figPreGain(),60), cap:'Noise reduction against $W/f_0$. At $W=15$ kHz, $75\\ \\mu$s ($W/f_0=7.07$) gives $13.2$ dB and $50\\ \\mu$s ($4.71$) gives $10.2$ dB.', short:'The noise reduction of de-emphasis.'},
 {t:'p', text:'For example, move $f_0$ above $W$. With $W/f_0<1$ the filter hardly acts inside the band, so the reduction shrinks toward $1$.'},
 
-{t:'ex', hd:'Example 5.6 — de-emphasis in an FM receiver', rows:[
+{t:'ex', hd:'Example 6.6 — de-emphasis in an FM receiver', rows:[
  ['Given','An FM receiver with $W=15$ kHz and $\\beta_f=4$ carries audio with $P_{m_n}=0.5$. It uses a matched pre-emphasis and de-emphasis pair with $\\tau=50\\ \\mu$s, and works at $(S/N)_b=25$ dB. Take the peak deviation as unchanged by pre-emphasis.'],
  ['Find','Whether the link is above threshold, the noise reduction, and $(S/N)_o$.'],
  ['Method','Compare $(S/N)_b$ with $20(\\beta+1)$. Find $f_0$ and $W/f_0$, then the reduction. Gains multiply, so their decibels add to $(S/N)_b$.'],
@@ -1287,8 +1287,8 @@ window.C5 = [
  ['Check','Take the same ratio from the two noise integrals, with $2N_0/A_c^2$ cancelled. $$\\frac{W^3/3}{f_0^3[W/f_0-\\arctan(W/f_0)]}=\\frac{1.125\\times10^{12}}{3.225\\times10^{10}\\times3.351}=10.41$$']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExPre(0), cap:'Example 5.6: the output noise without de-emphasis (dashed) and with it (green, shaded). The shaded area is $10.4$ times smaller than the area under the dashed curve.', short:'Example 5.6: the output noise with and without de-emphasis.'},
- {svg:()=>figExPre(1), cap:'Example 5.6: the SNR at each stage, $25.0$ dB at baseband, $38.8$ dB after the FM gain and $49.0$ dB after de-emphasis.', short:'Example 5.6: the SNR at each stage.'}
+ {svg:()=>figExPre(0), cap:'Example 6.6: the output noise without de-emphasis (dashed) and with it (green, shaded). The shaded area is $10.4$ times smaller than the area under the dashed curve.', short:'Example 6.6: the output noise with and without de-emphasis.'},
+ {svg:()=>figExPre(1), cap:'Example 6.6: the SNR at each stage, $25.0$ dB at baseband, $38.8$ dB after the FM gain and $49.0$ dB after de-emphasis.', short:'Example 6.6: the SNR at each stage.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $f_0=1/(2\\pi\\tau)=3183$ Hz, not $f_0=1/\\tau=20$ kHz. With $1/\\tau$, $W/f_0=0.75$ and the gain comes out $1.32$, or $1.2$ dB, far too small.'},
 
@@ -1298,8 +1298,8 @@ window.C5 = [
 ...gallery(GAL_PRE),
 {t:'box', kind:'warn', hd:'Design', html:'A larger $\\beta$ gives more gain but raises the threshold. The best design sits just above it.'},
 
-/* ---------------------------------------------------------------- 5.5 */
-{t:'h2', num:'5.5', text:'Comparison of analog modulation systems'},
+/* ---------------------------------------------------------------- 6.5 */
+{t:'h2', num:'6.5', text:'Comparison of analog modulation systems'},
 
 {t:'h3', text:'Bandwidth efficiency'},
 {t:'p', text:'Three measures compare the analog systems: bandwidth, power and ease of implementation. Bandwidth comes first.'},
@@ -1327,7 +1327,7 @@ window.C5 = [
 {t:'box', kind:'warn', hd:'DSB-SC and SSB', html:'A phase error costs a DSB-SC detector $\\cos^2\\phi$ of its SNR, so the receiver must recover the carrier. In SSB it mixes in $\\hat m(t)$ and distorts the message. SSB also needs a sharp sideband filter.'},
 {t:'box', kind:'ok', hd:'FM', html:'The message is in the phase. So a limiter removes amplitude changes, and the transmitter amplifier may be nonlinear.'},
 
-{t:'ex', hd:'Example 5.7 — AM, SSB and FM in one channel', rows:[
+{t:'ex', hd:'Example 6.7 — AM, SSB and FM in one channel', rows:[
  ['Given','A message with $W=8$ kHz and $P_{m_n}=0.2$ is sent with $P_T=5$ kW over a $120$ kHz channel. The loss is $80$ dB, and $N_0/2=10^{-12}$ W/Hz.'],
  ['Find','$(S/N)_o$ for AM with $a=0.9$, for SSB, and for FM with the largest $\\beta$ the channel allows.'],
  ['Method','Find $(S/N)_b$ once, then multiply it by the gain of each system. For FM, take $\\beta$ from Carson\'s rule and check the threshold first.'],
@@ -1340,8 +1340,8 @@ window.C5 = [
  ['Check','FM over AM is $25.35/0.1394=182$, or $22.6$ dB. The dB values agree: $49.0-26.4=22.6$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExCmp(0), cap:'Example 5.7: the output SNR of each system in dB, from the same $5$ kW transmitter.', short:'Example 5.7: the output SNR of each system.'},
- {svg:()=>figExCmp(1), cap:'Example 5.7: the FM output SNR at $(S/N)_b=3125$ against $\\beta$. The channel limits $\\beta$ to $6.5$ (amber), where $(S/N)_o=49.0$ dB.'}
+ {svg:()=>figExCmp(0), cap:'Example 6.7: the output SNR of each system in dB, from the same $5$ kW transmitter.', short:'Example 6.7: the output SNR of each system.'},
+ {svg:()=>figExCmp(1), cap:'Example 6.7: the FM output SNR at $(S/N)_b=3125$ against $\\beta$. The channel limits $\\beta$ to $6.5$ (amber), where $(S/N)_o=49.0$ dB.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $a^2=0.81$ in $\\eta$, not $a=0.9$. With $0.9$ the efficiency comes out $0.153$ and the AM answer $0.4$ dB too high.'},
 
@@ -1351,8 +1351,8 @@ window.C5 = [
 ...gallery(GAL_CMP),
 {t:'box', kind:'warn', hd:'Simplicity', html:'AM has the simplest receiver, an envelope detector. That is why broadcast AM keeps its carrier.'},
 
-/* ---------------------------------------------------------------- 5.6 */
-{t:'h2', num:'5.6', text:'Thermal noise, noise figure and transmission loss'},
+/* ---------------------------------------------------------------- 6.6 */
+{t:'h2', num:'6.6', text:'Thermal noise, noise figure and transmission loss'},
 
 {t:'h3', text:'Thermal noise'},
 {t:'p', text:'The noise of a receiver starts in its own parts. The random motion of electrons in a resistor makes a noise voltage, called <b>thermal noise</b>. Its power spectral density is known.'},
@@ -1416,11 +1416,11 @@ window.C5 = [
  after:'Gains are ratios, not dB. A low-noise first stage with high gain sets the noise of the whole chain.'},
 {t:'figrow', n:2, items:[
  {svg:()=>figFriis(0), cap:'Three stages in a chain, each with a gain and a noise figure.'},
- {svg:()=>figFriis(1), cap:'The share of each stage in $F-1$ for Example 5.8, LNA first. A stage counts less the more gain sits before it.'}
+ {svg:()=>figFriis(1), cap:'The share of each stage in $F-1$ for Example 6.8, LNA first. A stage counts less the more gain sits before it.'}
 ]},
 {t:'p', text:'For example, stage 1 has $F_1=2$ and $G_1=10$, and stage 2 has $F_2=11$. Then $F=2+(11-1)/10=3$.'},
 
-{t:'ex', hd:'Example 5.8 — a receiver front end', rows:[
+{t:'ex', hd:'Example 6.8 — a receiver front end', rows:[
  ['Given','Three stages are in cascade. A low-noise amplifier (LNA) has $G=20$ dB and $F=1.5$ dB. A mixer has $G=-6$ dB and $F=6$ dB. An IF amplifier has $G=30$ dB and $F=10$ dB.'],
  ['Find','$F$ and $T_e$ of the chain in this order, then both again with the mixer first.'],
  ['Method','Turn every gain and noise figure into a ratio $10^{x/10}$. Then apply the Friis formula in each order, and use $T_e=(F-1)T_0$.'],
@@ -1433,8 +1433,8 @@ window.C5 = [
  ['Check','The two orders differ by $7.77-2.55=5.2$ dB. With the LNA first, the three shares of $F-1$ are $0.413+0.030+0.358=0.801$, as Step 2 gives.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExFriis(0), cap:'Example 5.8: the noise figure of the chain in the two orders, $2.55$ dB with the LNA first and $7.77$ dB with the mixer first.', short:'Example 5.8: the noise figure in the two orders.'},
- {svg:()=>figExFriis(1), cap:'Example 5.8: the system noise temperature, $232$ K with the LNA first and $1445$ K with the mixer first.', short:'Example 5.8: the system noise temperature in the two orders.'}
+ {svg:()=>figExFriis(0), cap:'Example 6.8: the noise figure of the chain in the two orders, $2.55$ dB with the LNA first and $7.77$ dB with the mixer first.', short:'Example 6.8: the noise figure in the two orders.'},
+ {svg:()=>figExFriis(1), cap:'Example 6.8: the system noise temperature, $232$ K with the LNA first and $1445$ K with the mixer first.', short:'Example 6.8: the system noise temperature in the two orders.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use ratios in the Friis formula, not noise figures in dB. Adding $1.5+6+10=17.5$ dB ignores the gain that divides each later stage.'},
 
@@ -1471,10 +1471,10 @@ window.C5 = [
 {t:'p', text:'Without repeaters the whole line is one loss $L^K$. Compare the two designs in dB.'},
 {t:'eqbox', cap:'Step 2 · Against one long line', tex:'\\begin{aligned}\\text{one line: }&L^K\\ \\Longrightarrow\\ K\\,L_{\\text{dB}}\\\\\\text{repeaters: }&KL\\ \\Longrightarrow\\ 10\\log_{10}K+L_{\\text{dB}}\\end{aligned}',
  after:'Without repeaters the losses multiply. With them the noise grows only $K$ times.'},
-{t:'fig', svg:()=>narrow(figRepK(),60), cap:'The output SNR of Example 5.9 against the number of segments $K$, for a fixed $P_T=318$ pW and $360$ dB of total loss. More repeaters mean less loss per segment.', short:'The output SNR of a repeatered line against the number of segments.'},
+{t:'fig', svg:()=>narrow(figRepK(),60), cap:'The output SNR of Example 6.9 against the number of segments $K$, for a fixed $P_T=318$ pW and $360$ dB of total loss. More repeaters mean less loss per segment.', short:'The output SNR of a repeatered line against the number of segments.'},
 {t:'p', text:'For example, double the number of identical segments at a fixed segment loss. $F\\approx KLF_a$ doubles, so $P_T$ must double, which is $3$ dB.'},
 
-{t:'ex', hd:'Example 5.9 — a repeatered cable', rows:[
+{t:'ex', hd:'Example 6.9 — a repeatered cable', rows:[
  ['Given','A cable of $240$ km loses $1.5$ dB/km. It carries $B=5$ kHz with $N_0=kT_0=4\\times10^{-21}$ W/Hz, and needs $(S/N)_o=35$ dB. Every amplifier has $F_a=6$ dB.'],
  ['Find','$P_T$ with one amplifier at the end of the line, then with a repeater every $12$ km.'],
  ['Method','Work in dB, so that every product of the link becomes a sum. One segment needs $P_T=(S/N)_oLF_aN_0B$. With $K$ segments, $LF_a$ becomes $KL_sF_a$.'],
@@ -1486,8 +1486,8 @@ window.C5 = [
  ['Check','The exact sum is $F=KL_sF_a-(K-1)=5024-19=5005$. It is only $10\\log_{10}(5024/5005)=0.02$ dB less, because $L_sF_a=251\\gg1$. $$\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{3.177\\times10^{-10}}{5005\\times2\\times10^{-17}}=3174\\quad(35.0\\,\\text{dB})$$']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExRep(0), cap:'Example 5.9: the loss of one $12$ km segment and of the whole $240$ km line. In dB they differ by the factor $K=20$.'},
- {svg:()=>figExRep(1), cap:'Example 5.9: $P_T$ in dBW, $234$ dBW with one amplifier at the end and $-95$ dBW with $20$ repeaters.', short:'Example 5.9: the transmitter power in dBW.'}
+ {svg:()=>figExRep(0), cap:'Example 6.9: the loss of one $12$ km segment and of the whole $240$ km line. In dB they differ by the factor $K=20$.'},
+ {svg:()=>figExRep(1), cap:'Example 6.9: $P_T$ in dBW, $234$ dBW with one amplifier at the end and $-95$ dBW with $20$ repeaters.', short:'Example 6.9: the transmitter power in dBW.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $1$ pW $=10^{-12}$ W, not $10^{-9}$ W. So $3.18\\times10^{-10}$ W is $318$ pW, not $0.318$ pW.'},
 
@@ -1497,8 +1497,8 @@ window.C5 = [
 ...gallery(GAL_LOSS),
 {t:'box', kind:'warn', hd:'Loss', html:'Loss in dB adds along a line. Repeaters turn the factor $L^K$ into $KL$.'},
 
-/* ---------------------------------------------------------------- 5.7 */
-{t:'h2', num:'5.7', text:'Summary'},
+/* ---------------------------------------------------------------- 6.7 */
+{t:'h2', num:'6.7', text:'Summary'},
 
 {t:'h3', text:'The SNR chain'},
 {t:'p', text:'One chain links the results of the chapter, from the transmitter power to the demodulator output.'},
@@ -1522,7 +1522,7 @@ window.C5 = [
 {t:'q', n:'6', text:'Friis. Stage 1 has $F_1=2$ and $G_1=100$, and stage 2 has $F_2=11$. What is $F$ of the cascade?', ans:'$2.1$. $F=2+(11-1)/100=2.1$.'},
 
 {t:'h3', text:'Summary of results'},
-{t:'table', cap:'Summary of Chapter 5: noise in analog communication.', head:['Question','Result','Anchor'], rows:[
+{t:'table', cap:'Summary of Chapter 6: noise in analog communication.', head:['Question','Result','Anchor'], rows:[
  ['What is the baseband SNR?','$(S/N)_b=P_R/(N_0W)$ for no carrier and an ideal lowpass filter of width $W$. Every system is compared with it at the same $P_R$.','PS CH6.1.1'],
  ['What is the output SNR of coherent DSB-SC?','$(S/N)_o=(S/N)_b$, from $A_c^2P_m/4$ over $N_0W/2$. A phase error $\\phi$ multiplies the signal power by $\\cos^2\\phi$.','PS CH6.1.2'],
  ['What is the output SNR of SSB?','$(S/N)_o=(S/N)_b$, in half the bandwidth of DSB-SC.','PS CH6.1.3'],

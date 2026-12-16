@@ -396,7 +396,7 @@ function realGallery(cfg){
 /* 5.1. A wired intercom; the L-R channel of FM stereo, a DSB-SC subcarrier;
    the cost of a carrier phase error; hiss power at standard audio bandwidths. */
 const REAL_DSB = realGallery({ id:'m5-real-dsb', nav:'Baseband and DSB-SC noise around us',
-  title:'Baseband and DSB-SC noise around us', eyebrow:'Module 5 · Baseband and DSB-SC',
+  title:'Baseband and DSB-SC noise around us', eyebrow:'Module 6 · Baseband and DSB-SC',
   objective:'Recognise the baseband signal-to-noise ratio, the DSB-SC receiver and the cost of a phase error in everyday systems.',
   keywords:'examples baseband snr intercom bandwidth fm stereo l minus r subcarrier dsb-sc 38 khz pilot phase error cos squared audio hiss bandwidth',
   figs:[
@@ -429,7 +429,7 @@ const REAL_DSB = realGallery({ id:'m5-real-dsb', nav:'Baseband and DSB-SC noise 
    envelope of an AM radio between stations; the power AM spends on its
    carrier. */
 const REAL_AM = realGallery({ id:'m5-real-am', nav:'SSB and AM noise around us',
-  title:'SSB and AM noise around us', eyebrow:'Module 5 · SSB and conventional AM',
+  title:'SSB and AM noise around us', eyebrow:'Module 6 · SSB and conventional AM',
   objective:'Recognise the efficiency loss of conventional AM, the narrow noise band of SSB and the envelope of noise alone in everyday radio.',
   keywords:'examples am broadcast speech efficiency 11 db ssb short wave voice 2.4 khz filter rayleigh envelope between stations carrier power penalty',
   figs:[
@@ -594,7 +594,7 @@ function figExFm(part){
    against broadcast FM; the bandwidth ratio of each system; FM broadcast
    against AM at the same received power. */
 const REAL_FM = realGallery({ id:'m5-real-fm', nav:'Noise in angle modulation around us',
-  title:'Noise in angle modulation around us', eyebrow:'Module 5 · Angle modulation',
+  title:'Noise in angle modulation around us', eyebrow:'Module 6 · Angle modulation',
   objective:'Recognise the f-squared output noise of FM, the gain of wideband FM and its bandwidth cost in everyday radio.',
   keywords:'examples fm broadcast 75 khz deviation 15 khz beta 5 output noise f squared two-way radio narrowband fm bandwidth ratio gain over am',
   figs:[
@@ -744,7 +744,7 @@ function figExPre(part){
    threshold; the threshold for each index; the de-emphasis gain at the two
    broadcast time constants. */
 const REAL_PRE = realGallery({ id:'m5-real-pre', nav:'Threshold and pre-emphasis around us',
-  title:'Threshold and pre-emphasis around us', eyebrow:'Module 5 · Threshold and pre-emphasis',
+  title:'Threshold and pre-emphasis around us', eyebrow:'Module 6 · Threshold and pre-emphasis',
   objective:'Recognise the pre-emphasis of FM broadcasting, the clicks of a receiver below threshold and the threshold of each modulation index.',
   keywords:'examples fm broadcast pre-emphasis 75 us 50 us de-emphasis clicks threshold weak station 20 beta plus 1 noise reduction',
   figs:[
@@ -846,7 +846,7 @@ function figExCmp(part){
 /* 5.5. Channel widths of broadcast systems; transmitter power for the same
    output SNR; AM against FM across the threshold; bandwidth efficiency. */
 const REAL_CMP = realGallery({ id:'m5-real-cmp', nav:'Comparing systems around us',
-  title:'Comparing systems around us', eyebrow:'Module 5 · Comparison',
+  title:'Comparing systems around us', eyebrow:'Module 6 · Comparison',
   objective:'Compare the bandwidth, the power and the threshold behaviour of SSB, AM and FM as used in everyday radio.',
   keywords:'examples comparison channel width am 10 khz fm 200 khz ssb 2.4 khz transmitter power speech threshold crossover bandwidth efficiency',
   figs:[
@@ -1053,7 +1053,7 @@ function figExRep(part){
    frequencies; a satellite downlink free-space loss; repeater spacing on a
    long cable. */
 const REAL_LOSS = realGallery({ id:'m5-real-loss', nav:'Noise and loss around us',
-  title:'Noise and loss around us', eyebrow:'Module 5 · Noise figure and loss',
+  title:'Noise and loss around us', eyebrow:'Module 6 · Noise figure and loss',
   objective:'Recognise thermal noise, noise figure, transmission loss and repeaters in everyday receivers and links.',
   keywords:'examples thermal noise kt minus 174 dbm per hz receiver noise floor bandwidth noise figure free space loss satellite 36000 km repeaters cable',
   figs:[
@@ -1129,11 +1129,11 @@ const G5 = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 5.0 ---- */
-{ id:'m5-open', module:'M5', nav:'Module 5 opening', title:'Effect of Noise on Analog Communication Systems',
+{ id:'m5-open', module:'M5', nav:'Module 6 opening', title:'Effect of Noise on Analog Communication Systems',
   objective:'Measure every analog system by the signal-to-noise ratio at its demodulator output.',
-  keywords:'module 5 overview noise analog systems signal to noise ratio baseband dsb ssb am fm pm threshold pre-emphasis noise figure repeaters',
+  keywords:'module 6 overview noise analog systems signal to noise ratio baseband dsb ssb am fm pm threshold pre-emphasis noise figure repeaters',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Effect of noise on analog systems'},
+  {t:'eyebrow', text:'Module 6 · Effect of noise on analog systems'},
   {t:'title', level:1, text:'Effect of Noise on Analog Communication Systems'},
   {t:'lede', text:'Every receiver adds noise to the message it recovers. The output signal-to-noise ratio says how much, and it ranks the systems.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
@@ -1155,14 +1155,14 @@ const SC = [
   objective:'Set up the receiver model of this module and define the output signal-to-noise ratio.',
   keywords:'receiver model noise limiting filter bandpass noise in phase quadrature demodulator lowpass output signal to noise ratio received power',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'The Receiver and Its Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figRx,
       caption:'White noise $n_w(t)$ joins the received signal $u(t)$. The bandpass filter keeps the band of $u(t)$, so it passes $u(t)$ whole and leaves bandpass noise $n(t)$.'}
   ], right:[
     {t:'eq', label:'Received signal', tex:'r(t)=u(t)+n_I(t)\\cos 2\\pi f_ct-n_Q(t)\\sin 2\\pi f_ct',
-      note:'Module 4 split the filtered noise into lowpass parts $n_I(t)$ and $n_Q(t)$. Each has the power $P_n$ of $n(t)$.'},
+      note:'Module 5 split the filtered noise into lowpass parts $n_I(t)$ and $n_Q(t)$. Each has the power $P_n$ of $n(t)$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Output signal-to-noise ratio', tex:'\\Bigl(\\frac{S}{N}\\Bigr)_o=\\frac{P_o}{P_{n_o}}',
         note:'$P_o$ is the power of the message part of $y(t)$ and $P_{n_o}$ the power of its noise part. The ratio is defined only when the two parts add.'}]},
@@ -1177,7 +1177,7 @@ const SC = [
   objective:'Derive the noise power and the signal-to-noise ratio of a baseband system, the reference for every modulated system.',
   keywords:'baseband system no carrier ideal lowpass filter bandwidth w noise power n0 w signal to noise ratio received power reference',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'Noise in a Baseband System'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBase,
@@ -1200,7 +1200,7 @@ const SC = [
   objective:'Find the received power and the baseband signal-to-noise ratio of a link from its transmitter power and its attenuation.',
   keywords:'worked example baseband link transmitter power attenuation 100 db received power noise power n0 w snr decibels',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Baseband Link (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExBase(0),
@@ -1222,7 +1222,7 @@ const SC = [
   objective:'Find the transmitter power a baseband link needs for a target signal-to-noise ratio, in watts and in decibels.',
   keywords:'worked example baseband link required transmitter power 30 db target dbw decibel budget common error n0 over 2',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Baseband Link (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExBase(1),
@@ -1242,7 +1242,7 @@ const SC = [
   objective:'Derive the output of a coherent DSB-SC demodulator when the received signal carries bandpass noise.',
   keywords:'dsb-sc demodulator coherent local carrier phase mixer product to sum lowpass filter in phase noise quadrature noise output',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'The DSB-SC Receiver with Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figDsbRx,
@@ -1267,7 +1267,7 @@ const SC = [
   objective:'Derive the output signal-to-noise ratio of coherent DSB-SC and compare it with the baseband system.',
   keywords:'dsb-sc output snr signal power noise power bandpass noise 2 w n0 in phase power quarter received power equal to baseband',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'Output SNR of DSB-SC (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
@@ -1285,7 +1285,7 @@ const SC = [
   objective:'Divide the output signal power by the output noise power, and compare coherent DSB-SC with baseband.',
   keywords:'dsb-sc output snr coherent receiver baseband snr p r over n0 w key result',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'Output SNR of DSB-SC (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figDsbNoise,
@@ -1304,7 +1304,7 @@ const SC = [
   objective:'Write the signals at each point of a DSB-SC receiver with a random message and a random carrier phase.',
   keywords:'worked example dsb-sc receiver random message autocorrelation sinc squared random phase bandpass filter mixer lowpass x y z',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A DSB-SC Receiver (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDsb(0),
@@ -1315,7 +1315,7 @@ const SC = [
         why:'$\\mathrm{sinc}^2(B\\tau)$ transforms to $\\frac1B\\Lambda(f/B)$, which ends at $|f|=B=4$ kHz.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · After the bandpass filter', tex:'x(t)=m(t)\\cos(2\\pi f_ct+\\Theta)+n_I(t)\\cos(2\\pi f_ct+\\Theta)-n_Q(t)\\sin(2\\pi f_ct+\\Theta)',
-        note:'The filter passes $u(t)$ whole. The noise is split about the carrier the receiver uses, and $n_I$ and $n_Q$ keep the powers of Module 4.'}]},
+        note:'The filter passes $u(t)$ whole. The noise is split about the carrier the receiver uses, and $n_I$ and $n_Q$ keep the powers of Module 5.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Mixer and lowpass filter', tex:'\\begin{aligned}y(t)&=x(t)\\cos(2\\pi f_ct+\\Theta)\\\\&=\\tfrac12\\bigl[m(t)+n_I(t)\\bigr]+\\text{terms at }2f_c\\\\z(t)&=\\tfrac12m(t)+\\tfrac12n_I(t)\\end{aligned}',
         note:'This is the coherent receiver of the last slide with $A_c=1$ and $\\phi=0$.'}]}
@@ -1326,7 +1326,7 @@ const SC = [
   objective:'Find the signal power and the noise power at the output of the DSB-SC receiver.',
   keywords:'worked example dsb-sc output signal power quarter p m noise power bandpass 2 w n0 in phase spectrum n0 output noise quarter',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A DSB-SC Receiver (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDsb(1),
@@ -1346,7 +1346,7 @@ const SC = [
   objective:'Find the output signal-to-noise ratio of the DSB-SC receiver and check it against the baseband formula.',
   keywords:'worked example dsb-sc output snr 1000 30 db check received power baseband formula common error one sided band',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A DSB-SC Receiver (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDsb(2),
@@ -1367,7 +1367,7 @@ REAL_DSB,
   objective:'Compare the output of a baseband and a DSB-SC receiver at a chosen signal-to-noise ratio, and measure the cost of a carrier phase error.',
   keywords:'laboratory dsb-sc baseband output snr noise record phase error cos squared demodulated message received power',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC'},
   {t:'title', text:'Laboratory {lab} · Noise in a DSB-SC receiver'},
   {t:'lede', text:'Set the baseband SNR and the phase of the local carrier. Watch the demodulated message and read the output SNR.'},
   {t:'lab', id:'DS'}
@@ -1377,7 +1377,7 @@ REAL_DSB,
   objective:'Compute a baseband link budget, simulate a coherent DSB-SC receiver in white noise, and tabulate the cost of a phase error.',
   keywords:'code matlab python program baseband snr link budget dsb-sc simulation coherent demodulator noise phase error',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · Baseband and DSB-SC in code'},
+  {t:'eyebrow', text:'Module 6 · Baseband and DSB-SC in code'},
   {t:'title', text:'Baseband and DSB-SC in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-dsb')}
 ]},
@@ -1387,7 +1387,7 @@ REAL_DSB,
   objective:'Derive the output of a coherent SSB demodulator when the received signal carries bandpass noise.',
   keywords:'ssb single sideband upper lower hilbert transform coherent demodulator noise filter width w in phase quadrature output',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'The SSB Receiver with Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSsbBand,
@@ -1409,7 +1409,7 @@ REAL_DSB,
   objective:'Derive the output signal-to-noise ratio of SSB and show that it equals the baseband value.',
   keywords:'ssb output snr signal power noise power n0 w received power a squared p m equal to baseband shift and add in phase spectrum',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'Output SNR of SSB'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$S_{n_I}(f)$','$S_{n_o}(f)$']}, svg:figSsbNoise,
@@ -1434,7 +1434,7 @@ REAL_DSB,
   objective:'Derive the output signal-to-noise ratio of conventional AM with a coherent demodulator.',
   keywords:'conventional am modulation index normalised message coherent demodulator dc block output snr signal power noise power',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'Conventional AM, Coherent Detection'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAmSpec,
@@ -1459,7 +1459,7 @@ REAL_DSB,
   objective:'Write the output SNR of conventional AM in terms of the received power and the modulation efficiency.',
   keywords:'conventional am received power modulation efficiency eta output snr baseband loss speech 0.075 11 db',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'The Efficiency of Conventional AM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAmEta,
@@ -1481,7 +1481,7 @@ REAL_DSB,
   objective:'Show that an envelope detector gives the coherent output SNR when the carrier is much stronger than the noise.',
   keywords:'envelope detector conventional am high snr approximation phasor n i n q square root output snr same as coherent condition',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'The Envelope Detector at High SNR'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['strong carrier','weak carrier']}, svg:figAmPhasor,
@@ -1506,7 +1506,7 @@ REAL_DSB,
   objective:'Show that an envelope detector multiplies the message by noise when the noise is stronger than the carrier, and name the threshold effect.',
   keywords:'envelope detector low snr noise envelope rayleigh message multiplied by noise threshold effect mutilation no meaningful snr',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'The Envelope Detector at Low SNR'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAmEnvOut,
@@ -1529,7 +1529,7 @@ REAL_DSB,
   objective:'Find the message bandwidth and power from its autocorrelation, and write the baseband SNR of a lossy channel in terms of the transmitter power.',
   keywords:'worked example transmitter power dsb ssb conventional am autocorrelation sinc squared bandwidth attenuation 60 db baseband snr',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: Transmitter Power for Each AM Kind (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPower(0),
@@ -1551,7 +1551,7 @@ REAL_DSB,
   objective:'Find the transmitter power and the bandwidth of DSB-SC and SSB for a target output signal-to-noise ratio.',
   keywords:'worked example dsb-sc ssb transmitter power 100 w bandwidth 10 khz 5 khz output snr equals baseband',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: Transmitter Power for Each AM Kind (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPower(1),
@@ -1571,7 +1571,7 @@ REAL_DSB,
   objective:'Find the transmitter power conventional AM needs for the same output signal-to-noise ratio, through the normalised message and the efficiency.',
   keywords:'worked example conventional am normalised message power efficiency eta 0.242 transmitter power 412.5 w common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: Transmitter Power for Each AM Kind (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPower(2),
@@ -1593,7 +1593,7 @@ REAL_AM,
   objective:'Measure the output SNR of conventional AM with a coherent and an envelope detector, and find the threshold of the envelope detector.',
   keywords:'laboratory conventional am envelope detector coherent detector modulation index output snr threshold efficiency simulation',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM'},
   {t:'title', text:'Laboratory {lab} · The AM envelope detector in noise'},
   {t:'lede', text:'Set the modulation index and the SNR, then pick the detector. The output SNR is measured on the samples the detector returns.'},
   {t:'lab', id:'AE'}
@@ -1603,7 +1603,7 @@ REAL_AM,
   objective:'Compute the efficiency and output SNR of AM, the transmitter power of each AM kind, and simulate the envelope detector above and below threshold.',
   keywords:'code matlab python program am efficiency output snr transmitter power dsb ssb envelope detector threshold simulation',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · SSB and conventional AM in code'},
+  {t:'eyebrow', text:'Module 6 · SSB and conventional AM in code'},
   {t:'title', text:'SSB and conventional AM in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-am')}
 ]},
@@ -1613,7 +1613,7 @@ REAL_AM,
   objective:'Write the received angle-modulated wave plus noise as one phasor, and find the phase the demodulator sees when the carrier is strong.',
   keywords:'angle modulation fm pm receiver noise phasor envelope phase v n phi n high snr phase perturbation limiter discriminator',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'The Angle Receiver with Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
@@ -1635,7 +1635,7 @@ REAL_AM,
   objective:'Find the PM and FM demodulator outputs when the received phase carries a small noise term.',
   keywords:'angle modulation demodulator output pm fm phase derivative discriminator noise y n phase error',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'The Angle Receiver with Noise (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the two phasors','along and across']}, svg:figAngleRx,
@@ -1653,7 +1653,7 @@ REAL_AM,
   objective:'Write the phase noise in terms of n_I and n_Q, and find its power spectral density.',
   keywords:'phase noise y n n i n q power spectral density n0 over a c squared carson bandwidth slowly varying phase uncorrelated',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'The Phase Noise (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
@@ -1671,7 +1671,7 @@ REAL_AM,
   objective:'Find the power spectral density of the phase noise from the spectra of n_I and n_Q.',
   keywords:'phase noise power spectral density n0 over a c squared carson bandwidth in-phase part',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'The Phase Noise (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['band noise','in-phase part','phase noise']}, svg:figAngleBand,
@@ -1690,7 +1690,7 @@ REAL_AM,
   objective:'Find the output noise spectrum of a PM and an FM demodulator, and show that FM noise grows as the square of frequency.',
   keywords:'output noise psd pm flat fm parabolic f squared differentiator j2pif lowpass filter w discriminator',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Output Noise Spectra of PM and FM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['PM','FM']}, svg:figFmPsd,
@@ -1715,7 +1715,7 @@ REAL_AM,
   objective:'Integrate the output noise spectra of PM and FM over the message band, and find the output signal powers.',
   keywords:'output noise power pm 2 w n0 over a squared fm 2 n0 w cubed over 3 a squared integral signal power k p squared k f squared',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Output Noise and Signal Power'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmPower,
@@ -1741,7 +1741,7 @@ REAL_AM,
   objective:'Divide the output signal power by the output noise power. Write the output SNR of PM and FM through the index and the baseband SNR.',
   keywords:'output snr pm fm beta p beta f squared normalised message power baseband snr 3 beta squared deviation ratio key result',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Output SNR of PM and FM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmGain,
@@ -1759,7 +1759,7 @@ REAL_AM,
   objective:'Write the output SNR of PM and FM through the index and the baseband SNR, and read the FM gain.',
   keywords:'output snr pm fm beta p beta f squared baseband snr 3 beta squared key result deviation',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Output SNR of PM and FM (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmGain,
@@ -1778,7 +1778,7 @@ REAL_AM,
   objective:'Write the FM gain over baseband through the bandwidth ratio, and show that FM trades bandwidth for output SNR.',
   keywords:'bandwidth expansion ratio omega carson 2 beta plus 1 trade bandwidth for snr square law ssb dsb am fixed',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Bandwidth for SNR'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBwTrade,
@@ -1800,7 +1800,7 @@ REAL_AM,
   objective:'Find the bandwidth, the gain over baseband and the baseband SNR an FM link needs for a target output SNR.',
   keywords:'worked example fm link beta 4 w 10 khz carson bandwidth 100 khz gain 24 13.8 db required baseband snr 36.2 db',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: Power for an FM Link (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExFm(0),
@@ -1822,7 +1822,7 @@ REAL_AM,
   objective:'Turn the baseband SNR into the transmitter power for FM and for PM, and check the strong-carrier condition.',
   keywords:'worked example fm transmitter power 8.33 w pm 25 w received power n0 w strong carrier check factor three common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: Power for an FM Link (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExFm(1),
@@ -1844,7 +1844,7 @@ REAL_FM,
   objective:'Compare the output noise of PM and FM across the receiver band. See how the lowpass filter and the index set the output SNR.',
   keywords:'laboratory fm pm output noise psd f squared lowpass filter fraction of noise kept modulation index gain bandwidth ratio',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation'},
   {t:'title', text:'Laboratory {lab} · Noise in FM and PM'},
   {t:'lede', text:'Pick PM or FM and set the modulation index. Watch how much of the demodulated noise the message filter keeps.'},
   {t:'lab', id:'FN'}
@@ -1854,7 +1854,7 @@ REAL_FM,
   objective:'Compute the gain of FM and PM over baseband, the transmitter power of an FM link, and simulate the noise at an FM discriminator.',
   keywords:'code matlab python program fm pm gain beta transmitter power discriminator simulation output noise power w cubed',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · Angle modulation in code'},
+  {t:'eyebrow', text:'Module 6 · Angle modulation in code'},
   {t:'title', text:'Angle modulation in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-fm')}
 ]},
@@ -1864,7 +1864,7 @@ REAL_FM,
   objective:'Explain why FM fails when the noise is comparable to the carrier, and state the threshold rule with its meaning in the transmission band.',
   keywords:'threshold effect fm clicks phase jump 2 pi noise phasor circles origin 20 beta plus 1 carrier to noise ratio 10 db empirical',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis'},
   {t:'title', text:'The Threshold Effect in FM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThreshold,
@@ -1889,7 +1889,7 @@ REAL_FM,
   objective:'Find the largest modulation index a received power allows, and the output SNR of an FM system that works at its threshold.',
   keywords:'threshold design largest beta received power output snr at threshold 60 beta squared beta plus 1 p mn minimum power',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis'},
   {t:'title', text:'Designing at the Threshold'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThreshDesign,
@@ -1914,7 +1914,7 @@ REAL_FM,
   objective:'Find the modulation index a bandwidth limit allows, the baseband SNR needed for a target, and check it against the threshold.',
   keywords:'worked example fm design bandwidth limit 70 khz beta 6 gain 27 baseband snr 370 threshold 140 check',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: FM Design with a Threshold (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExThresh(0),
@@ -1936,7 +1936,7 @@ REAL_FM,
   objective:'Find the transmitter power with the bandwidth limit, and the least power without it by designing at the threshold.',
   keywords:'worked example fm transmitter power 18.5 w threshold design cubic beta 8.41 9.4 w bandwidth 94 khz common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: FM Design with a Threshold (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExThresh(1),
@@ -1956,7 +1956,7 @@ REAL_FM,
   objective:'Explain why FM lifts the high message frequencies before sending, and write the pre-emphasis and de-emphasis filters.',
   keywords:'pre-emphasis de-emphasis filter h p h d 1 plus j f over f0 rc time constant 75 us 2122 hz noise psd after de-emphasis',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis'},
   {t:'title', text:'Pre-emphasis and De-emphasis'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the problem','the filters','the result']}, svg:figPreemph,
@@ -1981,7 +1981,7 @@ REAL_FM,
   objective:'Integrate the de-emphasised noise spectrum, and find the factor by which pre-emphasis lowers the output noise of FM.',
   keywords:'de-emphasis gain integral arctan noise power 2 n0 f0 cubed ratio w over f0 cubed over 3 w over f0 minus arctan 13 db',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis'},
   {t:'title', text:'The Gain of De-emphasis'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPreGain,
@@ -2006,7 +2006,7 @@ REAL_FM,
   objective:'Find the corner frequency of a de-emphasis filter and the noise reduction it gives an FM receiver.',
   keywords:'worked example de-emphasis 50 us 3183 hz w 15 khz w over f0 4.712 arctan 1.3617 noise reduction 10.4 10.2 db',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: De-emphasis in an FM Receiver (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPre(0),
@@ -2028,7 +2028,7 @@ REAL_FM,
   objective:'Add the FM gain and the de-emphasis gain to the baseband SNR, and check the noise reduction by its two integrals.',
   keywords:'worked example fm gain 24 13.8 db de-emphasis 10.2 db output snr 49 db check integrals common error f0 equals 1 over tau',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: De-emphasis in an FM Receiver (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPre(1),
@@ -2050,7 +2050,7 @@ REAL_PRE,
   objective:'Move an FM receiver across its threshold, and see how de-emphasis lowers the output noise.',
   keywords:'laboratory fm threshold 20 beta plus 1 baseband snr output snr valid region de-emphasis 75 us 50 us noise psd',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis'},
   {t:'title', text:'Laboratory {lab} · Threshold and de-emphasis'},
   {t:'lede', text:'Set the index and the baseband SNR, and switch the pre-emphasis and de-emphasis pair on. The output SNR is shown only where the receiver is above threshold.'},
   {t:'lab', id:'TH'}
@@ -2060,7 +2060,7 @@ REAL_PRE,
   objective:'Design an FM link at its threshold, compute the gain of de-emphasis, and simulate the clicks of a discriminator below threshold.',
   keywords:'code matlab python program fm threshold design cubic roots de-emphasis gain arctan simulation clicks carrier to noise ratio',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · Threshold and pre-emphasis in code'},
+  {t:'eyebrow', text:'Module 6 · Threshold and pre-emphasis in code'},
   {t:'title', text:'Threshold and pre-emphasis in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-thresh')}
 ]},
@@ -2070,7 +2070,7 @@ REAL_PRE,
   objective:'Compare the transmission bandwidth of SSB, DSB-SC, conventional AM and FM, and define the bandwidth efficiency.',
   keywords:'comparison bandwidth efficiency ssb w dsb-sc am 2w vsb fm carson 2 beta plus 1 w over b t',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Comparison'},
+  {t:'eyebrow', text:'Module 6 · Comparison'},
   {t:'title', text:'Bandwidth Efficiency'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCmpBw,
@@ -2092,7 +2092,7 @@ REAL_PRE,
   objective:'Compare the output SNR of each system at the same received power, and turn the comparison into transmitter power.',
   keywords:'comparison power efficiency output snr over baseband snr dsb ssb 1 am eta fm 3 beta squared p mn threshold transmitter power ratio',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Comparison'},
+  {t:'eyebrow', text:'Module 6 · Comparison'},
   {t:'title', text:'Power Efficiency'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCmpSnr,
@@ -2116,7 +2116,7 @@ REAL_PRE,
   objective:'Compare the receivers each system needs, and see why broadcast AM keeps its carrier and FM uses a limiter.',
   keywords:'comparison implementation envelope detector diode rc coherent detector pll carrier recovery ssb filter limiter discriminator',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Comparison'},
+  {t:'eyebrow', text:'Module 6 · Comparison'},
   {t:'title', text:'Ease of Implementation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCmpImpl,
@@ -2134,7 +2134,7 @@ REAL_PRE,
   objective:'Find the baseband SNR of a link, and the output SNR it gives with conventional AM and with SSB.',
   keywords:'worked example comparison channel 120 khz baseband snr 3125 am a 0.9 eta 0.139 output snr 26.4 db ssb 34.9 db',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: AM, SSB and FM in One Channel (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExCmp(0),
@@ -2156,7 +2156,7 @@ REAL_PRE,
   objective:'Find the largest FM index the channel allows, check the threshold, and compare the FM output SNR with AM.',
   keywords:'worked example fm beta 6.5 threshold 150 output snr 49 db gain over am 22.6 db common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: AM, SSB and FM in One Channel (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExCmp(1),
@@ -2178,7 +2178,7 @@ REAL_CMP,
   objective:'Compare the output SNR and the bandwidth of SSB, conventional AM and FM at one received power.',
   keywords:'laboratory comparison ssb am fm output snr baseband snr modulation index threshold bandwidth ratio power efficiency',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Comparison'},
+  {t:'eyebrow', text:'Module 6 · Comparison'},
   {t:'title', text:'Laboratory {lab} · Comparing analog systems'},
   {t:'lede', text:'Set the baseband SNR, the AM index and the FM index. The three systems are compared at the same received power.'},
   {t:'lab', id:'CP'}
@@ -2188,7 +2188,7 @@ REAL_CMP,
   objective:'Compute the output SNR of AM, SSB and FM in one channel and the power each needs for a target. Compare the two efficiencies.',
   keywords:'code matlab python program comparison am ssb fm output snr transmitter power bandwidth efficiency power efficiency table',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · Comparison in code'},
+  {t:'eyebrow', text:'Module 6 · Comparison in code'},
   {t:'title', text:'Comparison in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-cmp')}
 ]},
@@ -2198,7 +2198,7 @@ REAL_CMP,
   objective:'Write the spectrum of the noise voltage of a resistor and find its flat low-frequency form. Find the noise density it delivers to a matched load.',
   keywords:'thermal noise resistor planck spectrum 2rkt kt over h 6 thz matched load kt over 2 n0 equals kt 290 k 4e-21 boltzmann',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Thermal Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThermal,
@@ -2223,7 +2223,7 @@ REAL_CMP,
   objective:'Define the noise-equivalent bandwidth of a filter, and find it for an RC lowpass filter.',
   keywords:'noise equivalent bandwidth b neq filter output noise power g n0 b neq rc lowpass pi over 2 f3 rectangle same area',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Noise-Equivalent Bandwidth'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figNoiseBw,
@@ -2248,7 +2248,7 @@ REAL_CMP,
   objective:'Describe the internal noise of an amplifier by an input temperature, and find its effect on the signal-to-noise ratio.',
   keywords:'effective noise temperature t e amplifier internal noise referred to input g k b t plus t e snr degradation one plus t e over t',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Effective Noise Temperature'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figNoiseTemp,
@@ -2273,7 +2273,7 @@ REAL_CMP,
   objective:'Define the noise figure from the effective noise temperature at the standard temperature, and relate it to the loss of SNR.',
   keywords:'noise figure f equals 1 plus t e over t0 290 k snr in over snr out decibels noise figure db',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Noise Figure'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figNoiseFig,
@@ -2298,7 +2298,7 @@ REAL_CMP,
   objective:'Derive the effective noise temperature and the noise figure of two amplifiers in cascade, and extend the result to any number of stages.',
   keywords:'friis formula cascade noise figure f1 plus f2 minus 1 over g1 effective noise temperature te1 plus te2 over g1 first stage',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Cascaded Amplifiers'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the chain','each stage\'s part']}, svg:figFriis,
@@ -2323,7 +2323,7 @@ REAL_CMP,
   objective:'Find the noise figure and noise temperature of a three-stage receiver with the low-noise amplifier first.',
   keywords:'worked example friis lna 20 db 1.5 db mixer loss 6 db if amplifier 30 db 10 db noise figure 2.55 db 232 k',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Receiver Front End (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(0),
@@ -2345,7 +2345,7 @@ REAL_CMP,
   objective:'Put the mixer first, find the noise figure again, and see why the low-noise amplifier goes first.',
   keywords:'worked example friis mixer first noise figure 7.77 db 1445 k order of stages common error adding decibels',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Receiver Front End (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
@@ -2364,7 +2364,7 @@ REAL_CMP,
   objective:'Define the loss of a channel, and compare the loss of a cable with the loss of free space as the distance grows.',
   keywords:'transmission loss l equals p t over p r decibels cable db per km free space 4 pi d over lambda squared 20 log d',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Transmission Loss'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figTxLoss,
@@ -2389,7 +2389,7 @@ REAL_CMP,
   objective:'Treat a lossy line at room temperature as a noisy two-port whose noise figure is its loss. Find the noise figure of a line followed by an amplifier.',
   keywords:'lossy line noise figure equals l attenuator 290 k line followed by amplifier f equals l f a gain 1 over l friis snr after one segment',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'A Lossy Line and Its Amplifier'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['one segment','K segments']}, svg:figLossyLine,
@@ -2414,7 +2414,7 @@ REAL_CMP,
   objective:'Find the noise figure of K identical line-and-repeater segments, and compare a repeatered line with one long line.',
   keywords:'repeaters k segments noise figure k l f a minus k minus 1 approximately k l f a snr single link l to the k analog repeater',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Repeaters'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figRepK,
@@ -2439,7 +2439,7 @@ REAL_CMP,
   objective:'Set up a long cable link, and find its total loss and the loss of one repeater segment.',
   keywords:'worked example cable 240 km 1.5 db per km 360 db repeaters every 12 km 20 segments 18 db noise figure 6 db',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Repeatered Cable (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExRep(0),
@@ -2461,7 +2461,7 @@ REAL_CMP,
   objective:'Find the transmitter power with one amplifier at the end of the line and with twenty repeaters.',
   keywords:'worked example transmitter power single link 234 dbw repeaters k l f a 37 db minus 95 dbw 318 pw',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Repeatered Cable (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExRep(1),
@@ -2481,7 +2481,7 @@ REAL_CMP,
   objective:'Check the repeater result with the exact Friis sum, and name the error of reading picowatts.',
   keywords:'worked example check exact k l f a minus k minus 1 5005 difference 0.02 db picowatt common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Worked example'},
+  {t:'eyebrow', text:'Module 6 · Worked example'},
   {t:'title', text:'Worked Example: A Repeatered Cable (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figRepK,
@@ -2503,7 +2503,7 @@ REAL_LOSS,
   objective:'Build a cable link from segments and amplifiers, and see how the number of repeaters and the amplifier noise figure set the transmitter power.',
   keywords:'laboratory repeaters cable loss segments noise figure friis transmitter power snr k l f a',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss'},
   {t:'title', text:'Laboratory {lab} · Noise figure, loss and repeaters'},
   {t:'lede', text:'Set the cable length, the number of segments and the amplifier noise figure. Read the transmitter power the link needs for $35$ dB.'},
   {t:'lab', id:'FR'}
@@ -2513,7 +2513,7 @@ REAL_LOSS,
   objective:'Compute the noise figure of a cascade, the transmitter power of a repeatered cable, and the noise floor of a receiver.',
   keywords:'code matlab python program friis cascade noise figure repeaters transmitter power dbw thermal noise floor kt b',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 5 · Noise figure and loss in code'},
+  {t:'eyebrow', text:'Module 6 · Noise figure and loss in code'},
   {t:'title', text:'Noise figure and loss in code'},
   {t:'raw', html:()=>CODEBANK.page('m5-code-loss')}
 ]},
@@ -2523,7 +2523,7 @@ REAL_LOSS,
   objective:'Follow the signal-to-noise ratio of an analog link from the transmitter power to the demodulator output.',
   keywords:'summary snr chain transmitter power loss noise figure baseband snr demodulator gain dsb ssb am fm link budget',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 5 · Summary'},
+  {t:'eyebrow', text:'Module 6 · Summary'},
   {t:'title', text:'The SNR Chain'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figChain5,
@@ -2544,7 +2544,7 @@ REAL_LOSS,
   keywords:'quick check predict baseband snr dsb ssb same am efficiency tone fm gain threshold friis noise figure',
   budget:'a set of six prediction cards. The questions carry no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Quick check'},
+  {t:'eyebrow', text:'Module 6 · Quick check'},
   {t:'title', text:'Quick check'},
   {t:'grid', cols:3, gap:'22px 20px', style:'flex:1;grid-auto-rows:1fr;padding-bottom:8px', items:[
     [{t:'note', kind:'def', head:'Baseband', html:'$P_R=1$ $\\mu$W, $N_0=10^{-12}$ W/Hz and $W=10$ kHz. The baseband SNR is',
@@ -2568,12 +2568,12 @@ REAL_LOSS,
   ]}
 ]},
 
-{ id:'m5-synth', module:'M5', nav:'Summary', title:'Module 5 summary',
+{ id:'m5-synth', module:'M5', nav:'Summary', title:'Module 6 summary',
   objective:'Collect the results this module contributes to the rest of the course.',
   keywords:'summary baseband snr dsb ssb am efficiency envelope threshold phase noise fm psd fm snr threshold pre-emphasis noise figure friis repeaters recall',
   dark:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 5 · Summary'},
-  {t:'title', text:'Module 5 summary'},
+  {t:'eyebrow', text:'Module 6 · Summary'},
+  {t:'title', text:'Module 6 summary'},
   {t:'raw', html:()=>RECALL.deck('m5', [
     {q:'What is the baseband SNR?', glyph:G5.base,
      a:'$(S/N)_b=P_R/(N_0W)$, the output SNR of a system with no carrier and an ideal lowpass filter of width $W$. Every system is compared with it at the same $P_R$.'},
@@ -2610,7 +2610,7 @@ REAL_LOSS,
   objective:'Offer four optional projects that use the module on real and computed signals.',
   keywords:'projects fm radio hiss weak station de-emphasis envelope detector threshold simulation link budget noise figure repeaters',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Projects'},
+  {t:'eyebrow', text:'Module 6 · Projects'},
   {t:'title', text:'Projects to try'},
   {t:'raw', html:()=>PROJECTS.deck('m5', [
     {title:'Listen to FM noise', glyph:G5.radio,

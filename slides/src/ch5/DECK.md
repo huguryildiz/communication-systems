@@ -1,7 +1,7 @@
-# Chapter 5 deck
+# Chapter 6 deck
 
-- Title: EE 312 · Ch. 5 · Effect of Noise on Analog Communication Systems
-- Sections: 5.1 to 5.7 (noise in baseband and DSB-SC, SSB and conventional AM, angle modulation, threshold and pre-emphasis, comparison of systems, thermal noise, noise figure and transmission loss, summary)
+- Title: EE 312 · Ch. 6 · Effect of Noise on Analog Communication Systems
+- Sections: 6.1 to 6.7 (noise in baseband and DSB-SC, SSB and conventional AM, angle modulation, threshold and pre-emphasis, comparison of systems, thermal noise, noise figure and transmission loss, summary)
 - Textbook: Proakis and Salehi, Chapter 6 (PS 6.1 to PS 6.4)
 - Slides: 99
 - Files: 351 (99 slides, 250 drawings, `deck.json`, `deck.css`); the limit is 512
@@ -30,11 +30,11 @@ Numerical audit, from the repository root:
 ## Converting to Claude Slides
 
 ```sh
-python3 conv/build_slides.py /tmp/deckc5 --deck out/c5.html --title "EE 312 · Ch. 5 · Effect of Noise on Analog Communication Systems" \
+python3 conv/build_slides.py /tmp/deckc5 --deck out/c5.html --title "EE 312 · Ch. 6 · Effect of Noise on Analog Communication Systems" \
   --prefix c5 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 
-The generator wraps whole blocks in the class `ctl` and merges neighbouring blocks of one column into one drawing (`group_blocks` in `gen.py`), as the Chapter 1 deck does, to stay under the 512-file limit.
+The generator wraps whole blocks in the class `ctl` and merges neighbouring blocks of one column into one drawing (`group_blocks` in `gen.py`), as the Chapter 2 deck does, to stay under the 512-file limit.
 
 ## Cover
 

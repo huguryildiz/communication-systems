@@ -215,7 +215,7 @@ FIG.mod2=s=>{const H=+s.getAttribute('height'),[p1,p2]=STK(s,[200,H-200]),g=G(p1
   IMP(a,1,0.9,{c:CL.h});IMP(a,2.5,0.5,{c:CL.h});NOTE(a,1.1,0.84,'a_1(t)',{c:CL.h,fs:23,a:'start'});NOTE(a,2.6,0.46,'a_2(t)',{c:CL.h,fs:23,a:'start'})};
 
 /* ===================== 0.4 the course ===================== */
-/* the chapters of the course and the arrows of use between them */
+/* the chapters of the course and the arrows of use between them; keys are site module numbers, the drawn chapter is one higher */
 FIG.map=s=>{const g=G(s),bw=270,bh=128,N={1:[150,284],2:[470,120],3:[790,120],4:[470,448],5:[790,448]};
   const T={1:['Signals and','linear systems'],2:['Amplitude','modulation'],3:['Angle','modulation'],4:['Random','processes'],5:['Noise in analog','systems']};
   const ed=[[1,2],[2,3],[1,4],[4,5],[2,5],[3,5]];
@@ -224,7 +224,7 @@ FIG.map=s=>{const g=G(s),bw=270,bh=128,N={1:[150,284],2:[470,120],3:[790,120],4:
   ed.forEach(([i,j])=>{const p=N[i],q=N[j],a=edge(p,q),b=edge(q,p),u=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(u[0],u[1]);
     ARR(g,a[0]+u[0]/l*8,a[1]+u[1]/l*8,b[0]-u[0]/l*8,b[1]-u[1]/l*8,{c:CL.mute})});
   Object.entries(N).forEach(([k,[x,y]])=>{mk('rect',{x:x-bw/2,y:y-bh/2,width:bw,height:bh,rx:10,fill:'#FFFFFF',stroke:'#1C2A5E','stroke-width':2.5},g);
-    lab(g,x,y-30,'Chapter '+k,{fs:22,w:700,c:'#C8102E',up:true});lab(g,x,y+4,T[k][0],{fs:25,w:600,up:true});lab(g,x,y+34,T[k][1],{fs:25,w:600,up:true})})};
+    lab(g,x,y-30,'Chapter '+(+k+1),{fs:22,w:700,c:'#C8102E',up:true});lab(g,x,y+4,T[k][0],{fs:25,w:600,up:true});lab(g,x,y+34,T[k][1],{fs:25,w:600,up:true})})};
 
 /* ---------- draw every figure in the deck ---------- */
 document.querySelectorAll('svg[data-fig]').forEach(s=>{const f=FIG[s.dataset.fig];

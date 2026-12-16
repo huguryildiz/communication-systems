@@ -1,14 +1,14 @@
-# Section 5.3: noise in angle modulation
+# Section 6.3: noise in angle modulation
 part(3)
-S = '5.3 · Noise in angle modulation'
-opener('5.3', 'Noise in angle modulation', 'The noise turns the phase of the received wave. FM pushes that noise to high frequencies and trades bandwidth for output SNR.', ['PS 6.2'])
+S = '6.3 · Noise in angle modulation'
+opener('6.3', 'Noise in angle modulation', 'The noise turns the phase of the received wave. FM pushes that noise to high frequencies and trades bandwidth for output SNR.', ['PS 6.2'])
 
 slide(S, 'The angle receiver with noise (1/2)',
- cols(p(r'An angle-modulated wave carries the message in its phase $\phi(t)$, with a fixed amplitude $A_c$. Its noise-limiting filter passes the Carson band $B_c=2(\beta+1)W$ (3.3).')
+ cols(p(r'An angle-modulated wave carries the message in its phase $\phi(t)$, with a fixed amplitude $A_c$. Its noise-limiting filter passes the Carson band $B_c=2(\beta+1)W$ (4.3).')
       + p(r'Write the filtered noise by its envelope $V_n=\sqrt{n_I^2+n_Q^2}$ and its phase $\Phi_n$: $n_I=V_n\cos\Phi_n$, $n_Q=V_n\sin\Phi_n$.', 'tx sm')
       + p(r'For this Gaussian noise, $\Phi_n$ is uniform on $[0,2\pi)$ and $V_n$, independent of it at the same time, is <b>Rayleigh</b>: $f_{V_n}(v)=\frac{v}{P_n}e^{-v^2/2P_n}$, $v\ge0$.', 'tx sm')
       + step(1, r'r(t)=A_c\cos\bigl(2\pi f_ct+\phi\bigr)+V_n\cos\bigl(2\pi f_ct+\Phi_n\bigr)', 'The received signal is the sum of two phasors.', mt=4, size=30)
-      + box('The limiter', r'<p>A limiter fixes the amplitude of $r(t)$ (3.5). With a strong carrier, the noise part along the carrier changes the length of the phasor and has no first-order effect on its phase. The detector reads the phase alone.</p>'),
+      + box('The limiter', r'<p>A limiter fixes the amplitude of $r(t)$ (4.5). With a strong carrier, the noise part along the carrier changes the length of the phasor and has no first-order effect on its phase. The detector reads the phase alone.</p>'),
       fig('angRx', 700, 200, r'The receiver: a filter of width $B_c$, a limiter, a discriminator ($\frac{1}{2\pi}\frac{\mathrm{d}}{\mathrm{d}t}$ for FM) and a lowpass filter of width $W$.')
       + fig('angPhasor', 700, 330, r'The carrier $A_c$ at angle $\phi$ plus the noise phasor $V_n$. Only the part of $V_n$ across the carrier, $V_n\sin(\Phi_n-\phi)$, turns the phase.', style='margin-top:6px'),
       '1fr', '700px', 44),
@@ -24,7 +24,7 @@ slide(S, 'The angle receiver with noise (2/2)',
  aside='PS 6.2. The small-angle step assumes a strong carrier; it is used, not proved.')
 
 slide(S, 'The phase noise (1/2)',
- cols(p(r'The phase noise $Y_n$ is needed in terms of $n_I$ and $n_Q$, whose spectra are known (4.6).')
+ cols(p(r'The phase noise $Y_n$ is needed in terms of $n_I$ and $n_Q$, whose spectra are known (5.6).')
       + step(1, r'\begin{aligned}Y_n&=\frac{V_n}{A_c}\bigl[\sin\Phi_n\cos\phi-\cos\Phi_n\sin\phi\bigr]\\&=\frac{1}{A_c}\bigl[n_Q(t)\cos\phi(t)-n_I(t)\sin\phi(t)\bigr]\end{aligned}', r'Use $\sin(x-y)=\sin x\cos y-\cos x\sin y$, then $V_n\sin\Phi_n=n_Q$ and $V_n\cos\Phi_n=n_I$.', mt=4, size=32),
       p(r'The message phase $\phi(t)$ changes slowly against the noise. So hold $\phi$ fixed, find the autocorrelation of $Y_n$, then its spectrum.')
       + step(2, r'\begin{aligned}R_{Y_n}(\tau)&\approx\frac{\cos^2\phi\,R_{n_Q}(\tau)+\sin^2\phi\,R_{n_I}(\tau)}{A_c^2}\\S_{Y_n}(f)&\approx\frac{\cos^2\phi\,S_{n_Q}(f)+\sin^2\phi\,S_{n_I}(f)}{A_c^2}=\frac{S_{n_I}(f)}{A_c^2}\end{aligned}', r'The cross terms vanish: $n_I$ and $n_Q$ are uncorrelated. The two spectra are equal, and $\cos^2\phi+\sin^2\phi=1$ removes $\phi$.', mt=4, size=30),
@@ -44,8 +44,8 @@ slide(S, 'The phase noise (2/2)',
 slide(S, 'Output noise spectra of PM and FM',
  cols(p(r'The demodulator acts on $Y_n$ as it acts on the phase. Then the lowpass filter keeps $|f|<W$.')
       + step(1, r'\text{PM:}\qquad S_{n_o}(f)=S_{Y_n}(f)=\frac{N_0}{A_c^2},\qquad |f|<W', 'The PM detector passes $Y_n$ unchanged.', mt=4, size=30)
-      + step(2, r'\frac{1}{2\pi}\,\frac{\mathrm{d}}{\mathrm{d}t}\ \longleftrightarrow\ H(f)=\frac{j2\pi f}{2\pi}=jf,\qquad|H(f)|^2=f^2', r'A derivative multiplies the transform by $j2\pi f$; a filter multiplies a PSD by $|H(f)|^2$ (4.4).', size=30)
-      + step(3, r'\text{FM:}\qquad S_{n_o}(f)=\frac{N_0f^2}{A_c^2},\qquad |f|<W', 'High message frequencies get the most noise. Pre-emphasis (5.4) answers this.', size=30)
+      + step(2, r'\frac{1}{2\pi}\,\frac{\mathrm{d}}{\mathrm{d}t}\ \longleftrightarrow\ H(f)=\frac{j2\pi f}{2\pi}=jf,\qquad|H(f)|^2=f^2', r'A derivative multiplies the transform by $j2\pi f$; a filter multiplies a PSD by $|H(f)|^2$ (5.4).', size=30)
+      + step(3, r'\text{FM:}\qquad S_{n_o}(f)=\frac{N_0f^2}{A_c^2},\qquad |f|<W', 'High message frequencies get the most noise. Pre-emphasis (6.4) answers this.', size=30)
       + p(r'<b>Example.</b> With $W=15$ kHz the FM output noise near $15$ kHz is $(15/1.5)^2=100$ times, or $20$ dB, above its value at $1.5$ kHz. In a frequency-multiplexed FM baseband the upper channels are therefore the noisiest.', 'tx sm f'),
       fig('fmPsd0', 620, 250, r'PM: the demodulated noise is flat at $N_0/A_c^2$ on $|f|<B_c/2$. The lowpass filter keeps $|f|<W$ (shaded).')
       + fig('fmPsd1', 620, 250, r'FM: the demodulated noise grows as $f^2$. The filter keeps only its lowest part, $|f|<W$.', style='margin-top:6px'),
@@ -63,7 +63,7 @@ slide(S, 'Output noise and signal power',
 
 slide(S, 'Output SNR of PM and FM (1/2)',
  cols(step(1, r'\begin{aligned}\text{PM:}\quad\frac{k_p^2P_M}{2WN_0/A_c^2}&=\frac{k_p^2A_c^2P_M}{2N_0W}\\\text{FM:}\quad\frac{k_f^2P_M}{2N_0W^3/(3A_c^2)}&=\frac{3k_f^2A_c^2P_M}{2N_0W^3}\end{aligned}', 'Divide each signal power by its noise power.', mt=0, size=34)
-      + p(r'Bring in the indices of Chapter 3 (3.1, 3.3): $\beta_p=k_p\max|m|$ and $\beta_f=k_f\max|m|/W$. Write $P_M=P_{m_n}(\max|m|)^2$. The wave has constant amplitude, so $P_R=A_c^2/2$.'),
+      + p(r'Bring in the indices of Chapter 4 (4.1, 4.3): $\beta_p=k_p\max|m|$ and $\beta_f=k_f\max|m|/W$. Write $P_M=P_{m_n}(\max|m|)^2$. The wave has constant amplitude, so $P_R=A_c^2/2$.'),
       step(2, r'\begin{aligned}\text{PM:}\quad\frac{k_p^2A_c^2P_M}{2N_0W}&=(k_p\max|m|)^2P_{m_n}\,\frac{A_c^2/2}{N_0W}\\&=\beta_p^2P_{m_n}\,\frac{P_R}{N_0W}\\\text{FM:}\quad\frac{3k_f^2A_c^2P_M}{2N_0W^3}&=3\Bigl(\frac{k_f\max|m|}{W}\Bigr)^2P_{m_n}\,\frac{A_c^2/2}{N_0W}\\&=3\beta_f^2P_{m_n}\,\frac{P_R}{N_0W}\end{aligned}', r'For FM, split $W^3=W^2\cdot W$ and put $W^2$ under $k_f\max|m|$.', mt=0, size=30),
       '1fr', '1fr', 48, 'start'),
  aside='PS 6.2. The indices bring the result into the baseband form.')
@@ -102,7 +102,7 @@ slide(S, 'The FM chain in spectra',
 
 GIV = r'A tone with $W=10$ kHz is sent by FM with $\beta_f=4$. The channel attenuates by $70$ dB and adds noise with $N_0/2=10^{-14}$ W/Hz.'
 FND = [('(a)', r'Find $B_c$ and $P_T$ for $(S/N)_o=50$ dB.'), ('(b)', r'Find $P_T$ for PM with $\beta_p=4$, and check the strong-carrier condition.')]
-example(S, 'Example 5.4: power for an FM link', 'Example 5.4 · part 1 of 2', 'EXAMPLE 5.4', GIV, FND, [0],
+example(S, 'Example 6.4: power for an FM link', 'Example 6.4 · part 1 of 2', 'EXAMPLE 6.4', GIV, FND, [0],
  sol('SOLUTION (a)')
  + step(1, r'B_c=2(\beta+1)W=2(4+1)\times10=\R{100\ \text{kHz}}', "Carson's rule.", mt=4, size=28)
  + step(2, r'3\beta_f^2P_{m_n}=3\times16\times0.5=24\quad(13.8\ \text{dB})', r'A tone has $P_{m_n}=\tfrac12$.', size=28)
@@ -110,14 +110,14 @@ example(S, 'Example 5.4: power for an FM link', 'Example 5.4 · part 1 of 2', 'E
  + step(4, r'\begin{aligned}P_R&=4167\times2\times10^{-10}=8.33\times10^{-7}\ \text{W}\\P_T&=10^{7}P_R=\R{8.33\ \text{W}}\end{aligned}', r'$N_0W=2\times10^{-14}\times10^{4}=2\times10^{-10}$ W; $70$ dB is a factor $10^7$.', size=28)
  + err(r'Dropping the factor $3$: that gives $25$ W, the PM answer.'),
  below=fig('exFm0', 560, 140, r'Gain over baseband: FM (green), PM (dashed).'),
- aside='Example 5.4, part 1. PS 6.2.')
+ aside='Example 6.4, part 1. PS 6.2.')
 
-example(S, 'Example 5.4: power for an FM link', 'Example 5.4 · part 2 of 2', 'EXAMPLE 5.4', GIV, FND, [1],
+example(S, 'Example 6.4: power for an FM link', 'Example 6.4 · part 2 of 2', 'EXAMPLE 6.4', GIV, FND, [1],
  sol('SOLUTION (b)')
  + step(5, r'\begin{aligned}\Bigl(\frac{S}{N}\Bigr)_b&=10^5/8=12500\\P_R&=12500\times2\times10^{-10}=2.5\times10^{-6}\ \text{W}\\P_T&=10^7P_R=\R{25\ \text{W}}\end{aligned}', r'PM gains only $\beta_p^2P_{m_n}=16\times0.5=8$.', mt=4, size=28)
  + step(6, r'\frac{P_R}{N_0B_c}=\frac{8.33\times10^{-7}}{2\times10^{-14}\times10^{5}}=\R{417}', r'Strong carrier in the band $B_c$: the FM result holds. For PM, $2.5\times10^{-6}/(2\times10^{-9})=1250$.', size=28)
  + fig('exFm1', 900, 150, r'<b>Check.</b> $(S/N)_o$ against $P_T$: FM (green) and PM (dashed) are $10\log_{10}(24/8)=4.8$ dB apart. Red: the $50$ dB target.'),
- aside='Example 5.4, part 2.')
+ aside='Example 6.4, part 2.')
 
 GIV = r'An FM receiver gets $P_R=1.2\times10^{-12}$ W of music with $W=15$ kHz and $P_{m_n}=0.1$, sent with $\beta_f=5$. The noise has $N_0=8\times10^{-21}$ W/Hz.'
 FND = [('(a)', r'Find $B_c$, $(S/N)_b$ and $(S/N)_o$ in dB.'), ('(b)', r'Check the strong-carrier condition in the band $B_c$.')]
@@ -153,9 +153,9 @@ example(S, 'PM against FM in one band', 'Extra example', 'EXTRA EXAMPLE', GIV, F
 tryit(S, 'Try it: noise in FM and PM',
  r'<p><b>Shows:</b> the output noise spectra of PM and FM across the receiver band, with the lowpass filter and the SNR gain over baseband.</p><p><b>Change:</b> PM or FM, and the index $\beta$.</p><p><b>Predict, then check:</b> FM noise rises as $f^2$; doubling $\beta$ adds about $6$ dB to the FM output SNR.</p>',
  [('Gain of FM and PM over baseband', r'$\Omega$ and both gains for $\beta=1$ to $5$', r'$\beta=4$: $\Omega=10$, FM $13.8$ dB, PM $9.0$ dB'),
-  ('Transmitter power for an FM link', 'Example 5.4 in code', r'$B_c=100$ kHz; $(S/N)_b=36.2$ dB; FM $8.33$ W; PM $25.00$ W'),
+  ('Transmitter power for an FM link', 'Example 6.4 in code', r'$B_c=100$ kHz; $(S/N)_b=36.2$ dB; FM $8.33$ W; PM $25.00$ W'),
   ('Noise at an FM discriminator', 'Simulates the discriminator noise', r'theory $P_{n_o}=833$ Hz$^2$; simulation within $5\%$')],
- aside='Laboratory and code pages of Section 5.3 on the course site.')
+ aside='Laboratory and code pages of Section 6.3 on the course site.')
 
 slide(S, 'The capture effect in FM',
  cols(p(r'Now a second FM station in the same band replaces the noise. The wanted wave has amplitude $A_1$ and phase $\phi_1$, the other one $A_2$ and $\phi_2$.')

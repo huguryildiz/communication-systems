@@ -1,7 +1,7 @@
-# Section 5.6: thermal noise, noise figure and transmission loss
+# Section 6.6: thermal noise, noise figure and transmission loss
 part(6)
-S = '5.6 · Thermal noise, noise figure and transmission loss'
-opener('5.6', 'Thermal noise, noise figure and transmission loss', 'Where $N_0$ comes from, how much noise each receiver stage adds, and how repeaters beat the loss of a long line.', ['PS 6.4.1', 'PS 6.4.2', 'PS 6.4.3', 'PS 6.4.4'])
+S = '6.6 · Thermal noise, noise figure and transmission loss'
+opener('6.6', 'Thermal noise, noise figure and transmission loss', 'Where $N_0$ comes from, how much noise each receiver stage adds, and how repeaters beat the loss of a long line.', ['PS 6.4.1', 'PS 6.4.2', 'PS 6.4.3', 'PS 6.4.4'])
 
 slide(S, 'Thermal noise',
  cols(p(r'The random motion of electrons in a resistor makes a noise voltage, called <b>thermal noise</b>. Its power spectral density is known.', 'tx sm')
@@ -15,7 +15,7 @@ slide(S, 'Thermal noise',
 
 slide(S, 'Noise-equivalent bandwidth',
  cols(p(r'A real filter has no sharp edges. Its noise output is described by the width of an ideal filter that passes the same noise power.', 'tx sm')
-      + step(1, r'P_{n_o}=\frac{N_0}{2}\int_{-\infty}^{\infty}|H(f)|^2\,\mathrm{d}f', r'White noise through a filter: the output PSD is $\frac{N_0}{2}|H(f)|^2$ (4.4).', mt=4, size=30)
+      + step(1, r'P_{n_o}=\frac{N_0}{2}\int_{-\infty}^{\infty}|H(f)|^2\,\mathrm{d}f', r'White noise through a filter: the output PSD is $\frac{N_0}{2}|H(f)|^2$ (5.4).', mt=4, size=30)
       + step(2, r'B_{\text{neq}}=\frac{1}{2G}\int_{-\infty}^{\infty}|H(f)|^2\,\mathrm{d}f,\quad G=\max|H(f)|^2,\quad P_{n_o}=GN_0B_{\text{neq}}', r'The <b>noise-equivalent bandwidth</b>: an ideal filter of gain $G$ and width $B_{\text{neq}}$ on each side passes $\frac{N_0}{2}\cdot2GB_{\text{neq}}$.', size=26)
       + step(3, r'\int_{-\infty}^{\infty}\frac{\mathrm{d}f}{1+(f/f_3)^2}=f_3\bigl[\arctan u\bigr]_{-\infty}^{\infty}=\pi f_3\ \Longrightarrow\ \R{B_{\text{neq}}=\frac{\pi}{2}f_3}', r'An $RC$ lowpass filter, $|H|^2=1/(1+(f/f_3)^2)$, $G=1$; put $u=f/f_3$, $\mathrm{d}f=f_3\mathrm{d}u$.', size=27),
       fig('noiseBw', 600, 320, r'$|H(f)|^2$ of an $RC$ lowpass filter (amber) and the ideal filter of the same peak and area (violet, dashed), width $B_{\text{neq}}=\tfrac{\pi}{2}f_3$.')
@@ -58,28 +58,28 @@ slide(S, 'Cascaded amplifiers (2/2)',
       + box('Gains as ratios', r'<p>Gains and noise figures enter as ratios, not dB. A low-noise first stage with high gain sets the noise of the whole chain.</p>', 'green')
       + p(r'<b>Example.</b> $F_1=2$, $G_1=10$, $F_2=11$: $F=2+(11-1)/10=3$.', 'tx sm f')
       + err(r'Adding noise figures in dB: $1.5+6+10=17.5$ dB ignores the gain that divides each later stage.'),
-      fig('friis1', 640, 360, r'The share of each stage in $F-1$ for Example 5.8, LNA first: $0.413$, $0.030$, $0.358$. A stage counts less the more gain sits before it.'),
+      fig('friis1', 640, 360, r'The share of each stage in $F-1$ for Example 6.8, LNA first: $0.413$, $0.030$, $0.358$. A stage counts less the more gain sits before it.'),
       '1fr', '640px', 44),
  aside='PS 6.4.2. The Friis formula for three or more stages is stated by the same pattern.')
 
 GIV = r'Three stages are in cascade. A low-noise amplifier (LNA) has $G=20$ dB and $F=1.5$ dB. A mixer has $G=-6$ dB and $F=6$ dB. An IF amplifier has $G=30$ dB and $F=10$ dB.'
 FND = [('(a)', r'Find $F$ and $T_e$ of the chain in this order.'), ('(b)', r'Find both again with the mixer first.')]
-example(S, 'Example 5.8: a receiver front end', 'Example 5.8 · part 1 of 2', 'EXAMPLE 5.8', GIV, FND, [0],
+example(S, 'Example 6.8: a receiver front end', 'Example 6.8 · part 1 of 2', 'EXAMPLE 6.8', GIV, FND, [0],
  sol('SOLUTION (a)')
  + step(1, r'\begin{aligned}F_1&=10^{1.5/10}=1.413,&G_1&=10^{20/10}=100\\F_2&=10^{6/10}=3.981,&G_2&=10^{-6/10}=0.251\\F_3&=10^{10/10}=10\end{aligned}', 'Each value in dB becomes $10^{x/10}$.', mt=4, size=28)
  + step(2, r'\begin{aligned}F&=1.413+\frac{2.981}{100}+\frac{9}{100\times0.251}\\&=1.413+0.030+0.358=\R{1.801}\ (\R{2.55\ \text{dB}})\end{aligned}', 'The mixer adds little, because the LNA gain divides it.', size=27)
  + step(3, r'T_e=(F-1)T_0=0.801\times290=\R{232\ \text{K}}', '', size=28)
  + err(r'Adding $1.5+6+10=17.5$ dB, or putting dB values into the formula.'),
- aside='Example 5.8, part 1. PS 6.4.2.')
+ aside='Example 6.8, part 1. PS 6.4.2.')
 
-example(S, 'Example 5.8: a receiver front end', 'Example 5.8 · part 2 of 2', 'EXAMPLE 5.8', GIV, FND, [1],
+example(S, 'Example 6.8: a receiver front end', 'Example 6.8 · part 2 of 2', 'EXAMPLE 6.8', GIV, FND, [1],
  sol('SOLUTION (b)')
  + step(4, r'\begin{aligned}F&=3.981+\frac{0.4125}{0.2512}+\frac{9}{0.2512\times100}\\&=3.9811+1.6423+0.3583=\R{5.982}\ (\R{7.77\ \text{dB}})\end{aligned}', 'The LNA term is now divided by the mixer gain $0.251$, so it counts four times more; the IF term keeps the same product of gains. Keep four figures of $F$.', mt=4, size=26)
  + step(5, r'T_e=(F-1)T_0=4.982\times290=\R{1445\ \text{K}}', '', size=28)
  + p(r'<b>Check.</b> The two orders differ by $7.77-2.55=5.2$ dB. LNA first, the shares $0.413+0.030+0.358=0.801=F-1$.', 'tx sm')
  + cols(fig('exFriis0', 440, 200, r'$F$ in the two orders: $2.55$ and $7.77$ dB.'),
         fig('exFriis1', 440, 200, r'$T_e$ in the two orders: $232$ and $1445$ K.'), '1fr', '1fr', 16, 'start'),
- aside='Example 5.8, part 2. The LNA goes first.')
+ aside='Example 6.8, part 2. The LNA goes first.')
 
 slide(S, 'Transmission loss',
  cols(p(r'The channel between the transmitter and the receiver loses power. The <b>loss</b> $L$ is the ratio of the sent power to the received power.', 'tx sm')
@@ -106,36 +106,36 @@ slide(S, 'Repeaters',
       + step(1, r'F=LF_a+(K-1)(LF_a-1)=KLF_a-(K-1)', r'Friis adds $K-1$ terms $F_s-1$ to the first $F_s$, each divided by a gain of $1$.', mt=4, size=30)
       + step(2, r'\Bigl(\frac{S}{N}\Bigr)_o\approx\frac{1}{KLF_a}\cdot\frac{P_T}{N_0B}', r'<b>Key result.</b> It holds when $LF_a\gg1$, so $K-1$ is small against $KLF_a$.', size=32)
       + step(3, r'\text{one line: }L^K\Rightarrow K\,L_{\text{dB}};\qquad\text{repeaters: }KL\Rightarrow10\log_{10}K+L_{\text{dB}}', 'Without repeaters the losses multiply. With them the noise grows only $K$ times.', size=27),
-      fig('repK', 620, 340, r'The output SNR of Example 5.9 against $K$, for a fixed $P_T=318$ pW and $360$ dB of total loss. More repeaters mean less loss per segment.')
+      fig('repK', 620, 340, r'The output SNR of Example 6.9 against $K$, for a fixed $P_T=318$ pW and $360$ dB of total loss. More repeaters mean less loss per segment.')
       + p(r'<b>Example.</b> At a fixed segment loss, doubling the number of segments doubles $F\approx KLF_a$, so $P_T$ must double: $+3$ dB.', 'tx sm f', 'margin-top:10px'),
       '1fr', '620px', 44),
  aside='PS 6.4.4. Repeaters on a long line.')
 
 GIV = r'A cable of $240$ km loses $1.5$ dB/km. It carries $B=5$ kHz with $N_0=kT_0=4\times10^{-21}$ W/Hz, and needs $(S/N)_o=35$ dB. Every amplifier has $F_a=6$ dB.'
 FND = [('(a)', r'Find the losses and the noise floor $N_0B$ in dBW.'), ('(b)', r'Find $P_T$ with one amplifier at the end of the line.'), ('(c)', r'Find $P_T$ with a repeater every $12$ km.')]
-example(S, 'Example 5.9: a repeatered cable', 'Example 5.9 · part 1 of 3', 'EXAMPLE 5.9', GIV, FND, [0],
+example(S, 'Example 6.9: a repeatered cable', 'Example 6.9 · part 1 of 3', 'EXAMPLE 6.9', GIV, FND, [0],
  sol('SOLUTION (a)')
  + p(r'<b>Method.</b> Work in dB, so every product becomes a sum. One segment needs $P_T=(S/N)_oLF_aN_0B$; with $K$ segments, $LF_a$ becomes $KL_sF_a$.', 'tx sm')
  + step(1, r'\begin{aligned}L_{\text{dB}}&=1.5\times240=360\ \text{dB},\quad K=\frac{240}{12}=20\\L_{s,\text{dB}}&=1.5\times12=18\ \text{dB}\end{aligned}', r'The loss grows with length. One segment loses $10^{1.8}=63.1$.', mt=4, size=27)
  + step(2, r'10\log_{10}(N_0B)=10\log_{10}(4\times10^{-21}\times5000)=\R{-167.0\ \text{dBW}}', 'The noise floor.', size=28)
  + fig('exRep0', 900, 190, r'The loss of one $12$ km segment ($18$ dB) and of the whole line ($360$ dB): a factor $K=20$ in dB.', style='margin-top:6px'),
- aside='Example 5.9, part 1. PS 6.4.4.', panel_cls='long')
+ aside='Example 6.9, part 1. PS 6.4.4.', panel_cls='long')
 
-example(S, 'Example 5.9: a repeatered cable', 'Example 5.9 · part 2 of 3', 'EXAMPLE 5.9', GIV, FND, [1, 2],
+example(S, 'Example 6.9: a repeatered cable', 'Example 6.9 · part 2 of 3', 'EXAMPLE 6.9', GIV, FND, [1, 2],
  sol('SOLUTION (b) and (c)')
  + step(3, r'P_{T,\text{dBW}}=35+360+6-167.0=\R{234.0\ \text{dBW}}', r'Solve the one-segment result for $P_T=(S/N)_oLF_aN_0B$ and add the dB values.', mt=4, size=30)
  + step(4, r'\begin{aligned}KL_sF_a&=20\times63.1\times3.981=5024\quad(37.0\ \text{dB})\\P_{T,\text{dBW}}&=35+37.0-167.0=\R{-95.0\ \text{dBW}}\end{aligned}', 'Twenty repeaters.', size=28)
  + step(5, r'P_T=10^{3.5}\times5024\times2\times10^{-17}=3.18\times10^{-10}\ \text{W}=\R{318\ \text{pW}}', r'As a ratio: $1$ pW $=10^{-12}$ W.', size=28)
  + fig('exRep1', 900, 180, r'$P_T$ in dBW: $234$ with one amplifier at the end, $-95$ with $20$ repeaters, $329$ dB less.', style='margin-top:6px'),
- aside='Example 5.9, part 2.', panel_cls='long')
+ aside='Example 6.9, part 2.', panel_cls='long')
 
-example(S, 'Example 5.9: a repeatered cable', 'Example 5.9 · part 3 of 3', 'EXAMPLE 5.9', GIV, FND, [2],
+example(S, 'Example 6.9: a repeatered cable', 'Example 6.9 · part 3 of 3', 'EXAMPLE 6.9', GIV, FND, [2],
  sol('CHECK')
  + step(6, r'F=KL_sF_a-(K-1)=5024-19=5005', r'The exact Friis sum; only $10\log_{10}(5024/5005)=0.02$ dB less, because $L_sF_a=251\gg1$.', mt=4, size=30)
  + step(7, r'\Bigl(\frac{S}{N}\Bigr)_o=\frac{3.177\times10^{-10}}{5005\times2\times10^{-17}}=3174\quad(\R{35.0\ \text{dB}})', 'The target is met.', size=30)
  + p(r'<b>Solution.</b> One amplifier at the end needs $234.0$ dBW, about $2.5\times10^{23}$ W: impossible. Twenty repeaters need $-95.0$ dBW, or $318$ pW.', 'tx sm')
  + err(r'Reading $3.18\times10^{-10}$ W as $0.318$ pW. $1$ pW $=10^{-12}$ W, so it is $318$ pW.'),
- aside='Example 5.9, part 3.', panel_cls='long')
+ aside='Example 6.9, part 3.', panel_cls='long')
 
 GIV = r'An antenna at $T=50$ K feeds an LNA with $T_e=35$ K and $G=25$ dB, followed by a mixer with $F=10$ dB.'
 FND = [('(a)', r'Find $T_e$ of the two stages.'), ('(b)', r'Find how much the receiver lowers the SNR of the antenna signal, in dB.')]
@@ -170,7 +170,7 @@ example(S, 'A cable with ten repeaters', 'Extra example', 'EXTRA EXAMPLE', GIV, 
 
 tryit(S, 'Try it: noise figure, loss and repeaters',
  r'<p><b>Shows:</b> a cable link built from segments and amplifiers, with the transmitter power it needs.</p><p><b>Change:</b> the cable length, the number of repeaters $K$ and the amplifier noise figure $F_a$.</p><p><b>Predict, then check:</b> more repeaters cut $P_T$ until the segments are short; each dB of $F_a$ adds about one dB to $P_T$ when $LF_a\gg1$.</p>',
- [('Noise figure of a receiver front end', 'Example 5.8 in code', r'LNA first: $2.55$ dB, $232$ K; mixer first: $7.77$ dB, $1445$ K'),
-  ('A repeatered cable', 'Example 5.9 in code', r'one amplifier $234.0$ dBW; $20$ repeaters: $F=37.0$ dB, $-95.0$ dBW $=318$ pW'),
+ [('Noise figure of a receiver front end', 'Example 6.8 in code', r'LNA first: $2.55$ dB, $232$ K; mixer first: $7.77$ dB, $1445$ K'),
+  ('A repeatered cable', 'Example 6.9 in code', r'one amplifier $234.0$ dBW; $20$ repeaters: $F=37.0$ dB, $-95.0$ dBW $=318$ pW'),
   ('Thermal noise floor and noise bandwidth', r'$N_0$, $B_{\text{neq}}$ of an $RC$ filter, a noise floor', r'$-174.0$ dBm/Hz; $15.71$ kHz; $-126.0$ dBm with $F=6$ dB')],
- aside='Laboratory and code pages of Section 5.6 on the course site.')
+ aside='Laboratory and code pages of Section 6.6 on the course site.')

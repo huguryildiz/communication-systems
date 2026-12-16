@@ -51,37 +51,37 @@
   <div>
    <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
    <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
-   <p class="cv-ch">CHAPTER 1</p>
+   <p class="cv-ch">CHAPTER 2</p>
    <p class="cv-t" style="margin-top:18px">Signals and<br>Linear Systems</p>
   </div>
-  <p class="bignum">1</p>
+  <p class="bignum">2</p>
  </div>
- <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 2</p></div>
- <aside>Cover of the Chapter 1 deck: signals and systems, the Fourier series and transform, filters and bandwidth, power and energy, the Hilbert transform and bandpass signals. Textbook Chapter 2.</aside>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi</p></div>
+ <aside>Cover of the Chapter 2 deck: signals and systems, the Fourier series and transform, filters and bandwidth, power and energy, the Hilbert transform and bandpass signals.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Conventions</p></div><h2>Course conventions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Conventions</p></div><h2>Course conventions</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:16px">
-<div class="ctl tblw"><table class="tbl2"><tr><th>Item</th><th>Convention used in every chapter</th></tr><tr><td>Sinc</td><td><span class="m">\operatorname{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}</span>, with <span class="m">\operatorname{sinc}(0)=1</span>.</td></tr><tr><td>Fourier transform</td><td>Taken in the frequency <span class="m">f</span>, in hertz: <span class="m">X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t</span>. The imaginary unit is <span class="m">j</span>.</td></tr><tr><td>Energy and power</td><td>Delivered to a <span class="m">1\ \Omega</span> resistor.</td></tr><tr><td>Noise</td><td>White, with <b>two-sided</b> power spectral density <span class="m">N_0/2</span> watts per hertz.</td></tr><tr><td>Bandwidths</td><td><span class="m">W</span> is the bandwidth of the message; <span class="m">B_T</span> is the bandwidth of the transmitted signal.</td></tr><tr><td>Textbook marker</td><td><b>PS 2.3.1</b> points to a section of Proakis and Salehi. Course chapter <span class="m">n</span> is textbook chapter <span class="m">n+1</span>.</td></tr></table></div>
+<div class="ctl tblw"><table class="tbl2"><tr><th>Item</th><th>Convention used in every chapter</th></tr><tr><td>Sinc</td><td><span class="m">\operatorname{sinc}(x)=\dfrac{\sin(\pi x)}{\pi x}</span>, with <span class="m">\operatorname{sinc}(0)=1</span>.</td></tr><tr><td>Fourier transform</td><td>Taken in the frequency <span class="m">f</span>, in hertz: <span class="m">X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t</span>. The imaginary unit is <span class="m">j</span>.</td></tr><tr><td>Energy and power</td><td>Delivered to a <span class="m">1\ \Omega</span> resistor.</td></tr><tr><td>Noise</td><td>White, with <b>two-sided</b> power spectral density <span class="m">N_0/2</span> watts per hertz.</td></tr><tr><td>Bandwidths</td><td><span class="m">W</span> is the bandwidth of the message; <span class="m">B_T</span> is the bandwidth of the transmitted signal.</td></tr><tr><td>Textbook marker</td><td><b>PS 2.3.1</b> points to a section of Proakis and Salehi. Chapter numbers match the textbook; section numbers follow the course.</td></tr></table></div>
  </div>
  <aside>Conventions of the course, the same in every chapter and in the lecture notes.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
- <div><p><b>1.1</b>Signals and systems</p><p><b>1.2</b>Fourier series</p><p><b>1.3</b>Fourier transform</p><p><b>1.4</b>Filters and bandwidth</p></div>
- <div><p><b>1.5</b>Power and energy</p><p><b>1.7</b>Lowpass and bandpass signals</p><p><b>1.6</b>Hilbert transform</p><p><b>1.8</b>Summary of Chapter 1</p></div>
+ <div><p><b>2.1</b>Signals and systems</p><p><b>2.2</b>Fourier series</p><p><b>2.3</b>Fourier transform</p><p><b>2.4</b>Filters and bandwidth</p></div>
+ <div><p><b>2.5</b>Power and energy</p><p><b>2.7</b>Lowpass and bandpass signals</p><p><b>2.6</b>Hilbert transform</p><p><b>2.8</b>Summary of Chapter 2</p></div>
 </div>
-<p class="tx" style="margin-top:30px">Sections are taught in this order; their numbers match the course site. The Hilbert route to the complex envelope follows 1.6.</p>
+<p class="tx" style="margin-top:30px">Sections are taught in this order; their numbers match the course site. The Hilbert route to the complex envelope follows 2.6.</p>
  </div>
- <aside>Chapter 1: sections 1.1 to 1.8. Textbook: Proakis and Salehi, Chapter 2 (PS 2.1 to PS 2.7).</aside>
+ <aside>Chapter 2: sections 2.1 to 2.8. Textbook: Proakis and Salehi, Chapter 2 (PS 2.1 to PS 2.7).</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Signals and Linear Systems</p></div><h2>Every signal is a sum of sinusoids</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">Signals and Linear Systems</p></div><h2>Every signal is a sum of sinusoids</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:48px;align-items:center"><div><p class="tx">Every signal in this course is built from sinusoids: a sum for a periodic signal, an integral over frequency for a pulse. A linear time-invariant system changes each sinusoid on its own.</p><p class="tx">Two results carry through the chapter:</p><p class="li"><span class="sq">■</span><span>The <b>Fourier transform</b> <span class="m">X(f)</span> tells how much of each frequency a signal holds. A short pulse needs a wide band of frequencies.</span></p><p class="li"><span class="sq">■</span><span>A <b>linear time-invariant</b> system multiplies the spectrum by <span class="m">H(f)</span>: <span class="m">Y(f)=X(f)H(f)</span>. A filter that cuts the high frequencies rounds the corners of a pulse.</span></p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="openPulse" width="760" height="182" viewBox="0 0 760 182" style="display:block" aria-label="A pulse x(t) of width T=1 ms."></svg><p class="cap">A pulse <span class="m">x(t)</span> of width <span class="m">T=1</span> ms.</p></div><div class="fg ctl" style="margin-top:4px"><svg data-fig="openSpec" width="760" height="182" viewBox="0 0 760 182" style="display:block" aria-label="Its spectrum T\operatorname{sinc}(fT) and a filter H(f) (dashed, gain 1, drawn to fit) that keeps |f|&lt;1.5 kHz."></svg><p class="cap">Its spectrum <span class="m">T\operatorname{sinc}(fT)</span> and a filter <span class="m">H(f)</span> (dashed, gain <span class="m">1</span>, drawn to fit) that keeps <span class="m">|f|&lt;1.5</span> kHz.</p></div><div class="fg ctl" style="margin-top:4px"><svg data-fig="openOut" width="760" height="182" viewBox="0 0 760 182" style="display:block" aria-label="The output y(t) (green): the pulse (dashed) with its corners rounded."></svg><p class="cap">The output <span class="m">y(t)</span> (green): the pulse (dashed) with its corners rounded.</p></div></div></div></div>
  </div>

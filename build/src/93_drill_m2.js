@@ -1113,12 +1113,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 window.DRILL_M2 = [
 
-{ id:'m2-drill', module:'M2', nav:'Module 2 · practice questions',
-  title:'Module 2 — practice questions',
+{ id:'m2-drill', module:'M2', nav:'Module 3 · practice questions',
+  title:'Module 3 — practice questions',
   objective:'Thirty open-ended questions with worked solutions, in the form they are asked in.',
-  keywords:'practice questions module 2 amplitude modulation dsb-sc conventional am modulation index sideband power ssb vsb product modulator square law envelope detector superheterodyne image frequency',
+  keywords:'practice questions module 3 amplitude modulation dsb-sc conventional am modulation index sideband power ssb vsb product modulator square law envelope detector superheterodyne image frequency',
   steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Practice D2-01 … D2-30'},
+  {t:'eyebrow', text:'Module 3 · Practice D2-01 … D2-30'},
   {t:'title', text:'Practice questions'},
   {t:'small', html:'Work each question before opening its solution. Use these checks:<ul><li>A product with $\\cos(2\\pi f_ct)$ halves each copy. A product with $2\\cos(2\\pi f_ct)$ does not.</li><li>The power of cosines at different frequencies adds.</li><li>The modulation index uses the normalised message $m_n(t)=m(t)/\\max|m(t)|$.</li><li>Draw every impulse with its weight.</li></ul>'},
   {t:'rule', short:true},

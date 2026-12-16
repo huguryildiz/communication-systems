@@ -1,7 +1,7 @@
-# Section 3.6: summary (the angle-modulation chains, AM and FM compared, results)
+# Section 4.6: summary (the angle-modulation chains, AM and FM compared, results)
 part(6)
-S = '3.6 · Summary'
-opener('3.6', 'Summary', 'Each scheme from message to receiver, AM and FM compared, six quick predictions, and the results the next chapters use.', ['PS 4.1', 'PS 4.2', 'PS 4.3', 'PS 4.4'])
+S = '4.6 · Summary'
+opener('4.6', 'Summary', 'Each scheme from message to receiver, AM and FM compared, six quick predictions, and the results the next chapters use.', ['PS 4.1', 'PS 4.2', 'PS 4.3', 'PS 4.4'])
 
 
 def chain(name, kind, cap_t, cap_f, rows, aside):
@@ -49,7 +49,7 @@ slide(S, 'AM and FM compared',
       cols(fig('fam1', 560, 300, 'Narrowband FM, $\\beta=0.2$: the same $2W$, lower sideband negative.'),
            fig('fam2', 560, 300, 'Wideband FM, $\\beta=5$: many lines in a $60$ kHz Carson band.'), gap=20), '560px', '1fr', 20)
  + p('One tone with $f_m=5$ kHz, sent three ways. Each trades bandwidth against what the receiver must do.', 'tx sm', style='margin-top:14px')
- + cols(box('The trade', '<p>Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes. Chapter 5 measures what the bandwidth buys against noise.</p>', 'green'),
+ + cols(box('The trade', '<p>Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes. Chapter 6 measures what the bandwidth buys against noise.</p>', 'green'),
         box('Example', '<p>A channel changes the amplitude slowly by up to $\\pm30\\,\\%$. Wideband FM with a limiter removes the change; an envelope detector passes the change to the AM output.</p>', f=True), gap=40, align='start'),
  aside='Summary: AM, narrowband FM and wideband FM by one tone.')
 
@@ -68,8 +68,8 @@ RES = [
  ('FM stereo', '$x=S+A_p\\cos(2\\pi f_pt)+D\\cos(4\\pi f_pt)$, $f_p=19$ kHz; mono keeps $S$ below $15$ kHz; stereo doubles the pilot for $D$', 'PS 4.4')]
 for k, (a, b) in enumerate([(0, 6), (6, 12)]):
     rows = ''.join(f'<tr><td>{q}</td><td>{r}</td><td style="white-space:nowrap">{an}</td></tr>' for q, r, an in RES[a:b])
-    extra = box('Method', '<p>Write the phase, find $\\beta$, read the lines of a tone from $J_n(\\beta)$ and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Chapter 4 adds the random processes that model noise.</p>', 'green', style='margin-top:22px') if k else ''
+    extra = box('Method', '<p>Write the phase, find $\\beta$, read the lines of a tone from $J_n(\\beta)$ and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Chapter 5 adds the random processes that model noise.</p>', 'green', style='margin-top:22px') if k else ''
     slide(S, f'Summary of results ({k + 1}/2)',
      f'<table class="tbl2" style="font-size:25px"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr>{rows}</table>' + extra,
-     aside='Summary of the results of Chapter 3, the same table as the chapter summary in the appendix of the notes.',
+     aside='Summary of the results of Chapter 4, the same table as the chapter summary in the appendix of the notes.',
      sstyle='justify-content:flex-start;padding-top:8px')

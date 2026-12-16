@@ -1,7 +1,7 @@
-# Section 3.4: modulators and demodulators
+# Section 4.4: modulators and demodulators
 part(4)
-S = '3.4 · Modulators and demodulators'
-opener('3.4', 'Modulators and demodulators', 'Direct FM with a VCO, indirect FM with a multiplier, the discriminator and the phase-locked loop.', ['PS 4.3'])
+S = '4.4 · Modulators and demodulators'
+opener('4.4', 'Modulators and demodulators', 'Direct FM with a VCO, indirect FM with a multiplier, the discriminator and the phase-locked loop.', ['PS 4.3'])
 
 slide(S, 'Direct FM: the varactor VCO',
  cols(p('An angle modulator creates frequencies the message does not hold, so it cannot be a linear time-invariant system.', 'tx sm')
@@ -15,50 +15,50 @@ slide(S, 'Direct FM: the varactor VCO',
 
 slide(S, 'Indirect FM: narrowband, then multiply',
  cols(p('The <b>indirect</b> method starts from a crystal-steady narrowband stage that makes a small phase; a multiplier scales it, and a mixer sets the carrier.')
-      + step(1, r's_n(t)=A_c\cos\big(2\pi f_ct+\phi(t)\big),\qquad|\phi(t)|\ll1', 'Narrowband stage: a carrier minus a small quadrature term, as in Section 3.1.', size=29, mt=4)
+      + step(1, r's_n(t)=A_c\cos\big(2\pi f_ct+\phi(t)\big),\qquad|\phi(t)|\ll1', 'Narrowband stage: a carrier minus a small quadrature term, as in Section 4.1.', size=29, mt=4)
       + step(2, r'y(t)=A_c\cos\big(2\pi nf_ct+n\phi(t)\big)', 'A <b>frequency multiplier</b>: a nonlinearity makes harmonics of the whole angle; a bandpass filter at $nf_c$ keeps the $n$th. $\\Delta f$ and $\\beta$ grow by $n$.', size=29)
       + step(3, r's(t)=A_c\cos\big(2\pi(nf_c-f_{LO})t+n\phi(t)\big)', 'A <b>mixer</b>: multiply by $2\\cos(2\\pi f_{LO}t)$, use $2\\cos a\\cos b=\\cos(a-b)+\\cos(a+b)$ and keep the difference. The carrier moves; $n\\phi(t)$ does not change.', size=29),
       fig('indirect', 760, 420, 'Indirect FM. The multiplier scales the phase by $n$; the mixer moves the band to the wanted carrier.')
       + box('Example', '<p>A narrowband stage with $\\Delta f=20$ Hz must reach $80$ kHz: $n=80\\,000/20=\\R{4000}$. The mixer cannot help: it does not change $\\Delta f$.</p>', f=True, style='margin-top:10px'),
       '1fr', '760px', 40),
- aside='PS 4.3. The multiplier for a general n is stated; Example 3.7 works n = 2.')
+ aside='PS 4.3. The multiplier for a general n is stated; Example 4.7 works n = 2.')
 
 EX6 = 'A narrowband FM stage at $f_{c1}=100$ kHz has $\\Delta f_1=25$ Hz. The transmitter must reach $f_c=96$ MHz with $\\Delta f=75$ kHz, for audio from $50$ Hz to $15$ kHz. A down-converting mixer follows the multiplier.'
 Q6 = [('(a)', 'Find $n$, the carrier after the multiplier, and $f_{LO}$.'), ('(b)', 'Find the index of the audio tones before and after the multiplier.')]
-example(S, 'Example 3.6: an Armstrong transmitter (1/2)', 'Example 3.6 · part 1 of 2', 'EXAMPLE 3.6', EX6, Q6, [0],
+example(S, 'Example 4.6: an Armstrong transmitter (1/2)', 'Example 4.6 · part 1 of 2', 'EXAMPLE 4.6', EX6, Q6, [0],
  sol('SOLUTION (a)')
  + step(1, r'n=\frac{\Delta f}{\Delta f_1}=\frac{75\,000}{25}=\R{3000}', 'Only the multiplier changes the deviation.', mt=0, size=31)
  + step(2, r'nf_{c1}=3000\times100\ \text{kHz}=\R{300\ \text{MHz}}', 'The carrier is multiplied too, far from $96$ MHz.', size=31)
  + step(3, r'nf_{c1}-f_{LO}=96\ \text{MHz}\ \Rightarrow\ f_{LO}=300-96=\R{204\ \text{MHz}}', 'The mixer keeps the difference; its filter removes the sum at $300+204=504$ MHz.', size=32)
  + fig('armA', 760, 205, 'The chain with its numbers. The multiplier sets the deviation; the mixer sets the carrier.', style='--keep:1;margin-top:8px'),
- aside='Example 3.6, part 1.')
+ aside='Example 4.6, part 1.')
 
-example(S, 'Example 3.6: an Armstrong transmitter (2/2)', 'Example 3.6 · part 2 of 2', 'EXAMPLE 3.6', EX6, Q6, [1],
+example(S, 'Example 4.6: an Armstrong transmitter (2/2)', 'Example 4.6 · part 2 of 2', 'EXAMPLE 4.6', EX6, Q6, [1],
  sol('SOLUTION (b)')
  + step(4, r'\beta_1=\frac{25}{50}=\R{0.5}\ \text{at }50\ \text{Hz},\qquad\beta_1=\frac{25}{15\,000}=\R{0.0017}\ \text{at }15\ \text{kHz}', 'The lowest tone has the largest index: the worst case.', mt=0, size=28)
  + step(5, r'\beta=n\beta_1=3000\times0.5=\R{1500}\ \text{at }50\ \text{Hz},\qquad\beta=\frac{75}{15}=\R{5}\ \text{at }15\ \text{kHz}', 'The multiplier multiplies every index by $n$.', size=27)
  + fig('armB2', 940, 190, 'The index of each audio tone before (left) and after (right) the multiplier, on log axes.', style='--keep:1;margin-top:2px')
  + err('Keep $\\Delta f=75$ kHz through the mixer: it keeps $n\\phi(t)$.'),
- aside='Example 3.6, part 2. Output: Delta f = 75 kHz and B_c = 2(75 + 15) = 180 kHz. Check: 3000 x 25 Hz = 75 kHz; 300 - 204 = 96 MHz.')
+ aside='Example 4.6, part 2. Output: Delta f = 75 kHz and B_c = 2(75 + 15) = 180 kHz. Check: 3000 x 25 Hz = 75 kHz; 300 - 204 = 96 MHz.')
 
 EX7 = 'The wave $s(t)=4\\cos\\big(2\\pi(1.5\\times10^6)t+1.5\\sin(2\\pi\\,5000\\,t)\\big)$ enters the square law $y(t)=2s^2(t)$. An ideal bandpass filter at $3.01$ MHz, $6$ kHz wide, gives $z(t)$.'
 Q7 = [('(a)', 'Find $y(t)$ and its bandwidth.'), ('(b)', 'Find $z(t)$ and its bandwidth.')]
-example(S, 'Example 3.7: a square-law doubler (1/2)', 'Example 3.7 · part 1 of 2', 'EXAMPLE 3.7', EX7, Q7, [0],
+example(S, 'Example 4.7: a square-law doubler (1/2)', 'Example 4.7 · part 1 of 2', 'EXAMPLE 4.7', EX7, Q7, [0],
  sol('SOLUTION (a)')
  + step(1, r'y(t)=2\cdot16\cos^2\theta(t)=16+16\cos2\theta(t)', 'Write $s=4\\cos\\theta(t)$; use $\\cos^2\\theta=\\tfrac12(1+\\cos2\\theta)$.', mt=0, size=30)
  + step(2, r'y(t)=16+16\cos\big(2\pi(3\times10^6)t+3\sin(2\pi\,5000\,t)\big)', 'Doubling $\\theta$ doubles the carrier and the index: DC $16$ V plus FM at $3$ MHz, $\\beta=3$.', size=29)
  + step(3, r'y(t)=16+16\sum_{n}J_n(3)\cos\big(2\pi(3\times10^6+5000n)t\big),\quad B_c=2(3+1)(5)=\R{40\ \text{kHz}}', 'Lines $5$ kHz apart of height $16|J_n(3)|$ (signs as $J_n$): $4.16$, $5.42$, $7.78$, $4.95$, $2.11$ V for $n=0$ to $4$.', size=25)
  + fig('dblSY', 940, 230, 'The lines of $s(t)$ about $1.5$ MHz (left) and of $y(t)$, $16J_n(3)$, about $3$ MHz (right).', style='--keep:1;margin-top:2px'),
- aside='Example 3.7, part 1. The FM part has lines without end; Carson gives the useful band.')
+ aside='Example 4.7, part 1. The FM part has lines without end; Carson gives the useful band.')
 
-example(S, 'Example 3.7: a square-law doubler (2/2)', 'Example 3.7 · part 2 of 2', 'EXAMPLE 3.7', EX7, Q7, [1],
+example(S, 'Example 4.7: a square-law doubler (2/2)', 'Example 4.7 · part 2 of 2', 'EXAMPLE 4.7', EX7, Q7, [1],
  sol('SOLUTION (b)')
  + step(4, r'3.01\ \text{MHz}=3\ \text{MHz}+2(5\ \text{kHz})\ \Rightarrow\ z(t)=16J_2(3)\cos\big(2\pi(3.01\times10^6)t\big)', 'The filter passes $3.007$ to $3.013$ MHz: only the line $n=2$. Its neighbours at $3.005$ and $3.015$ MHz lie outside.', mt=0, size=29)
  + step(5, r'z(t)=\R{7.78\cos\big(2\pi(3.01\times10^6)t\big)},\qquad B_z=\R{0}', 'One sinusoid, so its bandwidth is zero.', size=32)
  + step(6, r'\frac{16^2}{2}J_2^2(3)=128(0.2363)=\R{30.2\ \text{W}}=\frac{7.777^2}{2}', 'Check: the FM part has $128$ W; the filter keeps the share $J_2^2(3)$.', size=32)
  + cols(err('Do not expect the message in $z(t)$. The filter reaches only $3$ kHz each side, less than the $5$ kHz spacing, so it keeps one line.'),
         fig('dblB', 600, 250, 'Only the line $n=2$ falls inside the filter.'), '1fr', '440px', 20),
- aside='Example 3.7, part 2.')
+ aside='Example 4.7, part 2.')
 
 slide(S, 'FM to AM: the discriminator',
  cols(p('A <b>discriminator</b> recovers the message from the frequency. Its filter gain rises in a straight line across the FM band.')
@@ -76,7 +76,7 @@ slide(S, 'The balanced discriminator',
       + step(2, r'\begin{aligned}D(f_c-x)&=h(-x-d)-h(-x+d)\\&=h(x+d)-h(x-d)=-D(f_c+x)\end{aligned}', 'Tune to $f_{1,2}=f_c\\pm d$; write $h(y)=1/\\sqrt{1+(y/b)^2}$, which is even. So $D=|H_1|-|H_2|$ is odd about $f_c$: no $x^2$ term, first bend of order $x^3$.', size=34)
       + box('Example', '<p>An unmodulated carrier: at $f_c$ both circuits are $1.5b$ from their peaks, so $|H_1|=|H_2|$ and the output is $0$. No DC block is needed.</p>', f=True),
       fig('balanced', 700, 400, 'Two tuned circuits at $f_c\\pm1.5b$. Their difference (green) stays within $5\\,\\%$ of a straight line over $|f-f_c|\\le1.35b$ (shaded).')
-      + box('Noise in the band', '<p>Both discriminators pass the whole Carson band and the noise in it. Chapter 5 measures that cost.</p>', 'green', f=True, style='margin-top:10px'),
+      + box('Noise in the band', '<p>Both discriminators pass the whole Carson band and the noise in it. Chapter 6 measures that cost.</p>', 'green', f=True, style='margin-top:10px'),
       '1fr', '700px', 44),
  aside='PS 4.3.')
 
@@ -185,7 +185,7 @@ example(S, 'An FM wave through a cube law', 'Extra example', 'EXTRA EXAMPLE',
 tryit(S, 'Try it: FM demodulators',
  '<p><b>Shows:</b> $k_fm(t)$ with the recovered message, and the phase error of the PLL or the differentiator output.</p><p><b>Change:</b> the demodulator (differentiator or PLL), $\\Delta f_{\\max}$ from $1$ to $20$ kHz, and the loop gain $K$ from $1$ to $40$ kHz.</p><p><b>Predict, then check:</b> with $K=20$ kHz and $\\Delta f_{\\max}=8$ kHz the PLL tracks; with $K=5$ kHz the phase error grows past $1$ rad and the loop slips.</p>',
  [('The varactor VCO', '$f_c=10$ MHz, $C_0=100$ pF, $m=\\pm2$ V', '$L_0=2.533\\ \\mu$H; exact $-49.63$ and $+50.38$ kHz against $\\mp50$ kHz'),
-  ('A square-law doubler', 'Example 3.7 by the FFT', 'DC $16$ V; lines $4.16$, $5.42$, $7.78$ V; $z$: $7.78$ V, $30.24$ W'),
+  ('A square-law doubler', 'Example 4.7 by the FFT', 'DC $16$ V; lines $4.16$, $5.42$, $7.78$ V; $z$: $7.78$ V, $30.24$ W'),
   ('Differentiator', '$f_c=100$ kHz, $\\Delta f=25$ kHz', 'envelope ratio $1.667$; recovered deviation $25$ kHz'),
   ('PLL that tracks, then slips', 'tone $1$ kHz, $\\Delta f=8$ kHz', '$K=20$: $|\\phi_e|\\le0.41$ rad, peak $7.99$ kHz; $K=5$: $7.90$ rad, $5.00$ kHz')],
- aside='Laboratory and code page of Section 3.4 on the course site.')
+ aside='Laboratory and code page of Section 4.4 on the course site.')

@@ -998,12 +998,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 window.DRILL_M3 = [
 
-{ id:'m3-drill', module:'M3', nav:'Module 3 · practice questions',
-  title:'Module 3 — practice questions',
+{ id:'m3-drill', module:'M3', nav:'Module 4 · practice questions',
+  title:'Module 4 — practice questions',
   objective:'Thirty open-ended questions with worked solutions, in the form they are asked in.',
-  keywords:'practice questions module 3 angle modulation fm pm instantaneous frequency peak deviation modulation index bessel lines carson rule narrowband wideband frequency multiplier armstrong discriminator pll superheterodyne image stereo',
+  keywords:'practice questions module 4 angle modulation fm pm instantaneous frequency peak deviation modulation index bessel lines carson rule narrowband wideband frequency multiplier armstrong discriminator pll superheterodyne image stereo',
   steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Practice D3-01 … D3-30'},
+  {t:'eyebrow', text:'Module 4 · Practice D3-01 … D3-30'},
   {t:'title', text:'Practice questions'},
   {t:'small', html:'Work each question before opening its solution. Use these checks:<ul><li>The index uses $\\max|m(t)|$, the peak magnitude, not the largest positive value.</li><li>FM integrates the message, PM does not. Write the antiderivative with no constant.</li><li>The power of an angle-modulated wave is $A_c^{2}/2$ whatever the message.</li><li>A line below the carrier takes $J_{-n}=(-1)^nJ_n$.</li></ul>'},
   {t:'rule', short:true},

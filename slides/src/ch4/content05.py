@@ -1,7 +1,7 @@
-# Section 4.5: Gaussian and white processes
+# Section 5.5: Gaussian and white processes
 part(5)
-S = '4.5 · Gaussian and white processes'
-opener('4.5', 'Gaussian and white processes', 'The noise model of the course: thermal noise is white and Gaussian, with two-sided density $N_0/2$.', ['PS 5.3.1', 'PS 5.3.2', 'PS 5.3.3'])
+S = '5.5 · Gaussian and white processes'
+opener('5.5', 'Gaussian and white processes', 'The noise model of the course: thermal noise is white and Gaussian, with two-sided density $N_0/2$.', ['PS 5.3.1', 'PS 5.3.2', 'PS 5.3.3'])
 
 slide(S, 'Gaussian processes',
  cols(p('A <b>Gaussian process</b> has jointly Gaussian samples, for any number of samples taken at any times.')
@@ -18,22 +18,22 @@ slide(S, 'Gaussian processes',
 
 G49 = '$X(t)$ is a WSS Gaussian process with $m_X=1$ and $R_X(\\tau)=1+4e^{-2|\\tau|}$.'
 F49 = [('(a)', 'Find $P(X(0)>5)$.'), ('(b)', 'Find the density of $Y=X(0)+X(0.5)$.'), ('(c)', 'Find $P(Y>8)$.')]
-example(S, 'Example 4.9: two samples of a Gaussian process', 'Example 4.9 · part 1 of 2', 'EXAMPLE 4.9', G49, F49, [0],
+example(S, 'Example 5.9: two samples of a Gaussian process', 'Example 5.9 · part 1 of 2', 'EXAMPLE 5.9', G49, F49, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Remove the mean to get the covariance $C_X(\\tau)=R_X(\\tau)-m_X^2$; its value at $0$ is the variance. A tail is $Q\\big((x-m)/\\sigma\\big)$.', 'tx sm')
  + step(1, r'C_X(\tau)=R_X(\tau)-m_X^2=4e^{-2|\tau|},\qquad\sigma^2=C_X(0)=4', 'The constant $1$ in $R_X$ is $m_X^2$.', mt=4, size=32)
  + step(2, r'P(X(0)>5)=Q\Bigl(\frac{5-1}{2}\Bigr)=Q(2)=\R{0.0228}', 'Standardise with $m_X=1$ and $\\sigma=2$.', size=32)
  + p('A sample of a Gaussian process is a Gaussian random variable, so one sample needs only $m_X$ and $\\sigma$.', 'tx sm', style='margin-top:10px'),
- aside='Example 4.9, part 1.')
+ aside='Example 5.9, part 1.')
 
-example(S, 'Example 4.9: two samples of a Gaussian process', 'Example 4.9 · part 2 of 2', 'EXAMPLE 4.9', G49, F49, [1, 2],
+example(S, 'Example 5.9: two samples of a Gaussian process', 'Example 5.9 · part 2 of 2', 'EXAMPLE 5.9', G49, F49, [1, 2],
  sol('SOLUTION (b), (c)')
  + step(3, r'\begin{aligned}E[Y]&=1+1=2\\\operatorname{VAR}(Y)&=C_X(0)+C_X(0)+2C_X(0.5)=4+4+8e^{-1}=\R{10.94}\end{aligned}', 'The two samples are jointly Gaussian, so $Y$ is Gaussian. They are $0.5$ apart, with covariance $C_X(0.5)=4e^{-1}=1.47$.', mt=4, size=30)
  + step(4, r'P(Y>8)=Q\Bigl(\frac{8-2}{\sqrt{10.94}}\Bigr)=Q(1.814)=\R{0.0349}', 'Standardise with mean $2$ and $\\sigma=\\sqrt{10.94}=3.31$.', size=32)
  + p('<b>Check.</b> $\\rho=C_X(0.5)/C_X(0)=e^{-1}=0.37$. Independent samples would give $\\operatorname{VAR}(Y)=8$, identical ones $16$; $10.94$ lies between.', 'tx sm', style='margin-top:8px')
  + err('Keep $2C_X(0.5)$ in the variance. Treating the samples as independent gives $\\operatorname{VAR}(Y)=8$ and $Q(2.12)=0.017$, half the true value.'),
  below=fig('exGp', 600, 200, ''),
- aside='Example 4.9, part 2. Y ~ N(2, 10.94); the dashed curve leaves out the covariance term.')
+ aside='Example 5.9, part 2. Y ~ N(2, 10.94); the dashed curve leaves out the covariance term.')
 
 slide(S, 'Thermal noise',
  cols(p('Electrons in a resistor move at random with the heat: <b>thermal noise</b>. Diodes and transistors add <b>shot noise</b>: charges arrive at random times.')
@@ -53,7 +53,7 @@ slide(S, 'White processes',
       + p('Its power $\\int S_n\\,\\mathrm{d}f$ is infinite. So a white process is a model, not a signal: every real receiver filters it first.')
       + p('Thermal noise has three properties, and the noise model of the rest of the course takes all three:')
       + p('<b>1.</b> stationary, with zero mean; <b>2.</b> Gaussian; <b>3.</b> white, with $S_n(f)=N_0/2$.')
-      + p('A process with all three is <b>white Gaussian noise</b>. Chapter 5 adds it to a modulated signal at the receiver input.', 'tx sm'),
+      + p('A process with all three is <b>white Gaussian noise</b>. Chapter 6 adds it to a modulated signal at the receiver input.', 'tx sm'),
       fig('wh0', 720, 230, 'A white process has a flat power spectrum $N_0/2$.')
       + fig('wh1', 720, 230, 'Its autocorrelation is an impulse at $\\tau=0$ of weight $N_0/2$.', style='margin-top:6px')
       + p('<b>Example.</b> For $t_1\\ne t_2$, $R_n(t_1-t_2)=0$: $n(t_1)$ and $n(t_2)$ are uncorrelated. Being jointly Gaussian, they are independent.', 'tx sm', style='margin-top:8px'),
@@ -62,29 +62,29 @@ slide(S, 'White processes',
 
 G410 = 'White Gaussian noise with $N_0/2=10^{-8}$ W/Hz enters an ideal lowpass filter with $|H(f)|=1$ for $|f|<W=5$ kHz. The output $Y$ is a voltage across $1\\ \\Omega$.'
 F410 = [('(a)', 'Find $S_Y(f)$ and $P_Y$.'), ('(b)', 'Find $R_Y(\\tau)$.'), ('(c)', 'Find $P(Y(t)>0.02)$.')]
-example(S, 'Example 4.10: white noise through a lowpass filter', 'Example 4.10 · part 1 of 2', 'EXAMPLE 4.10', G410, F410, [0],
+example(S, 'Example 5.10: white noise through a lowpass filter', 'Example 5.10 · part 1 of 2', 'EXAMPLE 5.10', G410, F410, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Multiply the flat density by $|H(f)|^2$. Integrate over both sides of the passband, $-W<f<W$, which is $10$ kHz wide.', 'tx sm')
  + step(1, r'S_Y(f)=\frac{N_0}{2}|H(f)|^2=\R{10^{-8}\ \text{W/Hz}},\quad|f|<5\ \text{kHz}', 'Zero outside the passband.', mt=4, size=32)
  + step(2, r'P_Y=\int_{-W}^{W}\frac{N_0}{2}\,\mathrm{d}f=\frac{N_0}{2}\cdot2W=10^{-8}\times10^{4}=\R{10^{-4}\ \text{W}}', 'A rectangle of height $N_0/2$ and width $2W$ has area $N_0W$.', size=30)
  + err('Integrate over $-W<f<W$, not $0<f<W$. The positive half alone gives $N_0W/2$, a $3$ dB error, and $P(Y>0.02)=Q(2.83)$.'),
  below=fig('exWhS', 600, 200, ''),
- aside='Example 4.10, part 1. The white input density (dashed) and the output S_Y(f), cut to |f| < 5 kHz.')
+ aside='Example 5.10, part 1. The white input density (dashed) and the output S_Y(f), cut to |f| < 5 kHz.')
 
-example(S, 'Example 4.10: white noise through a lowpass filter', 'Example 4.10 · part 2 of 2', 'EXAMPLE 4.10', G410, F410, [1, 2],
+example(S, 'Example 5.10: white noise through a lowpass filter', 'Example 5.10 · part 2 of 2', 'EXAMPLE 5.10', G410, F410, [1, 2],
  sol('SOLUTION (b), (c)')
  + step(3, r'\begin{aligned}R_Y(\tau)&=\int_{-W}^{W}\frac{N_0}{2}e^{j2\pi f\tau}\,\mathrm{d}f=\frac{N_0}{2}\cdot\frac{e^{j2\pi W\tau}-e^{-j2\pi W\tau}}{j2\pi\tau}\\&=\frac{N_0}{2}\cdot\frac{\sin(2\pi W\tau)}{\pi\tau}=N_0W\operatorname{sinc}(2W\tau)=\R{10^{-4}\operatorname{sinc}(10^4\tau)}\ \text{W}\end{aligned}', 'Integrate the exponential, use $e^{jx}-e^{-jx}=2j\\sin x$, then multiply and divide by $2W$. Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', mt=4, size=26)
  + step(4, r'\sigma=\sqrt{10^{-4}}=0.01\ \text{V},\qquad P(Y>0.02)=Q\Bigl(\frac{0.02}{0.01}\Bigr)=Q(2)=\R{0.0228}', 'A filter keeps noise Gaussian; the output has zero mean and variance $P_Y$.', size=28)
  + p('<b>Check.</b> $R_Y(0)=10^{-4}$ W $=P_Y$. The zeros of $R_Y$ sit at nonzero multiples of $1/(2W)=0.1$ ms: samples that far apart are uncorrelated.', 'tx sm', style='margin-top:8px'),
  below=fig('exWhR', 600, 200, ''),
- aside='Example 4.10, part 2.')
+ aside='Example 5.10, part 2.')
 
 example(S, 'Thermal noise in a receiver band', 'Extra example', 'EXTRA EXAMPLE',
  'Thermal noise at $T=290$ K is white with $N_0=kT$. It passes an ideal lowpass filter of gain $1$ and bandwidth $W=1$ MHz. The output is a voltage across $1\\ \\Omega$.',
  [('(a)', 'Find $N_0$ and the output power $P_Y$.'), ('(b)', 'Give $P_Y$ in dBm and the rms output voltage.')], [0, 1],
  sol('SOLUTION')
  + step(1, r'N_0=kT=1.38\times10^{-23}\times290=\R{4.00\times10^{-21}\ \text{W/Hz}}', 'Boltzmann\'s constant times the temperature.', mt=0, size=32)
- + step(2, r'P_Y=\frac{N_0}{2}\cdot2W=N_0W=4.00\times10^{-21}\times10^{6}=\R{4.00\times10^{-15}\ \text{W}}', 'The two-sided density over $-W<f<W$, as in Example 4.10.', size=30)
+ + step(2, r'P_Y=\frac{N_0}{2}\cdot2W=N_0W=4.00\times10^{-21}\times10^{6}=\R{4.00\times10^{-15}\ \text{W}}', 'The two-sided density over $-W<f<W$, as in Example 5.10.', size=30)
  + step(3, r'10\log_{10}\frac{4.00\times10^{-15}}{10^{-3}}=\R{-114\ \text{dBm}},\qquad\sqrt{P_Y}=\R{63\ \text{nV}}', 'dBm is power against $1$ mW. Across $1\\ \\Omega$ the rms voltage is the root of the power.', size=30)
  + p('Each factor of ten in bandwidth adds $10$ dB of noise: $1$ Hz collects $-174$ dBm.', 'tx sm', style='margin-top:10px'),
  aside='Extra example, new numbers.')
@@ -100,7 +100,7 @@ example(S, 'The change between two samples', 'Extra example', 'EXTRA EXAMPLE',
  aside='Extra example, new numbers.')
 
 example(S, 'Two samples of filtered noise', 'Extra example', 'EXTRA EXAMPLE',
- 'The output $Y(t)$ of Example 4.10 is Gaussian with zero mean and $R_Y(\\tau)=10^{-4}\\operatorname{sinc}(10^4\\tau)$ W, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Take $Y_1=Y(0)$ and $Y_2=Y(0.1\\ \\text{ms})$.',
+ 'The output $Y(t)$ of Example 5.10 is Gaussian with zero mean and $R_Y(\\tau)=10^{-4}\\operatorname{sinc}(10^4\\tau)$ W, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Take $Y_1=Y(0)$ and $Y_2=Y(0.1\\ \\text{ms})$.',
  [('(a)', 'Find $\\operatorname{COV}(Y_1,Y_2)$.'), ('(b)', 'Find $P(Y_1>0.01,\\ Y_2>0.01)$.')], [0, 1],
  sol('SOLUTION')
  + step(1, r'\operatorname{COV}(Y_1,Y_2)=R_Y(10^{-4})=10^{-4}\operatorname{sinc}(1)=\R{0}', 'Zero mean, so the covariance is $R_Y$ at the spacing; $\\operatorname{sinc}(1)=\\sin\\pi/\\pi=0$.', mt=0, size=32)
@@ -112,7 +112,7 @@ example(S, 'Two samples of filtered noise', 'Extra example', 'EXTRA EXAMPLE',
 tryit(S, 'Try it: Gaussian and white noise on the course site',
  '<p><b>Laboratory: filtered white noise.</b> Set the noise density and the filter bandwidth. Measure the power and the autocorrelation of one long record, and compare with $P_Y=N_0W$ and $R_Y(\\tau)=N_0W\\operatorname{sinc}(2W\\tau)$.</p>'
  '<p><b>Change:</b> halve the bandwidth $W$ and predict the new power and the new spacing of the zeros of $R_Y$. The histogram of the record follows the Gaussian density.</p>',
- [('Two samples of a Gaussian process', '$10^6$ pairs $X(0)$, $X(0.5)$ of Example 4.9; the tail of their sum above $8$.', '$\\operatorname{VAR}(Y)=10.943$, $P(Y>8)=0.0349$'),
+ [('Two samples of a Gaussian process', '$10^6$ pairs $X(0)$, $X(0.5)$ of Example 5.9; the tail of their sum above $8$.', '$\\operatorname{VAR}(Y)=10.943$, $P(Y>8)=0.0349$'),
   ('White noise through a lowpass filter', '$2^{20}$ samples of white noise, $N_0/2=10^{-8}$ W/Hz, through an ideal $5$ kHz filter.', '$N_0W=1.000\\times10^{-4}$ W'),
   ('Where thermal noise stops being white', '$N_0=kT$ at $290$ K, and the $90\\,\\%$ frequency at $300$ K by bisection.', '$N_0=4.00\\times10^{-21}$ W/Hz; $1.29\\times10^{12}$ Hz')],
  aside='The laboratory runs on the course site. The Python programs run there; the MATLAB versions run in MATLAB.')

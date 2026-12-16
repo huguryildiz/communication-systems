@@ -2,20 +2,20 @@
  <div class="hd"><p class="eb" style="display:none">Signals and systems</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 1 &nbsp;•&nbsp; Signals and Linear Systems</p>
+   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Signals and Linear Systems</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 1.1</p>
+   <p class="op-n">Section 2.1</p>
    <p class="op-t" style="margin-top:20px">Signals and systems</p>
    <p class="op-s">Five basic signals, the impulse, and the convolution integral of a linear time-invariant system.</p>
    <div class="gvs"><p class="gv">PS 2.1.3</p><p class="gv">PS 2.1.4</p><p class="gv">PS 2.1.5</p></div>
   </div>
   <p class="bignum">1</p>
  </div>
- <aside>Section 1.1: Signals and systems.</aside>
+ <aside>Section 2.1: Signals and systems.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Five basic signals: the pulse and the triangle</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Five basic signals: the pulse and the triangle</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:48px;align-items:center"><div><p class="tx">Five signals recur through the course. Each one, shifted and scaled, builds the signals of the later chapters.</p><p class="tx">The <b>rectangular pulse</b> <span class="m">\Pi(t)</span> has height <span class="m">1</span> and width <span class="m">1</span>. The <b>triangle</b> <span class="m">\Lambda(t)</span> has height <span class="m">1</span> and width <span class="m">2</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:30px">\Pi(t)=\begin{cases}1,&amp;|t|&lt;\tfrac12\\ \tfrac12,&amp;|t|=\tfrac12\\ 0,&amp;\text{otherwise}\end{cases}\qquad\Lambda(t)=\begin{cases}1-|t|,&amp;|t|\le1\\ 0,&amp;\text{otherwise}\end{cases}</div></div><p class="tx sm f" style="margin-top:10px"><b>Example.</b> Find the width of <span class="m">\Pi(t/4)</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\Pi(t/4)=1\iff\big|\tfrac t4\big|&lt;\tfrac12\iff|t|&lt;2</div><p class="ann" style="margin-top:4px">The pulse is <span class="m">1</span> where its argument lies inside <span class="m">(-\tfrac12,\tfrac12)</span>; multiply by <span class="m">4</span>.</p></div></div></div><div class="nstep f" style="margin-top:8px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\text{width}=2-(-2)=\R{4}</div><p class="ann" style="margin-top:4px">Dividing <span class="m">t</span> by <span class="m">4</span> stretches the pulse four times.</p></div></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="sigPL" width="760" height="560" viewBox="0 0 760 560" style="display:block" aria-label="The pulse \Pi(t) (top) and the triangle \Lambda(t) (bottom)."></svg><p class="cap">The pulse <span class="m">\Pi(t)</span> (top) and the triangle <span class="m">\Lambda(t)</span> (bottom).</p></div></div></div>
  </div>
@@ -23,7 +23,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Five basic signals: sinc, sign and step</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Five basic signals: sinc, sign and step</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">The <b>sinc</b>, the <b>sign</b> function and the <b>unit step</b> complete the set.</p><div class="eqb ctl" style=""><div class="M" style="font-size:34px">\operatorname{sinc}(t)=\frac{\sin(\pi t)}{\pi t}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center"><div><div class="eqb ctl" style=""><div class="M" style="font-size:32px">\operatorname{sgn}(t)=\begin{cases}1,&amp;t&gt;0\\0,&amp;t=0\\-1,&amp;t&lt;0\end{cases}</div></div></div><div><div class="eqb ctl" style=""><div class="M" style="font-size:32px">u(t)=\begin{cases}1,&amp;t\ge0\\0,&amp;t&lt;0\end{cases}</div></div></div></div><div class="nstep f" style="margin-top:2px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\operatorname{sinc}(0)=\lim_{t\to0}\frac{\sin(\pi t)}{\pi t}=\R{1}</div><p class="ann" style="margin-top:4px">The value at <span class="m">t=0</span> is a limit: near <span class="m">t=0</span>, <span class="m">\sin(\pi t)\approx\pi t</span>.</p></div></div></div><p class="tx sm f" style="margin-top:12px">At a nonzero integer <span class="m">k</span>, <span class="m">\sin(\pi k)=0</span> and <span class="m">\pi k\neq0</span>, so <span class="m">\operatorname{sinc}(k)=0</span>. A signal that is zero for <span class="m">t&lt;0</span>, such as <span class="m">u(t)</span>, is called <b>causal</b>.</p></div><div><div class="fg ctl" style=""><svg data-fig="sigSSU" width="760" height="570" viewBox="0 0 760 570" style="display:block" aria-label="From the top: \operatorname{sinc}(t) with zeros at the nonzero integers, \operatorname{sgn}(t), and u(t)."></svg><p class="cap">From the top: <span class="m">\operatorname{sinc}(t)</span> with zeros at the nonzero integers, <span class="m">\operatorname{sgn}(t)</span>, and <span class="m">u(t)</span>.</p></div></div></div>
  </div>
@@ -31,7 +31,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>The impulse</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>The impulse</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">The <b>impulse</b> <span class="m">\delta(t)</span> models an event so short that only its area matters. It is the limit of narrow pulses of area <span class="m">1</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:36px">\delta(t)=\lim_{\varepsilon\to0^+}\frac1\varepsilon\,\Pi\!\left(\frac t\varepsilon\right)</div><p class="ann">width <span class="m">\varepsilon</span>, height <span class="m">1/\varepsilon</span>, area <span class="m">\varepsilon\cdot\tfrac1\varepsilon=1</span> for every <span class="m">\varepsilon&gt;0</span></p></div><p class="tx">In the limit the width shrinks to zero and the area stays <span class="m">1</span>:</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:38px">\delta(t)=0\ \ \text{for}\ t\neq0,\qquad\int_{-\infty}^{\infty}\delta(t)\,\mathrm{d}t=1</div></div><div class="tbox ctl  f" style=""><p class="tab">Drawing an impulse</p><div class="tbody"><p>An impulse is drawn as an arrow. The height of the arrow is its <b>weight</b>, the area it carries.</p></div></div></div><p class="tx sm f" style="margin-top:12px"><b>Example.</b> <span class="m">\int_{-\infty}^{t}\delta(\tau)\,\mathrm{d}\tau</span> is <span class="m">0</span> for <span class="m">t&lt;0</span> and <span class="m">1</span> for <span class="m">t&gt;0</span>: it is the step <span class="m">u(t)</span>.</p></div><div><div class="fg ctl" style=""><svg data-fig="imp" width="760" height="520" viewBox="0 0 760 520" style="display:block" aria-label="Left: pulses \tfrac1\varepsilon\Pi(t/\varepsilon) for \varepsilon=1,\tfrac12,\tfrac14, each of area 1. Right: the limit \delta(t), an arrow of weight 1."></svg><p class="cap">Left: pulses <span class="m">\tfrac1\varepsilon\Pi(t/\varepsilon)</span> for <span class="m">\varepsilon=1,\tfrac12,\tfrac14</span>, each of area <span class="m">1</span>. Right: the limit <span class="m">\delta(t)</span>, an arrow of weight <span class="m">1</span>.</p></div></div></div>
  </div>
@@ -39,7 +39,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>The sifting property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>The sifting property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">The <b>sifting property</b> picks one value of a signal out of an integral, where the signal is continuous. It is the main use of the impulse.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">x(t)\,\delta(t-t_0)=x(t_0)\,\delta(t-t_0)</div><p class="ann" style="margin-top:4px">The impulse is zero except at <span class="m">t_0</span>. There, <span class="m">x(t)</span> equals the constant <span class="m">x(t_0)</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">\begin{aligned}\int_{-\infty}^{\infty}x(t)\,\delta(t-t_0)\,\mathrm{d}t&amp;=x(t_0)\int_{-\infty}^{\infty}\delta(t-t_0)\,\mathrm{d}t\\&amp;=\R{x(t_0)}\end{aligned}</div><p class="ann" style="margin-top:4px">The constant leaves the integral. The shifted impulse still has area <span class="m">1</span>.</p></div></div></div></div><p class="tx sm f" style="margin-top:14px"><b>Example.</b> Find <span class="m">\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-2)\,\mathrm{d}t</span>.</p><div class="eqb ctl" style="margin-top:4px"><div class="M" style="font-size:34px">\int_{-\infty}^{\infty}(t^2+1)\,\delta(t-2)\,\mathrm{d}t=2^2+1=\R{5}</div><p class="ann">sifting keeps the value of <span class="m">t^2+1</span> at <span class="m">t=2</span></p></div></div><div><div class="fg ctl" style=""><svg data-fig="sift" width="760" height="440" viewBox="0 0 760 440" style="display:block" aria-label="The signal x(t)=1+0.8\sin(\pi t/2) (dashed) times \delta(t-1): an impulse at t=1 of weight x(1)=1.8."></svg><p class="cap">The signal <span class="m">x(t)=1+0.8\sin(\pi t/2)</span> (dashed) times <span class="m">\delta(t-1)</span>: an impulse at <span class="m">t=1</span> of weight <span class="m">x(1)=1.8</span>.</p></div></div></div>
  </div>
@@ -47,7 +47,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Linear time-invariant systems</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Linear time-invariant systems</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">A <b>system</b> turns an input signal <span class="m">x(t)</span> into an output signal <span class="m">y(t)</span>.</p><div class="tbox ctl " style=""><p class="tab">LTI system</p><div class="tbody"><p><b>Linear</b>: a weighted sum of inputs gives the same weighted sum of outputs. <b>Time-invariant</b>: a delayed input gives the same output, delayed.</p></div></div><p class="tx" style="margin-top:14px">The <b>impulse response</b> <span class="m">h(t)</span> is the output for the input <span class="m">\delta(t)</span>. It fixes the output for every input, through the <b>convolution integral</b>:</p><div class="eqb ctl" style=""><div class="M" style="font-size:38px">y(t)=x(t)*h(t)=\int_{-\infty}^{\infty}x(\tau)\,h(t-\tau)\,\mathrm{d}\tau</div></div><p class="tx sm f" style="margin-top:10px"><b>Example.</b> <span class="m">h(t)=e^{-3t}u(t)</span> is zero for <span class="m">t&lt;0</span>, so it is causal. And <span class="m">\int_0^{\infty}e^{-3t}\,\mathrm{d}t=\big[-\tfrac13e^{-3t}\big]_0^{\infty}=\tfrac13</span> is finite, so it is stable.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="lti" width="760" height="450" viewBox="0 0 760 450" style="display:block" aria-label="An LTI system answers \delta(t) with h(t) and any input with x(t)*h(t). Here h(t)=3e^{-3t}u(t), of area 1."></svg><p class="cap">An LTI system answers <span class="m">\delta(t)</span> with <span class="m">h(t)</span> and any input with <span class="m">x(t)*h(t)</span>. Here <span class="m">h(t)=3e^{-3t}u(t)</span>, of area <span class="m">1</span>.</p></div><div class="tbox ctl green f" style=""><p class="tab">Causal and stable</p><div class="tbody"><p><b>Causal</b>: <span class="m">h(t)=0</span> for <span class="m">t&lt;0</span>. <b>Stable</b>: <span class="m">\int_{-\infty}^{\infty}|h(t)|\,\mathrm{d}t&lt;\infty</span>, so a bounded input gives a bounded output.</p></div></div></div></div></div>
  </div>
@@ -55,7 +55,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>The convolution integral (derivation)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>The convolution integral (derivation)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <p class="tx">The integral follows from the sifting property, linearity and time invariance. First write the input as a sum of impulses.</p><div class="ctl grp"><div class="nstep f" style="margin-top:2px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:28px;margin:0">\begin{aligned}x(t)*\delta(t-t_0)&amp;=\int_{-\infty}^{\infty}x(\tau)\,\delta(t-t_0-\tau)\,\mathrm{d}\tau=\int_{-\infty}^{\infty}x(\tau)\,\delta\big(\tau-(t-t_0)\big)\,\mathrm{d}\tau\\&amp;=x(t-t_0)\end{aligned}</div><p class="ann" style="margin-top:4px">The impulse is even, so its argument may change sign. Sifting in <span class="m">\tau</span> keeps the value at <span class="m">\tau=t-t_0</span>. With <span class="m">t_0=0</span>: <span class="m">x(t)=\int x(\tau)\,\delta(t-\tau)\,\mathrm{d}\tau</span>, impulses of weight <span class="m">x(\tau)\,\mathrm{d}\tau</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:28px;margin:0">\begin{aligned}y(t)&amp;=\mathcal{T}\Big[\int_{-\infty}^{\infty}x(\tau)\,\delta(t-\tau)\,\mathrm{d}\tau\Big]=\int_{-\infty}^{\infty}x(\tau)\,\mathcal{T}\big[\delta(t-\tau)\big]\,\mathrm{d}\tau\\&amp;=\R{\int_{-\infty}^{\infty}x(\tau)\,h(t-\tau)\,\mathrm{d}\tau}\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">\mathcal{T}</span> is the system. Linearity moves it inside the weighted sum. Time invariance turns its answer to <span class="m">\delta(t-\tau)</span> into <span class="m">h(t-\tau)</span>, a copy of <span class="m">h</span> moved to <span class="m">\tau</span>.</p></div></div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start"><div><div class="tbox ctl green f" style=""><p class="tab">Example</p><div class="tbody"><p>A system has <span class="m">h(t)=\delta(t-3)</span>. By Step 1 with <span class="m">t_0=3</span>, <span class="m">y(t)=x(t)*\delta(t-3)=x(t-3)</span>: the system is a <b>delay</b> of <span class="m">3</span>.</p></div></div></div><div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not convolve without flipping: the integrand holds <span class="m">h(t-\tau)</span>, the impulse response reversed in <span class="m">\tau</span> and moved to <span class="m">t</span>.</p></div></div></div></div>
  </div>
@@ -63,11 +63,11 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Example 1.1: convolving two pulses</h2><p class="st">Example 1.1 · part 1 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Example 2.1: convolving two pulses</h2><p class="st">Example 2.1 · part 1 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.1</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.1</p></div>
    <p class="gx"><span class="m">x(t)=2\,\Pi(t/2)</span>, of height <span class="m">2</span> and width <span class="m">2</span>, and <span class="m">h(t)=\Pi(t-\tfrac12)</span>, of height <span class="m">1</span> and width <span class="m">1</span>.</p>
    <p class="q on"><b>(a)</b> Find and sketch <span class="m">y(t)=x(t)*h(t)</span>.</p><p class="q"><b>(b)</b> Find the largest value of <span class="m">y(t)</span>.</p>
   </div>
@@ -76,15 +76,15 @@
   </div>
  </div>
  </div>
- <aside>Example 1.1, part 1: the set-up.</aside>
+ <aside>Example 2.1, part 1: the set-up.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Example 1.1: convolving two pulses</h2><p class="st">Example 1.1 · part 2 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Example 2.1: convolving two pulses</h2><p class="st">Example 2.1 · part 2 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.1</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.1</p></div>
    <p class="gx"><span class="m">x(t)=2\,\Pi(t/2)</span>, of height <span class="m">2</span> and width <span class="m">2</span>, and <span class="m">h(t)=\Pi(t-\tfrac12)</span>, of height <span class="m">1</span> and width <span class="m">1</span>.</p>
    <p class="q on"><b>(a)</b> Find and sketch <span class="m">y(t)=x(t)*h(t)</span>.</p><p class="q"><b>(b)</b> Find the largest value of <span class="m">y(t)</span>.</p>
   </div>
@@ -93,15 +93,15 @@
   </div>
  </div>
  </div>
- <aside>Example 1.1, part 2: the integral in each case of overlap.</aside>
+ <aside>Example 2.1, part 2: the integral in each case of overlap.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Example 1.1: convolving two pulses</h2><p class="st">Example 1.1 · part 3 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Example 2.1: convolving two pulses</h2><p class="st">Example 2.1 · part 3 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div style="display:flex;flex-direction:column;gap:6px"><div style="flex:1" class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.1</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.1</p></div>
    <p class="gx"><span class="m">x(t)=2\,\Pi(t/2)</span>, of height <span class="m">2</span> and width <span class="m">2</span>, and <span class="m">h(t)=\Pi(t-\tfrac12)</span>, of height <span class="m">1</span> and width <span class="m">1</span>.</p>
    <p class="q on"><b>(a)</b> Find and sketch <span class="m">y(t)=x(t)*h(t)</span>.</p><p class="q on"><b>(b)</b> Find the largest value of <span class="m">y(t)</span>.</p>
   </div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Use the sum of the widths, <span class="m">2+1=3</span>, not the larger width, for the width of <span class="m">y</span>.</p></div></div></div>
@@ -110,11 +110,11 @@
   </div>
  </div>
  </div>
- <aside>Example 1.1, part 3: the answer, its sketch and the area check.</aside>
+ <aside>Example 2.1, part 3: the answer, its sketch and the area check.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>The step response of a system</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>The step response of a system</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div style="display:flex;flex-direction:column;gap:6px"><div style="flex:1" class="panel ctl ">
@@ -131,7 +131,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Causal or stable?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Causal or stable?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div style="display:flex;flex-direction:column;gap:6px"><div style="flex:1" class="panel ctl ">
@@ -148,7 +148,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.1 · Signals and systems</p></div><h2>Convolving with impulses</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.1 · Signals and systems</p></div><h2>Convolving with impulses</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div style="display:flex;flex-direction:column;gap:6px"><div style="flex:1" class="panel ctl ">

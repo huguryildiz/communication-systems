@@ -1,9 +1,9 @@
-/* Course notes — front matter and Chapter 1.
+/* Course notes — front matter and Chapter 2.
 
-   The front matter lives here because Chapter 1 is the first chapter file the
-   builder finds. Module 0 is an orientation and has no chapter of its own.
+   The front matter lives here because Chapter 2 is the first chapter file the
+   builder finds. Module 1 is an orientation and has no chapter of its own.
 
-   Chapter 1 carries the teaching slides of Module 1 in their order, one h3 to a
+   Chapter 2 carries the teaching slides of Module 2 in their order, one h3 to a
    slide, with the step each slide leaves out written back in. A slide split
    into parts is one h3 here, and a split worked example is one example. Every
    figure below is drawn from the same data as the slide figure it stands for;
@@ -120,7 +120,7 @@ function figLti(){
   a.note(0.03, 0.35, '\\text{area }1', {tex:true, color:C.h, fs:13});
   return stack(560, [[d,150],[a.svg(),240]]);
 }
-/* Example 1.1: x(t) = 2 Pi(t/2), h(t) = Pi(t - 1/2) and their trapezoid */
+/* Example 2.1: x(t) = 2 Pi(t/2), h(t) = Pi(t - 1/2) and their trapezoid */
 function figExConv(){
   const a = P.Axes(SZ({xr:[-2,3],yr:[-0.2,2.6],xlabel:'t',ylabel:'\\text{amplitude}',xstep:1,ystep:1}));
   pw(a, [[-2,0],[-1,0],[-1,2],[1,2],[1,0],[3,0]], {color:C.in, width:1.5, dash:'6 5'});
@@ -609,11 +609,11 @@ window.C1 = [
 
 {t:'h1', text:'Contents', rule:false},
 {t:'toc', items:[
- ['1','Signals and linear systems','Five basic signals, the impulse and convolution. The Fourier series and the response of an LTI system to a periodic input. The Fourier transform, its properties and pairs, and the transform of a periodic signal. Ideal and practical filters and four measures of bandwidth. Energy and power and their spectral densities. The Hilbert transform. Bandpass signals, their in-phase and quadrature components, and the complex envelope.','PS CH2.1&ndash;2.7'],
- ['2','Amplitude modulation','The carrier and the modulation property. Double-sideband suppressed-carrier AM, its spectrum, power, coherent demodulation and carrier synchronisation. Conventional AM, the envelope detector, its spectrum, power, efficiency and modulation index. Single-sideband AM by filtering and by the Hilbert transform, and its demodulation. Vestigial-sideband AM and the VSB filter condition. Power-law, switching, balanced and ring modulators, and the choice of detector RC. Frequency-division and quadrature-carrier multiplexing. The superheterodyne receiver and the image frequency.','PS CH3.1&ndash;3.5'],
- ['3','Angle modulation','The angle of a carrier and the instantaneous frequency. Phase and frequency modulation, their relation, the peak deviations and the modulation indices, and narrowband angle modulation. Angle modulation by a tone: the Bessel line spectrum, the Bessel functions, the constant power and Carson\'s rule. Carson\'s rule for any message, and narrowband against wideband FM. Direct and indirect FM, the discriminator, the balanced discriminator and the phase-locked loop. FM broadcasting: the band plan, the superheterodyne receiver, the limiter and FM stereo.','PS CH4.1&ndash;4.4'],
- ['4','Probability and random processes','Probability, conditional probability, total probability and Bayes\' rule on a binary channel. Random variables, the CDF, PDF and PMF, mean and variance. The Gaussian variable and $Q(x)$. Functions of a random variable, two random variables, covariance and correlation, sums and the central limit theorem. Random processes, their mean and autocorrelation. Wide-sense stationary and cyclostationary processes, ergodicity in the mean, cross-correlation and sums of processes. Processes through LTI systems and the power spectral density. Gaussian processes, thermal noise and white noise. Filtered noise, the equivalent noise bandwidth, and bandpass noise with its in-phase and quadrature parts.','PS CH5.1&ndash;5.3'],
- ['5','Noise in analog communication','The receiver model and the output signal-to-noise ratio. Noise in baseband and coherent DSB-SC systems. Noise in SSB, and in conventional AM with coherent and envelope detection, its efficiency and the threshold effect. The phase noise of angle modulation, the output noise spectra of PM and FM, their output SNR and the trade of bandwidth for SNR. The FM threshold, design at threshold, and pre-emphasis and de-emphasis. A comparison of the analog systems by bandwidth, power and implementation. Thermal noise, noise-equivalent bandwidth, effective noise temperature, noise figure and the Friis formula, transmission loss and repeaters.','PS CH6.1&ndash;6.4'],
+ ['2','Signals and linear systems','Five basic signals, the impulse and convolution. The Fourier series and the response of an LTI system to a periodic input. The Fourier transform, its properties and pairs, and the transform of a periodic signal. Ideal and practical filters and four measures of bandwidth. Energy and power and their spectral densities. The Hilbert transform. Bandpass signals, their in-phase and quadrature components, and the complex envelope.','PS CH2.1&ndash;2.7'],
+ ['3','Amplitude modulation','The carrier and the modulation property. Double-sideband suppressed-carrier AM, its spectrum, power, coherent demodulation and carrier synchronisation. Conventional AM, the envelope detector, its spectrum, power, efficiency and modulation index. Single-sideband AM by filtering and by the Hilbert transform, and its demodulation. Vestigial-sideband AM and the VSB filter condition. Power-law, switching, balanced and ring modulators, and the choice of detector RC. Frequency-division and quadrature-carrier multiplexing. The superheterodyne receiver and the image frequency.','PS CH3.1&ndash;3.5'],
+ ['4','Angle modulation','The angle of a carrier and the instantaneous frequency. Phase and frequency modulation, their relation, the peak deviations and the modulation indices, and narrowband angle modulation. Angle modulation by a tone: the Bessel line spectrum, the Bessel functions, the constant power and Carson\'s rule. Carson\'s rule for any message, and narrowband against wideband FM. Direct and indirect FM, the discriminator, the balanced discriminator and the phase-locked loop. FM broadcasting: the band plan, the superheterodyne receiver, the limiter and FM stereo.','PS CH4.1&ndash;4.4'],
+ ['5','Probability and random processes','Probability, conditional probability, total probability and Bayes\' rule on a binary channel. Random variables, the CDF, PDF and PMF, mean and variance. The Gaussian variable and $Q(x)$. Functions of a random variable, two random variables, covariance and correlation, sums and the central limit theorem. Random processes, their mean and autocorrelation. Wide-sense stationary and cyclostationary processes, ergodicity in the mean, cross-correlation and sums of processes. Processes through LTI systems and the power spectral density. Gaussian processes, thermal noise and white noise. Filtered noise, the equivalent noise bandwidth, and bandpass noise with its in-phase and quadrature parts.','PS CH5.1&ndash;5.3'],
+ ['6','Noise in analog communication','The receiver model and the output signal-to-noise ratio. Noise in baseband and coherent DSB-SC systems. Noise in SSB, and in conventional AM with coherent and envelope detection, its efficiency and the threshold effect. The phase noise of angle modulation, the output noise spectra of PM and FM, their output SNR and the trade of bandwidth for SNR. The FM threshold, design at threshold, and pre-emphasis and de-emphasis. A comparison of the analog systems by bandwidth, power and implementation. Thermal noise, noise-equivalent bandwidth, effective noise temperature, noise figure and the Friis formula, transmission loss and repeaters.','PS CH6.1&ndash;6.4'],
  ['A','Summary of formulas','The results each chapter carries forward, as question and answer, one table a chapter, in course order and without derivations.','&mdash;']
 ]},
 
@@ -622,12 +622,12 @@ window.C1 = [
 {t:'p', text:'The course writes $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. The Fourier transform is taken in the frequency variable $f$, in hertz: $X(f)=\\int_{-\\infty}^{\\infty}x(t)\\,e^{-j2\\pi ft}\\,\\mathrm{d}t$. The imaginary unit is $j$.'},
 {t:'p', text:'Noise is white with <b>two-sided</b> power spectral density $N_0/2$ watts per hertz. A bandpass noise is written $n(t)=n_I(t)\\cos(2\\pi f_ct)-n_Q(t)\\sin(2\\pi f_ct)$. A cross-correlation is $R_{XY}(\\tau)=E[X(t+\\tau)\\,Y(t)]$.'},
 {t:'p', text:'Energy and power are those delivered to a $1\\ \\Omega$ resistor. The unit step is written $u_{-1}(t)$, because $u(t)$ names the modulated wave.'},
-{t:'p', text:'A <b>PS</b> marker points to the related section of Proakis and Salehi, <i>Fundamentals of Communication Systems</i>, second edition. Course chapter $n$ is textbook chapter $n+1$.'},
+{t:'p', text:'A <b>PS</b> marker points to the related section of Proakis and Salehi, <i>Fundamentals of Communication Systems</i>, second edition. Course chapter $n$ is textbook chapter $n$. Textbook Chapter 1 belongs to the orientation module, which has no chapter in these notes.'},
 
 {t:'page'},
 
-/* ================= CHAPTER 1 ================= */
-{t:'h1', num:'CHAPTER 1', text:'Signals and linear systems'},
+/* ================= CHAPTER 2 ================= */
+{t:'h1', num:'CHAPTER 2', text:'Signals and linear systems'},
 {t:'p', lead:true, text:'Every signal in this course is a sum of sinusoids. A linear system changes each sinusoid on its own.'},
 {t:'p', text:'Two results carry through the chapter. The Fourier transform $X(f)$ tells how much of each frequency a signal holds. A short pulse needs a wide band of frequencies.'},
 {t:'p', text:'A linear time-invariant system multiplies the spectrum by $H(f)$, so $Y(f)=X(f)H(f)$. A filter that cuts the high frequencies rounds the corners of a pulse.'},
@@ -636,8 +636,8 @@ window.C1 = [
  {svg:()=>figOpenOut(), cap:'The pulse (dashed) and the filter output $y(t)$. Without its high frequencies the pulse loses its sharp corners.'}
 ]},
 
-/* ---------------------------------------------------------------- 1.1 */
-{t:'h2', num:'1.1', text:'Signals and systems'},
+/* ---------------------------------------------------------------- 2.1 */
+{t:'h2', num:'2.1', text:'Signals and systems'},
 
 {t:'h3', text:'Five basic signals'},
 {t:'p', text:'Five signals recur through the course. Each one, shifted and scaled, builds the signals of the later chapters.'},
@@ -682,7 +682,7 @@ window.C1 = [
 {t:'p', text:'For example, $h(t)=e^{-3t}u_{-1}(t)$ is causal, because it is zero for $t<0$. It is stable, because $\\int_0^{\\infty}e^{-3t}\\,\\mathrm{d}t=\\big[-\\tfrac13e^{-3t}\\big]_0^{\\infty}=\\tfrac13$ is finite.'},
 {t:'p', text:'A second example: the system with $h(t)=\\delta(t-3)$ has the output $y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-3-\\tau)\\,\\mathrm{d}\\tau=x(t-3)$. The system is a delay of $3$.'},
 
-{t:'ex', hd:'Example 1.1 — convolving two pulses', rows:[
+{t:'ex', hd:'Example 2.1 — convolving two pulses', rows:[
  ['Given','$x(t)=2\\,\\Pi(t/2)$, of height $2$ and width $2$, and $h(t)=\\Pi(t-\\tfrac12)$, of height $1$ and width $1$.'],
  ['Find','$y(t)=x(t)*h(t)$, its sketch, and its largest value.'],
  ['Method','Use the convolution integral: flip $h$, slide it across $x$, and integrate the product over the overlap. Both signals are constant where they are nonzero, so each integral is a height times a length.'],
@@ -694,7 +694,7 @@ window.C1 = [
  ['Solution','Collect the cases. $$y(t)=\\begin{cases}2(t+1),&-1\\le t<0\\\\2,&0\\le t<1\\\\2(2-t),&1\\le t<2\\\\0,&\\text{otherwise}\\end{cases}$$ A ramp up, a flat top of height $2$, and a ramp down: a trapezoid. Its largest value is $2$.'],
  ['Check','The area of a convolution is the product of the areas. $x$ has area $2\\times2=4$ and $h$ has area $1$, so $y$ must have area $4\\times1=4$. The two ramps have area $\\tfrac12\\cdot1\\cdot2=1$ each and the top has area $1\\cdot2=2$. The total is $1+2+1=4$.']
 ]},
-{t:'fig', svg:()=>narrow(figExConv(),60), cap:'Example 1.1: $x(t)$ and $h(t)$ (dashed) and their convolution $y(t)$, a trapezoid of height $2$ from $t=-1$ to $t=2$.', short:'Example 1.1: the convolution of two pulses.'},
+{t:'fig', svg:()=>narrow(figExConv(),60), cap:'Example 2.1: $x(t)$ and $h(t)$ (dashed) and their convolution $y(t)$, a trapezoid of height $2$ from $t=-1$ to $t=2$.', short:'Example 2.1: the convolution of two pulses.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use the sum of the widths, $2+1=3$, not the larger width, for the width of $y$.'},
 
 {t:'h3', text:'Signals and systems around us'},
@@ -703,8 +703,8 @@ window.C1 = [
 ...gallery(GAL_BASICS),
 {t:'box', kind:'warn', hd:'Convolution', html:'The moving average is a convolution with a pulse of area $1$. A wider pulse gives a smoother output that reacts later.'},
 
-/* ---------------------------------------------------------------- 1.2 */
-{t:'h2', num:'1.2', text:'Fourier series'},
+/* ---------------------------------------------------------------- 2.2 */
+{t:'h2', num:'2.2', text:'Fourier series'},
 
 {t:'h3', text:'The Fourier series'},
 {t:'p', text:'A <b>periodic</b> signal repeats every $T_0$ seconds. It holds only the <b>harmonics</b> $nf_0$, where $f_0=1/T_0$ is the <b>fundamental frequency</b>.'},
@@ -728,7 +728,7 @@ window.C1 = [
 {t:'p', text:'For example, $x(t)=3+4\\cos(2\\pi\\,100\\,t)$ has $4\\cos(2\\pi\\,100\\,t)=2e^{j2\\pi\\,100\\,t}+2e^{-j2\\pi\\,100\\,t}$. So $x_0=3$ and $x_1=x_{-1}=2$.'},
 {t:'p', text:'A second example: with $f_0=250$ Hz and $T_0=4$ ms, the average $\\frac{1}{T_0}\\int_0^{T_0}e^{j2\\pi\\,3f_0t}\\,\\mathrm{d}t$ is $0$. The exponential turns three whole times in one period. That is Step 1 with $k=3$.'},
 
-{t:'ex', hd:'Example 1.2 — the series of a pulse train', rows:[
+{t:'ex', hd:'Example 2.2 — the series of a pulse train', rows:[
  ['Given','$x(t)$ has period $T_0=4$ ms. On $|t|<2$ ms it is $1$ for $|t|<0.5$ ms and $0$ elsewhere. Each pulse has width $\\tau=1$ ms, and $f_0=1/T_0=250$ Hz.'],
  ['Find','The coefficients $x_n$, a sketch of the lines, and the average $x_0$.'],
  ['Method','Use the analysis formula over the period $|t|<T_0/2$. The train is $1$ only on the pulse, so the integral runs over the pulse alone. The result is a sinc, whose zeros are easy to read.'],
@@ -739,7 +739,7 @@ window.C1 = [
  ['Solution','$x_n=\\tfrac14\\operatorname{sinc}(n/4)$: lines every $250$ Hz under the envelope $\\tfrac14\\operatorname{sinc}(f\\tau)$, with every fourth line missing. The average is $x_0=\\tfrac14$.'],
  ['Check','$x_0$ must be the average of the train. The train is $1$ for $1$ ms of every $4$ ms, so its average is $1/4$.']
 ]},
-{t:'fig', svg:()=>narrow(figExFs(),60), cap:'Example 1.2: the lines $x_n=\\tfrac14\\operatorname{sinc}(n/4)$ every $250$ Hz under the envelope $\\tfrac14\\operatorname{sinc}(f\\tau)$ (dashed), with $\\tau=1$ ms. The lines at $\\pm1$, $\\pm2$ and $\\pm3$ kHz are zero.', short:'Example 1.2: the lines of a pulse train.'},
+{t:'fig', svg:()=>narrow(figExFs(),60), cap:'Example 2.2: the lines $x_n=\\tfrac14\\operatorname{sinc}(n/4)$ every $250$ Hz under the envelope $\\tfrac14\\operatorname{sinc}(f\\tau)$ (dashed), with $\\tau=1$ ms. The lines at $\\pm1$, $\\pm2$ and $\\pm3$ kHz are zero.', short:'Example 2.2: the lines of a pulse train.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use the factor $1/T_0$, not the integral alone, for $x_n$. The integral alone gives $x_0=1$ ms, not the average $\\tfrac14$.'},
 
 {t:'h3', text:'A periodic signal through an LTI system'},
@@ -749,7 +749,7 @@ window.C1 = [
 {t:'p', text:'A periodic input is a sum of exponentials at the harmonics, and the system is linear. So each harmonic is scaled by $H(nf_0)$.'},
 {t:'eqbox', cap:'Step 2 · Each harmonic is scaled', tex:'y(t)=\\sum_{n=-\\infty}^{\\infty}x_n\\,H(nf_0)\\,e^{j2\\pi nf_0t}',
  after:'The output is periodic with the same $T_0$, and its coefficients are $y_n=x_nH(nf_0)$.'},
-{t:'p', text:'Now pass the pulse train of Example 1.2 through an ideal lowpass filter with cutoff $600$ Hz. The filter has $H(f)=1$ for $|f|<600$ Hz and $0$ elsewhere.'},
+{t:'p', text:'Now pass the pulse train of Example 2.2 through an ideal lowpass filter with cutoff $600$ Hz. The filter has $H(f)=1$ for $|f|<600$ Hz and $0$ elsewhere.'},
 {t:'eqbox', cap:'Step 3 · Keep the lines in the band', tex:'\\begin{aligned}y(t)&=\\sum_{n=-2}^{2}x_n\\,e^{j2\\pi n\\,250\\,t}\\\\&=x_0+2x_1\\cos(2\\pi\\,250\\,t)+2x_2\\cos(2\\pi\\,500\\,t)\\end{aligned}',
  after:'$H(nf_0)=1$ where $|n|\\cdot250<600$, that is $|n|\\le2$, and $0$ elsewhere. The train is real and even, so $x_{-n}=x_n$ and each pair makes a cosine.'},
 {t:'p', text:'Put in $x_n=\\tfrac14\\operatorname{sinc}(n/4)$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$ and $x_0=0.25$.'},
@@ -764,8 +764,8 @@ window.C1 = [
 ...gallery(GAL_FS),
 {t:'box', kind:'warn', hd:'Average value', html:'$x_0$ is the average over one period. The rectified mains has $x_0=2/\\pi$ of its peak, the dc a power supply starts from.'},
 
-/* ---------------------------------------------------------------- 1.3 */
-{t:'h2', num:'1.3', text:'Fourier transform'},
+/* ---------------------------------------------------------------- 2.3 */
+{t:'h2', num:'2.3', text:'Fourier transform'},
 
 {t:'h3', text:'The Fourier transform'},
 {t:'p', text:'A signal that never repeats is not limited to harmonics. Its spectrum is a curve, not a set of lines.'},
@@ -787,7 +787,7 @@ window.C1 = [
 {t:'p', text:'For example, a pulse of height $3$ V and width $2$ ms has $X(0)=\\int_{-\\infty}^{\\infty}x(t)\\,\\mathrm{d}t$, the area of the pulse: $3\\times2=6$ V·ms.'},
 {t:'p', text:'With $1$ ms pulses repeated every $T_0=8$ ms, the lines $T_0x_n$ sit at $nf_0$. They are $f_0=1/T_0=1/(8\\ \\text{ms})=125$ Hz apart.'},
 
-{t:'ex', hd:'Example 1.3 — the transform of a pulse', rows:[
+{t:'ex', hd:'Example 2.3 — the transform of a pulse', rows:[
  ['Given','$x(t)=A\\,\\Pi(t/T)$ with $A=2$ and $T=1$ ms.'],
  ['Find','$X(f)$, its sketch, and its first zero for $f>0$.'],
  ['Method','Use the definition of the transform. The pulse is zero outside $|t|<T/2$, so the integral runs over the pulse alone. Euler\'s formula then turns the result into a sinc.'],
@@ -798,10 +798,10 @@ window.C1 = [
  ['Solution','$X(f)=AT\\operatorname{sinc}(fT)=2\\operatorname{sinc}(fT)$ ms. Its height at $f=0$ is $2$ ms, and its first zero for $f>0$ is at $1/T=1$ kHz.'],
  ['Check','$X(0)=\\int_{-\\infty}^{\\infty}x(t)\\,\\mathrm{d}t$ is the area of the pulse, $A\\times T=2\\times1=2$ ms.']
 ]},
-{t:'fig', svg:()=>narrow(figExRect(),60), cap:'Example 1.3: $X(f)=2T\\operatorname{sinc}(fT)$ with $T=1$ ms. The height at $f=0$ is $2T=2$ ms, and the zeros fall at every nonzero multiple of $1$ kHz.', short:'Example 1.3: the transform of a pulse.'},
+{t:'fig', svg:()=>narrow(figExRect(),60), cap:'Example 2.3: $X(f)=2T\\operatorname{sinc}(fT)$ with $T=1$ ms. The height at $f=0$ is $2T=2$ ms, and the zeros fall at every nonzero multiple of $1$ kHz.', short:'Example 2.3: the transform of a pulse.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use $\\sin(\\pi fT)/(\\pi f)$, not $\\sin(fT)/f$. Losing the $\\pi$ puts the zeros at $k\\pi/T$ instead of $k/T$.'},
 
-{t:'ex', hd:'Example 1.4 — a decaying exponential', rows:[
+{t:'ex', hd:'Example 2.4 — a decaying exponential', rows:[
  ['Given','$x(t)=e^{-at}u_{-1}(t)$ with $a=2\\ \\text{s}^{-1}$.'],
  ['Find','$X(f)$, $|X(f)|$ and $\\angle X(f)$, and the value $|X(0)|$.'],
  ['Method','Use the definition. The step cuts the integral at $t=0$, and the two exponentials combine into one. Then read the magnitude and the angle of a quotient.'],
@@ -812,21 +812,21 @@ window.C1 = [
  ['Solution','$X(f)=1/(a+j2\\pi f)$, $|X(f)|=1/\\sqrt{a^2+4\\pi^2f^2}$ and $\\angle X(f)=-\\tan^{-1}(2\\pi f/a)$. With $a=2\\ \\text{s}^{-1}$, $|X(0)|=1/a=0.5$ s.'],
  ['Check','$|X(0)|=0.5$ s is the area under $e^{-2t}$ for $t\\ge0$. At $f=a/(2\\pi)=0.318$ Hz, $|X|=1/\\sqrt{a^2+a^2}=|X(0)|/\\sqrt2$ and $\\angle X=-\\tan^{-1}(1)=-45^\\circ$. The phase is odd in $f$.']
 ]},
-{t:'fig', svg:()=>narrow(figExExp(),60), cap:'Example 1.4: the magnitude and the phase of $X(f)$ for $a=2\\ \\text{s}^{-1}$. The dotted line is $|X(0)|/\\sqrt2$, reached at $f=a/(2\\pi)=0.318$ Hz.', short:'Example 1.4: the transform of a decaying exponential.'},
+{t:'fig', svg:()=>narrow(figExExp(),60), cap:'Example 2.4: the magnitude and the phase of $X(f)$ for $a=2\\ \\text{s}^{-1}$. The dotted line is $|X(0)|/\\sqrt2$, reached at $f=a/(2\\pi)=0.318$ Hz.', short:'Example 2.4: the transform of a decaying exponential.'},
 {t:'box', kind:'err', hd:'Common error', html:'Keep the step, and integrate from $0$, not from $-\\infty$. Without the step, $e^{-at}$ grows without bound for $t<0$ and the integral does not exist.'},
 
-{t:'ex', hd:'Example 1.5 — the sign function', rows:[
+{t:'ex', hd:'Example 2.5 — the sign function', rows:[
  ['Given','$x(t)=\\operatorname{sgn}(t)$, which is not absolutely integrable.'],
  ['Find','$X(f)$ as a limit, its magnitude and phase, and $\\angle X(f)$ at $f=2$ Hz.'],
  ['Method','The definition does not converge for $\\operatorname{sgn}(t)$. So write it as the limit of two decaying exponentials, transform each, and take the limit of the transforms.'],
  ['Step 1 · A limit of two exponentials','For $a>0$ both terms have finite area, so each has a transform. As $a\\to0$ they tend to $+1$ for $t>0$ and $-1$ for $t<0$. $$\\operatorname{sgn}(t)=\\lim_{a\\to0}\\big[e^{-at}u_{-1}(t)-e^{at}u_{-1}(-t)\\big]$$'],
- ['Step 2 · Transform the second term','The first term has the transform $1/(a+j2\\pi f)$ of Example 1.4. The second term is nonzero for $t<0$ only. At $t\\to-\\infty$, $e^{at}\\to0$. $$\\begin{aligned}\\int_{-\\infty}^{0}e^{at}e^{-j2\\pi ft}\\,\\mathrm{d}t&=\\left[\\frac{e^{(a-j2\\pi f)t}}{a-j2\\pi f}\\right]_{-\\infty}^{0}\\\\&=\\frac{1}{a-j2\\pi f}\\end{aligned}$$'],
+ ['Step 2 · Transform the second term','The first term has the transform $1/(a+j2\\pi f)$ of Example 2.4. The second term is nonzero for $t<0$ only. At $t\\to-\\infty$, $e^{at}\\to0$. $$\\begin{aligned}\\int_{-\\infty}^{0}e^{at}e^{-j2\\pi ft}\\,\\mathrm{d}t&=\\left[\\frac{e^{(a-j2\\pi f)t}}{a-j2\\pi f}\\right]_{-\\infty}^{0}\\\\&=\\frac{1}{a-j2\\pi f}\\end{aligned}$$'],
  ['Step 3 · Subtract and take the limit','Put both terms over the common denominator $(a+j2\\pi f)(a-j2\\pi f)=a^2+4\\pi^2f^2$. Then set $a=0$, for $f\\neq0$. $$\\begin{aligned}X(f)&=\\lim_{a\\to0}\\left[\\frac{1}{a+j2\\pi f}-\\frac{1}{a-j2\\pi f}\\right]\\\\&=\\lim_{a\\to0}\\frac{(a-j2\\pi f)-(a+j2\\pi f)}{a^2+4\\pi^2f^2}\\\\&=\\lim_{a\\to0}\\frac{-j4\\pi f}{a^2+4\\pi^2f^2}\\\\&=\\frac{-j}{\\pi f}=\\frac{1}{j\\pi f}\\end{aligned}$$'],
  ['Step 4 · Magnitude and phase','$X(f)=-j/(\\pi f)$ is purely imaginary. Its imaginary part is negative for $f>0$ and positive for $f<0$. $$\\begin{aligned}|X(f)|&=\\frac{1}{\\pi|f|}\\\\\\angle X(f)&=\\begin{cases}-90^\\circ,&f>0\\\\+90^\\circ,&f<0\\end{cases}\\end{aligned}$$'],
  ['Solution','$\\operatorname{sgn}(t)\\leftrightarrow1/(j\\pi f)$. At $f=2$ Hz, $X(2)=1/(j2\\pi)=-j/(2\\pi)$, a negative imaginary number, so $\\angle X(2)=-90^\\circ$.'],
  ['Check','$X(-f)=1/(-j\\pi f)=X^*(f)$, as for every real signal. $|X(2)|=1/(2\\pi)$.']
 ]},
-{t:'fig', svg:()=>narrow(figExSgn(),60), cap:'Example 1.5: the magnitude $1/(\\pi|f|)$ and the phase of $X(f)=1/(j\\pi f)$. The phase is $-90^\\circ$ for $f>0$ and $+90^\\circ$ for $f<0$.', short:'Example 1.5: the transform of the sign function.'},
+{t:'fig', svg:()=>narrow(figExSgn(),60), cap:'Example 2.5: the magnitude $1/(\\pi|f|)$ and the phase of $X(f)=1/(j\\pi f)$. The phase is $-90^\\circ$ for $f>0$ and $+90^\\circ$ for $f<0$.', short:'Example 2.5: the transform of the sign function.'},
 {t:'box', kind:'err', hd:'Common error', html:'Use a limit of exponentials, not the definition directly, for $\\operatorname{sgn}(t)$. The integral of the definition does not converge.'},
 
 {t:'h3', text:'Properties of the Fourier transform'},
@@ -865,7 +865,7 @@ window.C1 = [
 {t:'p', text:'A delay of $2$ ms changes only the phase of the transform of $\\Pi(t)$. The factor $e^{-j2\\pi ft_0}$ has magnitude $1$.'},
 {t:'p', text:'With $t$ in ms and a delay $t_0=0.25$ ms, the phase added at $f=0.5$ kHz is $-2\\pi ft_0=-2\\pi\\times0.5\\times0.25=-\\pi/4$, that is $-45^\\circ$.'},
 
-{t:'ex', hd:'Example 1.6 — the signal of a flat band', rows:[
+{t:'ex', hd:'Example 2.6 — the signal of a flat band', rows:[
  ['Given','$G(f)=\\frac{A}{2W}$ for $|f|<W$ and $0$ elsewhere, with $A=1$ and $W=1$ kHz.'],
  ['Find','$g(t)$, its sketch, and its first zero for $t>0$.'],
  ['Method','Use the inverse transform. $G(f)$ is zero outside the band, so only $|f|<W$ adds to the integral. The variable of integration is $f$, and Euler\'s formula turns the result into a sinc.'],
@@ -876,10 +876,10 @@ window.C1 = [
  ['Solution','$g(t)=A\\operatorname{sinc}(2Wt)$, a sinc pulse of peak $1$. Its first zero for $t>0$ is at $t=1/(2W)=0.5$ ms.'],
  ['Check','$g(0)=\\int_{-\\infty}^{\\infty}G(f)\\,\\mathrm{d}f$ is the area of the band: $\\tfrac{A}{2W}\\cdot2W=A=1$.']
 ]},
-{t:'fig', svg:()=>narrow(figExDual(),60), cap:'Example 1.6: $g(t)=\\operatorname{sinc}(2Wt)$ for $W=1$ kHz, with $t$ in ms. The peak is $1$ and the zeros fall every $0.5$ ms.', short:'Example 1.6: the signal of a flat band.'},
+{t:'fig', svg:()=>narrow(figExDual(),60), cap:'Example 2.6: $g(t)=\\operatorname{sinc}(2Wt)$ for $W=1$ kHz, with $t$ in ms. The peak is $1$ and the zeros fall every $0.5$ ms.', short:'Example 2.6: the signal of a flat band.'},
 {t:'box', kind:'err', hd:'Common error', html:'Put the first zero at $1/(2W)$, not at $1/W$. The zeros of $\\operatorname{sinc}(2Wt)$ are at $t=k/(2W)$.'},
 
-{t:'ex', hd:'Example 1.7 — a pulse on a carrier', rows:[
+{t:'ex', hd:'Example 2.7 — a pulse on a carrier', rows:[
  ['Given','$g(t)=x(t)\\cos(2\\pi f_ct)$ with $x(t)=\\Pi(t/T)$, $T=1$ ms and $f_c=5$ kHz.'],
  ['Find','$|G(f)|$, its sketch, and its value at $f=f_c$.'],
  ['Method','Split the carrier into two exponentials with Euler\'s formula. The frequency-shift property then moves $X(f)$ to $\\pm f_c$. Finally put in the transform of the pulse.'],
@@ -890,7 +890,7 @@ window.C1 = [
  ['Solution','$|G(f)|$ is two sinc copies of height $\\tfrac T2=0.5$ ms, centred at $\\pm5$ kHz. $G(f_c)=0.5$ ms.'],
  ['Check','The area under $G(f)$ is $g(0)$. Each copy has area $\\tfrac T2\\cdot\\tfrac1T=\\tfrac12$, so the total area is $1$. Also $g(0)=x(0)\\cos0=1$.']
 ]},
-{t:'fig', svg:()=>narrow(figExMod(),60), cap:'Example 1.7: $|X(f)|$ of the $1$ ms pulse (dashed) and $|G(f)|$ after multiplying by $\\cos(2\\pi f_ct)$ with $f_c=5$ kHz: two copies of half height.', short:'Example 1.7: the spectrum of a pulse on a carrier.'},
+{t:'fig', svg:()=>narrow(figExMod(),60), cap:'Example 2.7: $|X(f)|$ of the $1$ ms pulse (dashed) and $|G(f)|$ after multiplying by $\\cos(2\\pi f_ct)$ with $f_c=5$ kHz: two copies of half height.', short:'Example 2.7: the spectrum of a pulse on a carrier.'},
 {t:'box', kind:'err', hd:'Common error', html:'Keep the factor $\\tfrac12$ in each copy. Each copy has half the height of $X(f)$, not its full height.'},
 
 {t:'h3', text:'Convolution and multiplication'},
@@ -905,7 +905,7 @@ window.C1 = [
  after:'The inner integral is the definition of $X_1$ at $f-\\nu$.'},
 {t:'p', text:'Take $x_2(t)=\\cos(2\\pi f_ct)$, whose transform is two impulses of weight $\\tfrac12$. Convolving with $\\delta(f-f_c)$ moves $X(f)$ to $f_c$.'},
 {t:'eqbox', cap:'Step 2 · Multiply by a carrier', tex:'\\begin{aligned}x(t)\\cos(2\\pi f_ct)&\\leftrightarrow X(f)*\\big[\\tfrac12\\delta(f-f_c)+\\tfrac12\\delta(f+f_c)\\big]\\\\&=\\tfrac12X(f-f_c)+\\tfrac12X(f+f_c)\\end{aligned}',
- after:'This is the result of Example 1.7, reached a second way.'},
+ after:'This is the result of Example 2.7, reached a second way.'},
 {t:'p', text:'An LTI system is a convolution with $h(t)$. In frequency it is a product with $H(f)$, the transform of $h(t)$.'},
 {t:'eqbox', cap:'An LTI system in frequency', tex:'y(t)=x(t)*h(t)\\quad\\Longrightarrow\\quad Y(f)=X(f)\\,H(f)',
  after:'Filtering is multiplication by $H(f)$. A frequency where $H(f)=0$ is missing from the output.'},
@@ -955,8 +955,8 @@ window.C1 = [
 ...gallery(GAL_FT),
 {t:'box', kind:'warn', hd:'Moved by a carrier', html:'Multiplying by $\\cos(2\\pi f_ct)$ moves the same shape to $\\pm f_c$ with half the height.'},
 
-/* ---------------------------------------------------------------- 1.4 */
-{t:'h2', num:'1.4', text:'Filters and bandwidth'},
+/* ---------------------------------------------------------------- 2.4 */
+{t:'h2', num:'2.4', text:'Filters and bandwidth'},
 
 {t:'h3', text:'Ideal and practical filters'},
 {t:'p', text:'A <b>filter</b> is an LTI system chosen for what it does to each frequency. Its magnitude response $|H(f)|$ says which frequencies pass.'},
@@ -981,7 +981,7 @@ window.C1 = [
 ]},
 {t:'p', text:'For example, a pulse of width $T=0.5$ ms moved to $f_c=100$ kHz has zeros $1/T=2$ kHz on each side of $f_c$. Its null-to-null bandwidth is $2/T=4$ kHz.'},
 
-{t:'ex', hd:'Example 1.8 — a 3 dB bandwidth', rows:[
+{t:'ex', hd:'Example 2.8 — a 3 dB bandwidth', rows:[
  ['Given','A filter has $|H(f)|=1/\\sqrt{1+(f/10^4)^2}$, with $f$ in Hz.'],
  ['Find','The type of the filter and its $3$ dB bandwidth.'],
  ['Method','Power goes as $|H|^2$, so work with $|H(f)|^2$. The <b>$3$ dB edge</b> $f_0$ is where the power gain falls to half its peak.'],
@@ -991,10 +991,10 @@ window.C1 = [
  ['Solution','A lowpass filter with $B_{3\\text{dB}}=10$ kHz. The bandwidth counts positive frequencies only.'],
  ['Check','$|H(10^4)|=1/\\sqrt{1+1}=1/\\sqrt2=0.707$, and $20\\log_{10}0.707=-3.01$ dB.']
 ]},
-{t:'fig', svg:()=>narrow(fig3db(),60), cap:'Example 1.8: $|H(f)|$ with the level $1/\\sqrt2$ of its peak. The dotted lines cross the curve at $\\pm10$ kHz.', short:'Example 1.8: a 3 dB bandwidth.'},
+{t:'fig', svg:()=>narrow(fig3db(),60), cap:'Example 2.8: $|H(f)|$ with the level $1/\\sqrt2$ of its peak. The dotted lines cross the curve at $\\pm10$ kHz.', short:'Example 2.8: a 3 dB bandwidth.'},
 {t:'box', kind:'err', hd:'Common error', html:'Solve $|H(f_0)|^2=\\tfrac12$, not $|H(f_0)|=\\tfrac12$. The second is $6$ dB down: $1+(f_0/10^4)^2=4$ gives $f_0=\\sqrt3\\times10=17.3$ kHz.'},
 
-{t:'ex', hd:'Example 1.9 — an RMS bandwidth', rows:[
+{t:'ex', hd:'Example 2.9 — an RMS bandwidth', rows:[
  ['Given','$G(f)=1$ for $|f|\\le100$ Hz and $0$ elsewhere.'],
  ['Find','The RMS bandwidth $W_{\\text{rms}}$, and whether it is smaller or larger than $100$ Hz.'],
  ['Method','The <b>RMS bandwidth</b> is the spread of $|G(f)|^2$ about $f=0$. It counts every frequency, outside the main lobe too. Evaluate its numerator and denominator one at a time.'],
@@ -1005,7 +1005,7 @@ window.C1 = [
  ['Solution','$W_{\\text{rms}}=57.74$ Hz, smaller than $100$ Hz.'],
  ['Check','For a flat band of half-width $B$ the ratio is $\\frac{2B^3/3}{2B}=B^2/3$. So $W_{\\text{rms}}=100/\\sqrt3=57.74$ Hz. It must be below $100$ Hz, because every $|f|$ in the band is at most $100$.']
 ]},
-{t:'fig', svg:()=>narrow(figRms(),60), cap:'Example 1.9: $G(f)$ with the weight $f^2$ that the numerator puts on it, scaled to fit. The lines mark $\\pm W_{\\text{rms}}=\\pm57.74$ Hz.', short:'Example 1.9: an RMS bandwidth.'},
+{t:'fig', svg:()=>narrow(figRms(),60), cap:'Example 2.9: $G(f)$ with the weight $f^2$ that the numerator puts on it, scaled to fit. The lines mark $\\pm W_{\\text{rms}}=\\pm57.74$ Hz.', short:'Example 2.9: an RMS bandwidth.'},
 {t:'box', kind:'err', hd:'Common error', html:'Take the square root of the ratio. $3333$ is $W_{\\text{rms}}^2$, in hertz squared, not $W_{\\text{rms}}$.'},
 
 {t:'h3', text:'Duration and bandwidth'},
@@ -1027,8 +1027,8 @@ window.C1 = [
 ...gallery(GAL_BW),
 {t:'box', kind:'warn', hd:'Fast means wide', html:'A pulse $T$ long needs a band about $1/T$ wide, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Faster data needs more bandwidth.'},
 
-/* ---------------------------------------------------------------- 1.5 */
-{t:'h2', num:'1.5', text:'Power and energy'},
+/* ---------------------------------------------------------------- 2.5 */
+{t:'h2', num:'2.5', text:'Power and energy'},
 
 {t:'h3', text:'Energy and power'},
 {t:'p', text:'The <b>energy</b> of a signal is the area under $|x(t)|^2$. The <b>power</b> is the time average of $|x(t)|^2$.'},
@@ -1062,11 +1062,11 @@ window.C1 = [
 {t:'p', text:'For example, $3x(t-2)$ has energy $9\\,\\mathcal{E}_x$. Its transform is $3X(f)e^{-j4\\pi f}$, so $|X(f)|^2$ becomes $9|X(f)|^2$. The delay changes only the phase.'},
 {t:'p', text:'For $x(t)=\\Pi(t/T)$ with $T=1$ ms, $\\mathcal{G}_x(0)=|X(0)|^2$. $X(0)$ is the area of the pulse, $1$ ms, so $\\mathcal{G}_x(0)=1$ ms$^2$.'},
 
-{t:'ex', hd:'Example 1.10 — an energy spectrum', rows:[
+{t:'ex', hd:'Example 2.10 — an energy spectrum', rows:[
  ['Given','$x(t)=2e^{-4t}u_{-1}(t)$, with $t$ in s.'],
  ['Find','$\\mathcal{G}_x(f)$, $R_x(\\tau)$ and $\\mathcal{E}_x$. Then the energy that an ideal lowpass filter of cutoff $W$ keeps.'],
- ['Method','Find $X(f)$ as in Example 1.4 and square its magnitude. Invert $\\mathcal{G}_x$ with a known pair to get $R_x$, and read the energy at $\\tau=0$. The energy in a band is the area of $\\mathcal{G}_x$ over it.'],
- ['Step 1 · The transform','This is the decaying exponential of Example 1.4, with $a=4$ and a factor $2$. $$\\begin{aligned}X(f)&=2\\int_{0}^{\\infty}e^{-(4+j2\\pi f)t}\\,\\mathrm{d}t\\\\&=\\frac{2}{4+j2\\pi f}\\end{aligned}$$'],
+ ['Method','Find $X(f)$ as in Example 2.4 and square its magnitude. Invert $\\mathcal{G}_x$ with a known pair to get $R_x$, and read the energy at $\\tau=0$. The energy in a band is the area of $\\mathcal{G}_x$ over it.'],
+ ['Step 1 · The transform','This is the decaying exponential of Example 2.4, with $a=4$ and a factor $2$. $$\\begin{aligned}X(f)&=2\\int_{0}^{\\infty}e^{-(4+j2\\pi f)t}\\,\\mathrm{d}t\\\\&=\\frac{2}{4+j2\\pi f}\\end{aligned}$$'],
  ['Step 2 · Square the magnitude','Multiply by the conjugate. The product $(4+jb)(4-jb)$ is $16+b^2$, with $b=2\\pi f$. $$\\begin{aligned}\\mathcal{G}_x(f)&=X(f)\\,X^*(f)\\\\&=\\frac{4}{(4+j2\\pi f)(4-j2\\pi f)}\\\\&=\\frac{4}{16+4\\pi^2f^2}\\\\&=\\frac{1}{4+\\pi^2f^2}\\end{aligned}$$'],
  ['Step 3 · Invert with a known pair','The pair is $e^{-a|\\tau|}\\leftrightarrow2a/(a^2+4\\pi^2f^2)$. With $a=4$ its right side is $8/(16+4\\pi^2f^2)$, so pull out $\\tfrac12$. $$\\begin{aligned}\\mathcal{G}_x(f)&=\\tfrac12\\cdot\\frac{8}{16+4\\pi^2f^2}\\\\R_x(\\tau)&=0.5\\,e^{-4|\\tau|}\\end{aligned}$$'],
  ['Step 4 · The energy','The energy is the autocorrelation at $\\tau=0$, the peak of $R_x$. $$\\begin{aligned}\\mathcal{E}_x&=R_x(0)\\\\&=0.5\\end{aligned}$$'],
@@ -1076,8 +1076,8 @@ window.C1 = [
  ['Check','As $W\\to\\infty$, $\\tfrac1\\pi\\arctan(\\infty)=\\tfrac1\\pi\\cdot\\tfrac\\pi2=0.5$, the whole energy. In time, $\\int_0^{\\infty}4e^{-8t}\\,\\mathrm{d}t=\\big[-\\tfrac12e^{-8t}\\big]_0^{\\infty}=0.5$ too.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExEsd(), cap:'Example 1.10: $R_x(\\tau)=0.5\\,e^{-4|\\tau|}$, $\\tau$ in s. It is even and peaks at $R_x(0)=\\mathcal{E}_x=0.5$.'},
- {svg:()=>figExEsdG(), cap:'Example 1.10: $\\mathcal{G}_x(f)=1/(4+\\pi^2f^2)$. The shaded band $|f|<2/\\pi\\approx0.64$ Hz holds $0.25$, half the energy.'}
+ {svg:()=>figExEsd(), cap:'Example 2.10: $R_x(\\tau)=0.5\\,e^{-4|\\tau|}$, $\\tau$ in s. It is even and peaks at $R_x(0)=\\mathcal{E}_x=0.5$.'},
+ {svg:()=>figExEsdG(), cap:'Example 2.10: $\\mathcal{G}_x(f)=1/(4+\\pi^2f^2)$. The shaded band $|f|<2/\\pi\\approx0.64$ Hz holds $0.25$, half the energy.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Write $R_x(\\tau)=0.5\\,e^{-4|\\tau|}$, not $0.5\\,e^{-4\\tau}$ for all $\\tau$. An autocorrelation is even, so it needs $|\\tau|$.'},
 
@@ -1104,7 +1104,7 @@ window.C1 = [
 {t:'p', text:'The cosine $x(t)=4\\cos(2\\pi\\,50\\,t)$ has $x_{\\pm1}=2$. So $R_x(0)=2^2+2^2=8$, the power of the cosine.'},
 {t:'p', text:'A periodic signal with $|x_1|^2=0.4$ at $1$ kHz passes a filter with $|H(1\\ \\text{kHz})|=0.5$. The output line has weight $|H|^2|x_1|^2=0.25\\times0.4=0.1$.'},
 
-{t:'ex', hd:'Example 1.11 — power through a filter', rows:[
+{t:'ex', hd:'Example 2.11 — power through a filter', rows:[
  ['Given','$x(t)=4\\cos(2\\pi\\,50t)+2\\cos(2\\pi\\,200t)$ passes $H(f)=1/(1+jf/100)$, with $f$ in Hz.'],
  ['Find','The input power $P_x$ and the output power $P_y$.'],
  ['Method','The input is periodic, so its spectrum is lines. Find the line weights $|x_n|^2$ and add them by Parseval\'s relation. Then scale each line by $|H(f)|^2$ at its frequency.'],
@@ -1115,7 +1115,7 @@ window.C1 = [
  ['Solution','$P_x=10$ and $P_y=6.8$.'],
  ['Check','$P_y/P_x=6.8/10$, so the filter keeps $68\\%$ of the power. The $200$ Hz tone keeps only $20\\%$ of its own power.']
 ]},
-{t:'fig', svg:()=>narrow(figExPsd(),60), cap:'Example 1.11: the input lines (faint), the guide $4|H(f)|^2$ (dashed) and the output lines $3.2$ at $\\pm50$ Hz and $0.2$ at $\\pm200$ Hz.', short:'Example 1.11: power through a filter.'},
+{t:'fig', svg:()=>narrow(figExPsd(),60), cap:'Example 2.11: the input lines (faint), the guide $4|H(f)|^2$ (dashed) and the output lines $3.2$ at $\\pm50$ Hz and $0.2$ at $\\pm200$ Hz.', short:'Example 2.11: power through a filter.'},
 {t:'box', kind:'err', hd:'Common error', html:'Scale the lines by $|H|^2$, not by $|H|$. Scaling by $|H|$ gives $2\\times4\\sqrt{0.8}+2\\times1\\sqrt{0.2}=8.05$, too much.'},
 
 {t:'h3', text:'Power and energy around us'},
@@ -1124,8 +1124,8 @@ window.C1 = [
 ...gallery(GAL_PE),
 {t:'box', kind:'warn', hd:'Most, not all', html:'A time-limited pulse, such as a rectangle, has no finite band. With $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$, its main lobe holds most of the energy.'},
 
-/* ---------------------------------------------------------------- 1.6 */
-{t:'h2', num:'1.6', text:'Hilbert transform'},
+/* ---------------------------------------------------------------- 2.6 */
+{t:'h2', num:'2.6', text:'Hilbert transform'},
 
 {t:'h3', text:'The Hilbert transform'},
 {t:'p', text:'The <b>Hilbert transform</b> $\\hat{x}(t)$ delays every positive frequency of $x(t)$ by $90^\\circ$. It advances every negative frequency by $90^\\circ$ and leaves the amplitudes as they are.'},
@@ -1134,7 +1134,7 @@ window.C1 = [
 {t:'eqbox', cap:'Hilbert transform in time', tex:'\\begin{aligned}\\hat{x}(t)&=\\frac{1}{\\pi t}*x(t)\\\\&=\\frac1\\pi\\,\\mathrm{p.v.}\\!\\int_{-\\infty}^{\\infty}\\frac{x(\\tau)}{t-\\tau}\\,\\mathrm{d}\\tau\\end{aligned}',
  after:'The integral is a <b>principal value</b> (p.v.). Cut out a gap of half-width $\\epsilon$ around $\\tau=t$, then let $\\epsilon\\to0$.'},
 {t:'box', kind:'def', hd:'Same domain', html:'Unlike the Fourier transform, $\\hat{x}(t)$ is another signal of $t$. It is $x(t)$ passed through a filter with $H(f)=-j\\operatorname{sgn}(f)$. So $A\\cos(2\\pi f_0t+\\theta)$ becomes $A\\sin(2\\pi f_0t+\\theta)$.'},
-{t:'p', text:'The impulse response comes from the sign-function pair of Example 1.5, read backwards by duality.'},
+{t:'p', text:'The impulse response comes from the sign-function pair of Example 2.5, read backwards by duality.'},
 {t:'eqbox', cap:'Step 1 · The impulse response', tex:'\\begin{aligned}\\operatorname{sgn}(t)&\\leftrightarrow\\frac{1}{j\\pi f}\\\\\\frac{1}{j\\pi t}&\\leftrightarrow\\operatorname{sgn}(-f)=-\\operatorname{sgn}(f)\\\\\\frac{1}{\\pi t}&\\leftrightarrow-j\\operatorname{sgn}(f)\\end{aligned}',
  after:'Duality gives the second line, and $\\operatorname{sgn}$ is odd. Multiply both sides by $j$ for the third, since $j\\cdot(-\\operatorname{sgn}f)=-j\\operatorname{sgn}f$.'},
 {t:'p', text:'Now apply the filter to a cosine. Its transform is two impulses of weight $\\tfrac12$.'},
@@ -1168,7 +1168,7 @@ window.C1 = [
 {t:'p', text:'For example, if $x(t)$ has energy $3$, then $\\hat{x}(t)$ has energy $3$ too. The filter has $|H(f)|=1$, so $|X(f)|^2$ does not change.'},
 {t:'p', text:'For $x(t)=\\cos(2\\pi t)$, $\\hat{x}(t)=\\sin(2\\pi t)$. Then $\\int_0^1x(t)\\,\\hat{x}(t)\\,\\mathrm{d}t=\\int_0^1\\tfrac12\\sin(4\\pi t)\\,\\mathrm{d}t=0$, because $\\cos\\theta\\sin\\theta=\\tfrac12\\sin2\\theta$.'},
 
-{t:'ex', hd:'Example 1.12 — the Hilbert transform of a sinc', rows:[
+{t:'ex', hd:'Example 2.12 — the Hilbert transform of a sinc', rows:[
  ['Given','$x(t)=3\\operatorname{sinc}(4t)$, with $t$ in s and $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'],
  ['Find','$\\hat{x}(t)$, and its value $\\hat{x}(0)$.'],
  ['Method','Work in frequency. Transform the sinc to a rectangle, multiply by $-j\\operatorname{sgn}(f)$, and invert the two halves that result.'],
@@ -1179,7 +1179,7 @@ window.C1 = [
  ['Solution','$\\hat{x}(t)=3\\sin(2\\pi t)\\operatorname{sinc}(2t)$. At $t=0$, $\\sin0=0$, so $\\hat{x}(0)=0$.'],
  ['Check','$x$ is even, so $\\hat{x}$ must be odd, and it is. Also $x+j\\hat{x}$ has the spectrum $1.5$ on $0<f<2$. Its imaginary part is $\\int_0^2 1.5\\sin(2\\pi ft)\\,\\mathrm{d}f=1.5\\,\\frac{1-\\cos(4\\pi t)}{2\\pi t}=3\\sin^2(2\\pi t)/(2\\pi t)$, the same.']
 ]},
-{t:'fig', svg:()=>narrow(figExHil(),60), cap:'Example 1.12: $\\operatorname{Im}\\mathcal{F}[\\hat{x}]$ is $-0.75$ on $0<f<2$ and $+0.75$ on $-2<f<0$. The dashed guide is $X(f)=0.75\\,\\Pi(f/4)$.', short:'Example 1.12: the Hilbert transform of a sinc.'},
+{t:'fig', svg:()=>narrow(figExHil(),60), cap:'Example 2.12: $\\operatorname{Im}\\mathcal{F}[\\hat{x}]$ is $-0.75$ on $0<f<2$ and $+0.75$ on $-2<f<0$. The dashed guide is $X(f)=0.75\\,\\Pi(f/4)$.', short:'Example 2.12: the Hilbert transform of a sinc.'},
 {t:'box', kind:'err', hd:'Common error', html:'Multiply by $-j\\operatorname{sgn}(f)$, not by $+j\\operatorname{sgn}(f)$. The wrong sign gives $-3\\sin(2\\pi t)\\operatorname{sinc}(2t)$.'},
 
 {t:'h3', text:'The Hilbert transform around us'},
@@ -1188,8 +1188,8 @@ window.C1 = [
 ...gallery(GAL_HIL),
 {t:'box', kind:'warn', hd:'Not a delay', html:'A delay shifts the phase in proportion to $f$. The Hilbert transform shifts every frequency by the same $90^\\circ$.'},
 
-/* ---------------------------------------------------------------- 1.7 */
-{t:'h2', num:'1.7', text:'Lowpass and bandpass signals'},
+/* ---------------------------------------------------------------- 2.7 */
+{t:'h2', num:'2.7', text:'Lowpass and bandpass signals'},
 
 {t:'h3', text:'Lowpass and bandpass signals'},
 {t:'box', kind:'def', hd:'Lowpass and bandpass', html:'A <b>lowpass</b> signal has its spectrum around $f=0$. A <b>bandpass</b> signal has it in a band $2W$ around $\\pm f_c$, with $W\\ll f_c$.'},
@@ -1229,7 +1229,7 @@ window.C1 = [
 {t:'p', text:'A constant complex envelope $\\tilde{x}=3e^{j\\pi/2}=3j$ has $x_I=0$ and $x_Q=3$. So $x(t)=x_I\\cos\\phi-x_Q\\sin\\phi=-3\\sin(2\\pi f_ct)$.'},
 {t:'p', text:'If $X(f)$ fills $95<|f|<105$ kHz and $f_c=100$ kHz, then $\\tilde{X}(f)=2X(f+f_c)$ keeps the band at $+f_c$. Moved down by $100$ kHz, it fills $|f|<5$ kHz.'},
 
-{t:'ex', hd:'Example 1.13 — in-phase, quadrature and envelope', rows:[
+{t:'ex', hd:'Example 2.13 — in-phase, quadrature and envelope', rows:[
  ['Given','$s(t)=2\\cos(4\\pi t)\\cos(100\\pi t+\\pi/3)$, with $t$ in s.'],
  ['Find','$s_I(t)$, $s_Q(t)$, the envelope $V(t)$ and $|S(f)|$.'],
  ['Method','Expand the carrier with the cosine of a sum and match the in-phase and quadrature form, with $f_c=50$ Hz. The envelope is the magnitude of the two components. The spectrum follows from a product-to-sum identity.'],
@@ -1240,7 +1240,7 @@ window.C1 = [
  ['Solution','$s_I(t)=\\cos(4\\pi t)$, $s_Q(t)=\\sqrt3\\cos(4\\pi t)$ and $V(t)=2|\\cos(4\\pi t)|$. $|S(f)|$ has four lines of height $0.5$, at $\\pm48$ and $\\pm52$ Hz.'],
  ['Check','The message $2\\cos(4\\pi t)$ has lines of height $1$ at $\\pm2$ Hz. Each moves to $\\pm f_c$ at half height. That gives $0.5$ at $50\\pm2$ Hz, as in Step 4.']
 ]},
-{t:'fig', svg:()=>narrow(figExCenv(),60), cap:'Example 1.13: $|S(f)|$ has lines of height $0.5$ at $\\pm48$ and $\\pm52$ Hz. The dotted lines mark $\\pm f_c=\\pm50$ Hz.', short:'Example 1.13: the spectrum of a bandpass signal.'},
+{t:'fig', svg:()=>narrow(figExCenv(),60), cap:'Example 2.13: $|S(f)|$ has lines of height $0.5$ at $\\pm48$ and $\\pm52$ Hz. The dotted lines mark $\\pm f_c=\\pm50$ Hz.', short:'Example 2.13: the spectrum of a bandpass signal.'},
 {t:'box', kind:'err', hd:'Common error', html:'Keep the phase $\\pi/3$, and do not write $s_Q=0$. The phase splits $s(t)$ between both components.'},
 
 {t:'h3', text:'Bandpass signals around us'},
@@ -1249,8 +1249,8 @@ window.C1 = [
 ...gallery(GAL_BP),
 {t:'box', kind:'warn', hd:'Envelope or phase', html:'AM puts the message in $V(t)$. FM and PM put it in $\\theta(t)$ and keep $V(t)$ constant.'},
 
-/* ---------------------------------------------------------------- 1.8 */
-{t:'h2', num:'1.8', text:'Summary'},
+/* ---------------------------------------------------------------- 2.8 */
+{t:'h2', num:'2.8', text:'Summary'},
 
 {t:'h3', text:'From signal to spectrum'},
 {t:'p', text:'One $1$ ms pulse can be followed through all the tools of the chapter.'},
@@ -1277,7 +1277,7 @@ window.C1 = [
 {t:'q', n:'6', text:'In-phase component. For $x(t)=4\\cos(2\\pi f_ct+\\pi)$, what is $x_I(t)$?', ans:'$-4$. $x_I=V\\cos\\theta=4\\cos\\pi=-4$.'},
 
 {t:'h3', text:'Summary of results'},
-{t:'table', cap:'Summary of Chapter 1: signals and linear systems.', head:['Question','Result','Anchor'], rows:[
+{t:'table', cap:'Summary of Chapter 2: signals and linear systems.', head:['Question','Result','Anchor'], rows:[
  ['How is the output of an LTI system found in time?','$y(t)=x(t)*h(t)=\\int x(\\tau)h(t-\\tau)\\,\\mathrm{d}\\tau$, with $h(t)$ the response to $\\delta(t)$.','PS CH2.1.5'],
  ['What does an impulse do inside an integral?','It sifts: $\\int x(t)\\delta(t-t_0)\\,\\mathrm{d}t=x(t_0)$.','PS CH2.1.3'],
  ['How are the Fourier-series coefficients found?','$x_n=\\tfrac{1}{T_0}\\int_{T_0}x(t)e^{-j2\\pi nt/T_0}\\,\\mathrm{d}t$. Through an LTI system each line is scaled by $H(n/T_0)$.','PS CH2.2.1&ndash;2.2.2'],
@@ -1291,7 +1291,7 @@ window.C1 = [
  ['What is the Hilbert transform?','$\\mathcal{F}[\\hat{x}]=-j\\operatorname{sgn}(f)X(f)$: every positive frequency $90^\\circ$ late, so $\\cos\\to\\sin$ and $\\hat{\\hat{x}}=-x$.','PS CH2.6'],
  ['How is a bandpass signal written by lowpass signals?','$x=x_I\\cos(2\\pi f_ct)-x_Q\\sin(2\\pi f_ct)=\\operatorname{Re}[\\tilde{x}e^{j2\\pi f_ct}]$, with $\\tilde{x}=x_I+jx_Q=Ve^{j\\theta}$.','PS CH2.7']
 ]},
-{t:'box', kind:'ok', hd:'Method', html:'Move to the frequency domain whenever a system or a carrier is involved. Read the bandwidth, the energy or the power from the spectrum. Write a bandpass signal by its complex envelope. Chapter 2 uses these steps for amplitude modulation.'},
+{t:'box', kind:'ok', hd:'Method', html:'Move to the frequency domain whenever a system or a carrier is involved. Read the bandwidth, the energy or the power from the spectrum. Write a bandpass signal by its complex envelope. Chapter 3 uses these steps for amplitude modulation.'},
 
 {t:'h3', text:'Projects to try'},
 {t:'p', text:'Four optional projects use the chapter on real and computed signals. Each gives an aim, what it practises, a few steps and what to look for.'},

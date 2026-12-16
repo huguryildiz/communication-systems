@@ -1,4 +1,4 @@
-"""Write the Chapter 3 slide parts (part*.body.html) from the slide text in content*.py.
+"""Write the Chapter 4 slide parts (part*.body.html) from the slide text in content*.py.
 
 Run from slides/: python3 src/ch3/gen.py
 Inline maths is written $...$ and display maths $$...$$; both become KaTeX elements here.
@@ -6,7 +6,7 @@ Inline maths is written $...$ and display maths $$...$$; both become KaTeX eleme
 import re, html, pathlib, importlib.util
 
 HERE = pathlib.Path(__file__).parent
-CRUMB = 'EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Angle Modulation'   # breadcrumb on every slide
+CRUMB = 'EE 312 &nbsp;|&nbsp; Ch. 4 &nbsp;|&nbsp; Angle Modulation'   # breadcrumb on every slide
 PARTS = {}                       # part number -> list of slide html
 CUR = [1]                        # part that new slides go to
 NSL = [0]                        # running slide count (cover = 1)
@@ -62,7 +62,7 @@ def opener(num, title, sub, anchors):
  <div class="hd"><p class="eb" style="display:none">{title}</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Angle Modulation</p>
+   <p class="op-eb">CHAPTER 4 &nbsp;•&nbsp; Angle Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
    <p class="op-n">Section {num}</p>
    <p class="op-t" style="margin-top:20px">{title}</p>

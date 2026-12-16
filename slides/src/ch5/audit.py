@@ -1,4 +1,4 @@
-"""Numerical audit of the Chapter 5 deck: every number on a slide, recomputed.
+"""Numerical audit of the Chapter 6 deck: every number on a slide, recomputed.
 
 Run from the repository root: .venv/bin/python slides/src/ch5/audit.py
 It first runs verify/notes_c5.py (the derivations of the notes), then checks
@@ -43,7 +43,7 @@ near('P_R after 100 dB, dBW', dB(200) - 100, -77.0, 0.05)
 near('ratio 2 in dB', dB(2), 3.0, 0.05); near('ratio 4 in dB', dB(4), 6.0, 0.05)
 
 # ---- 5.1 ---------------------------------------------------------------
-N0, W, PT = 2e-14, 4e3, 200.0                   # Example 5.1
+N0, W, PT = 2e-14, 4e3, 200.0                   # Example 6.1
 PR = PT * 1e-10; near('Ex5.1 P_R', PR, 2e-8, 1e-12)
 near('Ex5.1 N0W', N0 * W, 8e-11, 1e-15)
 near('Ex5.1 (S/N)_b', PR / (N0 * W), 250, 1e-9); near('Ex5.1 dB', dB(250), 24.0, 0.05)
@@ -55,7 +55,7 @@ near('phase loss 25 deg', dB(math.cos(math.radians(25)) ** 2), -0.85, 0.005)
 near('phase loss 45 deg', dB(0.5), -3.01, 0.005)
 near('phase loss 60 deg', dB(0.25), -6.02, 0.005)
 near('phase loss 10 deg', dB(math.cos(math.radians(10)) ** 2), -0.13, 0.005)
-# Example 5.2
+# Example 6.2
 tau = sp.symbols('tau', real=True); f = sp.symbols('f', real=True)
 Pm = 4.0; near('Ex5.2 S_M peak 4/4000', 4 / 4000, 1e-3, 1e-12)
 Pn = 2 * 2.5e-7 * 8e3; near('Ex5.2 P_n', Pn, 4e-3, 1e-12)
@@ -83,7 +83,7 @@ near('X5.1b noise power 10 kHz', 4e-21 * 1e4, 4e-17, 1e-24)
 near('AM tone a=1 sideband share', 0.5 / 1.5, 1 / 3, 1e-12)
 near('speech eta a=0.9', 0.081 / 1.081, 0.075, 0.0005); near('speech eta dB', dB(0.081 / 1.081), -11.3, 0.05)
 near('high-SNR envelope example', 40 + dB(0.1), 30, 1e-9)
-# Example 5.3
+# Example 6.3
 W3 = 5e3; PM = 8.0
 near('Ex5.3 S_M peak', 8 / 5000, 1.6e-3, 1e-12)
 near('Ex5.3 (S/N)_b per P_R', 1 / (2e-12 * W3), 1e8, 1e-3)
@@ -110,7 +110,7 @@ near('FM 15 kHz vs 1.5 kHz noise dB', dB((15 / 1.5) ** 2), 20, 1e-9)
 near('FM noise area W=3', integrate.quad(lambda x: x * x, -3, 3)[0], 18.0, 1e-9)
 near('tone FM gain beta=5', 3 * 25 * 0.5, 37.5, 0); near('tone FM gain dB', dB(37.5), 15.7, 0.05)
 near('Omega for beta 5', 2 * 6, 12, 0); near('PM-only error dB', dB(3), 4.8, 0.05)
-# Example 5.4
+# Example 6.4
 near('Ex5.4 B_c kHz', 2 * 5 * 10, 100, 0); near('Ex5.4 gain dB', dB(24), 13.8, 0.05)
 Sb4 = 1e5 / 24; near('Ex5.4 (S/N)_b', Sb4, 4167, 0.5); near('Ex5.4 (S/N)_b dB', dB(Sb4), 36.2, 0.05)
 PR4 = Sb4 * 2e-10; near('Ex5.4 P_R', PR4, 8.33e-7, 5e-10); near('Ex5.4 P_T', PR4 * 1e7, 8.33, 0.005)
@@ -132,7 +132,7 @@ near('X5.3b formula', 3 * 4 * 0.5 * (0.5e-6 / (2e-15 * 5e3)), 3e5, 1e-6)
 near('threshold beta 6 dB', dB(140), 21.5, 0.05)
 near('carrier/noise at threshold', 20 * 7 * 1 / (2 * 7), 10, 0)
 near('at-threshold beta 4', 60 * 16 * 5 * 0.5, 2400, 0); near('dB', dB(2400), 33.8, 0.05)
-# Example 5.5
+# Example 6.5
 near('Ex5.5 beta', 70 / (2 * 5) - 1, 6, 0); near('Ex5.5 gain', 3 * 36 * 0.25, 27, 0); near('Ex5.5 gain dB', dB(27), 14.3, 0.05)
 near('Ex5.5 (S/N)_b', 1e4 / 27, 370.4, 0.05); near('Ex5.5 dB', dB(1e4 / 27), 25.7, 0.05)
 near('Ex5.5 margin', dB(1e4 / 27) - dB(140), 4.2, 0.05)
@@ -147,7 +147,7 @@ near('f0 75 us', 1 / (2 * math.pi * 75e-6), 2122, 0.5); near('f0 50 us', 1 / (2 
 red = lambda x: x ** 3 / (3 * (x - math.atan(x)))
 near('reduction 75us, W=15k', red(2 * math.pi * 75e-6 * 15e3), 20.88, 0.005); near('dB', dB(red(2 * math.pi * 75e-6 * 15e3)), 13.2, 0.05)
 near('W/f0 75us', 2 * math.pi * 75e-6 * 15e3, 7.07, 0.005)
-# Example 5.6, reduction by numerical integration of the two noise integrals
+# Example 6.6, reduction by numerical integration of the two noise integrals
 x = 2 * math.pi * 50e-6 * 15e3; f0 = 1 / (2 * math.pi * 50e-6)
 near('Ex5.6 W/f0', x, 4.712, 0.0005); near('Ex5.6 atan', math.atan(4.7124), 1.3617, 0.00005)
 num = integrate.quad(lambda f: f * f, -15e3, 15e3)[0]; den = integrate.quad(lambda f: f * f / (1 + (f / f0) ** 2), -15e3, 15e3)[0]
@@ -194,7 +194,7 @@ near('Te=50 at T=50', dB(2), 3.0, 0.05)
 near('F=6 dB ratio', r(6), 3.98, 0.005); near('Te for 6 dB', (r(6) - 1) * 290, 865, 0.5)
 near('Te 145 K', dB(1.5), 1.8, 0.05)
 near('Friis example', 2 + 10 / 10, 3, 0)
-# Example 5.8 by carrying noise through the chain stage by stage
+# Example 6.8 by carrying noise through the chain stage by stage
 def cascade(st):
     """Noise figure of a chain: source noise kT0 per Hz, each stage adds (F-1)kT0 at its input."""
     n, g = 1.0, 1.0                                          # noise (in kT0 units) and gain so far
@@ -212,7 +212,7 @@ near('Ex5.8 difference', dB(F2) - dB(F1), 5.2, 0.05)
 near('cable 15 km', 3 * 15, 45, 0)
 near('free space 25 km at 2 MHz', (4 * math.pi * 25e3 / 150) ** 2, 4.39e6, 0.005e6); near('dB', dB((4 * math.pi * 25e3 / 150) ** 2), 66.4, 0.05)
 near('lambda at 2 MHz', 3e8 / 2e6, 150, 0)
-# Example 5.9
+# Example 6.9
 near('Ex5.9 L dB', 1.5 * 240, 360, 0); near('Ex5.9 Ls', r(18), 63.1, 0.05)
 near('Ex5.9 floor dBW', dB(4e-21 * 5e3), -167.0, 0.05)
 near('Ex5.9 one amp dBW', 35 + 360 + 6 + dB(4e-21 * 5e3), 234.0, 0.05)

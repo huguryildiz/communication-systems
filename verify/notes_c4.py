@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Numbers stated in lecture-notes Chapter 4 (notes/src/c4.js) that the notes
-add beside the Module 4 slides: the short examples, the gallery captions, the
+"""Numbers stated in lecture-notes Chapter 5 (notes/src/c4.js) that the notes
+add beside the Module 5 slides: the short examples, the gallery captions, the
 common errors and the quick check. Each is recomputed by a route of its own
 (enumeration, quadrature, a seeded simulation or a closed form).
 NumPy and SciPy; prints PASS/FAIL lines and a final count."""
@@ -30,12 +30,12 @@ def gtail(x, m, s):
 Q = norm.sf  # Gaussian tail Q(x)
 k_B, h_P = 1.38e-23, 6.6e-34  # Boltzmann and Planck constants as the notes use them
 
-# ---------------- 4.1 probability and random variables ----------------
+# ---------------- 5.1 probability and random variables ----------------
 # die: odd and greater than 3
 E1 = {1, 3, 5}; E2 = {4, 5, 6}
 close('die P(E1|E2)', (len(E1 & E2) / 6) / (len(E2) / 6), 1 / 3)
 close('branch P(X=1,Y=1)', 0.6 * 0.9, 0.54)
-# binary channel of Example 4.1: P(Y=1) by enumeration
+# binary channel of Example 5.1: P(Y=1) by enumeration
 PX = {0: 0.4, 1: 0.6}; PY1 = {0: 0.02, 1: 0.95}
 close('channel P(Y=1)', sum(PX[x] * PY1[x] for x in (0, 1)), 0.578)
 # five bits with error probability 0.2
@@ -44,7 +44,7 @@ close('P(X=1)', binom.pmf(1, 5, 0.2), 0.4096, 5e-5)
 close('F_X(1)', binom.cdf(1, 5, 0.2), 0.7373, 5e-5)
 # N(2, 1.5^2) tail above 5
 close('N(2,1.5^2) tail above 5 = Q(2)', gtail(5, 2, 1.5), 0.0228, 5e-5)
-# Example 4.2 common error: dividing by the variance
+# Example 5.2 common error: dividing by the variance
 close('wrong divisor Q(0.67)', Q(6 / 9), 0.25, 5e-3)
 check(f'wrong divisor about eleven times too large: {Q(6/9)/Q(2):.2f}', 10.5 <= Q(6 / 9) / Q(2) <= 11.5)
 close('one-sigma band', Q(-1) - Q(1), 0.683)
@@ -56,11 +56,11 @@ close('Y=-3X+2 variance', y.var(), 36, 0.2)
 # variance of a weighted sum
 xa = g.normal(0, 2, 2_000_000); ya = g.normal(0, 1, 2_000_000)
 close('VAR(X-2Y)', np.var(xa - 2 * ya), 8, 5e-2)
-# Example 4.3 check: E[W^2] for W = 2X - Y
+# Example 5.3 check: E[W^2] for W = 2X - Y
 EX2, EY2, EXY = 5, 5, 2 * (-1)
-close('Ex 4.3 E[W^2]', 4 * EX2 - 4 * EXY + EY2, 33)
-close('Ex 4.3 VAR(W)', 33 - 5 ** 2, 8)
-close('Ex 4.3 rho', -2 / math.sqrt(5 * 8), -0.316, 5e-4)
+close('Ex 5.3 E[W^2]', 4 * EX2 - 4 * EXY + EY2, 33)
+close('Ex 5.3 VAR(W)', 33 - 5 ** 2, 8)
+close('Ex 5.3 rho', -2 / math.sqrt(5 * 8), -0.316, 5e-4)
 # uniform on [0,1] and the average of twelve
 v1 = area(lambda u: u * u, 0, 1) - 0.25
 close('uniform variance', v1, 1 / 12)
@@ -80,13 +80,13 @@ sums = [a + b + c for a, b, c in product(range(1, 7), repeat=3)]
 close('three dice mean', np.mean(sums), 10.5)
 close('three dice variance', np.var(sums), 8.75)
 
-# ---------------- 4.2 random processes, 4.3 stationary processes ----------------
+# ---------------- 5.2 random processes, 5.3 stationary processes ----------------
 # half-range phase: mean of cos(2 pi t + Theta), Theta uniform on [0, pi)
 for t in (0.1, 0.3):
     m = area(lambda th: math.cos(2 * math.pi * t + th) / math.pi, 0, math.pi)
     close(f'half-range mean at t={t}', m, -2 / math.pi * math.sin(2 * math.pi * t))
     m3 = area(lambda th: 3 * math.cos(2 * math.pi * 60 * t + th) / math.pi, 0, math.pi)
-    close(f'Ex 4.4 error mean at t={t}', m3, -6 / math.pi * math.sin(2 * math.pi * 60 * t))
+    close(f'Ex 5.4 error mean at t={t}', m3, -6 / math.pi * math.sin(2 * math.pi * 60 * t))
 # outlets: 325 V amplitude
 close('outlet rms', math.sqrt(325 ** 2 / 2), 230, 0.5)
 close('outlet mean', area(lambda th: 325 * math.cos(th), 0, 2 * math.pi) / (2 * math.pi), 0, 1e-6)
@@ -110,7 +110,7 @@ close('R_XY(0) cos-sin', np.mean(np.cos(th) * np.sin(th)), 0, 1e-9)
 # delayed copy: R_Z(0) = 2 R_X(0) + 2 R_X(0.1)
 close('delayed copy R_Z(0)', 1 + math.cos(0.2 * math.pi), 1.81, 5e-3)
 close('sum of powers', 3 + 2, 5)
-# Example 4.7 common error: variances 4 and 1
+# Example 5.7 common error: variances 4 and 1
 a1, a2 = 50 * math.pi * 0.013, 50 * math.pi * 0.004
 lhs = 4 * math.cos(a1) * math.cos(a2) + 1 * math.sin(a1) * math.sin(a2)
 close('unequal variances R_Z', lhs, 2.5 * math.cos(a1 - a2) + 1.5 * math.cos(a1 + a2), 1e-12)
@@ -118,15 +118,15 @@ close('unequal variances R_Z', lhs, 2.5 * math.cos(a1 - a2) + 1.5 * math.cos(a1 
 close('hum R_X(0)', 10 ** 2 / 2, 50)
 close('RC noise R_X(3 us)', math.exp(-3), 0.0498, 5e-4)
 
-# ---------------- 4.4 LTI systems and the power spectrum ----------------
+# ---------------- 5.4 LTI systems and the power spectrum ----------------
 close('output mean 2 x 1.5', 2 * 1.5, 3)
 close('box R_Y(0)', area(lambda u: 1.0, 0, 1), 1)
 close('S_Z(500 Hz) factor', 1 + math.cos(2 * math.pi * 500 * 1e-3), 0, 1e-12)
-# Example 4.8: E[Y^2] by integrating 4T sinc^4(fT), T = 1 ms
+# Example 5.8: E[Y^2] by integrating 4T sinc^4(fT), T = 1 ms
 T = 1e-3
 sinc = np.sinc
 EY2 = 2 * area(lambda f: 4 * T * sinc(f * T) ** 4, 0, 200 / T)
-close('Ex 4.8 E[Y^2]', EY2, 8 / 3, 2e-3)
+close('Ex 5.8 E[Y^2]', EY2, 8 / 3, 2e-3)
 # hum PSD weights
 close('hum PSD weights', 25 + 25, 50)
 # bit stream: fraction of power in |f| < 1/T_b
@@ -134,22 +134,22 @@ frac = 2 * area(lambda u: sinc(u) ** 2, 0, 1)
 close('bits power in |f|<1 MHz', frac, 0.903, 5e-4)
 close('RC 3 dB frequency (kHz)', 1 / (2 * math.pi * 1e-6) / 1e3, 159, 0.5)
 
-# ---------------- 4.5 Gaussian and white processes ----------------
+# ---------------- 5.5 Gaussian and white processes ----------------
 close('R_X(0)=4 gives sigma 2 tail Q(2)', gtail(4, 0, 2), Q(2), 1e-6)
 C05 = 4 * math.exp(-1)
-close('Ex 4.9 C_X(0.5)', C05, 1.47, 5e-3)
+close('Ex 5.9 C_X(0.5)', C05, 1.47, 5e-3)
 VY = 4 + 4 + 2 * C05
-close('Ex 4.9 VAR(Y)', VY, 10.94, 5e-3)
-close('Ex 4.9 std', math.sqrt(VY), 3.31, 5e-3)
-close('Ex 4.9 argument', 6 / math.sqrt(VY), 1.814, 5e-4)
-close('Ex 4.9 P(Y>8)', gtail(8, 2, math.sqrt(VY)), 0.0349, 5e-5)
-close('Ex 4.9 rho', C05 / 4, 0.37, 5e-3)
+close('Ex 5.9 VAR(Y)', VY, 10.94, 5e-3)
+close('Ex 5.9 std', math.sqrt(VY), 3.31, 5e-3)
+close('Ex 5.9 argument', 6 / math.sqrt(VY), 1.814, 5e-4)
+close('Ex 5.9 P(Y>8)', gtail(8, 2, math.sqrt(VY)), 0.0349, 5e-5)
+close('Ex 5.9 rho', C05 / 4, 0.37, 5e-3)
 # seeded simulation of the pair
 cov = [[4, C05], [C05, 4]]
 xy = np.random.default_rng(45).multivariate_normal([1, 1], cov, 2_000_000)
-close('Ex 4.9 P(Y>8) simulated', np.mean(xy.sum(axis=1) > 8), 0.0349, 1e-3)
-close('Ex 4.9 error Q(2.12)', gtail(8, 2, math.sqrt(8)), 0.017, 5e-4)
-check(f'Ex 4.9 error about half: {gtail(8,2,math.sqrt(8))/0.0349:.2f}', 0.45 <= gtail(8, 2, math.sqrt(8)) / 0.0349 <= 0.55)
+close('Ex 5.9 P(Y>8) simulated', np.mean(xy.sum(axis=1) > 8), 0.0349, 1e-3)
+close('Ex 5.9 error Q(2.12)', gtail(8, 2, math.sqrt(8)), 0.017, 5e-4)
+check(f'Ex 5.9 error about half: {gtail(8,2,math.sqrt(8))/0.0349:.2f}', 0.45 <= gtail(8, 2, math.sqrt(8)) / 0.0349 <= 0.55)
 # thermal noise
 close('N0 = kT at 290 K (1e-21)', k_B * 290 / 1e-21, 4.0, 5e-3)
 close('N0/2 at 290 K (1e-21)', k_B * 290 / 2 / 1e-21, 2.0, 5e-3)
@@ -162,14 +162,14 @@ dbm1 = 10 * math.log10(k_B * 290 / 1e-3)
 close('kT in 1 Hz (dBm)', dbm1, -174, 0.5)
 close('kT in 20 MHz (dBm)', dbm1 + 10 * math.log10(20e6), -101, 0.5)
 close('15 kHz zero spacing (us)', 1 / (2 * 15e3) * 1e6, 33.3, 0.05)
-# Example 4.10 common error: the one-sided area
+# Example 5.10 common error: the one-sided area
 N0, W = 2e-8, 5e3
 PY1 = N0 * W / 2
 close('one-sided P_Y', PY1, 5e-5, 1e-12)
 close('one-sided Q argument', 0.02 / math.sqrt(PY1), 2.83, 5e-3)
 check(f'one-sided is a 3 dB error: {10*math.log10(N0*W/PY1):.2f} dB', abs(10 * math.log10(N0 * W / PY1) - 3.01) < 0.01)
 
-# ---------------- 4.6 filtered and bandpass noise ----------------
+# ---------------- 5.6 filtered and bandpass noise ----------------
 # ideal lowpass: B_neq = W
 Wt = 3.0
 close('ideal lowpass B_neq', area(lambda f: 1.0, -Wt, Wt) / 2, Wt)
@@ -186,8 +186,8 @@ close('RC=10 us B_neq (kHz)', 1 / (4 * 1e-5) / 1e3, 25)
 N0b, Wb = 1.0, 1.0
 close('H1 power / N0W', 2 * (2 * Wb) * N0b / 2, 2)
 close('H2 power / N0W', 2 * Wb * N0b / 2, 1)
-# Example 4.12 common error
-close('Ex 4.12 P_n/2', 2e-4 / 2, 1e-4, 1e-12)
+# Example 5.12 common error
+close('Ex 5.12 P_n/2', 2e-4 / 2, 1e-4, 1e-12)
 # FM IF stage: two bands of 200 kHz at N0/2, and n_I at N0 over 200 kHz
 close('IF power / N0 (kHz)', 2 * 200 * 0.5, 200)
 close('n_I power / N0 (kHz)', 200 * 1.0, 200)
@@ -206,26 +206,26 @@ close('QC5 power (mW)', 2e-6 * 1e3 / 1e-3, 2)
 # ---------------- review additions ----------------
 p1, e10, e01 = 0.6, 0.02, 0.05               # P(X=1), P(Y=1|X=0), P(Y=0|X=1)
 j = {(0, 0): 0.4 * (1 - e10), (0, 1): 0.4 * e10, (1, 0): p1 * e01, (1, 1): p1 * (1 - e01)}
-close('Ex 4.1 joint probabilities sum to 1', sum(j.values()), 1.0, 1e-12)
+close('Ex 5.1 joint probabilities sum to 1', sum(j.values()), 1.0, 1e-12)
 pY1 = j[(0, 1)] + j[(1, 1)]
-close('Ex 4.1 P(X=1|Y=1)', j[(1, 1)] / pY1, 0.986, 5e-4)
-close('Ex 4.1 P_e', j[(0, 1)] + j[(1, 0)], 0.038, 1e-9)
-close('Ex 4.1 P(X=0|Y=1) in %', 100 * j[(0, 1)] / pY1, 1.4, 0.05)
-close('Ex 4.1 P(Y=0)', j[(0, 0)] + j[(1, 0)], 0.422, 1e-9)
-PY = area(lambda f: 1e-8, -5e3, 5e3)          # Ex 4.10 output power
-close('Ex 4.10 P_Y W', PY, 1e-4, 1e-9)
-close('Ex 4.10 sigma V', math.sqrt(PY), 0.01, 1e-9)
-close('Ex 4.10 P(Y>0.02)', norm.sf(0.02 / math.sqrt(PY)), 0.0228, 5e-5)
-close('Ex 4.10 zero spacing 1/(2W) s', 1 / (2 * 5e3), 1e-4, 1e-12)
+close('Ex 5.1 P(X=1|Y=1)', j[(1, 1)] / pY1, 0.986, 5e-4)
+close('Ex 5.1 P_e', j[(0, 1)] + j[(1, 0)], 0.038, 1e-9)
+close('Ex 5.1 P(X=0|Y=1) in %', 100 * j[(0, 1)] / pY1, 1.4, 0.05)
+close('Ex 5.1 P(Y=0)', j[(0, 0)] + j[(1, 0)], 0.422, 1e-9)
+PY = area(lambda f: 1e-8, -5e3, 5e3)          # Ex 5.10 output power
+close('Ex 5.10 P_Y W', PY, 1e-4, 1e-9)
+close('Ex 5.10 sigma V', math.sqrt(PY), 0.01, 1e-9)
+close('Ex 5.10 P(Y>0.02)', norm.sf(0.02 / math.sqrt(PY)), 0.0228, 5e-5)
+close('Ex 5.10 zero spacing 1/(2W) s', 1 / (2 * 5e3), 1e-4, 1e-12)
 RC = 1e3 * 0.1e-6                              # 1 kOhm x 0.1 uF = 1e-4 s
 PYr = 2 * integrate.quad(lambda f: 1e-9 / (1 + (2 * math.pi * f * RC) ** 2), 0, np.inf)[0]
-close('Ex 4.11 P_Y by integration, W', PYr, 5e-6, 1e-9)
-close('Ex 4.11 R_Y(0)=N0/(4RC)', 2e-9 / (4 * RC), 5e-6, 1e-12)
-fc, W, h = 1e6, 1e4, 1e-8                      # Ex 4.12 ramp density
+close('Ex 5.11 P_Y by integration, W', PYr, 5e-6, 1e-9)
+close('Ex 5.11 R_Y(0)=N0/(4RC)', 2e-9 / (4 * RC), 5e-6, 1e-12)
+fc, W, h = 1e6, 1e4, 1e-8                      # Ex 5.12 ramp density
 Sn = lambda f: h * (abs(f) - fc + W) / (2 * W) if fc - W <= abs(f) <= fc + W else 0.0
-close('Ex 4.12 P_n by integration, W', 2 * integrate.quad(Sn, fc - W, fc + W)[0], 2e-4, 1e-9)
+close('Ex 5.12 P_n by integration, W', 2 * integrate.quad(Sn, fc - W, fc + W)[0], 2e-4, 1e-9)
 for f in (-9e3, -2e3, 0.0, 4e3, 9.5e3):
-    close(f'Ex 4.12 S_nI at {f:g} Hz', Sn(f - fc) + Sn(f + fc), 1e-8, 1e-15)
+    close(f'Ex 5.12 S_nI at {f:g} Hz', Sn(f - fc) + Sn(f + fc), 1e-8, 1e-15)
 close('QC3 R_X(0) = 9', 9 * math.exp(-0.0), 9.0)
 close('QC6 P_nQ = P_n mW', 8.0, 8.0)
 

@@ -1032,7 +1032,7 @@ function realGallery(cfg){
    synthesiser; the stereo multiplex of FM radio; a frequency-inversion voice
    scrambler. */
 const REAL_DSB = realGallery({ id:'m2-real-dsb', nav:'Products around us',
-  title:'Products around us', eyebrow:'Module 2 · Double-sideband AM',
+  title:'Products around us', eyebrow:'Module 3 · Double-sideband AM',
   objective:'Recognise the product of two signals in music, FM stereo and old voice scramblers.',
   keywords:'examples beats tuning guitar strings ring modulator synthesiser fm stereo multiplex 38 kHz subcarrier 19 kHz pilot voice scrambler spectrum inversion',
   figs:[
@@ -1076,7 +1076,7 @@ const DIODE_RC = (() => { /* a diode and an RC load driven by an AM wave, time i
     v = u > v ? u : v*Math.exp(-dt/RC); out.push([t, v]); }
   return out; })();
 const REAL_AM = realGallery({ id:'m2-real-am', nav:'Conventional AM around us',
-  title:'Conventional AM around us', eyebrow:'Module 2 · Conventional AM',
+  title:'Conventional AM around us', eyebrow:'Module 3 · Conventional AM',
   objective:'Recognise conventional AM in broadcast radio, in a guitar effect and in a crystal radio.',
   keywords:'examples medium wave broadcast stations 10 kHz spacing tremolo guitar effect crystal radio diode envelope detector transmitter power carrier sidebands',
   figs:[
@@ -1108,7 +1108,7 @@ const REAL_AM = realGallery({ id:'m2-real-am', nav:'Conventional AM around us',
 /* 2.4. SSB voice in a narrower band; the two-tone test; the telephone basic
    group; speech shifted by a mistuned receiver. */
 const REAL_SSB = realGallery({ id:'m2-real-ssb', nav:'Single sideband around us',
-  title:'Single sideband around us', eyebrow:'Module 2 · Single-sideband AM',
+  title:'Single sideband around us', eyebrow:'Module 3 · Single-sideband AM',
   objective:'Recognise single-sideband AM in amateur radio, transmitter tests and the old telephone network.',
   keywords:'examples amateur radio ssb voice bandwidth two-tone test telephone basic group 60 108 kHz twelve channels mistuning frequency shift',
   figs:[
@@ -1139,7 +1139,7 @@ const REAL_SSB = realGallery({ id:'m2-real-ssb', nav:'Single sideband around us'
 /* 2.5. The analogue television channel; the digital 8-VSB channel; a VSB
    filter with a smooth roll-off; the bandwidth of the three AM schemes. */
 const REAL_VSB = realGallery({ id:'m2-real-vsb', nav:'Vestigial sideband around us',
-  title:'Vestigial sideband around us', eyebrow:'Module 2 · Vestigial-sideband AM',
+  title:'Vestigial sideband around us', eyebrow:'Module 3 · Vestigial-sideband AM',
   objective:'Recognise vestigial-sideband AM in analogue and digital television.',
   keywords:'examples analogue television ntsc 6 MHz channel picture carrier vestige 0.75 MHz sound carrier 4.5 MHz atsc 8-vsb pilot bandwidth comparison dsb vsb ssb',
   figs:[
@@ -1179,7 +1179,7 @@ const REAL_VSB = realGallery({ id:'m2-real-vsb', nav:'Vestigial sideband around 
    detector of a pocket AM radio; the digital product demodulator of a
    software radio. */
 const REAL_MOD = realGallery({ id:'m2-real-mod', nav:'Modulators around us',
-  title:'Modulators around us', eyebrow:'Module 2 · Modulators and demodulators',
+  title:'Modulators around us', eyebrow:'Module 3 · Modulators and demodulators',
   objective:'Recognise the nonlinear parts, switches and detectors that modulate and demodulate AM in real equipment.',
   keywords:'examples diode exponential characteristic square law bias point double balanced mixer square wave local oscillator pocket radio 455 kHz detector software defined radio digital mixer',
   figs:[
@@ -1217,7 +1217,7 @@ const REAL_MOD = realGallery({ id:'m2-real-mod', nav:'Modulators around us',
 /* 2.7. A telephone supergroup; cable television channels; the colour
    subcarrier of analogue television; a 16-QAM constellation. */
 const REAL_MUX = realGallery({ id:'m2-real-mux', nav:'Multiplexing around us',
-  title:'Multiplexing around us', eyebrow:'Module 2 · Multiplexing',
+  title:'Multiplexing around us', eyebrow:'Module 3 · Multiplexing',
   objective:'Recognise frequency-division and quadrature-carrier multiplexing in telephone, television and digital radio.',
   keywords:'examples telephone supergroup 312 552 kHz cable television 6 MHz channels colour subcarrier 3.58 MHz I Q quadrature 16-QAM constellation',
   figs:[
@@ -1249,7 +1249,7 @@ const REAL_MUX = realGallery({ id:'m2-real-mux', nav:'Multiplexing around us',
 /* 2.8. The 455 kHz IF filter; the tuning dial; the image in an FM radio;
    automatic volume control. */
 const REAL_RADIO = realGallery({ id:'m2-real-radio', nav:'Radio receivers around us',
-  title:'Radio receivers around us', eyebrow:'Module 2 · AM radio broadcasting',
+  title:'Radio receivers around us', eyebrow:'Module 3 · AM radio broadcasting',
   objective:'Recognise the superheterodyne plan in AM and FM receivers: a fixed IF filter, a tuned oscillator, the image and the volume control.',
   keywords:'examples ceramic filter 455 kHz tuning dial local oscillator 995 2055 kHz fm radio 10.7 MHz image 119.5 MHz automatic volume control fading',
   figs:[
@@ -1287,11 +1287,11 @@ const REAL_RADIO = realGallery({ id:'m2-real-radio', nav:'Radio receivers around
 const SC = [
 
 /* ---------------------------------------------------------------- 2.0 ---- */
-{ id:'m2-open', module:'M2', nav:'Module 2 opening', title:'Amplitude Modulation',
+{ id:'m2-open', module:'M2', nav:'Module 3 opening', title:'Amplitude Modulation',
   objective:'Put a message on the amplitude of a carrier and take it off again.',
-  keywords:'module 2 overview amplitude modulation dsb-sc conventional am ssb vsb envelope detector superheterodyne',
+  keywords:'module 3 overview amplitude modulation dsb-sc conventional am ssb vsb envelope detector superheterodyne',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Amplitude modulation'},
+  {t:'eyebrow', text:'Module 3 · Amplitude modulation'},
   {t:'title', level:1, text:'Amplitude Modulation'},
   {t:'lede', text:'The message changes the amplitude of a sinusoidal carrier. The receiver moves it back to its own band.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
@@ -1313,7 +1313,7 @@ const SC = [
   objective:'Name the three parameters of a sinusoidal carrier and the two families of analog modulation.',
   keywords:'carrier amplitude frequency phase modulation amplitude modulation angle modulation frequency modulation message',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Introduction to modulation'},
+  {t:'eyebrow', text:'Module 3 · Introduction to modulation'},
   {t:'title', text:'The Carrier'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['carrier $c(t)$','amplitude changed','frequency changed']},
@@ -1323,7 +1323,7 @@ const SC = [
     {t:'eq', label:'The carrier', tex:'c(t)=A_c\\cos(2\\pi f_ct+\\phi_c)',
       note:'A sinusoid has three parameters: the amplitude $A_c$, the frequency $f_c$ and the phase $\\phi_c$. <b>Modulation</b> changes one of them in step with the message $m(t)$.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Two families', html:'<b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This module treats the first. Module 3 treats the second.'}]},
+      {t:'note', kind:'def', head:'Two families', html:'<b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This module treats the first. Module 4 treats the second.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A message changes the carrier so that the peaks of the wave follow the message.<div class="nsep"></div>Which parameter changes?',
         ask:{key:'m2-intro', choices:['amplitude','frequency','phase'], answer:0,
@@ -1335,7 +1335,7 @@ const SC = [
   objective:'Derive the spectrum of a message times a cosine and see it move to plus and minus the carrier frequency.',
   keywords:'modulation property frequency shift euler cosine spectrum translation half copies',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Introduction to modulation'},
+  {t:'eyebrow', text:'Module 3 · Introduction to modulation'},
   {t:'title', text:'Moving a Spectrum'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$M(f)$','$+f_c$ copy','both copies']},
@@ -1362,7 +1362,7 @@ const SC = [
   objective:'Form a double-sideband suppressed-carrier wave as a product and see its phase reverse where the message changes sign.',
   keywords:'dsb-sc double sideband suppressed carrier product modulator phase reversal envelope message sign',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'The DSB-SC Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, frames:{labels:['$m(t)$','$c(t)$','$u(t)$']},
@@ -1385,7 +1385,7 @@ const SC = [
   objective:'Derive the spectrum of a DSB-SC wave, name its two sidebands and find its bandwidth.',
   keywords:'dsb-sc spectrum upper sideband lower sideband usb lsb bandwidth 2W transmission bandwidth',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'The DSB-SC Spectrum'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$M(f)$','$U(f)$','sidebands']},
@@ -1408,7 +1408,7 @@ const SC = [
   objective:'Write a DSB-SC wave whose message is one cosine as a sum of two cosines.',
   keywords:'worked example dsb-sc single tone sinusoidal message product to sum sum and difference frequencies',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: DSB-SC with One Tone (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDsb({frame:0}),
@@ -1430,7 +1430,7 @@ const SC = [
   objective:'Transform the two cosines of the one-tone DSB-SC wave into its spectrum and check the bandwidth.',
   keywords:'worked example dsb-sc single tone spectrum impulses weight bandwidth check no carrier line',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: DSB-SC with One Tone (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDsb({frame:1}),
@@ -1449,7 +1449,7 @@ const SC = [
   objective:'Derive the power of a DSB-SC wave from the time average of its square.',
   keywords:'power dsb-sc time average message power half carrier squared cos squared double frequency',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'The Power of a DSB-SC Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figDsbPower,
@@ -1472,7 +1472,7 @@ const SC = [
   objective:'Demodulate DSB-SC with a local carrier and a lowpass filter, and find the cost of a phase error.',
   keywords:'coherent demodulation synchronous detection local oscillator product lowpass filter phase error cos phi quadrature null',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'Coherent Demodulation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figDemod,
@@ -1497,7 +1497,7 @@ const SC = [
   objective:'See what a frequency error in the local carrier does to the output, and how a pilot tone supplies the carrier.',
   keywords:'carrier synchronisation frequency error offset beating pilot tone phase-locked loop local oscillator drift',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'Carrier Synchronisation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSync,
@@ -1513,7 +1513,7 @@ const SC = [
       {t:'eq', label:'Step 2 · Use the coherent output', tex:'\\begin{aligned}y(t)&=\\frac{A_c}{2}\\,m(t)\\cos\\phi(t)\\\\&=\\frac{A_c}{2}\\,m(t)\\cos(2\\pi\\,\\Delta f\\,t)\\end{aligned}',
         note:'The identity holds at every $t$, so $\\phi$ may vary. Zeros of $\\cos(2\\pi\\Delta f\\,t)$ are $1/(2\\Delta f)$ apart, so it fades $2\\Delta f$ times a second.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Pilot tone', html:'The transmitter adds a small carrier, the <b>pilot</b>, outside the message band. The receiver filters it out as its local carrier. A <b>phase-locked loop</b> needs no pilot (Module 3).'}]},
+      {t:'note', kind:'def', head:'Pilot tone', html:'The transmitter adds a small carrier, the <b>pilot</b>, outside the message band. The receiver filters it out as its local carrier. A <b>phase-locked loop</b> needs no pilot (Module 4).'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The local carrier is $\\Delta f=2$ Hz too high.<div class="nsep"></div>How many times a second does the output fade to zero?',
         ask:{key:'m2-dsb-sync', choices:['$1$','$2$','$4$'], answer:2,
@@ -1527,7 +1527,7 @@ REAL_DSB,
   objective:'Build a DSB-SC wave, read its spectrum and demodulate it with a phase or frequency error.',
   keywords:'laboratory dsb-sc spectrum sidebands bandwidth power coherent demodulation phase error frequency error interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Double-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Double-sideband AM'},
   {t:'title', text:'Laboratory {lab} · DSB-SC AM'},
   {t:'lede', text:'Choose the message and the carrier, then demodulate. Compare the output with $\\tfrac{A_c}{2}m(t)$.'},
   {t:'lab', id:'D'}
@@ -1537,7 +1537,7 @@ REAL_DSB,
   objective:'Build a DSB-SC wave, find its spectrum lines and power, and demodulate it with a phase error.',
   keywords:'code matlab python program dsb-sc spectrum fft power coherent demodulation phase error',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · DSB-SC AM in code'},
+  {t:'eyebrow', text:'Module 3 · DSB-SC AM in code'},
   {t:'title', text:'DSB-SC AM in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-dsb')}
 ]},
@@ -1547,7 +1547,7 @@ REAL_DSB,
   objective:'Add a carrier to the DSB-SC wave, define the modulation index, and see overmodulation.',
   keywords:'conventional am carrier plus sidebands normalised message modulation index envelope overmodulation a greater than one',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'The Conventional AM Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAm,
@@ -1569,7 +1569,7 @@ REAL_DSB,
   objective:'See why an envelope detector recovers the message of conventional AM only when the index is at most one.',
   keywords:'envelope detector diode capacitor condition a at most one overmodulation distortion dsb-sc absolute value listen speech',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'The Envelope Detector'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$a=0.7$','$a=1.4$','DSB-SC']},
@@ -1595,7 +1595,7 @@ REAL_DSB,
   objective:'Derive the spectrum of a conventional AM wave and find its bandwidth.',
   keywords:'conventional am spectrum carrier impulses sidebands bandwidth 2W normalised message transform',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'The Conventional AM Spectrum'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$M_n(f)$','$U(f)$']}, svg:figAmSpec,
@@ -1616,7 +1616,7 @@ REAL_DSB,
   objective:'Split the power of a conventional AM wave between the carrier and the sidebands.',
   keywords:'conventional am power carrier power sideband power time average normalised message power',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'Power of a Conventional AM Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAmPower,
@@ -1637,7 +1637,7 @@ REAL_DSB,
   objective:'Find the share of the power of a conventional AM wave that carries the message.',
   keywords:'conventional am efficiency eta sideband share one tone one third normalised message power',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'Efficiency'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figEff,
@@ -1661,7 +1661,7 @@ REAL_DSB,
   objective:'Find the modulation index from the largest and smallest envelope values, and state when this works.',
   keywords:'modulation index measurement envelope maximum minimum oscilloscope symmetric message condition',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'Reading the Index from the Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figIndex,
@@ -1685,7 +1685,7 @@ REAL_DSB,
   objective:'Rewrite an AM wave given as three cosines in the form carrier times one plus index times message.',
   keywords:'worked example conventional am three cosines sum to product carrier message modulation index bandwidth',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: an AM Wave Written Out (1/2)'},
   {t:'cols', ratio:'c-4-8', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExAm,
@@ -1707,7 +1707,7 @@ REAL_DSB,
   objective:'Find the carrier power, the sideband power and their ratio for the AM wave written as three cosines.',
   keywords:'worked example conventional am carrier power sideband power ratio power of a cosine check index',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: an AM Wave Written Out (2/2)'},
   {t:'cols', ratio:'c-4-8', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExAm,
@@ -1731,7 +1731,7 @@ REAL_AM,
   objective:'Change the index and the message, and watch the envelope, the spectrum and the power split.',
   keywords:'laboratory conventional am modulation index overmodulation envelope detector spectrum carrier sideband power efficiency interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM'},
   {t:'title', text:'Laboratory {lab} · Conventional AM'},
   {t:'lede', text:'Set the index and the message. Compare the envelope with the message, and read where the power goes.'},
   {t:'lab', id:'A'}
@@ -1741,7 +1741,7 @@ REAL_AM,
   objective:'Find the index of an AM wave, split its power, and run an envelope detector.',
   keywords:'code matlab python program conventional am modulation index power efficiency envelope detector diode rc',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · Conventional AM in code'},
+  {t:'eyebrow', text:'Module 3 · Conventional AM in code'},
   {t:'title', text:'Conventional AM in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-am')}
 ]},
@@ -1751,7 +1751,7 @@ REAL_AM,
   objective:'See that one sideband carries the whole message, and generate single-sideband AM by filtering a DSB-SC wave.',
   keywords:'single sideband ssb redundant sidebands sideband filter bandwidth W filter method',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'One Sideband Is Enough'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['DSB-SC','sideband filter','USB']}, svg:figSsb,
@@ -1772,7 +1772,7 @@ REAL_AM,
   objective:'Build a signal with only positive frequencies from the message and its Hilbert transform, and move it up to the carrier.',
   keywords:'ssb hilbert transform minus j sgn f positive frequencies unit step analytic signal shift by carrier upper sideband',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'The SSB Wave in Time (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$M(f)$','$m+j\\hat m$','moved to $f_c$']}, svg:figAnalytic,
@@ -1797,7 +1797,7 @@ REAL_AM,
   objective:'Take the real part of the shifted positive-frequency signal to get the SSB wave in time, and draw the phase-shift modulator.',
   keywords:'ssb time domain real part conjugate mirror copy phase shift modulator upper sideband lower sideband sign',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'The SSB Wave in Time (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figPhasing,
@@ -1819,7 +1819,7 @@ REAL_AM,
   objective:'Find the Hilbert transform of a tone and the upper-sideband wave it gives.',
   keywords:'worked example ssb single tone hilbert transform of cosine is sine upper sideband one line',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: SSB with One Tone (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSsbTone({frame:0}),
@@ -1841,7 +1841,7 @@ REAL_AM,
   objective:'Find the lower-sideband wave of a one-tone message and check the power of both SSB waves.',
   keywords:'worked example ssb single tone lower sideband one sinusoid constant envelope power check',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: SSB with One Tone (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSsbTone({frame:1}),
@@ -1860,7 +1860,7 @@ REAL_AM,
   objective:'Demodulate SSB coherently and derive what a phase error in the local carrier does to the output.',
   keywords:'ssb demodulation coherent product identities phase error hilbert term distortion',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'Demodulating SSB (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSsbPhase,
@@ -1883,7 +1883,7 @@ REAL_AM,
   objective:'Derive what a frequency error in the local carrier does to a demodulated SSB wave.',
   keywords:'ssb demodulation frequency error offset shift every component donald duck pilot tuning by ear',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'Demodulating SSB (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSsbShift,
@@ -1913,7 +1913,7 @@ REAL_SSB,
   objective:'Build an SSB wave with the phase-shift method, choose the sideband, and demodulate it with a phase or frequency error.',
   keywords:'laboratory ssb usb lsb hilbert phase shift modulator spectrum demodulation phase error frequency error interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Single-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Single-sideband AM'},
   {t:'title', text:'Laboratory {lab} · SSB AM'},
   {t:'lede', text:'Choose the sideband and the message, then demodulate. Compare the output with $\\tfrac{A_c}{2}m(t)$.'},
   {t:'lab', id:'S'}
@@ -1923,7 +1923,7 @@ REAL_SSB,
   objective:'Build the Hilbert transform with an FFT, make USB and LSB waves, and demodulate SSB with a frequency error.',
   keywords:'code matlab python program ssb hilbert transform fft upper lower sideband demodulation frequency error',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · SSB AM in code'},
+  {t:'eyebrow', text:'Module 3 · SSB AM in code'},
   {t:'title', text:'SSB AM in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-ssb')}
 ]},
@@ -1933,7 +1933,7 @@ REAL_SSB,
   objective:'Generate vestigial-sideband AM by passing DSB-SC through a filter that keeps one sideband and part of the other.',
   keywords:'vestigial sideband vsb filter vestige fa bandwidth W plus fa television gentle roll-off',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Vestigial-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Vestigial-sideband AM'},
   {t:'title', text:'The VSB Wave'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['DSB-SC','VSB filter','VSB']}, svg:figVsb,
@@ -1954,7 +1954,7 @@ REAL_SSB,
   objective:'Demodulate a VSB wave coherently and write the spectrum of the product before the lowpass filter.',
   keywords:'vsb coherent demodulation multiply by carrier shifted spectra substitute filter terms at twice the carrier',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Vestigial-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Vestigial-sideband AM'},
   {t:'title', text:'The VSB Filter Condition (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$H(f-f_c)$','$H(f+f_c)$']}, svg:figVsbCond,
@@ -1977,7 +1977,7 @@ REAL_SSB,
   objective:'Filter the demodulated VSB product and derive the condition the VSB filter must meet for an undistorted message.',
   keywords:'vsb condition H(f-fc)+H(f+fc) constant lowpass odd symmetry about carrier half gain at carrier',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Vestigial-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Vestigial-sideband AM'},
   {t:'title', text:'The VSB Filter Condition (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figVsbCond({frame:2}),
@@ -2000,7 +2000,7 @@ REAL_SSB,
   objective:'Expand the product of a three-tone message and a carrier into its six lines.',
   keywords:'worked example three tones product modulator product to sum six lines upper lower sideband',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: a Filter after a Product Modulator (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExVsb({frame:0}),
@@ -2022,7 +2022,7 @@ REAL_SSB,
   objective:'Apply the ideal filter to the six lines, write the two sidebands that remain and name the kind of AM.',
   keywords:'worked example ideal filter lines kept vestige vsb lower upper sideband expressions',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: a Filter after a Product Modulator (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExVsb({frame:1}),
@@ -2039,7 +2039,7 @@ REAL_SSB,
   objective:'Demodulate the filtered wave coherently and check the VSB condition for this sharp filter.',
   keywords:'worked example coherent demodulation 4 cos lowpass amplitudes 2 1 1 vsb condition broken distortion',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: a Filter after a Product Modulator (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExVsbOut,
@@ -2061,7 +2061,7 @@ REAL_VSB,
   objective:'Shape a VSB filter, test the condition on its shifted copies, and see the distortion when the condition fails.',
   keywords:'laboratory vsb filter vestige width gain at carrier condition H(f-fc)+H(f+fc) demodulated spectrum distortion interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Vestigial-sideband AM'},
+  {t:'eyebrow', text:'Module 3 · Vestigial-sideband AM'},
   {t:'title', text:'Laboratory {lab} · VSB AM'},
   {t:'lede', text:'Set the vestige width and the gain at the carrier. Watch the sum $H(f-f_c)+H(f+f_c)$ and the demodulated spectrum.'},
   {t:'lab', id:'V'}
@@ -2071,7 +2071,7 @@ REAL_VSB,
   objective:'Test a VSB filter against the condition, demodulate a VSB wave, and compare the bandwidths of the AM schemes.',
   keywords:'code matlab python program vsb filter condition demodulation bandwidth comparison',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · VSB AM in code'},
+  {t:'eyebrow', text:'Module 3 · VSB AM in code'},
   {t:'title', text:'VSB AM in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-vsb')}
 ]},
@@ -2081,7 +2081,7 @@ REAL_VSB,
   objective:'Pass the message plus a carrier through a square-law device and expand the output term by term.',
   keywords:'power law modulator square law nonlinear device diode a1 a2 expand the square cross term',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Power-Law Modulator (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:()=>figPowerLaw({frame:0}),
@@ -2103,7 +2103,7 @@ REAL_VSB,
   objective:'Keep the terms of the square-law output that lie at the carrier, and find the index of the AM wave they form.',
   keywords:'power law modulator group terms at carrier bandpass filter conventional am index fc greater than 3W',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Power-Law Modulator (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, frames:{labels:['$v_o(t)$','filtered']}, svg:figPowerLaw,
@@ -2127,7 +2127,7 @@ REAL_VSB,
   objective:'Model a diode switched by a strong carrier as a product with a switching function, and find the Fourier coefficients of that function.',
   keywords:'switching modulator diode switch strong carrier switching function pulse train fourier coefficient integral',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Switching Modulator (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSwitch({frame:0}),
@@ -2149,7 +2149,7 @@ REAL_VSB,
   objective:'Write the Fourier series of the switching function and keep the terms of the product that lie at the carrier.',
   keywords:'switching modulator square wave fourier series odd harmonics 4 over pi Ac terms at carrier bandpass conventional am index',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Switching Modulator (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figSwitch({frame:1}),
@@ -2171,7 +2171,7 @@ REAL_VSB,
   objective:'Build DSB-SC from two conventional AM modulators whose carrier terms cancel.',
   keywords:'balanced modulator two am modulators m(t) minus m(t) carrier cancels dsb-sc matching carrier leak',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Balanced Modulator'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figBalanced,
@@ -2192,7 +2192,7 @@ REAL_VSB,
   objective:'Model the ring modulator as a product with a square-wave carrier and find the DSB-SC wave it produces.',
   keywords:'ring modulator four diodes square wave carrier c(t) plus minus one product m(t)c(t) fourier series 4 over pi odd harmonics dsb-sc mixer',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The Ring Modulator'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$m(t)$, $c(t)$','product','spectrum']}, svg:figRing,
@@ -2216,7 +2216,7 @@ REAL_VSB,
   objective:'Choose the time constant of a diode envelope detector between the carrier period and the message period.',
   keywords:'envelope detector diode capacitor resistor time constant RC ripple 1/fc 1/W cannot follow envelope too large too small',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'The RC of an Envelope Detector'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figEnvRC,
@@ -2238,7 +2238,7 @@ REAL_VSB,
   objective:'Find the two limits on the detector time constant and the window a factor of ten inside them.',
   keywords:'worked example envelope detector RC range 1/fc 1/W factor of ten window',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Choosing a Detector RC (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['limits','window']}, svg:figExRC,
@@ -2260,7 +2260,7 @@ REAL_VSB,
   objective:'Choose a time constant inside the window and find the resistor for the given capacitor.',
   keywords:'worked example envelope detector choose RC geometric middle capacitor 10 nF resistor 2 kOhm check ratios',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Choosing a Detector RC (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExRC({frame:2}),
@@ -2282,7 +2282,7 @@ REAL_VSB,
   objective:'Match each kind of AM to the receiver that recovers it: envelope detector, or coherent demodulator with a recovered carrier.',
   keywords:'demodulation dsb-sc phase locked loop pll coherent carrier recovery ssb pilot carrier vsb large carrier envelope detector television',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'Demodulating Each Kind of AM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figPll,
@@ -2304,7 +2304,7 @@ REAL_MOD,
   objective:'Set the time constant of an envelope detector against the carrier and the message, and see ripple and lost envelope.',
   keywords:'laboratory envelope detector RC time constant ripple cannot follow index message frequency carrier period interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
   {t:'title', text:'Laboratory {lab} · Envelope Detector'},
   {t:'lede', text:'Set $RC$, the index and the message frequency. Watch the detector output against the envelope and read the largest error.'},
   {t:'lab', id:'N'}
@@ -2314,7 +2314,7 @@ REAL_MOD,
   objective:'Simulate the power-law, switching and ring modulators and an envelope detector, and print the numbers of this section.',
   keywords:'code matlab python program power law modulator switching modulator ring modulator envelope detector RC simulation',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · Modulators and demodulators in code'},
+  {t:'eyebrow', text:'Module 3 · Modulators and demodulators in code'},
   {t:'title', text:'Modulators and demodulators in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-mod')}
 ]},
@@ -2324,7 +2324,7 @@ REAL_MOD,
   objective:'Stack several AM signals in frequency, find the carrier spacing and the total bandwidth, and separate them at the receiver.',
   keywords:'frequency division multiplexing fdm carrier spacing 2W W guard band total bandwidth K channels bandpass filter bank telephone group',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Multiplexing'},
+  {t:'eyebrow', text:'Module 3 · Multiplexing'},
   {t:'title', text:'Frequency-Division Multiplexing'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['message','DSB','SSB']}, svg:figFdm,
@@ -2345,7 +2345,7 @@ REAL_MOD,
   objective:'Send two messages in one band on a cosine and a sine carrier of the same frequency.',
   keywords:'quadrature carrier multiplexing qcm cosine sine carrier 90 degrees two dsb-sc waves same band bandwidth 2W like ssb',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Multiplexing'},
+  {t:'eyebrow', text:'Module 3 · Multiplexing'},
   {t:'title', text:'Quadrature-Carrier Multiplexing'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figQcmTx,
@@ -2366,7 +2366,7 @@ REAL_MOD,
   objective:'Recover each QCM message with a coherent demodulator, and find the crosstalk that a phase error causes.',
   keywords:'qcm demodulation in phase quadrature carrier lowpass phase error crosstalk cos phi sin phi tan phi decibel',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Multiplexing'},
+  {t:'eyebrow', text:'Module 3 · Multiplexing'},
   {t:'title', text:'Demodulating QCM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figQcmRx,
@@ -2389,7 +2389,7 @@ REAL_MOD,
   objective:'Write the output of a QCM receiver with a phase error for two given tones.',
   keywords:'worked example qcm phase error 15 degrees output two tones substitute',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Crosstalk in QCM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExQcm({frame:0}),
@@ -2411,7 +2411,7 @@ REAL_MOD,
   objective:'Evaluate the two amplitudes of the QCM output and the crosstalk ratio in decibels.',
   keywords:'worked example qcm crosstalk amplitude ratio decibel cos 15 sin 15 tan phi check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Crosstalk in QCM (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExQcm({frame:1}),
@@ -2435,7 +2435,7 @@ REAL_MUX,
   objective:'Demodulate both QCM messages with a phase error and read the crosstalk in each output.',
   keywords:'laboratory qcm quadrature carrier multiplexing phase error crosstalk amplitude ratio decibel two outputs interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Multiplexing'},
+  {t:'eyebrow', text:'Module 3 · Multiplexing'},
   {t:'title', text:'Laboratory {lab} · QCM'},
   {t:'lede', text:'Set the phase error and the amplitude of $m_2(t)$. Watch both outputs against the messages they should return.'},
   {t:'lab', id:'Q'}
@@ -2445,7 +2445,7 @@ REAL_MUX,
   objective:'Stack and separate FDM channels, send two messages by QCM, and measure the crosstalk a phase error causes.',
   keywords:'code matlab python program fdm channels bandpass filter qcm demodulation crosstalk phase error',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · Multiplexing in code'},
+  {t:'eyebrow', text:'Module 3 · Multiplexing in code'},
   {t:'title', text:'Multiplexing in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-mux')}
 ]},
@@ -2455,7 +2455,7 @@ REAL_MUX,
   objective:'Follow an AM station through the blocks of a superheterodyne receiver, and find the local-oscillator frequency.',
   keywords:'superheterodyne receiver rf amplifier mixer local oscillator intermediate frequency 455 kHz if amplifier envelope detector audio automatic volume control am broadcast',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · AM radio broadcasting'},
+  {t:'eyebrow', text:'Module 3 · AM radio broadcasting'},
   {t:'title', text:'The Superheterodyne Receiver'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figSuperhet,
@@ -2479,7 +2479,7 @@ REAL_MUX,
   objective:'Find the image frequency of a superheterodyne receiver and the RF bandwidth that rejects it.',
   keywords:'image frequency fc plus 2 fIF mixer difference both stations land at IF rf filter bandwidth B_RF less than 2 fIF adjacent channel IF filter',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · AM radio broadcasting'},
+  {t:'eyebrow', text:'Module 3 · AM radio broadcasting'},
   {t:'title', text:'The Image Frequency'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['IF','RF','image']}, svg:figImage,
@@ -2503,7 +2503,7 @@ REAL_MUX,
   objective:'Find the local oscillator, the image and the RF bandwidth limit for a tuned station.',
   keywords:'worked example superheterodyne 1200 kHz local oscillator 1655 image 2110 rf bandwidth 910 kHz',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Planning a Receiver (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExSuperhet({frame:0}),
@@ -2528,7 +2528,7 @@ REAL_MUX,
   objective:'Find the tuning range of the local oscillator over the band for both choices, above and below the station.',
   keywords:'worked example superheterodyne local oscillator tuning range ratio 2.07 13.5 oscillator above below station',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 2 · Worked example'},
+  {t:'eyebrow', text:'Module 3 · Worked example'},
   {t:'title', text:'Worked Example: Planning a Receiver (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExSuperhet({frame:1}),
@@ -2552,7 +2552,7 @@ REAL_RADIO,
   objective:'Tune a superheterodyne receiver, place an image station, and read how much the RF filter rejects it.',
   keywords:'laboratory superheterodyne tuning local oscillator image station rf filter bandwidth image rejection decibel if output interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · AM radio broadcasting'},
+  {t:'eyebrow', text:'Module 3 · AM radio broadcasting'},
   {t:'title', text:'Laboratory {lab} · Superheterodyne'},
   {t:'lede', text:'Tune the receiver and set the RF bandwidth. A second station always sits at the image. Watch what reaches the IF.'},
   {t:'lab', id:'R'}
@@ -2562,7 +2562,7 @@ REAL_RADIO,
   objective:'Plan the oscillator and image of an AM receiver, show the image reaching the IF, and run a complete receiver chain.',
   keywords:'code matlab python program superheterodyne local oscillator image frequency mixer rf filter receiver chain envelope detector',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 2 · AM radio in code'},
+  {t:'eyebrow', text:'Module 3 · AM radio in code'},
   {t:'title', text:'AM radio in code'},
   {t:'raw', html:()=>CODEBANK.page('m2-code-radio')}
 ]},
@@ -2572,7 +2572,7 @@ REAL_RADIO,
   objective:'Compare DSB-SC, conventional AM, SSB and VSB by bandwidth, power and the receiver each needs.',
   keywords:'summary am family dsb-sc conventional am ssb vsb bandwidth power efficiency envelope detector coherent receiver comparison',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 2 · Summary'},
+  {t:'eyebrow', text:'Module 3 · Summary'},
   {t:'title', text:'The AM Family'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['DSB-SC','AM','SSB','VSB']}, svg:figAmFamily,
@@ -2593,7 +2593,7 @@ REAL_RADIO,
   keywords:'quick check predict dsb bandwidth am efficiency modulation index ssb frequency error vsb filter image frequency',
   budget:'a set of six prediction cards. The questions carry no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Quick check'},
+  {t:'eyebrow', text:'Module 3 · Quick check'},
   {t:'title', text:'Quick check'},
   {t:'grid', cols:3, gap:'22px 20px', style:'flex:1;grid-auto-rows:1fr;padding-bottom:8px', items:[
     [{t:'note', kind:'def', head:'DSB-SC bandwidth', html:'A message with $W=8$ kHz sent by DSB-SC occupies',
@@ -2617,12 +2617,12 @@ REAL_RADIO,
   ]}
 ]},
 
-{ id:'m2-synth', module:'M2', nav:'Summary', title:'Module 2 summary',
+{ id:'m2-synth', module:'M2', nav:'Summary', title:'Module 3 summary',
   objective:'Collect the results this module contributes to the rest of the course.',
   keywords:'summary amplitude modulation dsb-sc conventional am ssb vsb modulators demodulators multiplexing superheterodyne recall',
   dark:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 2 · Summary'},
-  {t:'title', text:'Module 2 summary'},
+  {t:'eyebrow', text:'Module 3 · Summary'},
+  {t:'title', text:'Module 3 summary'},
   /* Twelve results as prompts, in the order of the module: the student answers
      each one aloud, then opens the card. */
   {t:'raw', html:()=>RECALL.deck('m2', [
@@ -2652,7 +2652,7 @@ REAL_RADIO,
      a:'$f_{LO}=f_c+f_{IF}$ and $f_c\'=f_c+2f_{IF}$. The RF filter needs $B_{RF}<2f_{IF}$.'}
   ], {cols:2})},
   {t:'reveal', at:1, items:[
-    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Module 3 changes the phase or frequency of the carrier instead.</span>'}]}
+    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Module 4 changes the phase or frequency of the carrier instead.</span>'}]}
 ]},
 
 /* Four optional projects for students who want to try the module on their own
@@ -2662,7 +2662,7 @@ REAL_RADIO,
   objective:'Offer four optional projects that use the module on real and computed signals.',
   keywords:'projects matlab python am radio in software envelope detector ssb detuning speech vsb filter design superheterodyne image',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 2 · Projects'},
+  {t:'eyebrow', text:'Module 3 · Projects'},
   {t:'title', text:'Projects to try'},
   {t:'raw', html:()=>PROJECTS.deck('m2', [
     {title:'An AM radio in software', glyph:G2.radio,

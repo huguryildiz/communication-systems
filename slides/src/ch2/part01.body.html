@@ -50,29 +50,29 @@
   <div>
    <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
    <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
-   <p class="cv-ch">CHAPTER 2</p>
+   <p class="cv-ch">CHAPTER 3</p>
    <p class="cv-t" style="margin-top:18px">Amplitude<br>Modulation</p>
   </div>
-  <p class="bignum">2</p>
+  <p class="bignum">3</p>
  </div>
- <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 3</p></div>
- <aside>Cover of the Chapter 2 deck: amplitude modulation, textbook Chapter 3.</aside>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi</p></div>
+ <aside>Cover of the Chapter 3 deck: amplitude modulation.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
- <div><p><b>2.1</b>Introduction to modulation</p><p><b>2.3</b>Conventional AM</p><p><b>2.2</b>Double-sideband suppressed-carrier AM</p><p><b>2.4</b>Single-sideband AM</p><p><b>2.5</b>Vestigial-sideband AM</p></div>
- <div><p><b>2.6</b>Modulators and demodulators</p><p><b>2.7</b>Multiplexing</p><p><b>2.8</b>AM radio broadcasting</p><p><b>2.9</b>Summary</p></div>
+ <div><p><b>3.1</b>Introduction to modulation</p><p><b>3.3</b>Conventional AM</p><p><b>3.2</b>Double-sideband suppressed-carrier AM</p><p><b>3.4</b>Single-sideband AM</p><p><b>3.5</b>Vestigial-sideband AM</p></div>
+ <div><p><b>3.6</b>Modulators and demodulators</p><p><b>3.7</b>Multiplexing</p><p><b>3.8</b>AM radio broadcasting</p><p><b>3.9</b>Summary</p></div>
 </div>
 <p class="tx sm" style="margin-top:26px">Sections are taught in this order; their numbers, and the example numbers, match the course site.</p>
  </div>
- <aside>Sections of Chapter 2. Textbook: Proakis and Salehi, Chapter 3 (PS 3.1 to PS 3.5).</aside>
+ <aside>Sections of Chapter 3. Textbook: Proakis and Salehi, Chapter 3 (PS 3.1 to PS 3.5).</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">Amplitude Modulation</p></div><h2>The message on the amplitude of a carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">Amplitude Modulation</p></div><h2>The message on the amplitude of a carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:56px;align-items:center"><div><p class="tx">The message changes the <b>amplitude</b> of a sinusoidal carrier. The receiver moves it back to its own band.</p><p class="tx">Two results carry through the chapter:</p><p class="li"><span class="sq">■</span><span>Multiplying by a carrier moves the message spectrum to <span class="m">\pm f_c</span>, the carrier frequency.</span></p><p class="li"><span class="sq">■</span><span>For a message of bandwidth <span class="m">W</span>, double sideband needs <span class="m">2W</span>; single sideband needs only <span class="m">W</span>.</span></p><p class="tx sm">Adding a large enough carrier lets a diode and a capacitor recover the message. The price is power: for one tone, at most a third of it carries the message.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="openAm" width="760" height="280" viewBox="0 0 760 280" style="display:block" aria-label="A conventional AM wave on an 8 kHz carrier. Its envelope (dashed) follows the message."></svg><p class="cap">A conventional AM wave on an <span class="m">8</span> kHz carrier. Its envelope (dashed) follows the message.</p></div><div class="fg ctl" style="margin-top:10px"><svg data-fig="openRx" width="760" height="280" viewBox="0 0 760 280" style="display:block" aria-label="A simple detector returns y(t)=1+0.85\,m(t) (green): the message (dashed), scaled and moved up by a constant."></svg><p class="cap">A simple detector returns <span class="m">y(t)=1+0.85\,m(t)</span> (green): the message (dashed), scaled and moved up by a constant.</p></div></div></div></div>
  </div>
@@ -83,20 +83,20 @@
  <div class="hd"><p class="eb" style="display:none">Introduction to modulation</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Amplitude Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.1</p>
+   <p class="op-n">Section 3.1</p>
    <p class="op-t" style="margin-top:20px">Introduction to modulation</p>
    <p class="op-s">Why a message rides on a carrier, and what a product with a cosine does to its spectrum.</p>
    <div class="gvs"><p class="gv">PS 3.1</p><p class="gv">PS 3.2.1</p><p class="gv">PS 2.3.2</p></div>
   </div>
   <p class="bignum">1</p>
  </div>
- <aside>Section 2.1: Introduction to modulation.</aside>
+ <aside>Section 3.1: Introduction to modulation.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>Why modulate</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>Why modulate</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx"><b>Modulation</b> varies a parameter of a carrier in step with the message. It is done for these reasons.</p><div class="ctl tblw"><table class="tbl2" style="font-size:29px"><tr><th>Reason</th><th>What the carrier gives</th></tr><tr><td>Reach</td><td>The message is moved to a frequency that propagates over the wanted distance.</td></tr><tr><td>Antenna size</td><td>An efficient antenna is a sizeable fraction of a wavelength; a high carrier makes it small.</td></tr><tr><td>Sharing the spectrum</td><td>Stations on different carriers use the same medium at the same time.</td></tr><tr><td>Multiplexing and multiple access</td><td>Many messages or users share one link.</td></tr><tr><td>Robustness</td><td>Some schemes resist noise or fading better than the message sent directly; not every scheme does.</td></tr><tr><td>Bandwidth efficiency</td><td>Some schemes carry more information in each hertz.</td></tr><tr><td>Control of the transmitted wave</td><td>Power, frequency and phase can be set to suit the channel.</td></tr></table></div></div>
  </div>
@@ -104,15 +104,15 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>The carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>The carrier</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-<div style="display:grid;grid-template-columns:1fr 760px;gap:56px;align-items:center"><div><p class="tx">A radio channel passes only a band of frequencies far above the message. So the message rides on a <b>carrier</b>, a sinusoid at a high frequency <span class="m">f_c</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:46px">c(t)=A_c\cos(2\pi f_ct+\phi_c)</div><p class="ann">three parameters: amplitude <span class="m">A_c</span>, frequency <span class="m">f_c</span>, phase <span class="m">\phi_c</span></p></div><p class="tx"><b>Modulation</b> changes one of these parameters in step with the message <span class="m">m(t)</span>. The receiver reads the change and rebuilds <span class="m">m(t)</span>.</p><div class="tbox ctl  f" style=""><p class="tab">Two families</p><div class="tbody"><p><b>Amplitude modulation</b> changes <span class="m">A_c</span>. <b>Angle modulation</b> changes <span class="m">f_c</span> or <span class="m">\phi_c</span>. This chapter treats the first; Chapter 3 treats the second.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="car0" width="760" height="400" viewBox="0 0 760 400" style="display:block" aria-label="An unmodulated carrier at f_c=4 kHz: constant amplitude, constant spacing of the cycles."></svg><p class="cap">An unmodulated carrier at <span class="m">f_c=4</span> kHz: constant amplitude, constant spacing of the cycles.</p></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 760px;gap:56px;align-items:center"><div><p class="tx">A radio channel passes only a band of frequencies far above the message. So the message rides on a <b>carrier</b>, a sinusoid at a high frequency <span class="m">f_c</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:46px">c(t)=A_c\cos(2\pi f_ct+\phi_c)</div><p class="ann">three parameters: amplitude <span class="m">A_c</span>, frequency <span class="m">f_c</span>, phase <span class="m">\phi_c</span></p></div><p class="tx"><b>Modulation</b> changes one of these parameters in step with the message <span class="m">m(t)</span>. The receiver reads the change and rebuilds <span class="m">m(t)</span>.</p><div class="tbox ctl  f" style=""><p class="tab">Two families</p><div class="tbody"><p><b>Amplitude modulation</b> changes <span class="m">A_c</span>. <b>Angle modulation</b> changes <span class="m">f_c</span> or <span class="m">\phi_c</span>. This chapter treats the first; Chapter 4 treats the second.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="car0" width="760" height="400" viewBox="0 0 760 400" style="display:block" aria-label="An unmodulated carrier at f_c=4 kHz: constant amplitude, constant spacing of the cycles."></svg><p class="cap">An unmodulated carrier at <span class="m">f_c=4</span> kHz: constant amplitude, constant spacing of the cycles.</p></div></div></div>
  </div>
  <aside>PS 3.1. A sinusoid has three parameters; modulation changes one of them.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>Amplitude or angle: what the message changes</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>Amplitude or angle: what the message changes</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center"><div><div class="fg ctl" style=""><svg data-fig="carAM" width="800" height="400" viewBox="0 0 800 400" style="display:block" aria-label="The amplitude follows the message: the peaks of the wave follow the dashed curve."></svg><p class="cap">The amplitude follows the message: the peaks of the wave follow the dashed curve.</p></div></div><div><div class="fg ctl" style=""><svg data-fig="carFM" width="800" height="400" viewBox="0 0 800 400" style="display:block" aria-label="The frequency follows the message: the peaks stay at \pm1 and the spacing of the cycles changes."></svg><p class="cap">The frequency follows the message: the peaks stay at <span class="m">\pm1</span> and the spacing of the cycles changes.</p></div></div></div><p class="tx" style="margin-top:24px">The peaks of <span class="m">A\cos(\cdot)</span> are at <span class="m">\pm A</span>. When the peaks follow the message, the amplitude carries it: this is amplitude modulation.</p>
  </div>
@@ -120,7 +120,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>Moving a spectrum: the modulation property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>Moving a spectrum: the modulation property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <p class="tx">Every AM wave starts from one product, the message times a cosine. Its spectrum follows in three steps.</p><div class="ctl grp"><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">\begin{aligned}\cos(2\pi f_ct)&amp;=\tfrac12e^{j2\pi f_ct}+\tfrac12e^{-j2\pi f_ct}\\ m(t)\cos(2\pi f_ct)&amp;=\tfrac12m(t)e^{j2\pi f_ct}+\tfrac12m(t)e^{-j2\pi f_ct}\end{aligned}</div><p class="ann" style="margin-top:4px">Euler's formula splits the cosine into exponentials at <span class="m">+f_c</span> and <span class="m">-f_c</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">\begin{aligned}\mathcal{F}\big[m(t)e^{j2\pi f_ct}\big]&amp;=\int_{-\infty}^{\infty}m(t)\,e^{j2\pi f_ct}\,e^{-j2\pi ft}\,\mathrm{d}t\\&amp;=\int_{-\infty}^{\infty}m(t)\,e^{-j2\pi(f-f_c)t}\,\mathrm{d}t=M(f-f_c)\end{aligned}</div><p class="ann" style="margin-top:4px">Use the definition of the transform and join the exponentials: this is <span class="m">M(f)</span> with <span class="m">f</span> replaced by <span class="m">f-f_c</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:40px;margin:0">m(t)\cos(2\pi f_ct)\;\longleftrightarrow\;\R{\tfrac12M(f-f_c)+\tfrac12M(f+f_c)}</div><p class="ann" style="margin-top:4px">The term with <span class="m">e^{-j2\pi f_ct}</span> gives <span class="m">M(f+f_c)</span> in the same way; add the two terms.</p></div></div></div></div>
  </div>
@@ -128,7 +128,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>Two half copies at <span class="m">\pm f_c</span></h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>Two half copies at <span class="m">\pm f_c</span></h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:820px 1fr;gap:48px;align-items:center"><div><div class="fg ctl" style=""><svg data-fig="shift" width="820" height="440" viewBox="0 0 820 440" style="display:block" aria-label="A message spectrum of bandwidth W=4 kHz (dashed) and its two half copies at \pm f_c=\pm20 kHz."></svg><p class="cap">A message spectrum of bandwidth <span class="m">W=4</span> kHz (dashed) and its two half copies at <span class="m">\pm f_c=\pm20</span> kHz.</p></div></div><div><div class="tbox ctl green" style=""><p class="tab">Modulation property</p><div class="tbody"><p>Multiplying by <span class="m">\cos(2\pi f_ct)</span> moves the spectrum to <span class="m">\pm f_c</span> as two copies of half the height. For <span class="m">f_c&gt;W</span> nothing is left at <span class="m">f=0</span>.</p></div></div><p class="tx" style="margin-top:26px"><b>Example.</b> A message occupies <span class="m">|f|\le5</span> kHz and multiplies <span class="m">\cos(2\pi f_ct)</span> with <span class="m">f_c=100</span> kHz.</p><div class="eqb ctl" style=""><div class="M" style="font-size:34px">\tfrac12M(f-f_c)\ \text{fills}\ f_c-5\ \text{to}\ f_c+5\ \text{kHz}</div></div><p class="tx" style="margin-top:8px">So for <span class="m">f&gt;0</span> the product occupies <span class="m">95</span> to <span class="m">105</span> kHz.</p><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not keep the full height. Each copy is <span class="m">\tfrac12M</span>, because the cosine splits its unit amplitude between <span class="m">+f_c</span> and <span class="m">-f_c</span>.</p></div></div></div></div>
  </div>
@@ -136,7 +136,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>A voice band moved to a carrier</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>A voice band moved to a carrier</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -153,7 +153,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.1 · Introduction to modulation</p></div><h2>Multiplying by the same cosine twice</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.1 · Introduction to modulation</p></div><h2>Multiplying by the same cosine twice</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -162,7 +162,7 @@
    <p class="q on"><b>(a)</b> Find the spectrum after the second product.</p><p class="q on"><b>(b)</b> Give the height and position of each copy.</p>
   </div>
   <div class="solv ctl">
-<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">x(t)=m(t)\cos(2\pi f_1t)\ \longleftrightarrow\ X(f)=\tfrac12M(f-f_1)+\tfrac12M(f+f_1)</div><p class="ann" style="margin-top:4px">First product: the modulation property.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}Y(f)&amp;=\tfrac12X(f-f_1)+\tfrac12X(f+f_1)\\&amp;=\tfrac14M(f-2f_1)+\tfrac14M(f)+\tfrac14M(f)+\tfrac14M(f+2f_1)\end{aligned}</div><p class="ann" style="margin-top:4px">Apply the property again to <span class="m">x(t)</span>; shift each half copy both ways.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">Y(f)=\R{\tfrac12M(f)}+\R{\tfrac14M(f-2f_1)+\tfrac14M(f+2f_1)}</div><p class="ann" style="margin-top:4px">Two quarter copies land back at <span class="m">f=0</span> and add. The others sit at <span class="m">\pm2f_1=\pm60</span> kHz.</p></div></div></div><p class="tx sm" style="margin-top:14px">Bands: <span class="m">|f|\le4</span> kHz and <span class="m">56\le|f|\le64</span> kHz. Heights at the centres: <span class="m">Y(0)=\tfrac12</span>, <span class="m">Y(\pm60\text{ kHz})=\tfrac14</span>. A lowpass filter would return <span class="m">\tfrac12m(t)</span>: this is the idea of the coherent receiver in 2.2.</p>
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">x(t)=m(t)\cos(2\pi f_1t)\ \longleftrightarrow\ X(f)=\tfrac12M(f-f_1)+\tfrac12M(f+f_1)</div><p class="ann" style="margin-top:4px">First product: the modulation property.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}Y(f)&amp;=\tfrac12X(f-f_1)+\tfrac12X(f+f_1)\\&amp;=\tfrac14M(f-2f_1)+\tfrac14M(f)+\tfrac14M(f)+\tfrac14M(f+2f_1)\end{aligned}</div><p class="ann" style="margin-top:4px">Apply the property again to <span class="m">x(t)</span>; shift each half copy both ways.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">Y(f)=\R{\tfrac12M(f)}+\R{\tfrac14M(f-2f_1)+\tfrac14M(f+2f_1)}</div><p class="ann" style="margin-top:4px">Two quarter copies land back at <span class="m">f=0</span> and add. The others sit at <span class="m">\pm2f_1=\pm60</span> kHz.</p></div></div></div><p class="tx sm" style="margin-top:14px">Bands: <span class="m">|f|\le4</span> kHz and <span class="m">56\le|f|\le64</span> kHz. Heights at the centres: <span class="m">Y(0)=\tfrac12</span>, <span class="m">Y(\pm60\text{ kHz})=\tfrac14</span>. A lowpass filter would return <span class="m">\tfrac12m(t)</span>: this is the idea of the coherent receiver in 3.2.</p>
   </div>
  </div>
  </div>
@@ -173,20 +173,20 @@
  <div class="hd"><p class="eb" style="display:none">Conventional AM</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Amplitude Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.3</p>
+   <p class="op-n">Section 3.3</p>
    <p class="op-t" style="margin-top:20px">Conventional AM</p>
    <p class="op-s">A large carrier is added so that a diode and a capacitor can read the message from the envelope.</p>
    <div class="gvs"><p class="gv">PS 3.2.2</p></div>
   </div>
   <p class="bignum">3</p>
  </div>
- <aside>Section 2.3: Conventional AM.</aside>
+ <aside>Section 3.3: Conventional AM.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>The conventional AM wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.3 · Conventional AM</p></div><h2>The conventional AM wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center"><div><p class="tx">A suppressed-carrier wave needs a receiver that rebuilds the carrier. <b>Conventional AM</b> sends a large carrier with the message, so that the envelope itself follows the message.</p><p class="tx sm">First scale the message to a peak magnitude of <span class="m">1</span>: the <b>normalised message</b> is <span class="m">m_n(t)=m(t)/\max|m(t)|</span>. Take <span class="m">m(t)</span> of zero mean and <span class="m">a\ge0</span>.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:36px">\begin{aligned}s(t)&amp;=A_c\big[1+a\,m_n(t)\big]\cos(2\pi f_ct)\\&amp;=\underbrace{A_c\cos(2\pi f_ct)}_{\text{carrier}}+\underbrace{A_ca\,m_n(t)\cos(2\pi f_ct)}_{\text{message times carrier}}\end{aligned}</div><p class="ann">the number <span class="m">a</span> is the <b>modulation index</b></p></div><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">1+a\,m_n(t)\ \ge\ 1-a\ \ge\ 0\quad\text{for}\quad a\le1</div><p class="ann" style="margin-top:4px">Since <span class="m">m_n(t)\ge-1</span>. So for <span class="m">a\le1</span> the envelope is <span class="m">A_c[1+a\,m_n(t)]</span>: a constant plus the message.</p></div></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="am08" width="760" height="440" viewBox="0 0 760 440" style="display:block" aria-label="Conventional AM with a=0.8. The dashed curves \pm[1+a\,m_n(t)] never cross zero."></svg><p class="cap">Conventional AM with <span class="m">a=0.8</span>. The dashed curves <span class="m">\pm[1+a\,m_n(t)]</span> never cross zero.</p></div></div></div>
  </div>
@@ -194,7 +194,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>Two notations for one wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.3 · Conventional AM</p></div><h2>Two notations for one wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx">The same AM wave is often written with the <b>amplitude sensitivity</b> <span class="m">k_a</span> (in 1/V) and the index <span class="m">\mu</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:38px">s(t)=A_c\big[1+k_am(t)\big]\cos(2\pi f_ct)\qquad\Longleftrightarrow\qquad s(t)=A_c\big[1+a\,m_n(t)\big]\cos(2\pi f_ct)</div></div><div class="ctl tblw"><table class="tbl2" style="font-size:30px"><tr><th>Index</th><th>When it holds</th></tr><tr><td><span class="m">\mu=a=k_aA_m</span></td><td><span class="m">-A_m\le m(t)\le A_m</span>, <span class="m">A_m=\max|m(t)|</span></td></tr><tr><td><span class="m">\mu=\dfrac{V_{max}-V_{min}}{V_{max}+V_{min}}</span></td><td>peaks symmetric, <span class="m">\mu\le1</span>; <span class="m">V_{max}</span>, <span class="m">V_{min}</span>: largest and smallest envelope</td></tr><tr><td><span class="m">\mu=A_m/A_c</span></td><td>only for a wave written as <span class="m">[A_c+m(t)]\cos(2\pi f_ct)</span>, that is <span class="m">k_a=1/A_c</span></td></tr></table></div><p class="tx" style="margin-top:18px">The envelope is the factor <span class="m">1+k_am(t)</span>. <span class="m">|k_am(t)|\le1</span> for all <span class="m">t</span>: no distortion. <span class="m">k_am(t)&lt;-1</span> somewhere: <b>overmodulation</b>.</p></div>
  </div>
@@ -202,7 +202,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>Overmodulation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.3 · Conventional AM</p></div><h2>Overmodulation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:780px 1fr;gap:48px;align-items:center"><div><div class="fg ctl" style=""><svg data-fig="am14" width="780" height="440" viewBox="0 0 780 440" style="display:block" aria-label="The same message with a=1.4. Where 1+a\,m_n(t)&lt;0 the true envelope (red) folds over."></svg><p class="cap">The same message with <span class="m">a=1.4</span>. Where <span class="m">1+a\,m_n(t)&lt;0</span> the true envelope (red) folds over.</p></div></div><div><div class="tbox ctl red" style=""><p class="tab">Overmodulation</p><div class="tbody"><p>For <span class="m">a&gt;1</span> the factor <span class="m">1+a\,m_n(t)</span> turns negative wherever <span class="m">m_n(t)</span> comes near <span class="m">-1</span>. The envelope is then <span class="m">A_c|1+a\,m_n(t)|</span>, which folds the message.</p></div></div><p class="tx" style="margin-top:24px"><b>Example.</b> <span class="m">A_c=10</span> V and <span class="m">a=0.5</span>, with <span class="m">m_n(t)</span> reaching both <span class="m">1</span> and <span class="m">-1</span>:</p><div class="eqb ctl f" style=""><div class="M" style="font-size:36px">\begin{aligned}A_{\max}&amp;=A_c(1+a)=10(1.5)=\R{15\ \text{V}}\\ A_{\min}&amp;=A_c(1-a)=10(0.5)=\R{5\ \text{V}}\end{aligned}</div><p class="ann">put <span class="m">m_n=1</span> and <span class="m">m_n=-1</span> into <span class="m">A_c[1+a\,m_n]</span></p></div></div></div>
  </div>
@@ -210,7 +210,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>One tone at five values of <span class="m">k_a</span></h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.3 · Conventional AM</p></div><h2>One tone at five values of <span class="m">k_a</span></h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="kaSweep" width="1660" height="520" viewBox="0 0 1660 520" style="display:block" aria-label="Message \cos(2\pi100t), carrier 500 Hz, A_c=1. Red: \pm(1+k_am)."></svg><p class="cap">Message <span class="m">\cos(2\pi100t)</span>, carrier <span class="m">500</span> Hz, <span class="m">A_c=1</span>. Red: <span class="m">\pm(1+k_am)</span>.</p></div><p class="tx" style="margin-top:12px">For this tone <span class="m">\mu=k_a</span>. At <span class="m">k_a=0.25</span>: <span class="m">\mu=(1.25-0.75)/(1.25+0.75)=0.25</span>. At <span class="m">k_a=1</span> the envelope touches zero. At <span class="m">k_a=1.5</span> it crosses zero: <b>envelope distortion</b>.</p></div>
  </div>

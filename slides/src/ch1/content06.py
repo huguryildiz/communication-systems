@@ -1,45 +1,45 @@
-# Section 1.3 (third part): Examples 1.6 and 1.7, periodic signals, the pairs, extra examples, gallery, Try it
+# Section 2.3 (third part): Examples 2.6 and 2.7, periodic signals, the pairs, extra examples, gallery, Try it
 part(6)
-S = '1.3 · Fourier transform'
+S = '2.3 · Fourier transform'
 
 DG = '$G(f)=\\frac{A}{2W}$ for $|f|<W$ and $0$ elsewhere, with $A=1$ and $W=1$ kHz.'
 DF = [('(a)', 'Find $g(t)$ and sketch it.'), ('(b)', 'Find its first zero for $t>0$.')]
-example(S, 'Example 1.6: the signal of a flat band', 'Example 1.6 · part 1 of 2', 'EXAMPLE 1.6', DG, DF, [0],
+example(S, 'Example 2.6: the signal of a flat band', 'Example 2.6 · part 1 of 2', 'EXAMPLE 2.6', DG, DF, [0],
  sol('SOLUTION (a): THE INVERSE INTEGRAL')
  + p('<b>Method.</b> Use the inverse transform. $G(f)$ is zero outside the band, so only $|f|<W$ adds to the integral. The variable of integration is $f$.', 'tx sm', style='margin:0 0 4px')
  + step(1, r'g(t)=\int_{-W}^{W}\frac{A}{2W}\,e^{j2\pi ft}\,\mathrm{d}f=\frac{A}{2W}\left[\frac{e^{j2\pi ft}}{j2\pi t}\right]_{-W}^{W}', 'Only the band adds to the integral; $t$ is a constant here, $t\\neq0$; at $t=0$ the integral is the area $A$.', mt=4, size=29)
  + step(2, r'\begin{aligned}g(t)&=\frac{A}{2W}\cdot\frac{e^{j2\pi Wt}-e^{-j2\pi Wt}}{j2\pi t}=\frac{A}{2W}\cdot\frac{2j\sin(2\pi Wt)}{j2\pi t}\\&=\frac{A}{2W}\cdot\frac{\sin(2\pi Wt)}{\pi t}=\R{A\,\frac{\sin(2\pi Wt)}{2\pi Wt}}\end{aligned}', 'Use $e^{j\\theta}-e^{-j\\theta}=2j\\sin\\theta$. Then join $2W$ and $\\pi t$ in the denominator.', size=29),
  below=fig('exDualK', 600, 215, 'The band $G(f)$, height $A/2W=0.5$ ms, $f$ in kHz.'),
- aside='Example 1.6, part 1.')
+ aside='Example 2.6, part 1.')
 
-example(S, 'Example 1.6: the signal of a flat band', 'Example 1.6 · part 2 of 2', 'EXAMPLE 1.6', DG, DF, [0, 1],
+example(S, 'Example 2.6: the signal of a flat band', 'Example 2.6 · part 2 of 2', 'EXAMPLE 2.6', DG, DF, [0, 1],
  sol('SOLUTION AND CHECK')
  + step(3, r'g(t)=\R{A\operatorname{sinc}(2Wt)}', 'Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$, with $x=2Wt$.', mt=0, size=32)
  + step(4, r'\begin{aligned}g(0)&=A\operatorname{sinc}(0)=A=\R{1}\\g(t)&=0\ \ \text{at}\ \ t=\tfrac{k}{2W}=0.5k\ \text{ms},\ k\neq0\ \Rightarrow\ \text{first zero }\R{0.5\ \text{ms}}\end{aligned}', '$\\sin(2\\pi Wt)=0$ where $2Wt$ is a nonzero integer.', size=31)
  + p('<b>Check.</b> $g(0)=\\int G(f)\\,\\mathrm{d}f$ is the area of the band: $\\tfrac{A}{2W}\\cdot2W=A=1$. By duality this is the pair $\\operatorname{sinc}(t)\\leftrightarrow\\Pi(f)$, scaled.', 'tx sm', style='margin-top:6px')
  + err('Put the first zero at $1/(2W)$, not at $1/W$: the zeros of $\\operatorname{sinc}(2Wt)$ are at $t=k/(2W)$.'),
  below=fig('exDual', 600, 215, '$g(t)=\\operatorname{sinc}(2Wt)$, $t$ in ms: peak $1$, zeros every $0.5$ ms.'),
- aside='Example 1.6, part 2. sinc(x) = sin(πx)/(πx).')
+ aside='Example 2.6, part 2. sinc(x) = sin(πx)/(πx).')
 
 MG = '$g(t)=x(t)\\cos(2\\pi f_ct)$ with $x(t)=\\Pi(t/T)$, $T=1$ ms and $f_c=5$ kHz.'
 MF = [('(a)', 'Find $G(f)$ and sketch $|G(f)|$.'), ('(b)', 'Find its value at $f=f_c$.')]
-example(S, 'Example 1.7: a pulse on a carrier', 'Example 1.7 · part 1 of 2', 'EXAMPLE 1.7', MG, MF, [0],
+example(S, 'Example 2.7: a pulse on a carrier', 'Example 2.7 · part 1 of 2', 'EXAMPLE 2.7', MG, MF, [0],
  sol('SOLUTION (a): TWO SHIFTED COPIES')
  + p("<b>Method.</b> Split the carrier with Euler's formula. The frequency shift then moves $X(f)$ to $\\pm f_c$.", 'tx sm', style='margin:0 0 4px')
  + step(1, r'g(t)=x(t)\cos(2\pi f_ct)=\tfrac12x(t)\,e^{j2\pi f_ct}+\tfrac12x(t)\,e^{-j2\pi f_ct}', "Euler's formula: each exponential has weight $\\tfrac12$.", mt=4, size=31)
  + step(2, r'G(f)=\R{\tfrac12X(f-f_c)+\tfrac12X(f+f_c)}', 'By the frequency shift, $e^{j2\\pi f_ct}x(t)\\leftrightarrow X(f-f_c)$; the second term moves $X(f)$ to $-f_c$.', size=32)
- + step(3, r'G(f)=\R{\tfrac T2\Big[\operatorname{sinc}\big((f-f_c)T\big)+\operatorname{sinc}\big((f+f_c)T\big)\Big]}', 'Put in $X(f)=T\\operatorname{sinc}(fT)$ (Example 1.3 with $A=1$). Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', size=30),
+ + step(3, r'G(f)=\R{\tfrac T2\Big[\operatorname{sinc}\big((f-f_c)T\big)+\operatorname{sinc}\big((f+f_c)T\big)\Big]}', 'Put in $X(f)=T\\operatorname{sinc}(fT)$ (Example 2.3 with $A=1$). Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', size=30),
  below=fig('exModK', 600, 215, 'Dashed: $|X(f)|=T|\\operatorname{sinc}(fT)|$ of the $1$ ms pulse.'),
- aside='Example 1.7, part 1. sinc(x) = sin(πx)/(πx).')
+ aside='Example 2.7, part 1. sinc(x) = sin(πx)/(πx).')
 
-example(S, 'Example 1.7: a pulse on a carrier', 'Example 1.7 · part 2 of 2', 'EXAMPLE 1.7', MG, MF, [1],
+example(S, 'Example 2.7: a pulse on a carrier', 'Example 2.7 · part 2 of 2', 'EXAMPLE 2.7', MG, MF, [1],
  sol('SOLUTION (b) AND CHECK')
  + step(4, r'\begin{aligned}G(f_c)&=\tfrac T2\big[\operatorname{sinc}(0)+\operatorname{sinc}(2f_cT)\big]=\tfrac T2\big[1+\operatorname{sinc}(10)\big]=\tfrac T2=\R{0.5\ \text{ms}}\end{aligned}', '$2f_cT=2\\times5\\times1=10$, a nonzero integer, so $\\operatorname{sinc}(10)=0$. The value at $-f_c$ is the same.', mt=0, size=29)
  + p('The tail of the other copy moves the true maximum a little: $|G|$ peaks at $0.5008$ ms near $\\pm5.03$ kHz.', 'tx sm', style='margin-top:4px')
  + p('<b>Check.</b> The area under $G(f)$ is $g(0)$. Each copy has area $\\tfrac T2\\cdot\\tfrac1T=\\tfrac12$, so the area is $1$; and $g(0)=x(0)\\cos0=1$.', 'tx sm')
  + err('Keep the factor $\\tfrac12$ in each copy: each has half the height of $X(f)$.'),
  below=fig('exMod', 600, 215, '$|G(f)|$: two copies of height $0.5$ ms at $\\pm5$ kHz (green); dashed: $|X(f)|$.'),
- aside='Example 1.7, part 2. The same result follows from the multiplication property.')
+ aside='Example 2.7, part 2. The same result follows from the multiplication property.')
 
 slide(S, 'Transform of a periodic signal',
  cols(p('A periodic signal has no finite energy, but it still has a transform, made of impulses. Start from one impulse in frequency.')
@@ -47,7 +47,7 @@ slide(S, 'Transform of a periodic signal',
       + step(2, r'x(t)=\sum_{n}x_n\,e^{j2\pi nt/T_0}\ \leftrightarrow\ \R{X(f)=\sum_{n}x_n\,\delta\big(f-\tfrac{n}{T_0}\big)}', 'A periodic signal is its Fourier series. The transform is linear: Step 1 at the frequency $n/T_0$ turns each term into an impulse of weight $x_n$.', size=29)
       + p('The lines of the series become impulses at the harmonics.')
       + p('<b>Example.</b> $4\\cos(2\\pi\\,50\\,t)=2e^{j2\\pi\\,50\\,t}+2e^{-j2\\pi\\,50\\,t}$: impulses of weight $\\R{2}$ at $\\pm50$ Hz.', 'tx sm f'),
-      fig('ftPer', 760, 520, 'Before: the pulse train of Example 1.2 ($T_0=4$ ms). After: its transform, impulses of weight $\\tfrac14\\operatorname{sinc}(n/4)$ every $250$ Hz under the envelope (dashed).'),
+      fig('ftPer', 760, 520, 'Before: the pulse train of Example 2.2 ($T_0=4$ ms). After: its transform, impulses of weight $\\tfrac14\\operatorname{sinc}(n/4)$ every $250$ Hz under the envelope (dashed).'),
       '1fr', '760px', 40),
  aside='PS 2.3.3. Here sinc(x) = sin(πx)/(πx).')
 
@@ -76,7 +76,7 @@ PAIRS = [
  ('12', '$e^{-\\alpha|t|}$', '$\\frac{2\\alpha}{\\alpha^2+(2\\pi f)^2}$'),
  ('13', '$e^{-\\pi t^2}$', '$e^{-\\pi f^2}$')]
 WHERE = {'1': 'sifting; duality', '2': 'sifting', '3': 'sifting in $f$', '4': 'Euler and 3', '5': 'Euler and 3', '6': 'series of the train',
-         '7': 'Example 1.5; integration', '8': 'Example 1.3; duality', '9': '$\\Pi*\\Pi=\\Lambda$; duality', '10': 'Example 1.4',
+         '7': 'Example 2.5; integration', '8': 'Example 2.3; duality', '9': '$\\Pi*\\Pi=\\Lambda$; duality', '10': 'Example 2.4',
          '11': 'next slide', '12': 'next slide', '13': 'Gaussian slide'}
 prs = lambda a, b: ''.join(f'<tr><td>{n}</td><td>{x}</td><td>{X}</td><td>{WHERE[n]}</td></tr>' for n, x, X in PAIRS[a:b])
 slide(S, 'Fourier transform pairs',
@@ -88,8 +88,8 @@ slide(S, 'Fourier transform pairs',
 slide(S, 'Three pairs from the definition (derivation)',
  cols(p('<b>Pair 5.</b> Write the sine with Euler\'s formula and use pair 3 on each term.', 'tx sm')
       + step(1, r'\begin{aligned}\sin(2\pi f_0t)&=\frac{e^{j2\pi f_0t}-e^{-j2\pi f_0t}}{2j}\\&\leftrightarrow\ \R{\frac{1}{2j}\big[\delta(f-f_0)-\delta(f+f_0)\big]}\end{aligned}', 'Linearity and $e^{\\pm j2\\pi f_0t}\\leftrightarrow\\delta(f\\mp f_0)$.', size=27, mt=2)
-      + p('<b>Pair 12.</b> Split $e^{-\\alpha|t|}$ at $t=0$ into the two exponentials of Example 1.5.', 'tx sm', style='margin-top:12px')
-      + step(2, r'\begin{aligned}e^{-\alpha|t|}&=e^{-\alpha t}u(t)+e^{\alpha t}u(-t),\ t\neq0\\&\leftrightarrow\ \frac{1}{\alpha+j2\pi f}+\frac{1}{\alpha-j2\pi f}\\&=\frac{(\alpha-j2\pi f)+(\alpha+j2\pi f)}{\alpha^2+4\pi^2f^2}=\R{\frac{2\alpha}{\alpha^2+(2\pi f)^2}}\end{aligned}', 'Examples 1.4 and 1.5 give the two terms; add them over the common denominator.', size=27),
+      + p('<b>Pair 12.</b> Split $e^{-\\alpha|t|}$ at $t=0$ into the two exponentials of Example 2.5.', 'tx sm', style='margin-top:12px')
+      + step(2, r'\begin{aligned}e^{-\alpha|t|}&=e^{-\alpha t}u(t)+e^{\alpha t}u(-t),\ t\neq0\\&\leftrightarrow\ \frac{1}{\alpha+j2\pi f}+\frac{1}{\alpha-j2\pi f}\\&=\frac{(\alpha-j2\pi f)+(\alpha+j2\pi f)}{\alpha^2+4\pi^2f^2}=\R{\frac{2\alpha}{\alpha^2+(2\pi f)^2}}\end{aligned}', 'Examples 2.4 and 2.5 give the two terms; add them over the common denominator.', size=27),
       p('<b>Pair 11.</b> Integrate by parts with $s=\\alpha+j2\\pi f$, whose real part $\\alpha$ is positive.', 'tx sm')
       + step(3, r'\begin{aligned}\int_0^{\infty}t\,e^{-st}\,\mathrm{d}t&=\Big[-\frac{t\,e^{-st}}{s}\Big]_0^{\infty}+\frac1s\int_0^{\infty}e^{-st}\,\mathrm{d}t\\&=0+\frac1s\cdot\frac1s=\R{\frac{1}{(\alpha+j2\pi f)^2}}\end{aligned}', '$u=t$, $\\mathrm{d}v=e^{-st}\\mathrm{d}t$. At $\\infty$, $t\\,e^{-\\alpha t}\\to0$; at $0$ the bracket is $0$.', size=27, mt=2)
       + p('<b>Example.</b> For $\\alpha=1$, pair 12 at $f=0$ is $2$, the area under $e^{-|t|}$; pair 11 at $f=0$ is $1$, the area under $te^{-t}$ for $t\\ge0$.', 'tx sm f', style='margin-top:10px'),
@@ -148,4 +148,4 @@ tryit(S, 'Try it: Fourier transform',
  [('ft-rect', '$X(f)$ of $2\\,\\Pi(t/T)$, $T=1$ ms, by the integral', '$2.0000$, $1.2732$, $0.0000$, $-0.4244$ ms at $0$, $500$, $1000$, $1500$ Hz, equal to $2T\\operatorname{sinc}(fT)$'),
   ('ft-delay', 'A $1$ ms pulse delayed by $t_0=2$ ms', '$|X|=0.9836$, $0.9355$, $0.8584$ ms and phase $-1.2566$, $-2.5133$, $-3.7699$ rad at $100$, $200$, $300$ Hz; delay $2.000$ ms'),
   ('ft-carrier', '$\\Pi(t/T)\\cos(2\\pi f_ct)$, $T=1$ ms, $f_c=5$ kHz', '$|G|=0.5000$, $0.0000$, $0.5000$ ms at $-5000$, $0$, $5000$ Hz')],
- aside='Laboratory and code page of Section 1.3 on the course site; each program exists in MATLAB and Python.')
+ aside='Laboratory and code page of Section 2.3 on the course site; each program exists in MATLAB and Python.')

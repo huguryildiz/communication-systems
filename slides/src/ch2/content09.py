@@ -1,10 +1,10 @@
 # Slides added to follow the lecture order, and the teaching order of the whole deck.
 # Each added slide is one drawing in the converted deck.
-S1 = '2.1 · Introduction to modulation'
-SC = '2.3 · Conventional AM'
-SD = '2.2 · Double-sideband suppressed-carrier AM'
-SS = '2.4 · Single-sideband AM'
-SV = '2.5 · Vestigial-sideband AM'
+S1 = '3.1 · Introduction to modulation'
+SC = '3.3 · Conventional AM'
+SD = '3.2 · Double-sideband suppressed-carrier AM'
+SS = '3.4 · Single-sideband AM'
+SV = '3.5 · Vestigial-sideband AM'
 
 part(9)
 
@@ -29,7 +29,7 @@ def table(rows, size=29):
     return f'<table class="tbl2" style="font-size:{size}px"><tr>{h}</tr>{b}</table>'
 
 
-# ---------- 2.1 ----------
+# ---------- 3.1 ----------
 one(S1, 'Why modulate',
     p('<b>Modulation</b> varies a parameter of a carrier in step with the message. It is done for these reasons.')
     + table([['Reason', 'What the carrier gives'],
@@ -312,8 +312,8 @@ def key(h):
 
 
 flat = [h for n in sorted(PARTS) for h in PARTS[n]]
-# circuit slides of Section 2.6 are taught with the kind of AM they serve: give them that section's label
-OLD = '<p class="eb">2.6 \u00b7 Modulators and demodulators</p>'
+# circuit slides of Section 3.6 are taught with the kind of AM they serve: give them that section's label
+OLD = '<p class="eb">3.6 \u00b7 Modulators and demodulators</p>'
 keep = ('Demodulating each kind of AM', 'Try it: modulators and the envelope detector')
 for i, h in enumerate(flat):
     k = key(h)
@@ -325,24 +325,24 @@ for h in flat:
 
 ORDER = [
     'AmplitudeModulation', 'What this chapter covers', 'The message on the amplitude of a carrier',
-    # 2.1
+    # 3.1
     'Introduction to modulation', 'Why modulate', 'The carrier', 'Amplitude or angle: what the message changes',
     'Moving a spectrum: the modulation property', 'Two half copies at ', 'A voice band moved to a carrier', 'Multiplying by the same cosine twice',
     # conventional AM with its modulators and demodulators
     'Conventional AM', 'The conventional AM wave', 'Two notations for one wave', 'Overmodulation', 'One tone at five values of ',
     'Choosing ', 'A message with unequal peaks', 'Unequal peaks: four values of ', 'Reading the index from the wave',
     'The conventional AM spectrum', 'Home exercise: an exponential message', 'Single-tone AM: the three lines',
-    'Power of a conventional AM wave', 'Efficiency', 'Single-tone AM: power line by line', 'Example 2.2: an AM wave written out',
+    'Power of a conventional AM wave', 'Efficiency', 'Single-tone AM: power line by line', 'Example 3.2: an AM wave written out',
     'A two-tone AM wave: the peak of the message', 'A two-tone AM wave: normalise and expand', 'A two-tone AM wave: powers and efficiency',
     'Lines and powers of a one-tone AM wave', 'Power of a speech AM transmitter', 'The index from the transmitter power',
     'The power-law modulator: the device', 'Where the square law comes from: the diode', 'The power-law modulator: the filter',
     'Power-law modulator: every line at the output', 'The switching modulator: the switching function', 'The switching modulator: the output',
     'Square-law and switching modulators compared', 'A square-law modulator designed',
-    'The envelope detector', 'The envelope detector at work', 'The RC of an envelope detector', 'Example 2.5: choosing a detector RC',
+    'The envelope detector', 'The envelope detector at work', 'The RC of an envelope detector', 'Example 3.5: choosing a detector RC',
     'A detector for a medium-wave receiver', 'The square-law demodulator', 'Envelope detector and square-law demodulator',
     # DSB-SC
     'Double-sideband suppressed-carrier AM', 'The DSB-SC wave', 'Phase reversal and the envelope', 'A message with a DC term',
-    'Without and with a constant term', 'The DSB-SC spectrum and its bandwidth', 'Example 2.1: DSB-SC with one tone', 'A DSB-SC tone: its spectrum',
+    'Without and with a constant term', 'The DSB-SC spectrum and its bandwidth', 'Example 3.1: DSB-SC with one tone', 'A DSB-SC tone: its spectrum',
     'The power of a DSB-SC wave', 'Why the double-frequency term averages to zero', 'Power of the DSB-SC tone', 'A two-tone DSB-SC wave',
     'The balanced modulator', 'The ring modulator', 'The ring modulator: which diodes conduct', 'Coherent demodulation',
     'A phase error in the receiver', 'Carrier synchronisation', 'The Costas loop',
@@ -350,13 +350,13 @@ ORDER = [
     'Single-sideband AM', 'One sideband is enough', 'The SSB wave in time: the analytic signal', 'The SSB wave in time: the real part',
     'The phase-shift modulator', 'The spectrum of the lower sideband', 'Building the lower sideband by drawing', 'The spectrum of the upper sideband',
     'A lowpass pulse as SSB', 'Home exercise: the upper sideband', 'The filter method for either sideband', 'The power of an SSB wave',
-    'Example 2.3: SSB with one tone', 'An SSB example: the wave', 'An SSB example: the spectrum', 'Demodulating SSB: a phase error',
+    'Example 3.3: SSB with one tone', 'An SSB example: the wave', 'An SSB example: the spectrum', 'Demodulating SSB: a phase error',
     'Demodulating SSB: a frequency error', 'A two-tone lower sideband', 'An SSB receiver tuned too high',
     # VSB
     'Vestigial-sideband AM', 'The VSB wave', 'The VSB filter condition: demodulate', 'The VSB filter condition', 'A vestige on either side',
-    'Example 2.4: a filter after a product modulator', 'A VSB example: the lines', 'A VSB example: does the message survive?',
+    'Example 3.4: a filter after a product modulator', 'A VSB example: the lines', 'A VSB example: does the message survive?',
     'Testing a VSB filter', 'Lines, power and output of a VSB wave',
-    # 2.6 to 2.9
+    # 3.6 to 3.9
     'Modulators and demodulators', 'Demodulating each kind of AM',
 ]
 used, out = set(), []

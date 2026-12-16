@@ -1,7 +1,7 @@
-# Section 4.7: summary
+# Section 5.7: summary
 part(7)
-S = '4.7 · Summary'
-opener('4.7', 'Summary', 'The noise chain of a receiver, six quick predictions, and the results of the chapter.', ['PS 5'])
+S = '5.7 · Summary'
+opener('5.7', 'Summary', 'The noise chain of a receiver, six quick predictions, and the results of the chapter.', ['PS 5'])
 
 slide(S, 'The noise chain',
  cols(p('One chain carries white noise from the receiver input to the demodulator. It joins the results of the chapter in four steps:')
@@ -11,9 +11,9 @@ slide(S, 'The noise chain',
       + '<p class="li"><span class="sq">■</span><span><b>4.</b> Shift and add gives $S_{n_I}=S_{n_Q}$, each with power $P_n$.</span></p>'
       + p('<b>Example.</b> An ideal receiver filter passes $2W$ about $f_c$ with gain $1$. Then $P_{n_I}=P_n=2\\cdot2W\\cdot N_0/2=2N_0W$.', 'tx sm', style='margin-top:14px'),
       fig('chain', 1000, 280, 'White Gaussian noise passes the receiver filter and becomes bandpass noise $n(t)$. Two mixers and lowpass filters split it into $n_I(t)$ and $n_Q(t)$.')
-      + box('Next chapter', '<p>Chapter 5 adds this noise to an AM or FM signal at the receiver input. The output signal-to-noise ratio then follows from $P_n$ and the demodulator.</p>', 'green', style='margin-top:20px'),
+      + box('Next chapter', '<p>Chapter 6 adds this noise to an AM or FM signal at the receiver input. The output signal-to-noise ratio then follows from $P_n$ and the demodulator.</p>', 'green', style='margin-top:20px'),
       '1fr', '1000px', 40, 'start'),
- aside='The noise chain: the results of the chapter in the order Chapter 5 uses them.')
+ aside='The noise chain: the results of the chapter in the order Chapter 6 uses them.')
 
 RES = [
  ("Total probability and Bayes' rule", '$P(E)=\\sum_iP(E_i)P(E|E_i)$ over a partition with $P(E_i)>0$; $P(E_j|E)=P(E_j)P(E|E_j)/P(E)$', 'PS 5.1.2'),
@@ -33,5 +33,5 @@ for k, (a, b) in enumerate([(0, 6), (6, 12)]):
     extra = box('Method', '<p>Find the mean and the autocorrelation, check that the process is WSS, and transform to $S_X(f)$. Multiply by $|H(f)|^2$ at each filter and integrate for the power. Shift and add for the in-phase and quadrature parts.</p>', 'green', style='margin-top:20px') if k else ''
     slide(S, f'Summary of results ({k + 1}/2)',
      f'<table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr>{rows}</table>' + extra,
-     aside='Summary of the results of Chapter 4, the same table as the chapter summary in the appendix of the notes.',
+     aside='Summary of the results of Chapter 5, the same table as the chapter summary in the appendix of the notes.',
      sstyle='justify-content:flex-start;padding-top:8px')

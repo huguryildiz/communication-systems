@@ -1,4 +1,4 @@
-"""Recompute every numerical answer on the Chapter 1 slides, sections 1.1 to 1.3 (audit_a) . Run from the repository root:
+"""Recompute every numerical answer on the Chapter 2 slides, sections 2.1 to 2.3 (audit_a) . Run from the repository root:
    .venv/bin/python slides/src/ch1/audit_a.py
 Each check prints PASS/FAIL with the slide it belongs to. The course's own checks of the shared
 examples (verify/scenes_m1.py, verify/notes_c1.py) are run first and their counts reported."""
@@ -73,9 +73,9 @@ close(s, 'figure: x(1)=1+0.8 sin(pi/2)=1.8', 1 + 0.8 * math.sin(math.pi / 2), 1.
 s = slide('Linear time-invariant systems'); close(s, 'int e^{-3t}=1/3', integrate.quad(lambda t: math.exp(-3 * t), 0, np.inf)[0], 1 / 3)
 close(s, 'figure h=3e^{-3t}u: area 1', integrate.quad(lambda t: 3 * math.exp(-3 * t), 0, np.inf)[0], 1)
 s = slide('The convolution integral'); ok(s, 'h=delta(t-3): y(t)=x(t-3), sifting', True)
-# Example 1.1: x=2 Pi(t/2), h=Pi(t-1/2)
+# Example 2.1: x=2 Pi(t/2), h=Pi(t-1/2)
 x11 = lambda t: 2 * Pi(t / 2); h11 = lambda t: Pi(t - 0.5)
-s = slide('Example 1.1', 'part 3')
+s = slide('Example 2.1', 'part 3')
 for t0, want in [(-0.5, 2 * (-0.5 + 1)), (0.5, 2), (1.5, 2 * (2 - 1.5)), (-1.2, 0), (2.3, 0)]:
     close(s, f'Ex 1.1 y({t0})', conv(x11, h11, t0, -1, 1), want, 2e-3) if want else ok(s, f'Ex 1.1 y({t0})=0', abs(conv(x11, h11, t0, -1, 1)) < 1e-9)
 close(s, 'Ex 1.1 largest value 2', max(conv(x11, h11, t, -1, 1) for t in np.linspace(-1, 2, 61)), 2)
@@ -108,9 +108,9 @@ ok(s, 'example: (1/T0) int_0^T0 e^{j2pi 3 f0 t} dt = 0 (f0=250, T0=4 ms)', abs(f
 s = slide('Real signals: lines in conjugate pairs')
 x3 = lambda t: 3 + 4 * np.cos(2 * np.pi * 100 * t)
 close(s, 'x0=3', fsc(x3, 0.01, 0).real, 3); close(s, 'x1=2', fsc(x3, 0.01, 1).real, 2); close(s, 'x-1=2', fsc(x3, 0.01, -1).real, 2)
-# Example 1.2: train of 1 ms pulses, period 4 ms
+# Example 2.2: train of 1 ms pulses, period 4 ms
 xtr = lambda t: np.where(((t + 2e-3) % 4e-3) - 2e-3 < 0.5e-3, 1.0, 0.0) * np.where(((t + 2e-3) % 4e-3) - 2e-3 > -0.5e-3, 1.0, 0.0)
-s = slide('Example 1.2', 'part 2')
+s = slide('Example 2.2', 'part 2')
 xn = {n: fsc(lambda t: Pi(((t + 2e-3) % 4e-3 - 2e-3) / 1e-3), 4e-3, n).real for n in range(-8, 9)}
 close(s, 'x0=0.25', xn[0], 0.25, 2e-3); close(s, 'x1=0.225', xn[1], 0.225, 2e-3)
 ok(s, 'x4=x8=0', abs(xn[4]) < 1e-4 and abs(xn[8]) < 1e-4)
@@ -149,15 +149,15 @@ for N, want in [(9, 1.0912), (49, 1.0896), (199, 1.0895)]:
 s = slide('The Fourier transform'); close(s, 'T0=8 ms: lines 125 Hz apart', 1 / 8e-3, 125)
 s = slide('From the series to the transform'); ok(s, 'T0 x_n = X(n f0): 4 ms train, n=0..5', all(abs(4e-3 * xn[n] - 1e-3 * sinc(n * 250 * 1e-3)) < 1e-6 for n in range(6)))
 s = slide('Magnitude and phase'); close(s, 'X(0)=3x2=6', ft(lambda t: 3.0, 0, -1, 1).real, 6)
-s = slide('Example 1.3', 'part 2')
+s = slide('Example 2.3', 'part 2')
 X13 = lambda f: ft(lambda t: 2.0, f, -0.5e-3, 0.5e-3)
 close(s, 'X(0)=2 ms', X13(0).real * 1e3, 2); ok(s, 'first zero at 1 kHz', abs(X13(1000)) < 1e-12 and X13(900).real > 0)
 close(s, 'X(f)=AT sinc(fT) at 300 Hz', X13(300).real, 2e-3 * sinc(0.3))
-s = slide('Example 1.4', 'part 2')
+s = slide('Example 2.4', 'part 2')
 X14 = lambda f: ft(lambda t: math.exp(-2 * t), f, 0, 40)
 close(s, '|X(0)|=0.5 s', abs(X14(0)), 0.5); fa = 2 / (2 * np.pi)
 close(s, 'f=a/2pi=0.318 Hz', fa, 0.318); close(s, '|X| at a/2pi = |X(0)|/sqrt2', abs(X14(fa)), 0.5 / math.sqrt(2)); close(s, 'phase at a/2pi = -45 deg', math.degrees(np.angle(X14(fa))), -45)
-s = slide('Example 1.5', 'part 2')
+s = slide('Example 2.5', 'part 2')
 fsg = lambda a, f: 1 / (a + 2j * np.pi * f) - 1 / (a - 2j * np.pi * f)
 close(s, 'limit at f=2: |X|=1/(2pi)', abs(fsg(1e-9, 2)), 1 / (2 * np.pi)); close(s, 'angle X(2)=-90 deg', math.degrees(np.angle(fsg(1e-9, 2))), -90)
 ok(s, 'X(-f)=X*(f)', abs(fsg(1e-9, -2) - np.conj(fsg(1e-9, 2))) < 1e-12)
@@ -178,12 +178,12 @@ s = slide('Integration'); close(s, 'final value of the running integral of Pi = 
 s = slide('Multiplication'); close(s, 'Pi(t)cos(2pi5t): G(5)=1/2', ft(lambda t: math.cos(10 * math.pi * t), 5, -.5, .5).real, 0.5)
 s = slide('Rayleigh'); close(s, 'int sinc^2 = 1', integrate.quad(lambda f: float(sinc(f)) ** 2, -2000, 2000, limit=20000)[0], 1, 1e-3)
 
-s = slide('Example 1.6', 'part 2')
+s = slide('Example 2.6', 'part 2')
 g16 = lambda t: float(sinc(2 * 1e3 * t))          # A=1, W=1 kHz
 ok(s, 'inverse integral = A sinc(2Wt) at t=0.2 ms', abs(integrate.quad(lambda f: (1 / 2e3) * math.cos(2 * math.pi * f * 2e-4), -1e3, 1e3)[0] - g16(2e-4)) < 1e-9)
 close(s, 'g(0)=1', g16(0), 1); ok(s, 'first zero at 0.5 ms', abs(g16(0.5e-3)) < 1e-15 and g16(0.4e-3) > 0)
 close(s, 'area of G: (A/2W)(2W)=1', (1 / 2e3) * 2e3, 1)
-s = slide('Example 1.7', 'part 2')
+s = slide('Example 2.7', 'part 2')
 G17 = lambda f: 0.5e-3 * (sinc((f - 5e3) * 1e-3) + sinc((f + 5e3) * 1e-3))
 close(s, 'G(fc)=0.5 ms', G17(5e3) * 1e3, 0.5); ff = np.linspace(4.9e3, 5.2e3, 300001)
 close(s, 'true maximum 0.5008 ms', abs(G17(ff)).max() * 1e3, 0.5008, 2e-4); close(s, 'at 5.03 kHz', ff[np.argmax(abs(G17(ff)))] / 1e3, 5.03, 2e-3)

@@ -1,7 +1,7 @@
-# Sections 2.7 (multiplexing) and 2.8 (AM radio broadcasting)
+# Sections 3.7 (multiplexing) and 3.8 (AM radio broadcasting)
 part(7)
-S = '2.7 · Multiplexing'
-opener('2.7', 'Multiplexing', 'Many messages on one channel: side by side in frequency, or two on one carrier in quadrature.', ['PS 3.4', 'PS 3.4.1', 'PS 3.4.2'])
+S = '3.7 · Multiplexing'
+opener('3.7', 'Multiplexing', 'Many messages on one channel: side by side in frequency, or two on one carrier in quadrature.', ['PS 3.4', 'PS 3.4.1', 'PS 3.4.2'])
 
 slide(S, 'Frequency-division multiplexing',
  cols(p('<b>Multiplexing</b> sends many messages over one channel. <b>Frequency-division multiplexing</b> (FDM) gives each of $K$ messages of bandwidth $W$ its own carrier.', 'tx sm')
@@ -30,28 +30,28 @@ slide(S, 'Demodulating QCM',
 
 GIV6 = 'A QCM wave has $A_c=2$, $m_1(t)=3\\cos(2\\pi\\,1000\\,t)$ and $m_2(t)=2\\cos(2\\pi\\,3000\\,t)$. The receiver for $m_1$ multiplies by $\\cos(2\\pi f_ct+\\phi)$ with $\\phi=15^\\circ$ and lowpass filters.'
 FND6 = [('(a)', 'Find the output $y_1(t)$.'), ('(b)', 'Find the crosstalk ratio in decibels.')]
-example(S, 'Example 2.6: crosstalk in QCM', 'Example 2.6 · part 1 of 2', 'EXAMPLE 2.6', GIV6, FND6, [0],
+example(S, 'Example 3.6: crosstalk in QCM', 'Example 3.6 · part 1 of 2', 'EXAMPLE 3.6', GIV6, FND6, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Use the QCM output with a phase error, put in the values, compare the amplitudes of the two tones.', 'tx sm')
  + step(1, r'y_1(t)=\frac{A_c}{2}\big[m_1(t)\cos\phi-m_2(t)\sin\phi\big]', 'The wanted term keeps the shape of $m_1$, the crosstalk the shape of $m_2$.', mt=4, size=34)
  + step(2, r'y_1(t)=3\cos15^\circ\cos(2\pi\,1000\,t)-2\sin15^\circ\cos(2\pi\,3000\,t)', 'Put in the values; the factor $A_c/2$ is $1$.', size=32)
  + step(3, r'y_1(t)=\R{2.90\cos(2\pi\,1000\,t)-0.52\cos(2\pi\,3000\,t)}', '$\\cos15^\\circ=0.966$ and $\\sin15^\\circ=0.259$: $3(0.966)=2.90$, $2(0.259)=0.52$.', size=32),
- aside='Example 2.6, part 1.')
+ aside='Example 3.6, part 1.')
 
-example(S, 'Example 2.6: crosstalk in QCM', 'Example 2.6 · part 2 of 2', 'EXAMPLE 2.6', GIV6, FND6, [1],
+example(S, 'Example 3.6: crosstalk in QCM', 'Example 3.6 · part 2 of 2', 'EXAMPLE 3.6', GIV6, FND6, [1],
  sol('SOLUTION (b)')
  + step(4, r'\frac{2\sin15^\circ}{3\cos15^\circ}=0.1786,\qquad20\log_{10}0.1786=\R{-15.0\ \text{dB}}', 'Use the unrounded amplitudes. Compare amplitudes, so use $20\\log_{10}$, not $10\\log_{10}$.', mt=0, size=34)
  + p('<b>Check.</b> The ratio is $(2\\sin\\phi)/(3\\cos\\phi)=\\tfrac23\\tan\\phi=\\tfrac23(0.2679)=0.1786$.', 'tx sm')
  + cols(fig('exQ0', 470, 226, 'Lines of $y_1$ with $\\phi=0$.'), fig('exQ1', 470, 226, 'At $\\phi=15^\\circ$: crosstalk line in red.'), gap=16)
  + err('$\\tan\\phi$ alone holds only for equal amplitudes; here the ratio is $\\tfrac23\\tan\\phi$.'),
- aside='Example 2.6, part 2.')
+ aside='Example 3.6, part 2.')
 
 tryit(S, 'Try it: QCM',
  '<p><b>Shows:</b> the two outputs $y_1$ and $y_2$ against $m_1$ and $m_2$, with the crosstalk marked.</p><p><b>Change:</b> the phase error from $0^\\circ$ to $45^\\circ$; the amplitude $A_2$ of $m_2$ from $0$ to $2$.</p><p><b>Predict, then check:</b> at $\\phi=20^\\circ$ and $A_2=1$, $\\cos\\phi=0.940$ and both crosstalk readouts give $20\\log_{10}\\tan20^\\circ=-8.8$ dB.</p>',
  [('mux-fdm', 'Three tones on $20$, $30$, $40$ kHz carriers', 'lines at $19$, $21$, $28$, $32$, $37$, $43$ kHz; channel 2 returns only its $2000$ Hz tone ($1.0000$)'),
   ('mux-qcm', 'Two messages on cos and sin', '$y_1$: $1.0000$ at $1000$ Hz; $y_2$: $0.5000$ at $3000$ Hz; no leak'),
-  ('mux-crosstalk', 'Example 2.6 at three phase errors', '$-24.7$, $-18.6$, $-15.0$ dB at $5^\\circ$, $10^\\circ$, $15^\\circ$')],
- aside='Laboratory and code page of Section 2.7 on the course site.')
+  ('mux-crosstalk', 'Example 3.6 at three phase errors', '$-24.7$, $-18.6$, $-15.0$ dB at $5^\\circ$, $10^\\circ$, $15^\\circ$')],
+ aside='Laboratory and code page of Section 3.7 on the course site.')
 
 example(S, 'Planning an FDM band', 'Extra example', 'EXTRA EXAMPLE',
  'Five music channels with $W=7.5$ kHz share a cable. Each channel is followed by a guard band $g=2$ kHz, and the first carrier is at $100$ kHz.',
@@ -72,9 +72,9 @@ example(S, 'How small must the phase error be?', 'Extra example', 'EXTRA EXAMPLE
  + step(3, r'20\log_{10}|\tan\phi|\le-30\ \Rightarrow\ |\tan\phi|\le10^{-1.5}=0.0316\ \Rightarrow\ \R{|\phi|\le1.81^\circ}', 'Solve for $|\\phi|<90^\\circ$; an error of either sign counts.', size=27),
  aside='Extra example, new numbers.')
 
-# ---------------- 2.8 ----------------
-S = '2.8 · AM radio broadcasting'
-opener('2.8', 'AM radio broadcasting', 'The superheterodyne receiver: every station moved to one fixed frequency, and the image that comes with it.', ['PS 3.5'])
+# ---------------- 3.8 ----------------
+S = '3.8 · AM radio broadcasting'
+opener('3.8', 'AM radio broadcasting', 'The superheterodyne receiver: every station moved to one fixed frequency, and the image that comes with it.', ['PS 3.5'])
 
 slide(S, 'The superheterodyne receiver',
  cols(p('A radio must pick one station out of many. The <b>superheterodyne</b> receiver first moves the chosen station to one fixed frequency.', 'tx sm')
@@ -97,28 +97,28 @@ slide(S, 'The image frequency',
 
 GIV7 = 'An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.'
 FND7 = [('(a)', 'Find the oscillator frequency, the image, and the RF bandwidth the design rule allows.'), ('(b)', 'Find the range the oscillator must cover, above and below the station.')]
-example(S, 'Example 2.7: planning a receiver', 'Example 2.7 · part 1 of 2', 'EXAMPLE 2.7', GIV7, FND7, [0],
+example(S, 'Example 3.7: planning a receiver', 'Example 3.7 · part 1 of 2', 'EXAMPLE 3.7', GIV7, FND7, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Put the LO $f_{IF}$ above the station; the image is $f_{IF}$ above the LO; the RF filter must stop it.', 'tx sm')
  + step(1, r'f_{LO}=f_c+f_{IF}=1200+455=\R{1655\ \text{kHz}}', 'The difference frequency is then $f_{IF}$.', mt=4, size=34)
  + step(2, r'f_c^{\prime}=f_{LO}+f_{IF}=1655+455=\R{2110\ \text{kHz}}', 'Both land at the IF: $1655-1200=455$ and $2110-1655=455$ kHz.', size=34)
  + step(3, r'B_c<B_{RF}<2f_{IF}=2(455)=\R{910\ \text{kHz}}', 'The RF filter is centred on $f_c$; the image lies $2f_{IF}$ away.', size=34),
- aside='Example 2.7, part 1.')
+ aside='Example 3.7, part 1.')
 
-example(S, 'Example 2.7: planning a receiver', 'Example 2.7 · part 2 of 2', 'EXAMPLE 2.7', GIV7, FND7, [1],
+example(S, 'Example 3.7: planning a receiver', 'Example 3.7 · part 2 of 2', 'EXAMPLE 3.7', GIV7, FND7, [1],
  sol('SOLUTION (b)')
  + step(4, r'540+455=995,\ \ 1600+455=2055\ \text{kHz},\qquad\frac{2055}{995}=\R{2.07}', 'Oscillator above the station, over the whole band.', mt=0, size=32)
  + step(5, r'540-455=85,\ \ 1600-455=1145\ \text{kHz},\qquad\frac{1145}{85}=\R{13.5}', 'Oscillator below the station: a far wider ratio.', size=32)
  + cols(err('Avoid the LO below the station. A tuned circuit needs a capacitor range of the frequency ratio squared: $(1145/85)^2\\approx181$ against $(2055/995)^2\\approx4.3$.'),
         fig('exSup', 520, 300, 'LO $f_c+455$ (violet), image $f_c+910$ (red), the other choice $f_c-455$ (dashed).'), '1fr', '520px', 20),
- aside='Example 2.7, part 2.')
+ aside='Example 3.7, part 2.')
 
 tryit(S, 'Try it: the superheterodyne receiver',
  '<p><b>Shows:</b> the wanted station, the image station of equal strength, the RF filter and what reaches the IF.</p><p><b>Change:</b> the station from $540$ to $1600$ kHz; the RF bandwidth from $100$ to $1500$ kHz.</p><p><b>Predict, then check:</b> at $1000$ kHz the readouts give $f_{LO}=1455$ kHz and the image at $1910$ kHz; with $B_{RF}=400$ kHz the image is $26.3$ dB down.</p>',
  [('radio-plan', 'Oscillator and image ranges', 'LO above: $995$ to $2055$ kHz, ratio $2.07$; below: $85$ to $1145$, ratio $13.47$; tuned to $1200$: LO $1655$, image $2110$'),
   ('radio-image', 'Station at $1000$ kHz and image at $1910$ kHz', 'without an RF filter both reach $455$ kHz (line $1.000$); with one the image lines at $453$ and $457$ kHz vanish and $455$ kHz falls to $0.500$'),
   ('radio-chain', 'Mixer, IF filter and detector', 'IF carrier amplitude $0.5000$; recovered index $a=0.5000$')],
- aside='Laboratory and code page of Section 2.8 on the course site.')
+ aside='Laboratory and code page of Section 3.8 on the course site.')
 
 example(S, 'A short-wave receiver', 'Extra example', 'EXTRA EXAMPLE',
  'A short-wave receiver uses $f_{IF}=1.6$ MHz with its oscillator above the station. It is tuned to $7.2$ MHz.',

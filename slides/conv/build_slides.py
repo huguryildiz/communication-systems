@@ -1,6 +1,6 @@
 """Build a Slides-type deck (project/deck.json, deck.css, slides/*.html) from the HTML deck.
 
-Usage: python3 build_slides.py OUTDIR --deck out/c2.html --title 'EE 312 · Ch. 2' --prefix c2 [--svgpath] [--only 1,33,36]
+Usage: python3 build_slides.py OUTDIR --deck out/c2.html --title 'EE 312 · Ch. 3' --prefix c2 [--svgpath] [--only 1,33,36]
 Needs: Google Chrome, pdftocairo (poppler). Reads ../out/fourier-series.html.
 Fonts: FACES below names the uploaded TeX Gyre Pagella files by their /_blob/ ids.
 """

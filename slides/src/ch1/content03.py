@@ -1,7 +1,7 @@
-# Section 1.2: Fourier series
+# Section 2.2: Fourier series
 part(3)
-S = '1.2 · Fourier series'
-opener('1.2', 'Fourier series', 'A periodic signal as a sum of harmonics, its coefficients, and what an LTI system does to each harmonic.', ['PS 2.2.1', 'PS 2.2.2'])
+S = '2.2 · Fourier series'
+opener('2.2', 'Fourier series', 'A periodic signal as a sum of harmonics, its coefficients, and what an LTI system does to each harmonic.', ['PS 2.2.1', 'PS 2.2.2'])
 
 slide(S, 'The Fourier series',
  cols(p('A <b>periodic</b> signal repeats every $T_0$ seconds, with $T_0$ the smallest such time. It holds only the <b>harmonics</b> $nf_0$, where $f_0=1/T_0$ is the <b>fundamental frequency</b>.')
@@ -37,35 +37,35 @@ slide(S, 'Real signals: lines in conjugate pairs',
 
 PT_GIVEN = '$x(t)$ has period $T_0=4$ ms. On $|t|<2$ ms it is $1$ for $|t|<0.5$ ms and $0$ elsewhere. Each pulse has width $\\tau=1$ ms, and $f_0=1/T_0=250$ Hz.'
 PT_FIND = [('(a)', 'Find the coefficients $x_n$.'), ('(b)', 'Sketch the lines and find the average $x_0$.')]
-example(S, 'Example 1.2: the series of a pulse train', 'Example 1.2 · part 1 of 2', 'EXAMPLE 1.2', PT_GIVEN, PT_FIND, [0],
+example(S, 'Example 2.2: the series of a pulse train', 'Example 2.2 · part 1 of 2', 'EXAMPLE 2.2', PT_GIVEN, PT_FIND, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Use the analysis formula over $|t|<T_0/2$; the train is $1$ only on the pulse.', 'tx sm', style='margin:0 0 4px')
  + step(1, r'\begin{aligned}x_n&=\frac{1}{T_0}\int_{-\tau/2}^{\tau/2}e^{-j2\pi nf_0t}\,\mathrm{d}t=\frac{1}{T_0}\left[\frac{e^{-j2\pi nf_0t}}{-j2\pi nf_0}\right]_{-\tau/2}^{\tau/2}\\&=\frac{1}{T_0}\cdot\frac{e^{-j\pi nf_0\tau}-e^{j\pi nf_0\tau}}{-j2\pi nf_0}\end{aligned}', 'The limits shrink to $\\pm\\tau/2$. This holds for $n\\neq0$.', mt=4, size=27)
  + step(2, r'\begin{aligned}x_n&=\frac{1}{T_0}\cdot\frac{-2j\sin(\pi nf_0\tau)}{-j2\pi nf_0}=\frac{1}{T_0}\cdot\frac{\sin(\pi nf_0\tau)}{\pi nf_0}\\&=\R{\frac{\tau}{T_0}\operatorname{sinc}(nf_0\tau)}\end{aligned}', 'Use $e^{-j\\theta}-e^{j\\theta}=-2j\\sin\\theta$, then multiply top and bottom by $\\tau$. For $n=0$ the integral is $\\tau/T_0$, which the formula also gives.', size=27)
 ,
  below=fig('exFsK', 600, 190, 'Dashed: the envelope $\\tfrac14\\operatorname{sinc}(f\\tau)$, $\\tau=1$ ms, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.'),
- aside='Example 1.2, part 1. sinc(x) = sin(πx)/(πx).')
+ aside='Example 2.2, part 1. sinc(x) = sin(πx)/(πx).')
 
-example(S, 'Example 1.2: the series of a pulse train', 'Example 1.2 · part 2 of 2', 'EXAMPLE 1.2', PT_GIVEN, PT_FIND, [1],
+example(S, 'Example 2.2: the series of a pulse train', 'Example 2.2 · part 2 of 2', 'EXAMPLE 2.2', PT_GIVEN, PT_FIND, [1],
  sol('SOLUTION (b) AND CHECK')
  + step(3, r'\frac{\tau}{T_0}=\frac14,\quad nf_0\tau=n\times250\times10^{-3}=\frac n4\quad\Rightarrow\quad x_n=\R{\tfrac14\operatorname{sinc}(n/4)}', 'Put in the numbers.', mt=0, size=28)
  + step(4, r'\begin{aligned}x_0&=\tfrac14\operatorname{sinc}(0)=\R{0.25},\qquad x_{\pm1}=\tfrac14\operatorname{sinc}(\tfrac14)=\frac{\sin(\pi/4)}{\pi}=\R{0.225}\\x_{\pm4}&=\tfrac14\operatorname{sinc}(1)=\R{0}\end{aligned}', 'The sinc is $0$ at every nonzero integer: $x_{\\pm4}=x_{\\pm8}=\\dots=0$, every fourth line.', size=28)
  + p('<b>Check.</b> The train is $1$ for $1$ ms of every $4$ ms, so its average is $\\tfrac14=x_0$.', 'tx sm', style='margin-top:4px')
  + err('Keep the $1/T_0$: the integral alone gives $x_0=1$ ms, not the average $\\tfrac14$.'),
  below=fig('exFs', 600, 225, 'The lines; those at $\\pm1$, $\\pm2$, $\\pm3$ kHz are zero.'),
- aside='Example 1.2, part 2. sinc(x) = sin(πx)/(πx).')
+ aside='Example 2.2, part 2. sinc(x) = sin(πx)/(πx).')
 
 slide(S, 'A periodic signal through an LTI system',
  cols(p('A complex exponential passes a stable LTI system with only its size and phase changed.')
       + step(1, r'\begin{aligned}y(t)&=\int_{-\infty}^{\infty}h(\tau)\,e^{j2\pi f(t-\tau)}\,\mathrm{d}\tau\\&=e^{j2\pi ft}\int_{-\infty}^{\infty}h(\tau)\,e^{-j2\pi f\tau}\,\mathrm{d}\tau=\R{H(f)\,e^{j2\pi ft}}\end{aligned}', 'Write the convolution with $h$ first. $e^{j2\\pi ft}$ does not depend on $\\tau$, so it leaves the integral. $H(f)$ is the <b>frequency response</b>.', size=29, mt=4)
       + step(2, r'y(t)=\sum_{n=-\infty}^{\infty}x_n\,H(nf_0)\,e^{j2\pi nf_0t},\qquad\R{y_n=x_nH(nf_0)}', 'A periodic input is a sum of exponentials and the system is linear: each harmonic is scaled by $H(nf_0)$. $T_0$ is also a period of the output.', size=31)
-      + p('<b>Example.</b> The pulse train of Example 1.2 enters an ideal lowpass filter with cutoff $900$ Hz. The lines with $|n|\\cdot250<900$ pass: $|n|\\le3$. All are nonzero, so $\\R{7}$ lines come out.', 'tx sm f'),
+      + p('<b>Example.</b> The pulse train of Example 2.2 enters an ideal lowpass filter with cutoff $900$ Hz. The lines with $|n|\\cdot250<900$ pass: $|n|\\le3$. All are nonzero, so $\\R{7}$ lines come out.', 'tx sm f'),
       fig('fsLti', 720, 510, 'Before: the lines of the train and an ideal lowpass filter of cutoff $600$ Hz (dashed, gain $1$, drawn to fit). After: the five lines that pass (green).'),
       '1fr', '720px', 40),
  aside='PS 2.2.2.')
 
 slide(S, 'The pulse train through a lowpass filter',
- cols(p('Pass the pulse train of Example 1.2 through an ideal lowpass filter with $H(f)=1$ for $|f|<600$ Hz and $0$ elsewhere.')
+ cols(p('Pass the pulse train of Example 2.2 through an ideal lowpass filter with $H(f)=1$ for $|f|<600$ Hz and $0$ elsewhere.')
       + step(3, r'\begin{aligned}y(t)&=\sum_{n=-2}^{2}x_n\,e^{j2\pi n\,250\,t}\\&=x_0+2x_1\cos(2\pi\,250\,t)+2x_2\cos(2\pi\,500\,t)\end{aligned}', '$H(nf_0)=1$ where $|n|\\cdot250<600$, that is $|n|\\le2$. The train is real and even, so $x_{-n}=x_n$ and each pair makes a cosine.', size=29, mt=4)
       + step(4, r'\begin{aligned}2x_1&=\tfrac12\operatorname{sinc}(\tfrac14)=\frac{2\sin(\pi/4)}{\pi}=0.450\\2x_2&=\tfrac12\operatorname{sinc}(\tfrac12)=\frac1\pi=0.318\\y(t)&=\R{0.25+0.450\cos(2\pi\,250\,t)+0.318\cos(2\pi\,500\,t)}\end{aligned}', 'Put in $x_n=\\tfrac14\\operatorname{sinc}(n/4)$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', size=29)
       + p('<b>Example.</b> With a cutoff of $400$ Hz only $n=0,\\pm1$ pass: $y(t)=0.25+0.450\\cos(2\\pi\\,250\\,t)$.', 'tx sm f', style='margin-top:10px'),
@@ -113,4 +113,4 @@ tryit(S, 'Try it: Fourier series',
  [('fs-coeffs', '$x_n$ of the $4$ ms train by numerical integration', '$x_0=0.2500$, $x_1=0.2251$, $x_2=0.1592$, $x_3=0.0750$, $x_4=0.0000$, $x_5=-0.0450$, each equal to $\\tfrac14\\operatorname{sinc}(n/4)$'),
   ('fs-gibbs', 'Peak of the partial sum of a square wave of duty $\\tfrac12$', '$1.0912$, $1.0896$, $1.0895$ for $N=9$, $49$, $199$: about $9\\%$ of the jump'),
   ('fs-filter', 'The $4$ ms train through a $600$ Hz lowpass filter, by the FFT', 'lines $0.2500$, $0.2251$, $0.1592$ at $0$, $250$, $500$ Hz; $y(0)=1.018$')],
- aside='Laboratory and code page of Section 1.2 on the course site; each program exists in MATLAB and Python.')
+ aside='Laboratory and code page of Section 2.2 on the course site; each program exists in MATLAB and Python.')

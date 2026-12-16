@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Numbers stated in lecture-notes Chapter 2 (notes/src/c2.js) that the notes
-add beside the Module 2 slides, and the derivation steps written back in.
+"""Numbers stated in lecture-notes Chapter 3 (notes/src/c2.js) that the notes
+add beside the Module 3 slides, and the derivation steps written back in.
 NumPy and SymPy; prints PASS/FAIL lines and a final count."""
 import numpy as np
 import sympy as sp
@@ -35,7 +35,7 @@ m, mh, m1, m2, Ac, a1, a2 = sp.symbols('m mhat m1 m2 A_c a1 a2', real=True)
 fs = 200_000
 t = np.arange(fs) / fs                      # 1 s at 200 kHz, 1 Hz bins
 
-# ---------------- opening and 2.1 ----------------
+# ---------------- opening and 3.1 ----------------
 check('opening: one tone at a=1 puts a third of the power in the sidebands',
       sp.Rational(1, 2) / (1 + sp.Rational(1, 2)) == sp.Rational(1, 3))
 mt0 = np.exp(-((t - 0.5) * 3000) ** 2)            # a short pulse, its spectrum M(f)
@@ -81,22 +81,22 @@ close('gallery: 5 x 12 calls', 5 * 12, 60.0)
 close('gallery: cable channels 2-4 span 54 to 72 MHz, three 6 MHz channels', (72 - 54) / 6, 3.0)
 check('gallery: 16-QAM levels +-1, +-3 give 4 x 4 = 16 points', len({(i, q) for i in (-3, -1, 1, 3) for q in (-3, -1, 1, 3)}) == 16)
 
-# ---------------- 2.2 DSB-SC ----------------
+# ---------------- 3.2 DSB-SC ----------------
 close('phase reversal: A_c m = 4(-0.5)', 4 * -0.5, -2.0)
 check('phase reversal: -|z|cos(th) = |z|cos(th+pi)',
       sp.simplify(-2 * sp.cos(th) - 2 * sp.cos(th + sp.pi)) == 0)
 close('voice DSB-SC: B_T = 2(4) kHz', 2 * 4, 8.0)
 u = 5 * 2 * np.cos(2 * np.pi * 1000 * t) * np.cos(2 * np.pi * 1e4 * t)
-close('Ex 2.1 step 1: 5*2 = 10', 5 * 2, 10.0)
-close('Ex 2.1 step 2: line at 9000 Hz has amplitude 5', amp_at(u, fs, 9000), 5.0, 1e-6)
-close('Ex 2.1 step 2: line at 11000 Hz has amplitude 5', amp_at(u, fs, 11000), 5.0, 1e-6)
+close('Ex 3.1 step 1: 5*2 = 10', 5 * 2, 10.0)
+close('Ex 3.1 step 2: line at 9000 Hz has amplitude 5', amp_at(u, fs, 9000), 5.0, 1e-6)
+close('Ex 3.1 step 2: line at 11000 Hz has amplitude 5', amp_at(u, fs, 11000), 5.0, 1e-6)
 A, f = lines(u, fs)
-check('Ex 2.1: only the lines at 9 and 11 kHz (none at f_c)', set(f[A > 1e-6].astype(int)) == {9000, 11000})
-close('Ex 2.1 step 3: impulse weight 5/2', 5 / 2, 2.5)
-close('Ex 2.1 check: u(0) = 4(2.5)', 4 * 2.5, float(u[0]))
-close('Ex 2.1 check: B_T = 11-9 kHz = 2W', 11 - 9, 2 * 1.0)
+check('Ex 3.1: only the lines at 9 and 11 kHz (none at f_c)', set(f[A > 1e-6].astype(int)) == {9000, 11000})
+close('Ex 3.1 step 3: impulse weight 5/2', 5 / 2, 2.5)
+close('Ex 3.1 check: u(0) = 4(2.5)', 4 * 2.5, float(u[0]))
+close('Ex 3.1 check: B_T = 11-9 kHz = 2W', 11 - 9, 2 * 1.0)
 close('DSB-SC power: P_m = 2^2/2', tavg((2 * np.cos(2 * np.pi * 1000 * t)) ** 2), 2.0, 1e-9)
-close('DSB-SC power: P_u of Ex 2.1 = 25 W', tavg(u ** 2), 25.0, 1e-6)
+close('DSB-SC power: P_u of Ex 3.1 = 25 W', tavg(u ** 2), 25.0, 1e-6)
 close('DSB-SC power: (25/2)(2) = 25', 25 / 2 * 2, 25.0)
 close('doubling A_c: 10log10(4) dB', 10 * np.log10(4), 6.02, 5e-3)
 zero('coherent demod: product identity with phase phi',
@@ -108,7 +108,7 @@ tt = np.linspace(0, 1, 100001)[:-1]
 zc = np.sum(np.diff(np.sign(np.cos(2 * np.pi * 2 * tt))) != 0)
 check('sync: cos(2 pi 2 t) has 4 zeros a second', zc == 4)
 
-# ---------------- 2.3 conventional AM ----------------
+# ---------------- 3.3 conventional AM ----------------
 for aa in (0.8, 1.4):
     mn = np.cos(2 * np.pi * 3 * tt)         # any normalised message reaching -1
     neg = np.min(1 + aa * mn)
@@ -139,20 +139,20 @@ close('index example: A_c = (12+4)/2', (12 + 4) / 2, 8.0)
 ue = (3 * np.cos(2 * np.pi * 19000 * t) + 20 * np.cos(2 * np.pi * 20000 * t)
       + 3 * np.cos(2 * np.pi * 21000 * t))
 ur = 20 * (1 + 0.3 * np.cos(2 * np.pi * 1000 * t)) * np.cos(2 * np.pi * 20000 * t)
-close('Ex 2.2 steps 1-2: the three cosines equal 20[1+0.3cos]cos', float(np.max(np.abs(ue - ur))), 0.0, 1e-9)
-zero('Ex 2.2 step 1: cos x + cos y = 2cos((y-x)/2)cos((y+x)/2)',
+close('Ex 3.2 steps 1-2: the three cosines equal 20[1+0.3cos]cos', float(np.max(np.abs(ue - ur))), 0.0, 1e-9)
+zero('Ex 3.2 step 1: cos x + cos y = 2cos((y-x)/2)cos((y+x)/2)',
      sp.cos(x) + sp.cos(y) - 2 * sp.cos((y - x) / 2) * sp.cos((y + x) / 2))
-close('Ex 2.2: a = 6/20', 6 / 20, 0.3)
-close('Ex 2.2: B_T = 21-19 kHz', 21 - 19, 2.0)
-close('Ex 2.2 step 3: P_c = 20^2/2', 20 ** 2 / 2, 200.0)
-close('Ex 2.2 step 4: P_s = 2(3^2/2)', 2 * 3 ** 2 / 2, 9.0)
-close('Ex 2.2 step 4: P_s/P_c', 9 / 200, 0.045)
-close('Ex 2.2 check: a^2 P_mn = 0.09(0.5)', 0.3 ** 2 * 0.5, 0.045, 1e-12)
-close('Ex 2.2 numerically: total power 209 W', tavg(ue ** 2), 209.0, 1e-6)
-close('Ex 2.2 figure: carrier line weight 20/2', 20 / 2, 10.0)
-close('Ex 2.2 figure: side line weight 3/2', 3 / 2, 1.5)
+close('Ex 3.2: a = 6/20', 6 / 20, 0.3)
+close('Ex 3.2: B_T = 21-19 kHz', 21 - 19, 2.0)
+close('Ex 3.2 step 3: P_c = 20^2/2', 20 ** 2 / 2, 200.0)
+close('Ex 3.2 step 4: P_s = 2(3^2/2)', 2 * 3 ** 2 / 2, 9.0)
+close('Ex 3.2 step 4: P_s/P_c', 9 / 200, 0.045)
+close('Ex 3.2 check: a^2 P_mn = 0.09(0.5)', 0.3 ** 2 * 0.5, 0.045, 1e-12)
+close('Ex 3.2 numerically: total power 209 W', tavg(ue ** 2), 209.0, 1e-6)
+close('Ex 3.2 figure: carrier line weight 20/2', 20 / 2, 10.0)
+close('Ex 3.2 figure: side line weight 3/2', 3 / 2, 1.5)
 
-# ---------------- 2.4 SSB ----------------
+# ---------------- 3.4 SSB ----------------
 rng = np.random.default_rng(1)
 mr = rng.standard_normal(1024)
 M = np.fft.fft(mr)
@@ -168,13 +168,13 @@ def hilb(sig):
     S = np.fft.fft(sig); fr = np.fft.fftfreq(len(sig), 1 / fs)
     return np.real(np.fft.ifft(-1j * np.sign(fr) * S))
 mht = hilb(mt)
-close('Ex 2.3 step 1: Hilbert of cos is sin', float(np.max(np.abs(mht - np.sin(2 * np.pi * fm * t)))), 0.0, 1e-9)
+close('Ex 3.3 step 1: Hilbert of cos is sin', float(np.max(np.abs(mht - np.sin(2 * np.pi * fm * t)))), 0.0, 1e-9)
 usb = 3 * mt * np.cos(2 * np.pi * 1e4 * t) - 3 * mht * np.sin(2 * np.pi * 1e4 * t)
 lsb = 3 * mt * np.cos(2 * np.pi * 1e4 * t) + 3 * mht * np.sin(2 * np.pi * 1e4 * t)
-close('Ex 2.3 step 2: USB = 3cos(2 pi 12000 t)', float(np.max(np.abs(usb - 3 * np.cos(2 * np.pi * 12000 * t)))), 0.0, 1e-9)
-close('Ex 2.3 step 3: LSB = 3cos(2 pi 8000 t)', float(np.max(np.abs(lsb - 3 * np.cos(2 * np.pi * 8000 * t)))), 0.0, 1e-9)
-close('Ex 2.3 check: power 3^2/2', tavg(usb ** 2), 4.5, 1e-9)
-close('Ex 2.3 check: A_c^2 P_m = 9(0.5)', 9 * 0.5, 4.5)
+close('Ex 3.3 step 2: USB = 3cos(2 pi 12000 t)', float(np.max(np.abs(usb - 3 * np.cos(2 * np.pi * 12000 * t)))), 0.0, 1e-9)
+close('Ex 3.3 step 3: LSB = 3cos(2 pi 8000 t)', float(np.max(np.abs(lsb - 3 * np.cos(2 * np.pi * 8000 * t)))), 0.0, 1e-9)
+close('Ex 3.3 check: power 3^2/2', tavg(usb ** 2), 4.5, 1e-9)
+close('Ex 3.3 check: A_c^2 P_m = 9(0.5)', 9 * 0.5, 4.5)
 # a multitone message: m and its Hilbert transform carry the same power, and SSB power is A_c^2 P_m
 mm = np.cos(2 * np.pi * 300 * t) + 0.5 * np.cos(2 * np.pi * 700 * t + 0.4) + 0.3 * np.cos(2 * np.pi * 1100 * t)
 mmh = hilb(mm)
@@ -198,7 +198,7 @@ check('SSB freq error: lines at f_k+df and 2f_c+f_k-df only',
 close('SSB freq error example: 1000+50 Hz', 1000 + 50, 1050.0)
 close('SSB phase 90 deg: cos=0, sin=1', np.cos(np.pi / 2) + (1 - np.sin(np.pi / 2)), 0.0, 1e-12)
 
-# ---------------- 2.5 VSB ----------------
+# ---------------- 3.5 VSB ----------------
 close('VSB video: 4.2 + 0.75 MHz', 4.2 + 0.75, 4.95, 1e-12)
 def Hv(fr, fcv=20.0, fa=1.5):
     # VSB filter: 1/2 + 1/2 sin(pi (|f|-f_c)/(2 f_a)) over the vestige, 1 above, 0 below
@@ -212,19 +212,19 @@ close('VSB example: M(f-2f_c) starts at 2(20)-5 = 35 kHz', 2 * 20 - 5, 35.0)
 close('VSB example: and ends at 2(20)+5 = 45 kHz', 2 * 20 + 5, 45.0)
 close('VSB example: H(-f_c)+H(f_c) = 0.6', 0.3 + 0.3, 0.6, 1e-12)
 fkk = (200, 400, 700)
-check('Ex 2.4 step 2: lower lines 4.8, 4.6, 4.3 kHz', [5000 - k for k in fkk] == [4800, 4600, 4300])
-check('Ex 2.4 step 2: upper lines 5.2, 5.4, 5.7 kHz', [5000 + k for k in fkk] == [5200, 5400, 5700])
+check('Ex 3.4 step 2: lower lines 4.8, 4.6, 4.3 kHz', [5000 - k for k in fkk] == [4800, 4600, 4300])
+check('Ex 3.4 step 2: upper lines 5.2, 5.4, 5.7 kHz', [5000 + k for k in fkk] == [5200, 5400, 5700])
 kept = [fl for fl in [5000 - k for k in fkk] + [5000 + k for k in fkk] if fl >= 4700]
-check('Ex 2.4 step 3: 4 lines pass |f| >= 4.7 kHz', sorted(kept) == [4800, 5200, 5400, 5700])
+check('Ex 3.4 step 3: 4 lines pass |f| >= 4.7 kHz', sorted(kept) == [4800, 5200, 5400, 5700])
 uv = sum(0.5 * np.cos(2 * np.pi * fl * t) for fl in kept)
 yv = uv * 4 * np.cos(2 * np.pi * 5000 * t)
 Yv = np.fft.rfft(yv) / len(yv); Yv[int(3000):] = 0           # lowpass below 3 kHz
 yl = np.fft.irfft(Yv * len(yv), n=len(yv))
 for fq, want in ((200, 2.0), (400, 1.0), (700, 1.0)):
-    close(f'Ex 2.4 step 5: tone {fq} Hz comes out at amplitude {want}', amp_at(yl, fs, fq), want, 1e-9)
-close('Ex 2.4 figure: product line weight 1/4', 0.5 / 2, 0.25)
+    close(f'Ex 3.4 step 5: tone {fq} Hz comes out at amplitude {want}', amp_at(yl, fs, fq), want, 1e-9)
+close('Ex 3.4 figure: product line weight 1/4', 0.5 / 2, 0.25)
 
-# ---------------- 2.6 modulators ----------------
+# ---------------- 3.6 modulators ----------------
 zero('power law step 2: expand the square',
      a1 * (m + Ac * sp.cos(th)) + a2 * (m + Ac * sp.cos(th)) ** 2
      - (a1 * m + a1 * Ac * sp.cos(th) + a2 * m ** 2 + 2 * a2 * Ac * m * sp.cos(th) + a2 * Ac ** 2 * sp.cos(th) ** 2))
@@ -260,21 +260,21 @@ for n in range(1, 5):
 close('ring example: copy at 3f_c is 1/3 of the one at f_c', (4 / np.pi / 3) / (4 / np.pi), 1 / 3, 1e-12)
 close('RC figures: 1/f_c for 40 kHz in ms', 1 / 40, 0.025, 1e-12)
 close('RC figures: 1/W for 0.5 kHz in ms', 1 / 0.5, 2.0, 1e-12)
-close('Ex 2.5 step 1: 1/800 kHz in us', 1e6 / 800e3, 1.25, 1e-12)
-close('Ex 2.5 step 1: 1/4 kHz in us', 1e6 / 4e3, 250.0, 1e-9)
-close('Ex 2.5 step 2: 10 x 1.25', 10 * 1.25, 12.5, 1e-12)
-close('Ex 2.5 step 2: 250/10', 250 / 10, 25.0, 1e-12)
-close('Ex 2.5 step 3: sqrt(12.5 x 25)', np.sqrt(12.5 * 25), 17.7, 0.05)
-check('Ex 2.5 step 3: 20 us lies in the window', 12.5 <= 20 <= 25)
-close('Ex 2.5 step 4: R = 20e-6/10e-9', 20e-6 / 10e-9, 2000.0, 1e-6)
-close('Ex 2.5 check: 20/1.25', 20 / 1.25, 16.0, 1e-12)
-close('Ex 2.5 check: 250/20', 250 / 20, 12.5, 1e-12)
-close('Ex 2.5 error: halfway (1.25+250)/2 is about 126 us', (1.25 + 250) / 2, 126.0, 0.5)
-close('Ex 2.5 error: limits differ by 200', 250 / 1.25, 200.0, 1e-9)
+close('Ex 3.5 step 1: 1/800 kHz in us', 1e6 / 800e3, 1.25, 1e-12)
+close('Ex 3.5 step 1: 1/4 kHz in us', 1e6 / 4e3, 250.0, 1e-9)
+close('Ex 3.5 step 2: 10 x 1.25', 10 * 1.25, 12.5, 1e-12)
+close('Ex 3.5 step 2: 250/10', 250 / 10, 25.0, 1e-12)
+close('Ex 3.5 step 3: sqrt(12.5 x 25)', np.sqrt(12.5 * 25), 17.7, 0.05)
+check('Ex 3.5 step 3: 20 us lies in the window', 12.5 <= 20 <= 25)
+close('Ex 3.5 step 4: R = 20e-6/10e-9', 20e-6 / 10e-9, 2000.0, 1e-6)
+close('Ex 3.5 check: 20/1.25', 20 / 1.25, 16.0, 1e-12)
+close('Ex 3.5 check: 250/20', 250 / 20, 12.5, 1e-12)
+close('Ex 3.5 error: halfway (1.25+250)/2 is about 126 us', (1.25 + 250) / 2, 126.0, 0.5)
+close('Ex 3.5 error: limits differ by 200', 250 / 1.25, 200.0, 1e-9)
 close('gallery: 1/455 kHz = 2.2 us', 1e6 / 455e3, 2.2, 0.01)
 close('gallery: 4.7 kOhm x 10 nF = 47 us', 4.7e3 * 10e-9 * 1e6, 47.0, 1e-9)
 
-# ---------------- 2.7 multiplexing ----------------
+# ---------------- 3.7 multiplexing ----------------
 close('FDM: Delta f = 2(3)+1', 2 * 3 + 1, 7.0)
 close('FDM: B = 8(7)', 8 * 7, 56.0)
 close('FDM SSB: 8(3+1)', 8 * (3 + 1), 32.0)
@@ -286,41 +286,41 @@ zero('QCM step 1: product identity',
 close('QCM: 10log10(tan^2 10 deg)', 10 * np.log10(np.tan(np.radians(10)) ** 2), -15.1, 0.05)
 close('QCM: tan 10 deg = 0.176', np.tan(np.radians(10)), 0.176, 5e-4)
 p15 = np.radians(15)
-close('Ex 2.6: cos 15 = 0.966', np.cos(p15), 0.966, 5e-4)
-close('Ex 2.6: sin 15 = 0.259', np.sin(p15), 0.259, 5e-4)
-close('Ex 2.6: 3cos15', 3 * np.cos(p15), 2.90, 5e-3)
-close('Ex 2.6: 2sin15', 2 * np.sin(p15), 0.52, 5e-3)
-close('Ex 2.6: ratio 0.52/2.90', 2 * np.sin(p15) / (3 * np.cos(p15)), 0.179, 5e-4)
-close('Ex 2.6: 20log10 of the ratio', 20 * np.log10(2 * np.sin(p15) / (3 * np.cos(p15))), -15.0, 0.05)
-close('Ex 2.6 check: (2/3)tan15', 2 / 3 * np.tan(p15), 0.179, 5e-4)
-close('Ex 2.6 check: tan15 = 0.268', np.tan(p15), 0.268, 5e-4)
+close('Ex 3.6: cos 15 = 0.966', np.cos(p15), 0.966, 5e-4)
+close('Ex 3.6: sin 15 = 0.259', np.sin(p15), 0.259, 5e-4)
+close('Ex 3.6: 3cos15', 3 * np.cos(p15), 2.90, 5e-3)
+close('Ex 3.6: 2sin15', 2 * np.sin(p15), 0.52, 5e-3)
+close('Ex 3.6: ratio 0.52/2.90', 2 * np.sin(p15) / (3 * np.cos(p15)), 0.179, 5e-4)
+close('Ex 3.6: 20log10 of the ratio', 20 * np.log10(2 * np.sin(p15) / (3 * np.cos(p15))), -15.0, 0.05)
+close('Ex 3.6 check: (2/3)tan15', 2 / 3 * np.tan(p15), 0.179, 5e-4)
+close('Ex 3.6 check: tan15 = 0.268', np.tan(p15), 0.268, 5e-4)
 uq = 2 * 3 * np.cos(2 * np.pi * 1000 * t) * np.cos(2 * np.pi * 2e4 * t) + 2 * 2 * np.cos(2 * np.pi * 3000 * t) * np.sin(2 * np.pi * 2e4 * t)
 vq = uq * np.cos(2 * np.pi * 2e4 * t + p15)
 Vq = np.fft.rfft(vq); Vq[10000:] = 0; yq = np.fft.irfft(Vq, n=len(vq))
-close('Ex 2.6 numerically: 1 kHz amplitude', amp_at(yq, fs, 1000), 3 * np.cos(p15), 1e-9)
-close('Ex 2.6 numerically: 3 kHz amplitude', amp_at(yq, fs, 3000), 2 * np.sin(p15), 1e-9)
+close('Ex 3.6 numerically: 1 kHz amplitude', amp_at(yq, fs, 1000), 3 * np.cos(p15), 1e-9)
+close('Ex 3.6 numerically: 3 kHz amplitude', amp_at(yq, fs, 3000), 2 * np.sin(p15), 1e-9)
 
-# ---------------- 2.8 superheterodyne ----------------
+# ---------------- 3.8 superheterodyne ----------------
 close('superhet example: 1000+455', 1000 + 455, 1455.0)
 close('image example: 700+910', 700 + 2 * 455, 1610.0)
 close('image example: 1610 - 1155 = 455 (the image reaches the IF)', 1610 - (700 + 455), 455.0)
 close('image figure: 1000 + 910', 1000 + 910, 1910.0)
-close('Ex 2.7 step 1: 1200+455', 1200 + 455, 1655.0)
-close('Ex 2.7 step 2: 1655+455', 1655 + 455, 2110.0)
-check('Ex 2.7 check: both stations 455 kHz from the LO', abs(1200 - 1655) == 455 and abs(2110 - 1655) == 455)
-close('Ex 2.7 step 3: 2(455)', 2 * 455, 910.0)
-close('Ex 2.7 step 4: 540+455', 540 + 455, 995.0)
-close('Ex 2.7 step 4: 1600+455', 1600 + 455, 2055.0)
-close('Ex 2.7 step 4: 2055/995', 2055 / 995, 2.07, 5e-3)
-close('Ex 2.7 step 5: 540-455', 540 - 455, 85.0)
-close('Ex 2.7 step 5: 1600-455', 1600 - 455, 1145.0)
-close('Ex 2.7 step 5: 1145/85', 1145 / 85, 13.5, 0.05)
+close('Ex 3.7 step 1: 1200+455', 1200 + 455, 1655.0)
+close('Ex 3.7 step 2: 1655+455', 1655 + 455, 2110.0)
+check('Ex 3.7 check: both stations 455 kHz from the LO', abs(1200 - 1655) == 455 and abs(2110 - 1655) == 455)
+close('Ex 3.7 step 3: 2(455)', 2 * 455, 910.0)
+close('Ex 3.7 step 4: 540+455', 540 + 455, 995.0)
+close('Ex 3.7 step 4: 1600+455', 1600 + 455, 2055.0)
+close('Ex 3.7 step 4: 2055/995', 2055 / 995, 2.07, 5e-3)
+close('Ex 3.7 step 5: 540-455', 540 - 455, 85.0)
+close('Ex 3.7 step 5: 1600-455', 1600 - 455, 1145.0)
+close('Ex 3.7 step 5: 1145/85', 1145 / 85, 13.5, 0.05)
 close('gallery FM: 98.1+10.7', 98.1 + 10.7, 108.8, 1e-9)
 close('gallery FM: 98.1+21.4', 98.1 + 21.4, 119.5, 1e-9)
 zero('mixer step 1: product identity',
      sp.cos(x) * sp.cos(y) - (sp.cos(y - x) + sp.cos(y + x)) / 2)
 
-# ---------------- 2.9 summary ----------------
+# ---------------- 3.9 summary ----------------
 close('summary: SSB B_T = W = 5 kHz, half of DSB 2W', 2 * 5 / 2, 5.0)
 
 # ---------------- quick checks ----------------

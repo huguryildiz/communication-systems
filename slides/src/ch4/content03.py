@@ -1,7 +1,7 @@
-# Section 4.3: stationary processes and two processes
+# Section 5.3: stationary processes and two processes
 part(3)
-S = '4.3 · Stationary processes and two processes'
-opener('4.3', 'Stationary processes and two processes', 'Processes whose statistics do not change with time, time averages, and the correlation of two processes.', ['PS 5.2.2', 'PS 5.2.3'])
+S = '5.3 · Stationary processes and two processes'
+opener('5.3', 'Stationary processes and two processes', 'Processes whose statistics do not change with time, time averages, and the correlation of two processes.', ['PS 5.2.2', 'PS 5.2.3'])
 
 slide(S, 'Stationary processes',
  cols(p('Many processes look the same whatever time we start to watch them. Stationarity makes that precise.')
@@ -51,22 +51,22 @@ slide(S, 'Time averages and ergodicity',
 
 G46 = '$X(t)=2\\cos(20\\pi t+\\Theta)$, with $\\Theta$ one of $0$, $\\tfrac\\pi2$, $\\pi$, $\\tfrac{3\\pi}2$, each with probability $\\tfrac14$.'
 F46 = [('(a)', 'Find $m_X(t)$ and $R_X(t_1,t_2)$.'), ('(b)', 'Decide whether $X(t)$ is WSS.'), ('(c)', 'Decide whether it is ergodic in the mean.')]
-example(S, 'Example 4.6: a discrete random phase', 'Example 4.6 · part 1 of 2', 'EXAMPLE 4.6', G46, F46, [0],
+example(S, 'Example 5.6: a discrete random phase', 'Example 5.6 · part 1 of 2', 'EXAMPLE 5.6', G46, F46, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> The four phases give four sample functions. Each expectation is a sum of four terms, each weighted $\\tfrac14$.', 'tx sm')
  + step(1, r'\begin{aligned}m_X(t)&=\tfrac14\sum_{k=0}^{3}2\cos\bigl(\alpha+\tfrac{k\pi}{2}\bigr)\\&=\tfrac12(\cos\alpha-\sin\alpha-\cos\alpha+\sin\alpha)=\R{0}\end{aligned}', 'Write $\\alpha=20\\pi t$. The four phases give $\\cos\\alpha$, $-\\sin\\alpha$, $-\\cos\\alpha$ and $\\sin\\alpha$.', mt=4, size=31)
  + step(2, r'X(t_1)X(t_2)=2\cos(\alpha_1-\alpha_2)+2\cos(\alpha_1+\alpha_2+2\Theta)', 'Product to sum, with $\\alpha_i=20\\pi t_i$: $\\Theta$ moves into the second term only.', size=31),
  below=fig('exDiSf', 600, 200, ''),
- aside='Example 4.6, part 1. The four sample functions sum to 0 at every time.')
+ aside='Example 5.6, part 1. The four sample functions sum to 0 at every time.')
 
-example(S, 'Example 4.6: a discrete random phase', 'Example 4.6 · part 2 of 2', 'EXAMPLE 4.6', G46, F46, [0, 1, 2],
+example(S, 'Example 5.6: a discrete random phase', 'Example 5.6 · part 2 of 2', 'EXAMPLE 5.6', G46, F46, [0, 1, 2],
  sol('SOLUTION (a), (b), (c)')
  + step(3, r'\begin{aligned}E[\cos(\beta+2\Theta)]&=\tfrac14\bigl[\cos\beta+\cos(\beta+\pi)\\&\qquad+\cos(\beta+2\pi)+\cos(\beta+3\pi)\bigr]=0\\R_X(t_1,t_2)&=2\cos(\alpha_1-\alpha_2)=\R{2\cos(20\pi\tau)}\end{aligned}', 'Write $\\beta=\\alpha_1+\\alpha_2$. The angle $2\\Theta$ takes $0$, $\\pi$, $2\\pi$, $3\\pi$, so the terms cancel in pairs.', mt=4, size=29)
  + step(4, r'\langle 2\cos(20\pi t+\theta_k)\rangle=0=m_X', 'A sinusoid averages to $0$ over its period, $0.1$ s, whatever its phase.', size=31)
  + p('$m_X=0$ and $R_X$ depends only on $\\tau$: <b>WSS</b>. Every time average is $m_X$: <b>ergodic in the mean</b>. <b>Check:</b> $R_X(0)=2=A^2/2$.', 'tx sm', style='margin-top:8px')
  + err('Use all four phases. With $\\Theta$ in $\\{0,\\pi\\}$ only, $E[\\cos(\\beta+2\\Theta)]=\\cos\\beta$: $R_X$ then depends on $t_1+t_2$ and the process is not WSS.'),
  below=fig('exDiR', 600, 200, ''),
- aside='Example 4.6, part 2.')
+ aside='Example 5.6, part 2.')
 
 slide(S, 'Two random processes',
  cols(p('A receiver often handles two processes at once, such as a signal and a noise. Their <b>cross-correlation</b> measures how they move together.')
@@ -95,22 +95,22 @@ slide(S, 'The sum of two processes',
 
 G47 = '$Z(t)=X\\cos(50\\pi t)+Y\\sin(50\\pi t)$. $X$ and $Y$ have zero mean and variance $4$, and they are uncorrelated.'
 F47 = [('(a)', 'Find $m_Z(t)$ and $R_Z(t_1,t_2)$.'), ('(b)', 'Decide whether $Z(t)$ is WSS.')]
-example(S, 'Example 4.7: a quadrature sum', 'Example 4.7 · part 1 of 2', 'EXAMPLE 4.7', G47, F47, [0],
+example(S, 'Example 5.7: a quadrature sum', 'Example 5.7 · part 1 of 2', 'EXAMPLE 5.7', G47, F47, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> The cosine and sine are fixed functions of time, so only $X$ and $Y$ are averaged. Uncorrelated with zero means gives $E[XY]=0$; each second moment is the variance, $4$.', 'tx sm')
  + step(1, r'm_Z(t)=E[X]\cos(50\pi t)+E[Y]\sin(50\pi t)=\R{0}', 'Take the mean of each term.', mt=4, size=32)
  + step(2, r'\begin{aligned}R_Z(t_1,t_2)&=E[X^2]c_1c_2+E[XY](c_1s_2+s_1c_2)+E[Y^2]s_1s_2\\&=4(c_1c_2+s_1s_2)\end{aligned}', 'Write $c_i=\\cos(50\\pi t_i)$, $s_i=\\sin(50\\pi t_i)$ and expand $(Xc_1+Ys_1)(Xc_2+Ys_2)$.', size=30),
  below=fig('exQuSf', 600, 200, ''),
- aside='Example 4.7, part 1. Each sample function is a sinusoid of random height and phase.')
+ aside='Example 5.7, part 1. Each sample function is a sinusoid of random height and phase.')
 
-example(S, 'Example 4.7: a quadrature sum', 'Example 4.7 · part 2 of 2', 'EXAMPLE 4.7', G47, F47, [0, 1],
+example(S, 'Example 5.7: a quadrature sum', 'Example 5.7 · part 2 of 2', 'EXAMPLE 5.7', G47, F47, [0, 1],
  sol('SOLUTION (a), (b)')
  + step(3, r'R_Z(t_1,t_2)=4\cos\bigl(50\pi(t_1-t_2)\bigr)=\R{4\cos(50\pi\tau)}', 'Use $\\cos a\\cos b+\\sin a\\sin b=\\cos(a-b)$. The absolute time drops out.', mt=4, size=32)
  + p('$m_Z=0$ and $R_Z$ depends only on $\\tau$: $Z(t)$ is <b>WSS</b> with power $R_Z(0)=4$.', 'tx sm', style='margin-top:10px')
  + p('<b>Check.</b> $E[Z^2(t)]=4\\cos^2(50\\pi t)+4\\sin^2(50\\pi t)=4$ at every $t$.', 'tx sm')
  + err('Check that the two variances are equal before calling $Z(t)$ WSS. With $4$ and $1$, $R_Z=2.5\\cos(50\\pi\\tau)+1.5\\cos\\bigl(50\\pi(t_1+t_2)\\bigr)$, which is not WSS.'),
  below=fig('exQuR', 600, 180, 'Unequal variances $4$ and $1$: the curves at $t_1=0$ and $10$ ms differ.'),
- aside='Example 4.7, part 2. The figure uses unequal variances 4 and 1: the curves at t1 = 0 and 10 ms differ.')
+ aside='Example 5.7, part 2. The figure uses unequal variances 4 and 1: the curves at t1 = 0 and 10 ms differ.')
 
 GXC = '$X(t)$ is WSS, zero mean, $R_X(\\tau)=2e^{-1000|\\tau|}$. $\\Theta$ is uniform on $[0,2\\pi)$, independent of $X(t)$. $X_1(t)=X(t)\\cos(2\\pi f_ct+\\Theta)$, $X_2(t)=X(t)\\sin(2\\pi f_ct+\\Theta)$, $f_c=10$ kHz.'
 example(S, 'A process on two carriers in quadrature', 'Extra example', 'EXTRA EXAMPLE', GXC,
@@ -129,7 +129,7 @@ example(S, 'Stationary but not ergodic', 'Extra example', 'EXTRA EXAMPLE',
  [('(a)', 'Find $m_X$ and $R_X(\\tau)$; decide whether $X(t)$ is WSS.'), ('(b)', 'Find the time average of one sample function; decide whether $X(t)$ is ergodic in the mean.')], [0, 1],
  sol('SOLUTION')
  + step(1, r'm_X=E[C]+E[\cos(2\pi t+\Theta)]=1+0=\R{1}', 'The midpoint of $[0,2]$ is $1$; the random-phase cosine has mean $0$.', mt=0, size=32)
- + step(2, r'R_X(\tau)=E[C^2]+\tfrac12\cos(2\pi\tau)=\R{\tfrac43+\tfrac12\cos(2\pi\tau)}', 'Expand; the cross terms hold $E[C]\\,E[\\cos(\\cdot+\\Theta)]=0$. $E[C^2]=\\tfrac43$ as in Example 4.5. So $X(t)$ is <b>WSS</b>.', size=32)
+ + step(2, r'R_X(\tau)=E[C^2]+\tfrac12\cos(2\pi\tau)=\R{\tfrac43+\tfrac12\cos(2\pi\tau)}', 'Expand; the cross terms hold $E[C]\\,E[\\cos(\\cdot+\\Theta)]=0$. $E[C^2]=\\tfrac43$ as in Example 5.5. So $X(t)$ is <b>WSS</b>.', size=32)
  + step(3, r'\langle c+\cos(2\pi t+\theta)\rangle=c+0=c', 'A sample function with $C=c$ is a constant plus a cosine; the cosine averages to $0$.', size=32)
  + p('The time average is $c$, which is not $m_X=1$ unless $c=1$. So $X(t)$ is WSS and <b>not ergodic in the mean</b>.', 'tx sm', style='margin-top:10px'),
  aside='Extra example, new numbers. Stationarity does not imply ergodicity.')
@@ -138,7 +138,7 @@ example(S, 'Two stationary processes, not jointly stationary', 'Extra example', 
  '$X(t)=\\cos(2\\pi t+\\Theta)$ and $Y(t)=\\cos(4\\pi t+\\Theta)$, $t$ in seconds, with one phase $\\Theta$ uniform on $[0,2\\pi)$.',
  [('(a)', 'Show that each process is WSS.'), ('(b)', 'Find $R_{XY}(t+\\tau,t)$ and decide whether they are jointly WSS.')], [0, 1],
  sol('SOLUTION')
- + step(1, r'R_X(\tau)=\tfrac12\cos(2\pi\tau),\qquad R_Y(\tau)=\tfrac12\cos(4\pi\tau)', 'Each is a random-phase sinusoid of amplitude $1$ (Example 4.4): zero mean, $R$ a function of $\\tau$ only.', mt=0, size=32)
+ + step(1, r'R_X(\tau)=\tfrac12\cos(2\pi\tau),\qquad R_Y(\tau)=\tfrac12\cos(4\pi\tau)', 'Each is a random-phase sinusoid of amplitude $1$ (Example 5.4): zero mean, $R$ a function of $\\tau$ only.', mt=0, size=32)
  + step(2, r'\begin{aligned}R_{XY}(t+\tau,t)&=E\bigl[\cos(2\pi(t+\tau)+\Theta)\cos(4\pi t+\Theta)\bigr]\\&=\tfrac12\cos\bigl(2\pi(\tau-t)\bigr)+\tfrac12E\bigl[\cos\bigl(2\pi(3t+\tau)+2\Theta\bigr)\bigr]\end{aligned}', 'Product to sum: the difference of the angles is $2\\pi(\\tau-t)$, the sum holds $2\\Theta$.', size=30)
  + step(3, r'R_{XY}(t+\tau,t)=\R{\tfrac12\cos\bigl(2\pi(\tau-t)\bigr)}', 'The term in $2\\Theta$ averages to $0$. What remains depends on $t$.', size=32)
  + p('Each process is WSS, but $R_{XY}$ depends on $t$: they are <b>not jointly WSS</b>. Two sinusoids of different frequencies drift in phase against each other.', 'tx sm', style='margin-top:8px'),

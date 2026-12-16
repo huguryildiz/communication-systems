@@ -1,7 +1,7 @@
-# Section 3.2: angle modulation by a tone
+# Section 4.2: angle modulation by a tone
 part(2)
-S = '3.2 · Angle modulation by a tone'
-opener('3.2', 'Angle modulation by a tone', 'A tone gives a set of lines whose heights are Bessel functions. The power stays the same, and Carson\'s rule gives the band.', ['PS 4.2.1'])
+S = '4.2 · Angle modulation by a tone'
+opener('4.2', 'Angle modulation by a tone', 'A tone gives a set of lines whose heights are Bessel functions. The power stays the same, and Carson\'s rule gives the band.', ['PS 4.2.1'])
 
 slide(S, 'A tone gives lines (1/2)',
  p('A tone makes the phase $\\phi(t)$ periodic, and that makes the spectrum a set of lines. Take the FM form with $\\beta=\\beta_f$; PM follows on a later slide.')
@@ -46,7 +46,7 @@ slide(S, 'Bessel functions (2/2)',
 
 slide(S, 'Small and large index',
  p('One tone at a fixed $f_m$, with a small, a medium and a large index. The lines are $f_m$ apart in all three.', 'tx sm')
- + step(1, r'\beta\ll1:\quad s(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\Big[\cos\big(2\pi(f_c+f_m)t\big)-\cos\big(2\pi(f_c-f_m)t\big)\Big]', 'Put $J_0\\approx1$, $J_1\\approx\\beta/2$, $J_{-1}=-J_1$ into the line series. This is the narrowband form of Section 3.1.', size=29, mt=2)
+ + step(1, r'\beta\ll1:\quad s(t)\approx A_c\cos(2\pi f_ct)+\frac{A_c\beta}{2}\Big[\cos\big(2\pi(f_c+f_m)t\big)-\cos\big(2\pi(f_c-f_m)t\big)\Big]', 'Put $J_0\\approx1$, $J_1\\approx\\beta/2$, $J_{-1}=-J_1$ into the line series. This is the narrowband form of Section 4.1.', size=29, mt=2)
  + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:8px">' + fig('idx0', 540, 320, '$\\beta=0.2$: a carrier and one pair.') + fig('idx1', 540, 320, '$\\beta=1$: the second pair appears.') + fig('idx5', 540, 320, '$\\beta=5$: many lines; the carrier is small.') + '</div>'
  + box('The carrier line', '<p>In conventional AM the carrier line keeps its height for every message. In FM it is $A_cJ_0(\\beta)$, so it changes with the index and can vanish.</p>', 'green', f=True, style='margin-top:12px'),
  aside='PS 4.2.1.')
@@ -73,28 +73,28 @@ slide(S, 'Effective bandwidth of a tone',
 
 EX3 = 'The carrier $50\\cos(2\\pi\\,10^7t)$ is frequency-modulated by $m(t)=4\\cos(2\\pi\\,5000\\,t)$ with $\\Delta f_{\\max}=7.5$ kHz.'
 Q3 = [('(a)', 'Find $\\beta$ and write $s(t)$ as a sum of lines.'), ('(b)', 'List every line with at least $5\\,\\%$ of the unmodulated carrier power.'), ('(c)', 'Find $B_c$ and check the power.')]
-example(S, 'Example 3.3: the strong lines of an FM wave (1/3)', 'Example 3.3 · part 1 of 3', 'EXAMPLE 3.3', EX3, Q3, [0],
+example(S, 'Example 4.3: the strong lines of an FM wave (1/3)', 'Example 4.3 · part 1 of 3', 'EXAMPLE 4.3', EX3, Q3, [0],
  sol('SOLUTION (a)')
  + step(1, r'\beta=\frac{\Delta f_{\max}}{f_m}=\frac{7500}{5000}=\R{1.5}', 'The index of a tone: peak deviation over tone frequency.', mt=0, size=36)
  + step(2, r'\begin{aligned}s(t)&=50\cos\big(2\pi\,10^7t+1.5\sin(2\pi\,5000\,t)\big)\\&=\sum_{n=-\infty}^{\infty}50J_n(1.5)\cos\big(2\pi(10^7+5000n)t\big)\end{aligned}', 'The FM phase of $4\\cos$ is a sine with peak $\\beta$. Step 4 of the line spectrum gives the sum.', size=29)
  + fig('exBesA', 600, 205, 'Signed amplitudes $50J_n(1.5)$ at $f_c+5n$ kHz; the carrier line is violet.', style='margin-top:4px'),
- aside='Example 3.3, part 1.')
+ aside='Example 4.3, part 1.')
 
-example(S, 'Example 3.3: the strong lines of an FM wave (2/3)', 'Example 3.3 · part 2 of 3', 'EXAMPLE 3.3', EX3, Q3, [1],
+example(S, 'Example 4.3: the strong lines of an FM wave (2/3)', 'Example 4.3 · part 2 of 3', 'EXAMPLE 4.3', EX3, Q3, [1],
  sol('SOLUTION (b)')
  + step(3, r'\begin{array}{c|cccc}n&0&\pm1&\pm2&\pm3\\\hline J_n(1.5)&0.5118&\pm0.5579&0.2321&\pm0.0610\\50J_n&25.59&\pm27.90&11.60&\pm3.05\\P_n\ (\text{W})&327.5&389.1&67.3&4.65\end{array}', 'Read $J_n(1.5)$ from a table or its series. For $n<0$ use $J_{-n}=(-1)^nJ_n$; the lower sign of $\\pm$ is for $n<0$. Each power is $(50J_n)^2/2$.', mt=0, size=26)
  + step(4, r'P_c=\frac{50^2}{2}=1250\ \text{W},\qquad0.05\,P_c=62.5\ \text{W}', 'Lines $0$, $\\pm1$, $\\pm2$ reach it, $67.3\\ge62.5$ W only just. Lines $\\pm3$ at $4.65$ W do not.', size=32)
  + cols(err('Give the line at $f_c-5$ kHz the amplitude $-27.90$ V, not $+27.90$ V. The odd lines below the carrier change sign.'),
         fig('exBesB', 600, 235, 'Line powers; amber: $62.5$ W.'), '1fr', '440px', 20),
- aside='Example 3.3, part 2. Series check: J_0(1.5) = 1 - 0.5625 + 0.07910 - 0.00494 + 0.00017 = 0.5118.')
+ aside='Example 4.3, part 2. Series check: J_0(1.5) = 1 - 0.5625 + 0.07910 - 0.00494 + 0.00017 = 0.5118.')
 
-example(S, 'Example 3.3: the strong lines of an FM wave (3/3)', 'Example 3.3 · part 3 of 3', 'EXAMPLE 3.3', EX3, Q3, [2],
+example(S, 'Example 4.3: the strong lines of an FM wave (3/3)', 'Example 4.3 · part 3 of 3', 'EXAMPLE 4.3', EX3, Q3, [2],
  sol('SOLUTION (c)')
  + step(5, r'B_c=2(\beta+1)f_m=2(2.5)(5000)=\R{25\ \text{kHz}}', 'Carson\'s rule. The band reaches $\\pm12.5$ kHz, so it holds $n=-2$ to $2$: the same five lines.', mt=0, size=34)
  + step(6, r'\begin{aligned}&11.60\cos\big(2\pi(f_c-10^4)t\big)-27.90\cos\big(2\pi(f_c-5000)t\big)+25.59\cos(2\pi f_ct)\\&+27.90\cos\big(2\pi(f_c+5000)t\big)+11.60\cos\big(2\pi(f_c+10^4)t\big)\end{aligned}', 'The five strong lines, with $f_c=10^7$ Hz.', size=25)
  + step(7, r'327.5+2(389.1)+2(67.3)=1240.3\ \text{W}=\R{99.2\,\%}\ \text{of}\ 1250\ \text{W}', 'Check: Step 1 of the effective bandwidth with $k=2$.', size=29)
  + fig('exBesC', 600, 210, 'The five strong lines and Carson\'s band, $\\pm12.5$ kHz about $f_c$.', style='margin-top:6px'),
- aside='Example 3.3, part 3.')
+ aside='Example 4.3, part 3.')
 
 slide(S, 'Tone frequency in FM and PM',
  p('The index of a tone depends on $f_m$ in FM but not in PM. Put each index into Carson\'s rule.', 'tx sm')
@@ -141,5 +141,5 @@ tryit(S, 'Try it: Bessel lines',
  '<p><b>Shows:</b> the line spectrum for $f>0$, the power inside $k$ lines a side, and $J_n(\\beta)$ against $\\beta$.</p><p><b>Change:</b> the index $\\beta$ from $0$ to $10$ and the tone frequency $f_m$ from $1$ to $10$ kHz.</p><p><b>Predict, then check:</b> at $\\beta=3$ the lines $|n|\\le4$ hold $99.6\\,\\%$; near $\\beta=2.4$ the carrier line almost vanishes.</p>',
  [('The lines of a tone-modulated wave', 'FFT of $\\cos(2\\pi f_ct+2\\sin2\\pi f_mt)$', '$|J_n(2)|$: $0.2239$, $0.5767$, $0.3528$, $0.1289$ for $n=0$ to $3$'),
   ('The power inside Carson\'s band', '$J_0^2+2\\sum J_n^2$ for $|n|\\le\\beta+1$', '$99.92$, $99.60$, $99.36\\,\\%$ at $\\beta=1$, $3$, $5$'),
-  ('The strong lines of an FM wave', 'Example 3.3: lines at or above $5\\,\\%$ of $P_c$', '$11.60$, $-27.90$, $25.59$, $27.90$, $11.60$ V; $1240.35$ of $1250$ W')],
- aside='Laboratory and code page of Section 3.2 on the course site.')
+  ('The strong lines of an FM wave', 'Example 4.3: lines at or above $5\\,\\%$ of $P_c$', '$11.60$, $-27.90$, $25.59$, $27.90$, $11.60$ V; $1240.35$ of $1250$ W')],
+ aside='Laboratory and code page of Section 4.2 on the course site.')

@@ -787,7 +787,7 @@ function realGallery(cfg){
 /* 4.1. Bit errors in a Wi-Fi frame; the noise voltage at a microphone
    input; the amplitude of a phone signal in a city; the sum of three dice. */
 const REAL_PROB = realGallery({ id:'m4-real-prob', nav:'Random variables around us',
-  title:'Random variables around us', eyebrow:'Module 4 · Probability review',
+  title:'Random variables around us', eyebrow:'Module 5 · Probability review',
   objective:'Recognise the binomial, Gaussian and Rayleigh models and the central limit theorem in everyday measurements.',
   keywords:'examples binomial bit errors wifi frame gaussian noise voltage microphone rayleigh fading phone amplitude dice sum central limit',
   figs:[
@@ -821,7 +821,7 @@ const REAL_PROB = realGallery({ id:'m4-real-prob', nav:'Random variables around 
 /* 4.2. The mains voltage at a random switch-on time; room temperature over
    a day; data bits on a cable; the noise voltage of a resistor, sampled. */
 const REAL_RP = realGallery({ id:'m4-real-rp', nav:'Random processes around us',
-  title:'Random processes around us', eyebrow:'Module 4 · Random processes',
+  title:'Random processes around us', eyebrow:'Module 5 · Random processes',
   objective:'Recognise a random process, its sample functions, its mean and its mean square in everyday signals.',
   keywords:'examples random process sample function ensemble mains voltage random phase room temperature daily cycle data bits cable resistor noise samples mean square',
   figs:[
@@ -851,7 +851,7 @@ const REAL_RP = realGallery({ id:'m4-real-rp', nav:'Random processes around us',
 /* 4.3. Mains hum on an audio cable; the filtered noise of a resistor; a bit
    stream with a random start; the load on a network over two days. */
 const REAL_WSS = realGallery({ id:'m4-real-wss', nav:'Stationary processes around us',
-  title:'Stationary processes around us', eyebrow:'Module 4 · Stationary processes',
+  title:'Stationary processes around us', eyebrow:'Module 5 · Stationary processes',
   objective:'Recognise wide-sense stationary and cyclostationary processes in everyday signals by their autocorrelation or their mean.',
   keywords:'examples wide sense stationary autocorrelation hum audio cable filtered resistor noise exponential bit stream triangle random start network traffic daily cycle cyclostationary',
   figs:[
@@ -877,7 +877,7 @@ const REAL_WSS = realGallery({ id:'m4-real-wss', nav:'Stationary processes aroun
 /* 4.4. Mains hum; a bit stream on a cable; filtered resistor noise; a
    voice through a telephone filter. */
 const REAL_PSD = realGallery({ id:'m4-real-psd', nav:'Power spectra around us',
-  title:'Power spectra around us', eyebrow:'Module 4 · Power spectral density',
+  title:'Power spectra around us', eyebrow:'Module 5 · Power spectral density',
   objective:'Read the power spectral density of everyday signals and the effect of a filter on it.',
   keywords:'examples power spectral density hum impulses bit stream sinc squared filtered noise lorentzian telephone voice band filter',
   figs:[
@@ -907,7 +907,7 @@ const REAL_PSD = realGallery({ id:'m4-real-psd', nav:'Power spectra around us',
 /* 4.5. Resistor noise density; sampled noise voltages; noise power
    against receiver bandwidth; audio hiss through a 15 kHz filter. */
 const REAL_WHITE = realGallery({ id:'m4-real-white', nav:'White and Gaussian noise around us',
-  title:'White and Gaussian noise around us', eyebrow:'Module 4 · Gaussian and white processes',
+  title:'White and Gaussian noise around us', eyebrow:'Module 5 · Gaussian and white processes',
   objective:'Recognise white Gaussian noise and its filtered forms in resistors, receivers and audio equipment.',
   keywords:'examples thermal noise resistor voltage density nanovolt root hertz gaussian histogram receiver noise power bandwidth dbm audio hiss filter',
   figs:[
@@ -938,7 +938,7 @@ const REAL_WHITE = realGallery({ id:'m4-real-white', nav:'White and Gaussian noi
    conversion; narrowband noise and its envelope; an RC filter's noise
    bandwidth. */
 const REAL_BP = realGallery({ id:'m4-real-bp', nav:'Bandpass noise around us',
-  title:'Bandpass noise around us', eyebrow:'Module 4 · Filtered and bandpass noise',
+  title:'Bandpass noise around us', eyebrow:'Module 5 · Filtered and bandpass noise',
   objective:'Recognise filtered and bandpass noise, its in-phase and quadrature parts and its noise bandwidth in receivers.',
   keywords:'examples bandpass noise fm receiver intermediate frequency 10.7 mhz in phase quadrature downconversion envelope narrowband noise equivalent noise bandwidth rc',
   figs:[
@@ -968,11 +968,11 @@ const REAL_BP = realGallery({ id:'m4-real-bp', nav:'Bandpass noise around us',
 const SC = [
 
 /* ---------------------------------------------------------------- 4.0 ---- */
-{ id:'m4-open', module:'M4', nav:'Module 4 opening', title:'Probability and Random Processes',
+{ id:'m4-open', module:'M4', nav:'Module 5 opening', title:'Probability and Random Processes',
   objective:'Describe a random signal by its averages and follow it through a linear filter.',
-  keywords:'module 4 overview probability random variable random process autocorrelation power spectral density white gaussian noise bandpass noise',
+  keywords:'module 5 overview probability random variable random process autocorrelation power spectral density white gaussian noise bandpass noise',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability and random processes'},
+  {t:'eyebrow', text:'Module 5 · Probability and random processes'},
   {t:'title', level:1, text:'Probability and Random Processes'},
   {t:'lede', text:'Noise and messages are random signals. Their averages, not their values, decide what a system does to them.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
@@ -994,7 +994,7 @@ const SC = [
   objective:'State the axioms of probability, define conditional probability and independence.',
   keywords:'probability axioms sample space event conditional probability independence die outcomes',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Probability and Conditional Probability'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\Omega$','given $E_2$']}, svg:figDie,
@@ -1019,7 +1019,7 @@ const SC = [
   objective:'Derive the total probability theorem and Bayes\' rule, and read both off a probability tree.',
   keywords:'total probability theorem bayes rule partition binary channel tree posterior',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Total Probability and Bayes\' Rule'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figTreeSym,
@@ -1041,7 +1041,7 @@ const SC = [
   objective:'Find the probability of each channel output by the total probability theorem.',
   keywords:'worked example binary channel total probability output probability tree branch',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: a Binary Channel (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figTreeEx,
@@ -1062,7 +1062,7 @@ const SC = [
   objective:'Apply Bayes\' rule to the channel output and find the probability of a bit error.',
   keywords:'worked example bayes rule posterior probability error probability binary channel joint probability',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: a Binary Channel (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figJointBars,
@@ -1084,7 +1084,7 @@ const SC = [
   objective:'Define a random variable, its CDF and its PDF or PMF, and its mean and variance.',
   keywords:'random variable cdf cumulative distribution function pdf probability density pmf mass function binomial mean expectation variance standard deviation',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Random Variables, CDF and PDF'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['PMF','CDF']}, svg:figBinomCdf,
@@ -1109,7 +1109,7 @@ const SC = [
   objective:'Write the Gaussian density, define the tail function Q(x), and derive P(X > x) for any mean and variance.',
   keywords:'gaussian normal random variable density mean variance q function tail probability standardise substitution',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'The Gaussian Random Variable and $Q(x)$'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figGauss,
@@ -1135,7 +1135,7 @@ const SC = [
   objective:'Find the probability that a Gaussian voltage exceeds a level, through Q(x).',
   keywords:'worked example gaussian probability tail q function standard deviation variance threshold',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Gaussian Probabilities (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExGauss(false),
@@ -1156,7 +1156,7 @@ const SC = [
   objective:'Find the probability that a Gaussian voltage lies in a band, through Q(x) and its symmetry.',
   keywords:'worked example gaussian band probability q symmetry one standard deviation 0.683',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Gaussian Probabilities (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExGauss(true),
@@ -1177,7 +1177,7 @@ const SC = [
   objective:'Derive the density of Y = aX + b from its CDF, and show that a linear function of a Gaussian is Gaussian.',
   keywords:'function of a random variable linear transformation y = ax + b cdf method density gaussian mean variance properties',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'A Function of a Random Variable (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLinear,
@@ -1196,7 +1196,7 @@ const SC = [
   objective:'Put the Gaussian density into the result for Y = aX + b, and read off its mean and variance.',
   keywords:'function of a random variable linear transformation gaussian in gaussian out mean variance a squared sigma squared',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'A Function of a Random Variable (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLinear,
@@ -1216,7 +1216,7 @@ const SC = [
   objective:'Define the joint density, independence, the covariance and the correlation coefficient of two random variables.',
   keywords:'multiple random variables joint pdf independence covariance correlation coefficient uncorrelated jointly gaussian variance of a sum',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Two Random Variables'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figScatter,
@@ -1241,7 +1241,7 @@ const SC = [
   objective:'Find the means and the cross moment of two linear combinations of independent Gaussian variables.',
   keywords:'worked example covariance linear combination independent gaussian mean second moment cross moment',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Covariance of Two Sums (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figCovEx(false),
@@ -1263,7 +1263,7 @@ const SC = [
   objective:'Complete the covariance and the correlation coefficient of two linear combinations.',
   keywords:'worked example covariance correlation coefficient variance of a sum negative correlation',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Covariance of Two Sums (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figCovEx(true),
@@ -1285,7 +1285,7 @@ const SC = [
   objective:'Derive the mean and variance of an average of independent variables and state the law of large numbers and the central limit theorem.',
   keywords:'sum of random variables average iid law of large numbers central limit theorem gaussian thermal noise variance sigma squared over n',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Sums of Random Variables'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figClt,
@@ -1310,7 +1310,7 @@ REAL_PROB,
   objective:'Average n independent variables and compare the exact density and tail with the Gaussian of the same mean and variance.',
   keywords:'laboratory sum average random variables central limit theorem gaussian approximation tail probability q function uniform bernoulli exponential',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability review'},
+  {t:'eyebrow', text:'Module 5 · Probability review'},
   {t:'title', text:'Laboratory {lab} · Sums of random variables'},
   {t:'lede', text:'Pick a variable and the number of terms. Compare the exact density of the average and its tail with the Gaussian model.'},
   {t:'lab', id:'X'}
@@ -1320,7 +1320,7 @@ REAL_PROB,
   objective:'Simulate a binary channel, compute Gaussian probabilities by integration, and watch the variance of an average fall as 1/n.',
   keywords:'code matlab python program binary channel bayes simulation gaussian q function integration central limit variance average',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Probability in code'},
+  {t:'eyebrow', text:'Module 5 · Probability in code'},
   {t:'title', text:'Probability in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-prob')}
 ]},
@@ -1330,7 +1330,7 @@ REAL_PROB,
   objective:'Define a random process as a collection of sample functions, and a sample at one time as a random variable.',
   keywords:'random process stochastic process sample function ensemble outcome random phase sinusoid sample at fixed time random variable',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Random processes'},
+  {t:'eyebrow', text:'Module 5 · Random processes'},
   {t:'title', text:'Random Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figEnsemble,
@@ -1353,7 +1353,7 @@ REAL_PROB,
   objective:'Define the mean and the autocorrelation function of a random process as ensemble averages.',
   keywords:'mean function ensemble average autocorrelation function correlation two times expectation random phase uniform zero mean half range',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Random processes'},
+  {t:'eyebrow', text:'Module 5 · Random processes'},
   {t:'title', text:'Mean and Autocorrelation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\Theta$ on $[0,2\\pi)$','$\\Theta$ on $[0,\\pi)$']}, svg:figEnsMean,
@@ -1375,7 +1375,7 @@ REAL_PROB,
   objective:'Find the mean of a sinusoid with a uniform random phase.',
   keywords:'worked example random phase sinusoid mean uniform phase integral zero product to sum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Random-Phase Sinusoid (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPhase(0),
@@ -1397,7 +1397,7 @@ REAL_PROB,
   objective:'Find the autocorrelation and the mean square of a sinusoid with a uniform random phase.',
   keywords:'worked example random phase autocorrelation cosine time difference power mean square half range phase error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Random-Phase Sinusoid (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExPhase(1),
@@ -1416,7 +1416,7 @@ REAL_PROB,
   objective:'Find the mean of a sinusoid whose amplitude and phase are independent random variables.',
   keywords:'worked example random amplitude random phase independent mean expectation product factor',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Random Amplitude and Phase (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExAmp(0),
@@ -1437,7 +1437,7 @@ REAL_PROB,
   objective:'Find the autocorrelation of a sinusoid with a random amplitude and phase, through the second moment of the amplitude.',
   keywords:'worked example random amplitude second moment autocorrelation power mean square e a squared',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Random Amplitude and Phase (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExAmp(1),
@@ -1461,7 +1461,7 @@ REAL_RP,
   objective:'Estimate the mean and the autocorrelation of a random process from a finite ensemble and compare them with the exact functions.',
   keywords:'laboratory ensemble average sample functions estimate mean autocorrelation random phase random amplitude half range cyclostationary',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Random processes'},
+  {t:'eyebrow', text:'Module 5 · Random processes'},
   {t:'title', text:'Laboratory {lab} · Ensemble averages'},
   {t:'lede', text:'Pick a process and the size of the ensemble. Average across the sample functions at one time and compare with the exact mean and autocorrelation.'},
   {t:'lab', id:'Y'}
@@ -1471,7 +1471,7 @@ REAL_RP,
   objective:'Estimate the mean and the autocorrelation of a random process by averaging over many sample functions.',
   keywords:'code matlab python program ensemble average random phase mean autocorrelation random amplitude simulation',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Random processes in code'},
+  {t:'eyebrow', text:'Module 5 · Random processes in code'},
   {t:'title', text:'Random processes in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-rp')}
 ]},
@@ -1481,7 +1481,7 @@ REAL_RP,
   objective:'Define strict-sense and wide-sense stationarity, and test a process for wide-sense stationarity.',
   keywords:'stationary process strict sense wide sense stationary wss mean constant autocorrelation depends only on time difference tau shift',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes'},
   {t:'title', text:'Stationary Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['random phase','random amplitude']}, svg:figWss,
@@ -1504,7 +1504,7 @@ REAL_RP,
   objective:'Prove that the autocorrelation of a WSS process is even, peaks at zero, and gives the power at zero.',
   keywords:'autocorrelation properties even symmetric maximum at zero power mean square wss proof',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes'},
   {t:'title', text:'Properties of the Autocorrelation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figAcfProps,
@@ -1526,7 +1526,7 @@ REAL_RP,
   objective:'Define a cyclostationary process and its average autocorrelation over one period.',
   keywords:'cyclostationary periodic mean autocorrelation period average autocorrelation random amplitude carrier',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes'},
   {t:'title', text:'Cyclostationary Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCyclo,
@@ -1549,7 +1549,7 @@ REAL_RP,
   objective:'Compare the time average of one sample function with the ensemble mean, and define ergodicity in the mean.',
   keywords:'time average ensemble average ergodic ergodicity in the mean one sample function random level dc not ergodic',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes'},
   {t:'title', text:'Time Averages and Ergodicity'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['random phase','random level']}, svg:figErgodic,
@@ -1571,7 +1571,7 @@ REAL_RP,
   objective:'Find the mean and autocorrelation of a sinusoid whose phase takes four equally likely values.',
   keywords:'worked example discrete phase four values equally likely mean autocorrelation sum over outcomes',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Discrete Random Phase (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDisc(0),
@@ -1593,7 +1593,7 @@ REAL_RP,
   objective:'Average the double-angle term over four phases, and decide stationarity and ergodicity in the mean.',
   keywords:'worked example discrete phase autocorrelation double angle sum wss ergodic two phases not stationary',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Discrete Random Phase (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExDisc(1),
@@ -1615,7 +1615,7 @@ REAL_RP,
   objective:'Define the cross-correlation of two processes, joint wide-sense stationarity, and uncorrelated and independent processes.',
   keywords:'cross correlation two processes jointly wide sense stationary uncorrelated orthogonal independent symmetry r xy r yx',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Two random processes'},
+  {t:'eyebrow', text:'Module 5 · Two random processes'},
   {t:'title', text:'Two Random Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCross,
@@ -1638,7 +1638,7 @@ REAL_RP,
   objective:'Derive the autocorrelation of the sum of two processes, with its cross terms.',
   keywords:'sum of two processes autocorrelation cross terms uncorrelated zero mean power adds delayed copy',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Two random processes'},
+  {t:'eyebrow', text:'Module 5 · Two random processes'},
   {t:'title', text:'The Sum of Two Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSumAcf,
@@ -1661,7 +1661,7 @@ REAL_RP,
   objective:'Find the mean and autocorrelation of a cosine and a sine with random uncorrelated weights.',
   keywords:'worked example quadrature sum random weights cosine sine uncorrelated equal variance mean autocorrelation',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Quadrature Sum (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExQuad(0),
@@ -1683,7 +1683,7 @@ REAL_RP,
   objective:'Reduce the autocorrelation of the quadrature sum to a function of tau, and see why unequal variances break stationarity.',
   keywords:'worked example quadrature sum autocorrelation cosine difference wss unequal variances not stationary',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Quadrature Sum (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExQuad(1),
@@ -1705,7 +1705,7 @@ REAL_WSS,
   objective:'Compare the time averages of one sample function with the ensemble mean and autocorrelation, and decide whether a process is ergodic.',
   keywords:'laboratory time average ensemble average ergodic random phase random level discrete phase two phases autocorrelation wss',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes'},
   {t:'title', text:'Laboratory {lab} · Time and ensemble averages'},
   {t:'lede', text:'Pick a process and one of its sample functions. Average it over time and compare with the ensemble mean and autocorrelation.'},
   {t:'lab', id:'Z'}
@@ -1715,7 +1715,7 @@ REAL_WSS,
   objective:'Test a process for wide-sense stationarity by enumeration, compare a time average with an ensemble mean, and add two processes.',
   keywords:'code matlab python program wss test discrete phase enumeration time average ergodic sum of processes cross terms',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Stationary processes in code'},
+  {t:'eyebrow', text:'Module 5 · Stationary processes in code'},
   {t:'title', text:'Stationary processes in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-wss')}
 ]},
@@ -1725,7 +1725,7 @@ REAL_WSS,
   objective:'Pass a random process through an LTI system and find the mean of the output.',
   keywords:'lti system linear time invariant filter random process input output convolution mean dc gain h of zero',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · LTI systems'},
+  {t:'eyebrow', text:'Module 5 · LTI systems'},
   {t:'title', text:'A Process Through an LTI System'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLtiMean,
@@ -1747,7 +1747,7 @@ REAL_WSS,
   objective:'Derive the cross-correlation between the input and the output of an LTI system driven by a WSS process.',
   keywords:'cross correlation input output lti system wss convolution time reversed impulse response jointly stationary',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · LTI systems'},
+  {t:'eyebrow', text:'Module 5 · LTI systems'},
   {t:'title', text:'Input-Output Cross-Correlation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLtiAcf,
@@ -1770,7 +1770,7 @@ REAL_WSS,
   objective:'Derive the autocorrelation of the output of an LTI system driven by a WSS process.',
   keywords:'output autocorrelation lti system wss double convolution impulse response time reversed',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · LTI systems'},
+  {t:'eyebrow', text:'Module 5 · LTI systems'},
   {t:'title', text:'Autocorrelation of the Output'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLtiAcf,
@@ -1793,7 +1793,7 @@ REAL_WSS,
   objective:'Define the power spectral density of a WSS process as the Fourier transform of its autocorrelation, and read the power from it.',
   keywords:'power spectral density psd wiener khinchin fourier transform autocorrelation power area impulses random phase sinusoid',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Power spectral density'},
+  {t:'eyebrow', text:'Module 5 · Power spectral density'},
   {t:'title', text:'Power Spectral Density'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['sinusoid','$4e^{-2|\\tau|}$']}, svg:figPsd,
@@ -1815,7 +1815,7 @@ REAL_WSS,
   objective:'Show that a filter multiplies the power spectrum by the squared magnitude of its frequency response, and find the cross-spectrum.',
   keywords:'output power spectral density squared magnitude frequency response cross spectral density conjugate filter rc lowpass differentiator',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Power spectral density'},
+  {t:'eyebrow', text:'Module 5 · Power spectral density'},
   {t:'title', text:'Power Spectra Through an LTI System'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_X$','$|H|^2$','$S_Y$']}, svg:figPsdLti,
@@ -1837,7 +1837,7 @@ REAL_WSS,
   objective:'Find the power spectrum of the sum of two jointly WSS processes, with its cross-spectral terms.',
   keywords:'power spectral density of a sum cross spectral density real part delay and add comb uncorrelated processes',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Power spectral density'},
+  {t:'eyebrow', text:'Module 5 · Power spectral density'},
   {t:'title', text:'Power Spectrum of a Sum'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPsdSum,
@@ -1860,7 +1860,7 @@ REAL_WSS,
   objective:'Set up a moving-average filter on a WSS process, and find the output mean and the frequency response.',
   keywords:'worked example moving average integrator rectangular impulse response sinc frequency response output mean',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Moving Average (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExInteg(0),
@@ -1882,7 +1882,7 @@ REAL_WSS,
   objective:'Find the input and output power spectra of the moving-average example.',
   keywords:'worked example moving average triangle transform sinc squared output spectrum sinc fourth power',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Moving Average (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExInteg(1),
@@ -1901,7 +1901,7 @@ REAL_WSS,
   objective:'Find the output power of the moving-average example from the spectrum and check it in the time domain.',
   keywords:'worked example moving average output power area parseval sinc fourth time domain check triangle squared',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Moving Average (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExInteg(2),
@@ -1922,7 +1922,7 @@ REAL_PSD,
   objective:'Filter a WSS process and watch the power spectrum, the output autocorrelation and the output power change.',
   keywords:'laboratory filter power spectral density output autocorrelation output power rc lowpass ideal lowpass delay and add comb flat lorentzian sinc squared',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Power spectral density'},
+  {t:'eyebrow', text:'Module 5 · Power spectral density'},
   {t:'title', text:'Laboratory {lab} · A process through a filter'},
   {t:'lede', text:'Pick an input spectrum and a filter. The output spectrum is the product with $|H(f)|^2$, and its area is the output power.'},
   {t:'lab', id:'U'}
@@ -1932,7 +1932,7 @@ REAL_PSD,
   objective:'Transform an autocorrelation into a power spectrum, find the output power of a moving average, and add a delayed copy.',
   keywords:'code matlab python program power spectral density fourier transform autocorrelation moving average sinc output power delay and add',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Power spectra in code'},
+  {t:'eyebrow', text:'Module 5 · Power spectra in code'},
   {t:'title', text:'Power spectra in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-psd')}
 ]},
@@ -1942,7 +1942,7 @@ REAL_PSD,
   objective:'Define a Gaussian process and state the properties that make it the model for noise.',
   keywords:'gaussian process jointly gaussian samples mean autocorrelation determine strict sense stationary lti output gaussian uncorrelated independent',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Gaussian and white processes'},
+  {t:'eyebrow', text:'Module 5 · Gaussian and white processes'},
   {t:'title', text:'Gaussian Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['one sample function','values at $t_0$']}, svg:figGproc,
@@ -1963,7 +1963,7 @@ REAL_PSD,
   objective:'Find a tail probability of one sample and the distribution of the sum of two samples of a Gaussian process.',
   keywords:'worked example gaussian process samples covariance mean variance sum of two samples linear combination tail q',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Two Samples of a Gaussian Process (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExGproc(0),
@@ -1985,7 +1985,7 @@ REAL_PSD,
   objective:'Find the tail probability of the sum of two correlated Gaussian samples.',
   keywords:'worked example gaussian sum tail probability q covariance term common error independent',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Two Samples of a Gaussian Process (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExGproc(1),
@@ -2004,7 +2004,7 @@ REAL_PSD,
   objective:'State the power spectrum of thermal noise and why it is modelled as white with density N0/2.',
   keywords:'thermal noise power spectrum planck boltzmann flat kt over two white n0 room temperature terahertz',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Gaussian and white processes'},
+  {t:'eyebrow', text:'Module 5 · Gaussian and white processes'},
   {t:'title', text:'Thermal Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figThermal,
@@ -2026,7 +2026,7 @@ REAL_PSD,
   objective:'Define a white process, its autocorrelation, and the properties of thermal noise used in the rest of the course.',
   keywords:'white process flat power spectrum n0 over two delta autocorrelation infinite power uncorrelated samples white gaussian noise properties',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Gaussian and white processes'},
+  {t:'eyebrow', text:'Module 5 · Gaussian and white processes'},
   {t:'title', text:'White Processes'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n(f)$','$R_n(\\tau)$']}, svg:figWhite,
@@ -2035,7 +2035,7 @@ REAL_PSD,
     {t:'eq', label:'White process', tex:'S_n(f)=\\frac{N_0}{2}\\ \\Longrightarrow\\ R_n(\\tau)=\\frac{N_0}{2}\\,\\delta(\\tau)',
       note:'A <b>white process</b> has a constant power spectrum. Its power $\\int S_n\\,df$ is infinite, so it is a model, not a signal.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'def', head:'Thermal noise', html:'<ol class="steps"><li>Stationary, with zero mean.</li><li>Gaussian.</li><li>White, with $S_n(f)=N_0/2$.</li></ol><div class="nsep"></div>This is white Gaussian noise, the noise model for Modules 5 onward.'}]},
+      {t:'note', kind:'def', head:'Thermal noise', html:'<ol class="steps"><li>Stationary, with zero mean.</li><li>Gaussian.</li><li>White, with $S_n(f)=N_0/2$.</li></ol><div class="nsep"></div>This is white Gaussian noise, the noise model for Modules 6 onward.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'$n(t)$ is white Gaussian noise. Take two times $t_1\\ne t_2$.<div class="nsep"></div>How are $n(t_1)$ and $n(t_2)$ related?',
         ask:{key:'m4-white', choices:['independent','equal','perfectly correlated'], answer:0,
@@ -2047,7 +2047,7 @@ REAL_PSD,
   objective:'Find the power spectrum, the power and the autocorrelation of white noise after an ideal lowpass filter.',
   keywords:'worked example white noise ideal lowpass filter output spectrum power n0 w autocorrelation sinc',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: White Noise Through a Lowpass Filter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExWhite(0),
@@ -2069,7 +2069,7 @@ REAL_PSD,
   objective:'Use the Gaussian output of a filtered white noise to find a tail probability, and read the zeros of its autocorrelation.',
   keywords:'worked example filtered white noise gaussian output standard deviation tail q sinc zeros uncorrelated samples one sided error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: White Noise Through a Lowpass Filter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExWhite(1),
@@ -2090,7 +2090,7 @@ REAL_WHITE,
   objective:'Build band-limited white Gaussian noise, and compare its power, histogram and autocorrelation with N0 W and the sinc.',
   keywords:'laboratory white gaussian noise filtered bandwidth power n0 w histogram gaussian autocorrelation sinc samples uncorrelated',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Gaussian and white processes'},
+  {t:'eyebrow', text:'Module 5 · Gaussian and white processes'},
   {t:'title', text:'Laboratory {lab} · Filtered white noise'},
   {t:'lede', text:'Set the noise density and the filter bandwidth. Measure the power and the autocorrelation of one long record, and compare with $N_0W$ and the sinc.'},
   {t:'lab', id:'O'}
@@ -2100,7 +2100,7 @@ REAL_WHITE,
   objective:'Simulate two correlated samples of a Gaussian process, filter white noise, and locate the frequency where thermal noise stops being flat.',
   keywords:'code matlab python program gaussian process correlated samples white noise filter power n0 w thermal noise spectrum planck',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Gaussian and white noise in code'},
+  {t:'eyebrow', text:'Module 5 · Gaussian and white noise in code'},
   {t:'title', text:'Gaussian and white noise in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-white')}
 ]},
@@ -2110,7 +2110,7 @@ REAL_WHITE,
   objective:'Find the power of white noise after a filter, and define the equivalent noise bandwidth.',
   keywords:'filtered noise white noise through filter output power equivalent noise bandwidth b neq rc lowpass rectangle same area',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'eyebrow', text:'Module 5 · Filtered and bandpass noise'},
   {t:'title', text:'Filtered Noise and Noise Bandwidth'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBneq,
@@ -2132,7 +2132,7 @@ REAL_WHITE,
   objective:'Find the equivalent noise bandwidth of an RC lowpass filter by integration.',
   keywords:'worked example rc lowpass equivalent noise bandwidth arctan substitution integral 1 over 4rc',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Noise Through an RC Filter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExRc(0),
@@ -2154,7 +2154,7 @@ REAL_WHITE,
   objective:'Find the output noise power and autocorrelation of the RC example, and compare the noise bandwidth with the 3 dB bandwidth.',
   keywords:'worked example rc filter output noise power autocorrelation exponential three db bandwidth common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: Noise Through an RC Filter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExRc(1),
@@ -2175,7 +2175,7 @@ REAL_WHITE,
   objective:'Write bandpass noise through its in-phase and quadrature parts and state their properties.',
   keywords:'bandpass noise in phase quadrature components n i n q lowpass mixer properties gaussian equal power jointly stationary',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'eyebrow', text:'Module 5 · Filtered and bandpass noise'},
   {t:'title', text:'Bandpass Noise'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$n(t)$','$n_I(t)$','$n_Q(t)$']}, svg:figBpNoise,
@@ -2196,7 +2196,7 @@ REAL_WHITE,
   objective:'Find the power spectrum of the in-phase and quadrature parts by shifting the bandpass spectrum and adding.',
   keywords:'in phase quadrature power spectral density shift and add bandpass filter symmetric one sided n0 2n0w n0w',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'eyebrow', text:'Module 5 · Filtered and bandpass noise'},
   {t:'title', text:'Spectra of the In-Phase and Quadrature Parts'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n$','shift','add','one-sided band']}, svg:figIqPsd,
@@ -2218,7 +2218,7 @@ REAL_WHITE,
   objective:'Derive the spectrum of the in-phase part from the mixer output, and show that the in-phase part carries the full power of the bandpass noise.',
   keywords:'shift and add derivation mixer lowpass in phase part time average cyclostationary autocorrelation spectrum power p n i equals p n',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'eyebrow', text:'Module 5 · Filtered and bandpass noise'},
   {t:'title', text:'Shift and Add (derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S_n$','shift','add','one-sided band']}, svg:figIqPsd,
@@ -2239,7 +2239,7 @@ REAL_WHITE,
   objective:'Find the power of bandpass noise whose density rises across the band.',
   keywords:'worked example bandpass noise sloped density ramp power area triangle',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Sloped Bandpass Spectrum (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExBpf(0),
@@ -2258,7 +2258,7 @@ REAL_WHITE,
   objective:'Shift the two bands of a sloped bandpass spectrum to zero frequency and add them.',
   keywords:'worked example shift and add ramp up ramp down flat sum in phase spectrum',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Sloped Bandpass Spectrum (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExBpf(1),
@@ -2276,7 +2276,7 @@ REAL_WHITE,
   objective:'Add the two shifted ramps, find the in-phase power, and check it against the bandpass power.',
   keywords:'worked example in phase spectrum flat sum power equals bandpass power common error half',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Worked example'},
+  {t:'eyebrow', text:'Module 5 · Worked example'},
   {t:'title', text:'Worked Example: A Sloped Bandpass Spectrum (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExBpf(2),
@@ -2297,7 +2297,7 @@ REAL_BP,
   objective:'Shape bandpass noise with a filter, and compare the spectra and powers of the noise and of its in-phase and quadrature parts.',
   keywords:'laboratory bandpass noise in phase quadrature spectrum shift and add power symmetric one sided sloped envelope',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Filtered and bandpass noise'},
+  {t:'eyebrow', text:'Module 5 · Filtered and bandpass noise'},
   {t:'title', text:'Laboratory {lab} · Bandpass noise'},
   {t:'lede', text:'Pick a bandpass shape. The noise, its envelope and its in-phase part are drawn from one record, and the spectra show the shift and add.'},
   {t:'lab', id:'I'}
@@ -2307,7 +2307,7 @@ REAL_BP,
   objective:'Compute an equivalent noise bandwidth, split simulated bandpass noise into its in-phase and quadrature parts, and shift a sloped spectrum.',
   keywords:'code matlab python program equivalent noise bandwidth rc bandpass noise in phase quadrature mixer lowpass power shift and add',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 4 · Bandpass noise in code'},
+  {t:'eyebrow', text:'Module 5 · Bandpass noise in code'},
   {t:'title', text:'Bandpass noise in code'},
   {t:'raw', html:()=>CODEBANK.page('m4-code-bp')}
 ]},
@@ -2315,9 +2315,9 @@ REAL_BP,
 /* ---------------------------------------------------------------- 4.7 ---- */
 { id:'m4-chain', module:'M4', nav:'The noise chain', title:'The noise chain',
   objective:'Follow white Gaussian noise through a receiver filter and a mixer to its in-phase and quadrature parts.',
-  keywords:'summary noise chain white gaussian noise receiver filter bandpass noise mixer in phase quadrature module 5',
+  keywords:'summary noise chain white gaussian noise receiver filter bandpass noise mixer in phase quadrature module 6',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 4 · Summary'},
+  {t:'eyebrow', text:'Module 5 · Summary'},
   {t:'title', text:'The Noise Chain'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figChain,
@@ -2325,7 +2325,7 @@ REAL_BP,
   ], right:[
     {t:'note', kind:'def', head:'Four steps', html:'<ol class="steps"><li>Thermal noise is white and Gaussian: $S_{n_w}(f)=N_0/2$.</li><li>A filter shapes it: $S_n(f)=\\tfrac{N_0}{2}|H(f)|^2$, still Gaussian.</li><li>Its power is $N_0B_{neq}H_{\\max}^2$.</li><li>Shift and add gives $S_{n_I}=S_{n_Q}$, each with power $P_n$.</li></ol>'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'Next module', html:'Module 5 adds this noise to an AM or FM signal at the receiver input. The signal-to-noise ratio at the output then follows from $P_n$ and the demodulator.'}]},
+      {t:'note', kind:'ok', head:'Next module', html:'Module 6 adds this noise to an AM or FM signal at the receiver input. The signal-to-noise ratio at the output then follows from $P_n$ and the demodulator.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'The receiver filter passes $2W$ about $f_c$ with gain $1$.<div class="nsep"></div>What is the power of $n_I(t)$?',
         ask:{key:'m4-chain', choices:['$2N_0W$','$N_0W$','$N_0W/2$'], answer:0,
@@ -2338,7 +2338,7 @@ REAL_BP,
   keywords:'quick check predict gaussian tail q random phase power autocorrelation lti mean white noise lowpass power bandpass quadrature power',
   budget:'a set of six prediction cards. The questions carry no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Quick check'},
+  {t:'eyebrow', text:'Module 5 · Quick check'},
   {t:'title', text:'Quick check'},
   {t:'grid', cols:3, gap:'22px 20px', style:'flex:1;grid-auto-rows:1fr;padding-bottom:8px', items:[
     [{t:'note', kind:'def', head:'Gaussian tail', html:'$X\\sim\\mathcal N(3,4)$. The probability $P(X>7)$ is',
@@ -2362,12 +2362,12 @@ REAL_BP,
   ]}
 ]},
 
-{ id:'m4-synth', module:'M4', nav:'Summary', title:'Module 4 summary',
+{ id:'m4-synth', module:'M4', nav:'Summary', title:'Module 5 summary',
   objective:'Collect the results this module contributes to the rest of the course.',
   keywords:'summary bayes gaussian q random process mean autocorrelation wss cyclostationary lti psd wiener khinchin white noise thermal noise bandwidth bandpass in phase quadrature recall',
   dark:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 4 · Summary'},
-  {t:'title', text:'Module 4 summary'},
+  {t:'eyebrow', text:'Module 5 · Summary'},
+  {t:'title', text:'Module 5 summary'},
   {t:'raw', html:()=>RECALL.deck('m4', [
     {q:'What are total probability and Bayes\' rule?', glyph:G4.bayes,
      a:'$P(A)=\\sum_iP(A|E_i)P(E_i)$ over a partition, and $P(E_j|A)=P(A|E_j)P(E_j)/P(A)$.'},
@@ -2395,7 +2395,7 @@ REAL_BP,
      a:'$n=n_I\\cos2\\pi f_ct-n_Q\\sin2\\pi f_ct$, with $S_{n_I}=S_{n_Q}=S_n(f-f_c)+S_n(f+f_c)$ on $|f|<W$ and $P_{n_I}=P_{n_Q}=P_n$.'}
   ], {cols:2})},
   {t:'reveal', at:1, items:[
-    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Find the mean and autocorrelation, check that the process is WSS, and transform to $S_X(f)$. Multiply by $|H(f)|^2$ at each filter and integrate for the power. Shift and add for the in-phase and quadrature parts. Module 5 uses this noise model.</span>'}]}
+    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Find the mean and autocorrelation, check that the process is WSS, and transform to $S_X(f)$. Multiply by $|H(f)|^2$ at each filter and integrate for the power. Shift and add for the in-phase and quadrature parts. Module 6 uses this noise model.</span>'}]}
 ]},
 
 /* Four optional projects. They carry no grade and no code, and state no
@@ -2404,7 +2404,7 @@ REAL_BP,
   objective:'Offer four optional projects that use the module on real and computed signals.',
   keywords:'projects matlab python central limit dice power spectrum microphone noise welch bandpass noise in phase quadrature noise bandwidth sound card',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Projects'},
+  {t:'eyebrow', text:'Module 5 · Projects'},
   {t:'title', text:'Projects to try'},
   {t:'raw', html:()=>PROJECTS.deck('m4', [
     {title:'The central limit theorem with dice', glyph:G4.dice,

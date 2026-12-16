@@ -1,5 +1,5 @@
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>The filter method for either sideband</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>The filter method for either sideband</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="lsbBpf" width="1660" height="540" viewBox="0 0 1660 540" style="display:block" aria-label="Left: a bandpass filter just inside \pm f_c keeps the lower sideband. Right: one just outside keeps the upper."></svg><p class="cap">Left: a bandpass filter just inside <span class="m">\pm f_c</span> keeps the lower sideband. Right: one just outside keeps the upper.</p></div><p class="tx" style="margin-top:12px">First form DSB-SC, <span class="m">A_cm(t)\cos(2\pi f_ct)</span>; then let a sharp bandpass filter select one sideband.</p></div>
  </div>
@@ -7,7 +7,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>The power of an SSB wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>The power of an SSB wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <p class="tx">Square the USB wave and average it, with <span class="m">\theta=2\pi f_ct</span>. The message is slow next to the carrier.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">u^2=A_c^2\big[m^2\cos^2\theta+\hat m^2\sin^2\theta-2m\hat m\sin\theta\cos\theta\big]</div><p class="ann" style="margin-top:4px">Expand <span class="m">(a-b)^2</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">P_s=A_c^2\Big[\tfrac12P_m+\tfrac12P_{\hat m}-\overline{m\hat m\sin2\theta}\Big]=\tfrac{A_c^2}{2}\big(P_m+P_{\hat m}\big)</div><p class="ann" style="margin-top:4px"><span class="m">\cos^2\theta</span> and <span class="m">\sin^2\theta</span> average to <span class="m">\tfrac12</span>; <span class="m">2\sin\theta\cos\theta=\sin2\theta</span> is fast, so its product with <span class="m">m\hat m</span> averages to <span class="m">0</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">P_{\hat m}=P_m\quad\Rightarrow\quad\R{P_s=A_c^2P_m}</div><p class="ann" style="margin-top:4px">For <span class="m">f\ne0</span> the factor <span class="m">-j\,\operatorname{sgn}(f)</span> has magnitude <span class="m">1</span>. A message with no DC term therefore gives <span class="m">\hat m</span> the same power spectrum.</p></div></div></div><div class="tbox ctl  f" style=""><p class="tab">Compare</p><div class="tbody"><p>DSB-SC with the same <span class="m">A_c</span> has <span class="m">A_c^2P_m/2</span>. The SSB wave adds the <span class="m">\hat m</span> term of equal power, so its power is twice that, in half the bandwidth.</p></div></div></div>
  </div>
@@ -15,11 +15,11 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>Example 2.3: SSB with one tone</h2><p class="st">Example 2.3 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>Example 3.3: SSB with one tone</h2><p class="st">Example 3.3 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.3</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.3</p></div>
    <p class="gx"><span class="m">m(t)=\cos(2\pi f_mt)</span> with <span class="m">f_m=2</span> kHz, <span class="m">A_c=3</span> and <span class="m">f_c=10</span> kHz.</p>
    <p class="q on"><b>(a)</b> Find <span class="m">\hat m(t)</span>.</p><p class="q"><b>(b)</b> Find the USB and LSB waves and the frequency of each.</p>
   </div>
@@ -28,15 +28,15 @@
   </div>
  </div>
  </div>
- <aside>Example 2.3, part 1.</aside>
+ <aside>Example 3.3, part 1.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>Example 2.3: SSB with one tone</h2><p class="st">Example 2.3 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>Example 3.3: SSB with one tone</h2><p class="st">Example 3.3 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.3</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.3</p></div>
    <p class="gx"><span class="m">m(t)=\cos(2\pi f_mt)</span> with <span class="m">f_m=2</span> kHz, <span class="m">A_c=3</span> and <span class="m">f_c=10</span> kHz.</p>
    <p class="q"><b>(a)</b> Find <span class="m">\hat m(t)</span>.</p><p class="q on"><b>(b)</b> Find the USB and LSB waves and the frequency of each.</p>
   </div>
@@ -45,11 +45,11 @@
   </div>
  </div>
  </div>
- <aside>Example 2.3, part 2.</aside>
+ <aside>Example 3.3, part 2.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>An SSB example: the wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>An SSB example: the wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx"><span class="m">m(t)=\sin(3000\pi t)+3\cos(4000\pi t)</span> modulates a <span class="m">600</span> kHz carrier, <span class="m">A_c=200</span>, as lower sideband. Find <span class="m">\hat m(t)</span>, <span class="m">s_{LSB}(t)</span> and <span class="m">S_{LSB}(f)</span>.</p><div class="nstep" style="margin-top:14px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\mathcal{H}\{\cos(at)\}=\sin(at),\quad\mathcal{H}\{\sin(at)\}=-\cos(at)</div><p class="ann" style="margin-top:4px">For <span class="m">a&gt;0</span>.</p></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\hat m(t)=\R{-\cos(3000\pi t)+3\sin(4000\pi t)}</div></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\begin{aligned}s_{LSB}&amp;=200\big[\sin(3000\pi t)+3\cos(4000\pi t)\big]\cos(2\pi f_ct)\\&amp;+200\big[-\cos(3000\pi t)+3\sin(4000\pi t)\big]\sin(2\pi f_ct)\end{aligned}</div><p class="ann" style="margin-top:4px"><span class="m">s_{LSB}=A_c[m\cos+\hat m\sin]</span>.</p></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">s_{LSB}(t)=\R{-200\sin\big(2\pi(f_c-1500)t\big)+600\cos\big(2\pi(f_c-2000)t\big)}</div><p class="ann" style="margin-top:4px"><span class="m">\sin a\cos b-\cos a\sin b=\sin(a-b)</span>, <span class="m">\cos a\cos b+\sin a\sin b=\cos(a-b)</span>.</p></div></div></div></div>
  </div>
@@ -57,7 +57,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>An SSB example: the spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>An SSB example: the spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx"><span class="m">m(t)=\sin(3000\pi t)+3\cos(4000\pi t)</span> modulates a <span class="m">600</span> kHz carrier, <span class="m">A_c=200</span>, as lower sideband. Find <span class="m">\hat m(t)</span>, <span class="m">s_{LSB}(t)</span> and <span class="m">S_{LSB}(f)</span>.</p><div class="nstep" style="margin-top:14px"><span class="n">5</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}|S_{LSB}(f)|&amp;=100\big[\delta(f-598500)+\delta(f+598500)\big]\\&amp;+300\big[\delta(f-598000)+\delta(f+598000)\big]\end{aligned}</div><p class="ann" style="margin-top:4px">A sine or cosine of amplitude <span class="m">A</span> gives two impulses of magnitude <span class="m">A/2</span>.</p></div></div></div><div class="fg ctl" style="margin:10px auto;width:1500px"><svg data-fig="ssbEx" width="1500" height="255" viewBox="0 0 1500 255" style="display:block" aria-label="Lines only below f_c=600 kHz in magnitude. Frequencies in kHz."></svg><p class="cap">Lines only below <span class="m">f_c=600</span> kHz in magnitude. Frequencies in kHz.</p></div><div class="tbox ctl green" style=""><p class="tab">Check</p><div class="tbody"><p><span class="m">P=200^2/2+600^2/2=200\,000</span> W <span class="m">=A_c^2P_m=200^2\big(\tfrac12+\tfrac92\big)</span>.</p></div></div></div>
  </div>
@@ -65,7 +65,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>Demodulating SSB: a phase error</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>Demodulating SSB: a phase error</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 640px;gap:32px;align-items:center"><div><p class="tx sm">SSB is demodulated like DSB-SC: multiply by a local carrier, then lowpass filter. Take the USB wave and write <span class="m">\theta=2\pi f_ct</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:29px;margin:0">\begin{aligned}u\cos(\theta+\phi)&amp;=A_cm\cos\theta\cos(\theta+\phi)-A_c\hat m\sin\theta\cos(\theta+\phi)\\&amp;=\tfrac{A_c}{2}m\big[\cos\phi+\cos(2\theta+\phi)\big]+\tfrac{A_c}{2}\hat m\big[\sin\phi-\sin(2\theta+\phi)\big]\end{aligned}</div><p class="ann" style="margin-top:4px">Product identities; <span class="m">\sin(\theta-(\theta+\phi))=-\sin\phi</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">y(t)=\R{\frac{A_c}{2}\,m(t)\cos\phi+\frac{A_c}{2}\,\hat m(t)\sin\phi}</div><p class="ann" style="margin-top:4px">The lowpass filter removes every term at <span class="m">2f_c</span>.</p></div></div></div></div><p class="tx sm f"><span class="m">\phi=0</span> gives <span class="m">\tfrac{A_c}{2}m(t)</span>. When <span class="m">\sin\phi\ne0</span>, <span class="m">\hat m\sin\phi</span> adds a <span class="m">90^\circ</span>-shifted copy, which changes the shape of a message with several tones. For the LSB the sign of this term flips. <b>Example:</b> <span class="m">\phi=90^\circ</span> gives <span class="m">\tfrac{A_c}{2}\hat m(t)</span>; DSB-SC would give zero.</p></div><div><div class="fg ctl" style=""><svg data-fig="ssbPhase" width="640" height="400" viewBox="0 0 640 400" style="display:block" aria-label="Three harmonics of 200 Hz (dashed) and the output for \phi=30^\circ (green)."></svg><p class="cap">Three harmonics of <span class="m">200</span> Hz (dashed) and the output for <span class="m">\phi=30^\circ</span> (green).</p></div></div></div>
  </div>
@@ -73,7 +73,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>Demodulating SSB: a frequency error</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>Demodulating SSB: a frequency error</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 620px;gap:36px;align-items:center"><div><p class="tx">A frequency error moves every line instead. A message tone at <span class="m">f_k</span> is the USB line at <span class="m">f_c+f_k</span>; take a carrier <span class="m">\Delta f</span> too low.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\begin{aligned}&amp;\cos\big(2\pi(f_c+f_k)t\big)\cos\big(2\pi(f_c-\Delta f)t\big)\\&amp;=\tfrac12\cos\big(2\pi(f_k+\Delta f)t\big)+\tfrac12\cos\big(2\pi(2f_c+f_k-\Delta f)t\big)\end{aligned}</div><p class="ann" style="margin-top:4px">The product gives the difference and the sum frequencies.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">f_k\ \longrightarrow\ \R{f_k+\Delta f}\qquad\text{for every }k</div><p class="ann" style="margin-top:4px">The filter removes the line near <span class="m">2f_c</span>. Every line moves by the same <span class="m">\Delta f</span>, so the lines are no longer harmonics of the original fundamental.</p></div></div></div></div><p class="tx sm f"><b>Example.</b> A <span class="m">1</span> kHz tone with a carrier <span class="m">50</span> Hz too low comes out at <span class="m">1050</span> Hz.</p><div class="tbox ctl  f" style=""><p class="tab">Frequency error</p><div class="tbody"><p>Speech stays readable for small <span class="m">\Delta f</span> but sounds wrong. SSB receivers are tuned by ear or sent a pilot.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="ssbShift" width="620" height="400" viewBox="0 0 620 400" style="display:block" aria-label="The three harmonics (faint) after demodulation with a carrier \Delta f=50 Hz too low (green)."></svg><p class="cap">The three harmonics (faint) after demodulation with a carrier <span class="m">\Delta f=50</span> Hz too low (green).</p></div></div></div>
  </div>
@@ -81,7 +81,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>A two-tone lower sideband</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>A two-tone lower sideband</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -90,7 +90,7 @@
    <p class="q on"><b>(a)</b> Find <span class="m">s(t)</span> and its lines.</p><p class="q on"><b>(b)</b> Find <span class="m">B_T</span> and the power two ways.</p>
   </div>
   <div class="solv ctl">
-<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:33px;margin:0">\hat m(t)=2\sin(2\pi\,300\,t)+\sin(2\pi\,1200\,t)</div><p class="ann" style="margin-top:4px">The Hilbert transform turns each cosine into a sine (Example 2.3).</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:26px;margin:0">s(t)=4m\cos\theta+4\hat m\sin\theta=\R{8\cos\big(2\pi(f_c-300)t\big)+4\cos\big(2\pi(f_c-1200)t\big)}</div><p class="ann" style="margin-top:4px">LSB: plus sign, <span class="m">\theta=2\pi f_ct</span>; <span class="m">\cos a\cos b+\sin a\sin b=\cos(b-a)</span> for each tone.</p></div></div></div><p class="tx sm">Lines at <span class="m">\R{49.7}</span> kHz (amplitude <span class="m">8</span>) and <span class="m">\R{48.8}</span> kHz (amplitude <span class="m">4</span>). <span class="m">B_T=W=\R{1.2}</span> kHz, the message bandwidth; the two lines lie <span class="m">0.9</span> kHz apart.</p><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">P_s=\tfrac{8^2}{2}+\tfrac{4^2}{2}=\R{40\ \text{W}},\qquad A_c^2P_m=16\Big(\tfrac{2^2}{2}+\tfrac{1^2}{2}\Big)=16(2.5)=40\ \text{W}</div><p class="ann" style="margin-top:4px">Sum of line powers, then the SSB formula.</p></div></div></div>
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:33px;margin:0">\hat m(t)=2\sin(2\pi\,300\,t)+\sin(2\pi\,1200\,t)</div><p class="ann" style="margin-top:4px">The Hilbert transform turns each cosine into a sine (Example 3.3).</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:26px;margin:0">s(t)=4m\cos\theta+4\hat m\sin\theta=\R{8\cos\big(2\pi(f_c-300)t\big)+4\cos\big(2\pi(f_c-1200)t\big)}</div><p class="ann" style="margin-top:4px">LSB: plus sign, <span class="m">\theta=2\pi f_ct</span>; <span class="m">\cos a\cos b+\sin a\sin b=\cos(b-a)</span> for each tone.</p></div></div></div><p class="tx sm">Lines at <span class="m">\R{49.7}</span> kHz (amplitude <span class="m">8</span>) and <span class="m">\R{48.8}</span> kHz (amplitude <span class="m">4</span>). <span class="m">B_T=W=\R{1.2}</span> kHz, the message bandwidth; the two lines lie <span class="m">0.9</span> kHz apart.</p><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">P_s=\tfrac{8^2}{2}+\tfrac{4^2}{2}=\R{40\ \text{W}},\qquad A_c^2P_m=16\Big(\tfrac{2^2}{2}+\tfrac{1^2}{2}\Big)=16(2.5)=40\ \text{W}</div><p class="ann" style="margin-top:4px">Sum of line powers, then the SSB formula.</p></div></div></div>
   </div>
  </div>
  </div>
@@ -98,7 +98,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.4 · Single-sideband AM</p></div><h2>An SSB receiver tuned too high</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.4 · Single-sideband AM</p></div><h2>An SSB receiver tuned too high</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -118,20 +118,20 @@
  <div class="hd"><p class="eb" style="display:none">Vestigial-sideband AM</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Amplitude Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.5</p>
+   <p class="op-n">Section 3.5</p>
    <p class="op-t" style="margin-top:20px">Vestigial-sideband AM</p>
    <p class="op-s">One sideband and a trace of the other: a gentle filter, and the condition it must meet.</p>
    <div class="gvs"><p class="gv">PS 3.2.4</p></div>
   </div>
   <p class="bignum">5</p>
  </div>
- <aside>Section 2.5: Vestigial-sideband AM.</aside>
+ <aside>Section 3.5: Vestigial-sideband AM.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.5 · Vestigial-sideband AM</p></div><h2>The VSB wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.5 · Vestigial-sideband AM</p></div><h2>The VSB wave</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 640px;gap:40px;align-items:start"><div><p class="tx">For a message with content close to <span class="m">0</span> Hz, such as video, an SSB filter must cut from full gain to zero exactly at <span class="m">f_c</span>. No real filter does that.</p><p class="tx">A <b>vestigial-sideband</b> (VSB) wave is made by a gentler filter <span class="m">H(f)</span> after a DSB-SC modulator.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:38px">S(f)=\frac{A_c}{2}\big[M(f-f_c)+M(f+f_c)\big]H(f)</div><p class="ann">the filter rolls off over <span class="m">f_c-f_a&lt;|f|&lt;f_c+f_a</span></p></div><div class="tbox ctl green" style=""><p class="tab">Vestige and bandwidth</p><div class="tbody"><p>The wave keeps one sideband and a <b>vestige</b> of the other, of width <span class="m">f_a</span>: <span class="m">B_T=W+f_a</span>.</p></div></div></div><p class="tx sm f" style="margin-top:12px"><b>Example.</b> Video with <span class="m">W=4.2</span> MHz and <span class="m">f_a=0.75</span> MHz: <span class="m">B_T=4.2+0.75=4.95</span> MHz.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="vsbFilt" width="640" height="280" viewBox="0 0 640 280" style="display:block" aria-label="DSB-SC spectrum (W=5 kHz, f_c=20 kHz) under a VSB filter (dashed), f_a=1.5 kHz."></svg><p class="cap">DSB-SC spectrum (<span class="m">W=5</span> kHz, <span class="m">f_c=20</span> kHz) under a VSB filter (dashed), <span class="m">f_a=1.5</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="vsbSpec" width="640" height="280" viewBox="0 0 640 280" style="display:block" aria-label="The VSB spectrum: the USB and a vestige of the LSB."></svg><p class="cap">The VSB spectrum: the USB and a vestige of the LSB.</p></div></div></div></div>
  </div>
@@ -139,7 +139,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.5 · Vestigial-sideband AM</p></div><h2>The VSB filter condition: demodulate</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.5 · Vestigial-sideband AM</p></div><h2>The VSB filter condition: demodulate</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <p class="tx">The filter must not distort the message. Demodulate the VSB wave coherently and look at the output spectrum.</p><div class="ctl grp"><div class="nstep f" style="margin-top:8px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:38px;margin:0">v(t)=s(t)\cos(2\pi f_ct)\ \longleftrightarrow\ V(f)=\tfrac12\big[S(f-f_c)+S(f+f_c)\big]</div><p class="ann" style="margin-top:4px">Multiplying by a cosine shifts <span class="m">S(f)</span> both ways with the factor <span class="m">\tfrac12</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:38px;margin:0">\begin{aligned}V(f)&amp;=\tfrac{A_c}{4}\big[M(f-2f_c)+M(f)\big]H(f-f_c)\\&amp;\quad+\tfrac{A_c}{4}\big[M(f)+M(f+2f_c)\big]H(f+f_c)\end{aligned}</div><p class="ann" style="margin-top:4px">Substitute <span class="m">S(f)</span> with <span class="m">f\mp f_c</span> in place of <span class="m">f</span>; the factors <span class="m">\tfrac12</span> and <span class="m">\tfrac{A_c}{2}</span> give <span class="m">\tfrac{A_c}{4}</span>.</p></div></div></div></div><p class="tx sm f" style="margin-top:16px"><b>Example.</b> <span class="m">f_c=20</span> kHz, <span class="m">W=5</span> kHz: <span class="m">M(f-2f_c)</span> sits at <span class="m">2f_c=40</span> kHz and fills <span class="m">35</span> to <span class="m">45</span> kHz.</p>
  </div>
@@ -147,7 +147,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.5 · Vestigial-sideband AM</p></div><h2>The VSB filter condition</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.5 · Vestigial-sideband AM</p></div><h2>The VSB filter condition</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 700px;gap:40px;align-items:center"><div><div class="ctl grp"><div class="nstep f" style="margin-top:0px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">V_\ell(f)=\frac{A_c}{4}\,M(f)\big[H(f-f_c)+H(f+f_c)\big]</div><p class="ann" style="margin-top:4px">A lowpass filter of bandwidth <span class="m">W</span> removes the terms at <span class="m">\pm2f_c</span>; the two <span class="m">M(f)</span> terms remain.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:36px;margin:0">\R{H(f-f_c)+H(f+f_c)=\text{constant},\qquad|f|\le W}</div><p class="ann" style="margin-top:4px">Then <span class="m">V_\ell(f)</span> is a constant times <span class="m">M(f)</span>: no distortion.</p></div></div></div></div><p class="tx sm">A real, even filter, flat in its passband, meets this if it passes <span class="m">\tfrac12</span> of its passband gain at <span class="m">f_c</span> and its <b>difference from that half</b> is odd about <span class="m">f_c</span> over <span class="m">f_c\pm f_a</span>.</p><div class="tbox ctl red f" style=""><p class="tab">Example</p><div class="tbody"><p>Two straight pieces, passband gain <span class="m">1</span>, but <span class="m">H(f_c)=0.3</span>: at <span class="m">f=0</span> the sum is <span class="m">H(-f_c)+H(f_c)=0.6</span>, against <span class="m">1</span> for <span class="m">|f|\ge f_a</span>. The gain is <span class="m">0.6</span> at <span class="m">f=0</span> and rises to <span class="m">1</span> at <span class="m">|f|=f_a</span>.</p></div></div></div><div><div class="fg ctl" style=""><svg data-fig="vsbCond" width="700" height="440" viewBox="0 0 700 440" style="display:block" aria-label="The filter moved up (long dashes) and down (short dashes) by f_c; their sum (green) is flat over |f|\le W."></svg><p class="cap">The filter moved up (long dashes) and down (short dashes) by <span class="m">f_c</span>; their sum (green) is flat over <span class="m">|f|\le W</span>.</p></div></div></div>
  </div>
@@ -155,7 +155,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.5 · Vestigial-sideband AM</p></div><h2>A vestige on either side</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.5 · Vestigial-sideband AM</p></div><h2>A vestige on either side</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="vsbPair" width="1660" height="520" viewBox="0 0 1660 520" style="display:block" aria-label="Magnitude of the VSB filter. The roll-off at f_c leaves a part of the unwanted sideband: the &lt;b&gt;vestige&lt;/b&gt;."></svg><p class="cap">Magnitude of the VSB filter. The roll-off at <span class="m">f_c</span> leaves a part of the unwanted sideband: the <b>vestige</b>.</p></div><p class="tx" style="margin-top:12px">Both filters meet <span class="m">H(f-f_c)+H(f+f_c)=</span> constant for <span class="m">|f|\le W</span>. The gentle roll-off replaces the sharp edge that SSB needs; television broadcasting used this.</p></div>
  </div>
@@ -163,11 +163,11 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.5 · Vestigial-sideband AM</p></div><h2>Example 2.4: a filter after a product modulator</h2><p class="st">Example 2.4 · part 1 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.5 · Vestigial-sideband AM</p></div><h2>Example 3.4: a filter after a product modulator</h2><p class="st">Example 3.4 · part 1 of 3</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl long">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.4</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.4</p></div>
    <p class="gx"><span class="m">m(t)=\cos(2\pi\,200\,t)+\cos(2\pi\,400\,t)+\cos(2\pi\,700\,t)</span> multiplies <span class="m">\cos(2\pi\,5000\,t)</span>. An ideal filter passes <span class="m">|f|\ge4.7</span> kHz. The receiver multiplies by <span class="m">4\cos(2\pi f_ct)</span> and lowpass filters.</p>
    <p class="q on"><b>(a)</b> Which kind of AM is sent, and how many lines for <span class="m">f&gt;0</span>?</p><p class="q"><b>(b)</b> Find the demodulated message.</p>
   </div>
@@ -176,5 +176,5 @@
   </div>
  </div>
  </div>
- <aside>Example 2.4, part 1.</aside>
+ <aside>Example 3.4, part 1.</aside>
 </section>

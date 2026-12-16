@@ -1,4 +1,4 @@
-"""Recompute every numerical answer on the Chapter 2 slides. Run from the repository root:
+"""Recompute every numerical answer on the Chapter 3 slides. Run from the repository root:
    .venv/bin/python slides/src/ch2/audit.py
 Each check prints PASS/FAIL with the slide it belongs to. The course's own checks of the shared
 examples (verify/scenes_m2.py, verify/notes_c2.py) are run first and their counts reported."""
@@ -79,7 +79,7 @@ close(s, 'baseband copy 1/2 M', L[1000] * 2, 0.5); close(s, 'copy at 2f1 = 60 kH
 s = slide('Phase reversal'); close(s, 'A_c m = 4(-0.5)', 4 * -0.5, -2)
 s = slide('The DSB-SC spectrum'); close(s, 'voice W=4 -> B_T', 2 * 4, 8)
 u = 5 * 2 * cos(2 * pi * 1000 * t) * cos(2 * pi * 1e4 * t); L = lines(u)
-s = slide('Example 2.1', 'part 2')
+s = slide('Example 3.1', 'part 2')
 ok(s, 'Ex 2.1: four impulses of 2.5 at +-9, +-11 kHz', set(L) == {9000, -9000, 11000, -11000} and all(abs(v - 2.5) < 1e-9 for v in L.values()))
 close(s, 'u(0) = sum of weights', sum(L.values()), 10)
 s = slide('The power of a DSB-SC'); close(s, 'Ex 2.1 power', np.mean(u ** 2), 25); close(s, 'doubling A_c', db(4), 6.02)
@@ -105,8 +105,8 @@ s = slide('Power of a conventional'); close(s, '75 W', np.mean((10 * (1 + cos(2 
 s = slide('Efficiency'); close(s, 'eta(a=0.5)', 0.25 / 2.25, 0.111); close(s, 'eta(a=1)', 1 / 3, 1 / 3)
 s = slide('Reading the index'); close(s, 'a from 4..12 V', (12 - 4) / (12 + 4), 0.5); close(s, 'A_c', (12 + 4) / 2, 8)
 u = 3 * cos(2 * pi * 19e3 * t) + 20 * cos(2 * pi * 20e3 * t) + 3 * cos(2 * pi * 21e3 * t)
-s = slide('Example 2.2', 'part 1'); close(s, 'a = 2*3/20', 2 * amp(u, 19e3) / amp(u, 20e3), 0.3)
-s = slide('Example 2.2', 'part 2'); close(s, 'P_c', 20 ** 2 / 2, 200); close(s, 'P_s', 2 * 3 ** 2 / 2, 9); close(s, 'P_s/P_c', 9 / 200, 0.045)
+s = slide('Example 3.2', 'part 1'); close(s, 'a = 2*3/20', 2 * amp(u, 19e3) / amp(u, 20e3), 0.3)
+s = slide('Example 3.2', 'part 2'); close(s, 'P_c', 20 ** 2 / 2, 200); close(s, 'P_s', 2 * 3 ** 2 / 2, 9); close(s, 'P_s/P_c', 9 / 200, 0.045)
 close(s, 'a^2 P_mn', 0.09 * 0.5, 0.045)
 s = slide('Lines and powers of a one-tone')
 u = 50 * (1 + 0.6 * cos(2 * pi * 3000 * t)) * cos(2 * pi * 850e3 * t)
@@ -121,7 +121,7 @@ a = math.sqrt(2 * (48 / 40 - 1)); close(s, 'a', a, 0.632); close(s, 'eta', 8 / 4
 
 # ---- 2.4 ----
 s = slide('One sideband is enough'); close(s, 'SSB 3.4 vs DSB', 2 * 3.4, 6.8)
-s = slide('Example 2.3', 'part 2')
+s = slide('Example 3.3', 'part 2')
 m = cos(2 * pi * 2000 * t); mh = np.imag(hilbert(m)); th = 2 * pi * 1e4 * t
 uu = 3 * m * cos(th) - 3 * mh * sin(th); ul = 3 * m * cos(th) + 3 * mh * sin(th)
 ok(s, 'm^ = sin(2 pi fm t)', np.max(abs(mh - sin(2 * pi * 2000 * t))) < 1e-9)
@@ -149,10 +149,10 @@ yv = lowpass(2 * cos(2 * pi * (50e3 + 1500) * t) * cos(2 * pi * (50e3 + 30) * t)
 s = slide('The VSB wave'); close(s, 'B_T video', 4.2 + 0.75, 4.95)
 s = slide('The VSB filter condition: demodulate'); ok(s, 'M(f-2fc) at 35..45 kHz', (40 - 5, 40 + 5) == (35, 45))
 s = slide('The VSB filter condition', ''); close(slide('The VSB filter condition'), 'sum 0.3+0.3', 0.6, 0.6)
-s = slide('Example 2.4', 'part 3')
+s = slide('Example 3.4', 'part 3')
 m = cos(2 * pi * 200 * t) + cos(2 * pi * 400 * t) + cos(2 * pi * 700 * t); u = m * cos(2 * pi * 5000 * t)
 X = np.fft.fft(u); f = np.fft.fftfreq(len(u), 1 / FS); X[np.abs(f) < 4700] = 0; uf = np.real(np.fft.ifft(X))
-kept = sorted(k for k in lines(uf) if k > 0); ok(slide('Example 2.4', 'part 2'), f'4 lines for f>0: {kept}', kept == [4800, 5200, 5400, 5700])
+kept = sorted(k for k in lines(uf) if k > 0); ok(slide('Example 3.4', 'part 2'), f'4 lines for f>0: {kept}', kept == [4800, 5200, 5400, 5700])
 yv = lowpass(uf * 4 * cos(2 * pi * 5000 * t), 2000)
 close(s, '200 Hz -> 2', amp(yv, 200), 2); close(s, '400 Hz -> 1', amp(yv, 400), 1); close(s, '700 Hz -> 1', amp(yv, 700), 1)
 s = slide('Testing a VSB filter')
@@ -180,9 +180,9 @@ ok(s, 'a_k = (2/(pi k)) sin(pi k/2)', sp.simplify(ak - 2 / (sp.pi * k) * sp.sin(
 s = slide('The switching modulator: the output'); close(s, 'index A_c=4', 4 / (pi * 4), 0.32, 2e-2)
 s = slide('The balanced modulator'); close(s, 'carrier leak', 10 - 9.6, 0.4); close(s, 'message term', 10 + 9.6, 19.6)
 s = slide('The ring modulator'); close(s, '3rd harmonic ratio', (4 / (3 * pi)) / (4 / pi), 1 / 3)
-s = slide('Example 2.5', 'part 1'); close(s, '1/fc us', 1e6 / 800e3, 1.25); close(s, '1/W us', 1e6 / 4e3, 250)
+s = slide('Example 3.5', 'part 1'); close(s, '1/fc us', 1e6 / 800e3, 1.25); close(s, '1/W us', 1e6 / 4e3, 250)
 close(s, 'geometric middle', math.sqrt(12.5 * 25), 17.7)
-s = slide('Example 2.5', 'part 2'); close(s, 'R', 20e-6 / 10e-9, 2000); close(s, 'ratio to 1/fc', 20 / 1.25, 16); close(s, 'ratio to 1/W', 250 / 20, 12.5)
+s = slide('Example 3.5', 'part 2'); close(s, 'R', 20e-6 / 10e-9, 2000); close(s, 'ratio to 1/fc', 20 / 1.25, 16); close(s, 'ratio to 1/W', 250 / 20, 12.5)
 close(s, 'halfway', (1.25 + 250) / 2, 126, 1e-2); close(s, 'limits ratio', 250 / 1.25, 200)
 s = slide('The RC of an envelope detector'); close(s, '1/fc at 500 kHz (us)', 1e6 / 500e3, 2); close(s, '1/W at 4 kHz', 250, 250)
 s = slide('A detector for a medium-wave')
@@ -197,8 +197,8 @@ s = slide('Quadrature-carrier multiplexing'); close(s, 'QCM band', 2 * 5, 10)
 s = slide('Demodulating QCM'); close(s, '10 deg crosstalk', 20 * math.log10(math.tan(np.radians(10))), -15.1)
 m1 = 3 * cos(2 * pi * 1000 * t); m2 = 2 * cos(2 * pi * 3000 * t); th = 2 * pi * 20e3 * t
 yv = lowpass((2 * m1 * cos(th) + 2 * m2 * sin(th)) * cos(th + np.radians(15)), 5e3)
-s = slide('Example 2.6', 'part 1'); close(s, 'wanted', amp(yv, 1000), 2.90); close(s, 'crosstalk', amp(yv, 3000), 0.52, 1e-2)
-s = slide('Example 2.6', 'part 2'); r = amp(yv, 3000) / amp(yv, 1000); close(s, 'ratio', r, 0.1786); close(s, 'dB', 20 * math.log10(r), -15.0)
+s = slide('Example 3.6', 'part 1'); close(s, 'wanted', amp(yv, 1000), 2.90); close(s, 'crosstalk', amp(yv, 3000), 0.52, 1e-2)
+s = slide('Example 3.6', 'part 2'); r = amp(yv, 3000) / amp(yv, 1000); close(s, 'ratio', r, 0.1786); close(s, 'dB', 20 * math.log10(r), -15.0)
 close(s, 'check (2/3) tan 15', 2 / 3 * math.tan(np.radians(15)), 0.1786)
 s = slide('Planning an FDM band'); close(s, 'df', 2 * 7.5 + 2, 17); ok(s, 'carriers', [100 + 17 * i for i in range(5)] == [100, 117, 134, 151, 168])
 close(s, 'B', 5 * 17, 85); close(s, 'SSB B', 5 * 9.5, 47.5); close(s, 'saving', 85 - 47.5, 37.5)
@@ -212,8 +212,8 @@ s = slide('Try it: QCM'); close(s, 'tan 20 dB', 20 * math.log10(math.tan(np.radi
 # ---- 2.8 ----
 s = slide('The superheterodyne receiver'); close(s, 'LO', 1000 + 455, 1455)
 s = slide('The image frequency'); close(s, 'image of 700', 700 + 910, 1610)
-s = slide('Example 2.7', 'part 1'); close(s, 'LO', 1200 + 455, 1655); close(s, 'image', 1655 + 455, 2110); close(s, 'B_RF', 2 * 455, 910)
-s = slide('Example 2.7', 'part 2'); close(s, 'ratio above', 2055 / 995, 2.07); close(s, 'ratio below', 1145 / 85, 13.5)
+s = slide('Example 3.7', 'part 1'); close(s, 'LO', 1200 + 455, 1655); close(s, 'image', 1655 + 455, 2110); close(s, 'B_RF', 2 * 455, 910)
+s = slide('Example 3.7', 'part 2'); close(s, 'ratio above', 2055 / 995, 2.07); close(s, 'ratio below', 1145 / 85, 13.5)
 close(s, 'C range below', (1145 / 85) ** 2, 181, 1e-2); close(s, 'C range above', (2055 / 995) ** 2, 4.3, 1e-2)   # capacitor range = ratio squared
 s = slide('A detector for a medium-wave'); Raim = math.sqrt(10e6 / 1.5e6 * 20) * 1e-6 / 4.7e-9 / 1e3   # unrounded aim in kOhm
 close(s, 'distance to 2.7k', 2.7 - Raim, 0.24, 2e-2); close(s, 'distance to 2.2k', Raim - 2.2, 0.26, 2e-2)

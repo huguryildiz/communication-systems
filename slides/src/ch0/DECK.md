@@ -1,6 +1,6 @@
-# Chapter 0 deck
+# Chapter 1 deck
 
-- Title: EE 312 · Ch. 0 · Introduction
+- Title: EE 312 · Ch. 1 · Introduction
 - Textbook: Proakis and Salehi, Chapter 1 (PS 1)
 - Slides: 24
 - Built file: `slides/out/c0.html`
@@ -34,7 +34,7 @@ It first runs the course's own checks of the shared examples (`verify/scenes_m0.
 ## Converting to Claude Slides
 
 ```sh
-python3 conv/build_slides.py /tmp/deckc0 --deck out/c0.html --title "EE 312 · Ch. 0 · Introduction" \
+python3 conv/build_slides.py /tmp/deckc0 --deck out/c0.html --title "EE 312 · Ch. 1 · Introduction" \
   --prefix c0 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 
@@ -46,4 +46,4 @@ The source cover carries no logo. The logo is added to the converted cover befor
 
 ## Coverage
 
-The deck covers the course site's Module 0 scenes except the gallery `m0-apps`: the history, the system, the problem, carrier modulation, the channels, the radio bands, the channel models, the textbook (cited in text, with no cover image), the concept map (redrawn as a graph of which chapter uses which) and the course materials. The site's two worked answers (the antenna at $100$ MHz and the skin depth at $10$ kHz) are Examples 0.1 and 0.3; Examples 0.2 and 0.4 use new numbers. The multipath form of the time-variant channel (PS 1.4) is derived on the slides; the site does not carry it. The deck has no "Try it" slide. New figures are in `src/c0.figs.js`.
+The deck covers the course site's module M0 scenes except the gallery `m0-apps`: the history, the system, the problem, carrier modulation, the channels, the radio bands, the channel models, the textbook (cited in text, with no cover image), the concept map (redrawn as a graph of which chapter uses which) and the course materials. The site's two worked answers (the antenna at $100$ MHz and the skin depth at $10$ kHz) are Examples 1.1 and 1.3; Examples 1.2 and 1.4 use new numbers. The multipath form of the time-variant channel (PS 1.4) is derived on the slides; the site does not carry it. The deck has no "Try it" slide. New figures are in `src/c0.figs.js`.

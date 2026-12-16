@@ -1,7 +1,7 @@
-# Section 2.3: conventional AM
+# Section 3.3: conventional AM
 part(3)
-S = '2.3 · Conventional AM'
-opener('2.3', 'Conventional AM', 'A large carrier is added so that a diode and a capacitor can read the message from the envelope.', ['PS 3.2.2'])
+S = '3.3 · Conventional AM'
+opener('3.3', 'Conventional AM', 'A large carrier is added so that a diode and a capacitor can read the message from the envelope.', ['PS 3.2.2'])
 
 slide(S, 'The conventional AM wave',
  cols(p('A suppressed-carrier wave needs a receiver that rebuilds the carrier. <b>Conventional AM</b> sends a large carrier with the message, so that the envelope itself follows the message.')
@@ -65,7 +65,7 @@ slide(S, 'Reading the index from the wave',
       fig('index', 740, 420, 'A tone at $a=0.5$: the envelope swings from $A_{\\min}=0.5A_c$ to $A_{\\max}=1.5A_c$.'), '1fr', '740px', 40),
  aside='PS 3.2.2.')
 
-example(S, 'Example 2.2: an AM wave written out', 'Example 2.2 · part 1 of 2', 'EXAMPLE 2.2',
+example(S, 'Example 3.2: an AM wave written out', 'Example 3.2 · part 1 of 2', 'EXAMPLE 3.2',
  '$s(t)=3\\cos(2\\pi\\,19\\,000\\,t)+20\\cos(2\\pi\\,20\\,000\\,t)+3\\cos(2\\pi\\,21\\,000\\,t)$.',
  [('(a)', 'Find the carrier $c(t)$, the message $m_n(t)$ and the index $a$.'), ('(b)', 'Find the ratio of the sideband power to the carrier power.')], [0],
  sol('SOLUTION (a)')
@@ -73,9 +73,9 @@ example(S, 'Example 2.2: an AM wave written out', 'Example 2.2 · part 1 of 2', 
  + step(1, r'\begin{aligned}\cos x+\cos y&=2\cos\tfrac{y-x}{2}\cos\tfrac{y+x}{2}\\ 3\cos(2\pi\,19\,000\,t)+3\cos(2\pi\,21\,000\,t)&=6\cos(2\pi\,1000\,t)\cos(2\pi\,20\,000\,t)\end{aligned}', 'Half the difference is $1$ kHz, half the sum is $20$ kHz.', mt=4, size=27)
  + step(2, r'\begin{aligned}s(t)&=20\cos(2\pi f_ct)+6\cos(2\pi\,1000\,t)\cos(2\pi f_ct)\\&=20\big[1+0.3\cos(2\pi\,1000\,t)\big]\cos(2\pi f_ct)\end{aligned}', 'Take $20\\cos(2\\pi f_ct)$, $f_c=20$ kHz, out of both terms.', size=31)
  + p('$\\R{c(t)=20\\cos(2\\pi\\,20\\,000\\,t)}$, $\\R{m_n(t)=\\cos(2\\pi\\,1000\\,t)}$, $\\R{a=6/20=0.3}$, and $B_T=21-19=2$ kHz.', 'tx sm', style='margin-top:10px'),
- aside='Example 2.2, part 1.')
+ aside='Example 3.2, part 1.')
 
-example(S, 'Example 2.2: an AM wave written out', 'Example 2.2 · part 2 of 2', 'EXAMPLE 2.2',
+example(S, 'Example 3.2: an AM wave written out', 'Example 3.2 · part 2 of 2', 'EXAMPLE 3.2',
  '$s(t)=3\\cos(2\\pi\\,19\\,000\\,t)+20\\cos(2\\pi\\,20\\,000\\,t)+3\\cos(2\\pi\\,21\\,000\\,t)$.',
  [('(a)', 'Find the carrier $c(t)$, the message $m_n(t)$ and the index $a$.'), ('(b)', 'Find the ratio of the sideband power to the carrier power.')], [1],
  sol('SOLUTION (b)')
@@ -84,14 +84,14 @@ example(S, 'Example 2.2: an AM wave written out', 'Example 2.2 · part 2 of 2', 
  + cols(p('<b>Check.</b> $P_s/P_c=a^2P_{m_n}=0.09(0.5)=0.045$.', 'tx sm')
         + err('Take $a$ from $6/20$, not $3/20$. The two side cosines of amplitude $3$ come from one message cosine of amplitude $6$.'),
         fig('exAm', 520, 270, 'Carrier lines (violet) of weight $10$, side lines of weight $1.5$.'), '1fr', '520px', 24),
- aside='Example 2.2, part 2.')
+ aside='Example 3.2, part 2.')
 
 tryit(S, 'Try it: conventional AM',
  '<p><b>Shows:</b> the AM wave with its envelope, the spectrum, and the detector output.</p><p><b>Change:</b> the index $a$ from $0.1$ to $1.6$; the message (one tone, or unequal peaks).</p><p><b>Predict, then check:</b> at $a=0.8$ for one tone the readouts give $\\eta=24.2\\,\\%$ and $(A_{\\max}-A_{\\min})/(A_{\\max}+A_{\\min})=0.800$. For one tone the envelope folds above $a=1$.</p>',
- [('am-index', 'Reads the wave of Example 2.2', '$a=0.3000$; $P_c=200$ W, $P_s=9$ W, $P_s/P_c=0.0450$'),
+ [('am-index', 'Reads the wave of Example 3.2', '$a=0.3000$; $P_c=200$ W, $P_s=9$ W, $P_s/P_c=0.0450$'),
   ('am-efficiency', 'Measured $\\eta$ against $a^2/(2+a^2)$', '$0.0303$, $0.1111$, $0.2195$, $0.3333$ at $a=0.25$, $0.5$, $0.75$, $1$'),
   ('am-envelope', 'Diode and $RC$ on a $20$ kHz carrier', 'rms error $0.795$, $0.129$, $0.411$ for $RC=0.005$, $0.2$, $5$ ms')],
- aside='Laboratory and code page of Section 2.3 on the course site.')
+ aside='Laboratory and code page of Section 3.3 on the course site.')
 
 example(S, 'Lines and powers of a one-tone AM wave', 'Extra example', 'EXTRA EXAMPLE',
  'An AM station sends $s(t)=50\\big[1+0.6\\cos(2\\pi\\,3000\\,t)\\big]\\cos(2\\pi f_ct)$ V with $f_c=850$ kHz, across $1\\ \\Omega$.',

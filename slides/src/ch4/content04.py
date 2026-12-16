@@ -1,7 +1,7 @@
-# Section 4.4: LTI systems and the power spectrum
+# Section 5.4: LTI systems and the power spectrum
 part(4)
-S = '4.4 · LTI systems and the power spectrum'
-opener('4.4', 'LTI systems and the power spectrum', 'What a filter does to the mean and the autocorrelation of a process, and how power spreads over frequency.', ['PS 5.2.4', 'PS 5.2.5', 'PS 5.2.6'])
+S = '5.4 · LTI systems and the power spectrum'
+opener('5.4', 'LTI systems and the power spectrum', 'What a filter does to the mean and the autocorrelation of a process, and how power spreads over frequency.', ['PS 5.2.4', 'PS 5.2.5', 'PS 5.2.6'])
 
 slide(S, 'A process through an LTI system',
  cols(p('A receiver filters its input. When the input is a random process, so is the output. Each sample function passes through the filter by convolution.')
@@ -39,7 +39,7 @@ slide(S, 'Power spectral density',
       + p('The power is the autocorrelation at zero. Write $R_X$ as the inverse transform and set $\\tau=0$.')
       + step(1, r'\begin{aligned}R_X(\tau)&=\int_{-\infty}^{\infty}S_X(f)\,e^{j2\pi f\tau}\,\mathrm{d}f\\\R{P_X=R_X(0)}&=\R{\int_{-\infty}^{\infty}S_X(f)\,\mathrm{d}f}\end{aligned}', 'At $\\tau=0$ the exponential is $1$: the area under $S_X(f)$ is the power.', mt=4, size=30)
       + p('In the same way, when $R_X$ is integrable, setting $f=0$ gives $S_X(0)=\\int R_X(\\tau)\\,\\mathrm{d}\\tau$.', 'tx sm'),
-      p('The random-phase sinusoid of Example 4.4 has all its power in two lines, at $\\pm60$ Hz.', 'tx sm')
+      p('The random-phase sinusoid of Example 5.4 has all its power in two lines, at $\\pm60$ Hz.', 'tx sm')
       + step(2, r'\begin{aligned}S_X(f)&=\mathcal F[4.5\cos(2\pi 60\tau)]\\&=2.25\bigl[\delta(f-60)+\delta(f+60)\bigr]\end{aligned}', 'Use $\\mathcal F[\\cos 2\\pi f_0\\tau]=\\tfrac12[\\delta(f-f_0)+\\delta(f+f_0)]$. The weights add to the power $4.5$.', mt=4, size=30)
       + fig('psdLine', 720, 340, 'The PSD of $3\\cos(2\\pi 60t+\\Theta)$: two impulses of weight $\\tfrac94$ at $\\pm60$ Hz.'),
       '1fr', '760px', 40, 'start'),
@@ -78,31 +78,31 @@ slide(S, 'Power spectrum of a sum',
 
 G48 = '$X(t)$ is WSS with zero mean and $R_X(\\tau)=4\\Lambda(\\tau/T)$ V$^2$, a triangle of height $4$ and half-width $T=1$ ms. $Y(t)=\\frac1T\\int_{t-T}^{t}X(s)\\,\\mathrm{d}s$.'
 F48 = [('(a)', 'Find $m_Y$ and $H(f)$.'), ('(b)', 'Find $S_Y(f)$.'), ('(c)', 'Find $E[Y^2]$.')]
-example(S, 'Example 4.8: a moving average', 'Example 4.8 · part 1 of 3', 'EXAMPLE 4.8', G48, F48, [0],
+example(S, 'Example 5.8: a moving average', 'Example 5.8 · part 1 of 3', 'EXAMPLE 5.8', G48, F48, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Find $h(t)$ by feeding in $\\delta(t)$. Then use $m_Y=m_XH(0)$ and $S_Y=S_X|H|^2$; the area under $S_Y$ is the power.', 'tx sm')
  + step(1, r'h(t)=\tfrac1T\ \ (0\le t\le T),\qquad H(0)=\tfrac1T\cdot T=1,\qquad m_Y=0\cdot1=\R{0}', 'The integral over $[t-T,t]$ catches $\\delta$ for $0\\le t\\le T$.', mt=4, size=30)
  + step(2, r'\begin{aligned}H(f)&=\frac1T\int_0^Te^{-j2\pi ft}\,\mathrm{d}t=\frac{1-e^{-j2\pi fT}}{j2\pi fT}\\&=\frac{e^{-j\pi fT}\,2j\sin(\pi fT)}{j2\pi fT}=\R{\operatorname{sinc}(fT)\,e^{-j\pi fT}}\end{aligned}', 'Integrate, factor out $e^{-j\\pi fT}$ and use $e^{jx}-e^{-jx}=2j\\sin x$. Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', size=30),
  below=fig('exInT', 600, 200, ''),
- aside='Example 4.8, part 1. R_X and the impulse response, drawn as T h(t) = 1 on [0, T].')
+ aside='Example 5.8, part 1. R_X and the impulse response, drawn as T h(t) = 1 on [0, T].')
 
-example(S, 'Example 4.8: a moving average', 'Example 4.8 · part 2 of 3', 'EXAMPLE 4.8', G48, F48, [1],
+example(S, 'Example 5.8: a moving average', 'Example 5.8 · part 2 of 3', 'EXAMPLE 5.8', G48, F48, [1],
  sol('SOLUTION (b)')
  + step(3, r'\Lambda(t)\leftrightarrow\operatorname{sinc}^2(f)\ \Rightarrow\ \Lambda(\tau/T)\leftrightarrow T\operatorname{sinc}^2(fT)', 'Stretching time by $T$ squeezes frequency by $T$ and multiplies the transform by $T$. $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', mt=4, size=32)
  + step(4, r'S_X(f)=\mathcal F\bigl[4\Lambda(\tau/T)\bigr]=4T\operatorname{sinc}^2(fT)', 'Multiply by the height $4$.', size=32)
  + step(5, r'S_Y(f)=S_X(f)\,|H(f)|^2=4T\operatorname{sinc}^2(fT)\cdot\operatorname{sinc}^2(fT)=\R{4T\operatorname{sinc}^4(fT)}', 'The factor $e^{-j\\pi fT}$ has magnitude $1$ and drops out of $|H|^2$. Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.', size=30),
  below=fig('exInS', 600, 200, ''),
- aside='Example 4.8, part 2. S_X (dashed) and S_Y (green), with sinc(x) = sin(pi x)/(pi x).')
+ aside='Example 5.8, part 2. S_X (dashed) and S_Y (green), with sinc(x) = sin(pi x)/(pi x).')
 
-example(S, 'Example 4.8: a moving average', 'Example 4.8 · part 3 of 3', 'EXAMPLE 4.8', G48, F48, [2],
+example(S, 'Example 5.8: a moving average', 'Example 5.8 · part 3 of 3', 'EXAMPLE 5.8', G48, F48, [2],
  sol('SOLUTION (c)')
  + step(6, r'\begin{aligned}E[Y^2]&=\int_{-\infty}^{\infty}4T\operatorname{sinc}^4(fT)\,\mathrm{d}f=4\int_{-\infty}^{\infty}\operatorname{sinc}^4(u)\,\mathrm{d}u\\&=4\int_{-\infty}^{\infty}\Lambda^2(t)\,\mathrm{d}t=8\int_0^1(1-t)^2\,\mathrm{d}t=8\Bigl[-\frac{(1-t)^3}{3}\Bigr]_0^1=\R{\frac83}\ \text{V}^2\end{aligned}', 'Put $u=fT$ ($\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$). Parseval turns $\\int\\operatorname{sinc}^4$ into $\\int\\Lambda^2$, since $\\operatorname{sinc}^2\\leftrightarrow\\Lambda$. $\\Lambda^2$ is even: twice $[0,1]$.', mt=4, size=26)
  + p('<b>Check in time.</b> $h(\\tau)*h(-\\tau)=\\tfrac1T\\Lambda(\\tau/T)$, so $R_Y(0)=\\tfrac1T\\int_{-T}^{T}\\big(1-\\tfrac{|\\tau|}{T}\\big)R_X(\\tau)\\,\\mathrm{d}\\tau=\\tfrac4T\\cdot\\tfrac{2T}{3}=\\tfrac83$.', 'tx sm', style='margin-top:10px')
  + err('Keep the $\\tfrac1T$ in $h(t)$. Without it the answer is $\\tfrac83T^2$, which has the wrong units.'),
  below=fig('exInS', 600, 200, ''),
- aside='Example 4.8, part 3. The green area is 8/3 V^2 = 2.67 V^2.')
+ aside='Example 5.8, part 3. The green area is 8/3 V^2 = 2.67 V^2.')
 
-GLR = 'The process of Example 4.4, $X(t)=3\\cos(2\\pi 60t+\\Theta)$ V, enters an RC lowpass with $H(f)=\\dfrac{1}{1+jf/100}$, $f$ in hertz.'
+GLR = 'The process of Example 5.4, $X(t)=3\\cos(2\\pi 60t+\\Theta)$ V, enters an RC lowpass with $H(f)=\\dfrac{1}{1+jf/100}$, $f$ in hertz.'
 example(S, 'A random-phase sinusoid through a lowpass', 'Extra example', 'EXTRA EXAMPLE', GLR,
  [('(a)', 'Find $S_Y(f)$.'), ('(b)', 'Find $P_Y$ and $R_Y(\\tau)$.')], [0, 1],
  sol('SOLUTION')
@@ -112,7 +112,7 @@ example(S, 'A random-phase sinusoid through a lowpass', 'Extra example', 'EXTRA 
  + p('Chain: $R_X=4.5\\cos(2\\pi60\\tau)$, $S_X=2.25[\\delta(f-60)+\\delta(f+60)]$, $S_Y=S_X|H|^2$. The sinusoid stays at $60$ Hz; only its amplitude and phase change.', 'tx sm', style='margin-top:6px')
  + err('Use $|H|^2=0.735$, not $|H|=0.857$, for the power. Power follows the squared magnitude.'),
  below=fig('lineRC', 600, 200, ''),
- aside='Extra example, new numbers: Example 4.4 continued through a filter.')
+ aside='Extra example, new numbers: Example 5.4 continued through a filter.')
 
 GMS = '$X(t)$ is WSS with zero mean and $R_X(\\tau)=2e^{-1000|\\tau|}$ W ($\\tau$ in seconds). $Y(t)=X(t)\\cos(2\\pi f_ct+\\Theta)$ with $f_c=10$ kHz and $\\Theta$ uniform on $[0,2\\pi)$, independent of $X(t)$.'
 example(S, 'A random process on a carrier', 'Extra example', 'EXTRA EXAMPLE', GMS,
@@ -126,23 +126,23 @@ example(S, 'A random process on a carrier', 'Extra example', 'EXTRA EXAMPLE', GM
  aside='Extra example, new numbers. The spectrum of a modulated random signal: two quarter-height copies at plus and minus f_c.')
 
 slide(S, 'Power spectra of the earlier processes',
- cols(p('Five WSS processes of Sections 4.2 and 4.3 now get their power spectra: transform each autocorrelation. A cosine gives two impulses, a constant gives one at $f=0$.')
+ cols(p('Five WSS processes of Sections 5.2 and 5.3 now get their power spectra: transform each autocorrelation. A cosine gives two impulses, a constant gives one at $f=0$.')
       + '<table class="tbl2" style="font-size:25px"><tr><th>Process</th><th>$R_X(\\tau)$</th><th>$S_X(f)$</th><th>$P_X$</th></tr>'
-      + '<tr><td>Example 4.5</td><td>$\\tfrac23\\cos(100\\pi\\tau)$</td><td>$\\tfrac13[\\delta(f-50)+\\delta(f+50)]$</td><td>$\\tfrac23$</td></tr>'
-      + '<tr><td>Example 4.6</td><td>$2\\cos(20\\pi\\tau)$</td><td>$\\delta(f-10)+\\delta(f+10)$</td><td>$2$</td></tr>'
-      + '<tr><td>Example 4.7</td><td>$4\\cos(50\\pi\\tau)$</td><td>$2[\\delta(f-25)+\\delta(f+25)]$</td><td>$4$</td></tr>'
+      + '<tr><td>Example 5.5</td><td>$\\tfrac23\\cos(100\\pi\\tau)$</td><td>$\\tfrac13[\\delta(f-50)+\\delta(f+50)]$</td><td>$\\tfrac23$</td></tr>'
+      + '<tr><td>Example 5.6</td><td>$2\\cos(20\\pi\\tau)$</td><td>$\\delta(f-10)+\\delta(f+10)$</td><td>$2$</td></tr>'
+      + '<tr><td>Example 5.7</td><td>$4\\cos(50\\pi\\tau)$</td><td>$2[\\delta(f-25)+\\delta(f+25)]$</td><td>$4$</td></tr>'
       + '<tr><td>Sinusoid on a level</td><td>$1+2\\cos(200\\pi\\tau)$</td><td>$\\delta(f)+\\delta(f-100)+\\delta(f+100)$</td><td>$3$</td></tr>'
       + '<tr><td>Binary wave</td><td>$4\\Lambda(\\tau/T)$, $T=1$ ms</td><td>$4T\\operatorname{sinc}^2(fT)$</td><td>$4$</td></tr></table>'
       + p('Use $\\mathcal F[\\cos 2\\pi f_0\\tau]=\\tfrac12[\\delta(f-f_0)+\\delta(f+f_0)]$, $\\mathcal F[1]=\\delta(f)$ and $\\Lambda(\\tau/T)\\leftrightarrow T\\operatorname{sinc}^2(fT)$, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Each power is the total weight or area: $R_X(0)$.', 'tx sm', style='margin-top:14px'),
-      fig('lines', 720, 280, 'The line spectra of Examples 4.5 (green), 4.6 (cyan) and 4.7 (violet). Arrow heights are the weights.')
+      fig('lines', 720, 280, 'The line spectra of Examples 5.5 (green), 5.6 (cyan) and 5.7 (violet). Arrow heights are the weights.')
       + fig('bwaveS', 720, 280, 'The binary wave: $S_X(f)=4T\\operatorname{sinc}^2(fT)$ with $T=1$ ms. The band $|f|<1/T$ holds $90.3\\,\\%$ of the power.', style='margin-top:6px'),
       '1fr', '720px', 44),
- aside='The whole chain for the processes of 4.2 and 4.3: from the autocorrelation to the power spectrum.')
+ aside='The whole chain for the processes of 5.2 and 5.3: from the autocorrelation to the power spectrum.')
 
 tryit(S, 'Try it: power spectra on the course site',
  '<p><b>Laboratory: a process through a filter.</b> Pick an input spectrum and a filter. The output spectrum is the product with $|H(f)|^2$, and its area is the output power.</p>'
  '<p><b>Change:</b> move the corner of the filter and watch the output power and the width of $R_Y(\\tau)$ change.</p>',
  [('From autocorrelation to power spectrum', 'Transforms $R_X=4e^{-2|\\tau|}$ numerically and compares with $16/(4+4\\pi^2f^2)$.', '$S_X(0)=4.000$, $S_X(0.5)=1.154$; area $4$'),
-  ('The output power of a moving average', 'Example 4.8 from the area under $4T\\operatorname{sinc}^4(fT)$ and in time.', '$E[Y^2]=2.667$ both ways'),
+  ('The output power of a moving average', 'Example 5.8 from the area under $4T\\operatorname{sinc}^4(fT)$ and in time.', '$E[Y^2]=2.667$ both ways'),
   ('Adding a delayed copy', '$S_Z=2S_X(1+\\cos2\\pi fT)$ for a flat $S_X$ of power $1$ over $|f|<1$ kHz, $T=0.25$ ms.', '$P_Z=3.273$ from the spectrum and from $2R_X(0)+2R_X(T)$')],
  aside='The laboratory runs on the course site. The Python programs run there; the MATLAB versions run in MATLAB.')

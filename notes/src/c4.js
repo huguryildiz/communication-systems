@@ -1,6 +1,6 @@
-/* Course notes — Chapter 4, probability and random processes.
+/* Course notes — Chapter 5, probability and random processes.
 
-   Chapter 4 carries the teaching slides of Module 4 in their order, one h3 to
+   Chapter 5 carries the teaching slides of Module 5 in their order, one h3 to
    a slide, with the step each slide leaves out written back in. A slide split
    into parts is one h3 here, and a split worked example is one example. Every
    figure below is drawn from the same data as the slide figure it stands for:
@@ -114,7 +114,7 @@ function figDie(f){
   a.note(3.6, 2.72, '\\Omega', {tex:true, anchor:'end', color:C.muted, fs:18});
   return a.svg();
 }
-/* the joint probabilities of Example 4.1, the two errors in red */
+/* the joint probabilities of Example 5.1, the two errors in red */
 function figJointBars(){
   const a = P.Axes(SZ({xr:[0.4,4.6],yr:[0,0.68],xlabel:'(x,\\,y)',ylabel:'P(X=x,\\,Y=y)',
     xticksOverride:[1,2,3,4], xtickfmt:v=>['','(0,0)','(0,1)','(1,0)','(1,1)'][v]||'', yticksOverride:[0.2,0.4,0.6]}));
@@ -154,7 +154,7 @@ function figGauss(x){
   a.note(5.2, 0.16, 'Q\\bigl(\\tfrac{x-m}{\\sigma}\\bigr)='+Qf((x-m)/s).toFixed(4), {tex:true, anchor:'start', color:C.err, fs:15});
   return a.svg();
 }
-/* Example 4.2, X ~ N(2, 9): the tail above 8, or the band from -1 to 5 */
+/* Example 5.2, X ~ N(2, 9): the tail above 8, or the band from -1 to 5 */
 function figExGauss(band){
   const m = 2, s = 3;
   const a = P.Axes(SZ({xr:[-8,12],yr:[0,0.16],xlabel:'x\\;(\\text{V})',ylabel:'f_X(x)',xstep:2,yticksOverride:[0.05,0.1]}));
@@ -183,7 +183,7 @@ function figScatter(r){
   for(let i=0;i<u.length;i++) dot(a, u[i], r*u[i] + Math.sqrt(1-r*r)*w[i], C.in, 2.8, 0.5);
   return a.svg();
 }
-/* Example 4.3: X ~ N(2,1), Y ~ N(-1,4) independent; (X, Y), or (Z, W) = (X+Y, 2X-Y) */
+/* Example 5.3: X ~ N(2,1), Y ~ N(-1,4) independent; (X, Y), or (Z, W) = (X+Y, 2X-Y) */
 function figCovEx(second){
   const u = gaussians('cv-u', 31, 260), w = gaussians('cv-w', 47, 260);
   const a = P.Axes(SZ(second
@@ -256,7 +256,7 @@ function figEnsMean(f){
   a.note(1.98, 1.22, f ? 'm_X(t)=-\\tfrac{2}{\\pi}\\sin 2\\pi t' : 'm_X(t)=0', {tex:true, anchor:'end', color:C.mid, fs:16});
   return a.svg();
 }
-/* Example 4.4, 3 cos(2 pi 60 t + Theta): sample functions (0) or R_X(tau) (1) */
+/* Example 5.4, 3 cos(2 pi 60 t + Theta): sample functions (0) or R_X(tau) (1) */
 function figExPhase(part){
   if(!part){
     const u = uniforms('exph', 33, 5);
@@ -271,7 +271,7 @@ function figExPhase(part){
   a.note(1.2, 4.95, 'R_X(0)=4.5', {tex:true, anchor:'start', color:C.mid, fs:15});
   return a.svg();
 }
-/* Example 4.5, A cos(2 pi 50 t + Theta), A uniform on [0, 2] */
+/* Example 5.5, A cos(2 pi 50 t + Theta), A uniform on [0, 2] */
 function figExAmp(part){
   if(!part){
     const u = uniforms('examp', 45, 10);
@@ -350,7 +350,7 @@ function figErgodic(f){
   }
   return a.svg();
 }
-/* Example 4.6, 2 cos(20 pi t + Theta) with four phases */
+/* Example 5.6, 2 cos(20 pi t + Theta) with four phases */
 function figExDisc(part){
   if(!part){
     const a = P.Axes(SZ({xr:[0,200],yr:[-2.6,2.6],xlabel:'t\\;(\\text{ms})',ylabel:'x(t)',xstep:50,yticksOverride:[-2,2]}));
@@ -378,7 +378,7 @@ function figSumAcf(){
   a.curve(t=>2*RX(t) + RX(t+0.1) + RX(t-0.1), {color:C.mid, width:2.6, n:400});
   return a.svg();
 }
-/* Example 4.7, X cos(50 pi t) + Y sin(50 pi t): sample functions (0), or
+/* Example 5.7, X cos(50 pi t) + Y sin(50 pi t): sample functions (0), or
    R_Z(t1, t1 - tau) at t1 = 0 and 10 ms for variances 4 and 1 (1) */
 function figExQuad(part){
   if(!part){
@@ -476,7 +476,7 @@ function figPsdSum(){
   a.note(1.04, 1.25, 'S_X', {tex:true, anchor:'start', color:C.in, fs:15});
   return a.svg();
 }
-/* Example 4.8: R_X and T h(t) (0), or the two spectra with the output area (2); T = 1 ms */
+/* Example 5.8: R_X and T h(t) (0), or the two spectra with the output area (2); T = 1 ms */
 function figExInteg(part){
   if(part === 0){
     const a = P.Axes(SZ({xr:[-2,2],yr:[-0.6,4.8],xlabel:'\\tau,\\ t\\;(\\text{ms})',ylabel:'R_X(\\tau),\\ T\\,h(t)',xstep:0.5,yticksOverride:[1,4]}));
@@ -530,7 +530,7 @@ function figGproc(f){
   a.curve(u=>gpdf(u, 0, 1), {color:C.mid, width:2.6, n:400});
   return a.svg();
 }
-/* Example 4.9: Y = X(0) + X(0.5) ~ N(2, 10.94), the tail above 8, and the
+/* Example 5.9: Y = X(0) + X(0.5) ~ N(2, 10.94), the tail above 8, and the
    density without the covariance term (dashed) */
 function figExGproc(){
   const s = Math.sqrt(8 + 8*Math.exp(-1));
@@ -565,7 +565,7 @@ function figWhite(f){
   a.note(0.2, 1.12, '\\tfrac{N_0}{2}\\,\\delta(\\tau)', {tex:true, anchor:'start', color:C.mid, fs:17});
   return a.svg();
 }
-/* Example 4.10, white noise through an ideal lowpass of W = 5 kHz */
+/* Example 5.10, white noise through an ideal lowpass of W = 5 kHz */
 function figExWhite(part){
   if(!part){
     const a = P.Axes(SZ({xr:[-10,10],yr:[0,1.5],xlabel:'f\\;(\\text{kHz})',ylabel:'S_Y(f)\\;(10^{-8}\\,\\text{W/Hz})',xstep:5,yticksOverride:[1]}));
@@ -607,7 +607,7 @@ function figBneq(){
   a.note(Math.PI/2 + 0.1, 1.1, 'B_{neq}=\\tfrac\\pi2 f_{3\\text{dB}}', {tex:true, anchor:'start', color:C.h, fs:15});
   return a.svg();
 }
-/* Example 4.11: |H|^2 with the corner and B_neq (0), or R_Y(tau) (1) */
+/* Example 5.11: |H|^2 with the corner and B_neq (0), or R_Y(tau) (1) */
 function figExRc(part){
   if(!part){
     const f3 = 1/(TAU*1e-4)/1e3;
@@ -657,7 +657,7 @@ function figIqPsd(f){
   }
   return a.svg();
 }
-/* Example 4.12, the sloped bandpass density (fc = 4 W in the drawing): S_n (0),
+/* Example 5.12, the sloped bandpass density (fc = 4 W in the drawing): S_n (0),
    the two shifted ramps (1), their flat sum (2) */
 function figExBpf(part){
   const fc = 4, W = 1, ramp = u => (u - fc + W)/(2*W);
@@ -722,15 +722,15 @@ function figChain(){
 
 window.C4 = [
 
-/* ================= CHAPTER 4 ================= */
-{t:'h1', num:'CHAPTER 4', text:'Probability and random processes'},
+/* ================= CHAPTER 5 ================= */
+{t:'h1', num:'CHAPTER 5', text:'Probability and random processes'},
 {t:'p', lead:true, text:'Noise and messages are random signals. Their averages, not their values, decide what a system does to them.'},
 {t:'p', text:'Two results carry through the chapter. A stationary process is described by its mean and its autocorrelation $R_X(\\tau)$. Its power spectral density is $S_X(f)=\\mathcal F[R_X(\\tau)]$, and a filter gives $S_Y(f)=S_X(f)|H(f)|^2$.'},
-{t:'p', text:'Thermal noise is white and Gaussian with $S_n(f)=N_0/2$. A bandpass filter turns it into $n_I(t)\\cos(2\\pi f_ct)-n_Q(t)\\sin(2\\pi f_ct)$, the noise model of Chapter 5.'},
+{t:'p', text:'Thermal noise is white and Gaussian with $S_n(f)=N_0/2$. A bandpass filter turns it into $n_I(t)\\cos(2\\pi f_ct)-n_Q(t)\\sin(2\\pi f_ct)$, the noise model of Chapter 6.'},
 {t:'fig', svg:()=>narrow(figOpen(),64), cap:'Three sample functions of a random-phase cosine, their autocorrelation $R_X(\\tau)$, and a flat spectrum (dashed) through a bandpass filter (amber). The output spectrum (green) takes the shape of the filter.', short:'Sample functions, an autocorrelation and a filtered spectrum.'},
 
-/* ---------------------------------------------------------------- 4.1 */
-{t:'h2', num:'4.1', text:'Review of probability'},
+/* ---------------------------------------------------------------- 5.1 */
+{t:'h2', num:'5.1', text:'Review of probability'},
 
 {t:'h3', text:'Probability and conditional probability'},
 {t:'p', text:'A random experiment has outcomes that cannot be predicted. The <b>sample space</b> $\\Omega$ holds every outcome. An <b>event</b> is a set of outcomes.'},
@@ -757,7 +757,7 @@ window.C4 = [
 {t:'fig', svg:()=>narrow(figTreeSym(),62), cap:'A binary channel as a tree. Each path is one term of Step 1: the product of the probabilities along it. Total probability adds the paths that end at the same output.', short:'A binary channel as a probability tree.'},
 {t:'p', text:'For example, a source sends $1$ with probability $0.6$. The channel delivers a $1$ correctly with probability $0.9$. Multiply along the branch: $P(X=1,\\,Y=1)=P(X=1)\\,P(Y=1|X=1)=0.6\\times0.9=0.54$.'},
 
-{t:'ex', hd:'Example 4.1 — a binary channel', rows:[
+{t:'ex', hd:'Example 5.1 — a binary channel', rows:[
  ['Given','$P(X=0)=0.4$ and $P(X=1)=0.6$. A $0$ is received as $1$ with probability $0.02$. A $1$ is received as $0$ with probability $0.05$.'],
  ['Find','$P(Y=1)$, $P(X=1|Y=1)$ and the error probability $P_e$.'],
  ['Method','Multiply along each path of the tree to get $P(X=x,\\,Y=y)$. Add the paths that end at $Y=1$ for total probability. Divide the right path by that sum for Bayes\' rule.'],
@@ -768,8 +768,8 @@ window.C4 = [
  ['Check','The path from $0$ to $0$ is $0.4\\times0.98=0.392$. So $P(Y=0)=0.392+0.030=0.422$, and $0.422+0.578=1$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figTreeEx(), cap:'Example 4.1: the tree. Each leaf carries the probability of its whole path, the product of the probabilities along it.'},
- {svg:()=>figJointBars(), cap:'Example 4.1: the four joint probabilities. They add to $1$. The red stems are the two ways a bit arrives wrong.'}
+ {svg:()=>figTreeEx(), cap:'Example 5.1: the tree. Each leaf carries the probability of its whole path, the product of the probabilities along it.'},
+ {svg:()=>figJointBars(), cap:'Example 5.1: the four joint probabilities. They add to $1$. The red stems are the two ways a bit arrives wrong.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Divide by $P(Y=1)=0.578$ in Bayes\' rule, not by $P(X=1)=0.6$. The condition is $Y=1$.'},
 
@@ -807,7 +807,7 @@ window.C4 = [
 {t:'fig', svg:()=>narrow(figGauss(5),60), cap:'The density $\\mathcal N(2,1.5^2)$ with the tail above $x=5$ shaded. Its area is $Q\\big((5-2)/1.5\\big)=Q(2)=0.0228$. One standard deviation more cuts the tail by a large factor.', short:'A Gaussian density and its tail.'},
 {t:'p', text:'For example, $X\\sim\\mathcal N(0,4)$ has variance $4$, so $\\sigma=2$. Then $P(X>2)=Q\\big((2-0)/2\\big)=Q(1)$.'},
 
-{t:'ex', hd:'Example 4.2 — Gaussian probabilities', rows:[
+{t:'ex', hd:'Example 5.2 — Gaussian probabilities', rows:[
  ['Given','A sensor voltage is $X\\sim\\mathcal N(2,9)$, in volts.'],
  ['Find','$P(X>8)$ and $P(-1<X<5)$.'],
  ['Method','Take $\\sigma$ as the square root of the variance. Write each event through $P(X>x)=Q\\big((x-m)/\\sigma\\big)$, with $Q(x)=\\tfrac{1}{\\sqrt{2\\pi}}\\int_x^{\\infty}e^{-t^2/2}\\,\\mathrm{d}t$. Read $Q$ from a table or compute it.'],
@@ -818,8 +818,8 @@ window.C4 = [
  ['Check','The band runs from $m-\\sigma=-1$ to $m+\\sigma=5$. Every Gaussian holds $68.3\\,\\%$ of its probability within one standard deviation of its mean.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExGauss(false), cap:'Example 4.2: $X\\sim\\mathcal N(2,9)$ in volts. The red tail above $8$ V starts two standard deviations above the mean.'},
- {svg:()=>figExGauss(true), cap:'Example 4.2: the green band from $-1$ to $5$ V, one standard deviation on each side of the mean. It holds $68.3\\,\\%$ of the probability.'}
+ {svg:()=>figExGauss(false), cap:'Example 5.2: $X\\sim\\mathcal N(2,9)$ in volts. The red tail above $8$ V starts two standard deviations above the mean.'},
+ {svg:()=>figExGauss(true), cap:'Example 5.2: the green band from $-1$ to $5$ V, one standard deviation on each side of the mean. It holds $68.3\\,\\%$ of the probability.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Divide by $\\sigma=3$, not by the variance $9$. Dividing by $9$ gives $P(X>8)=Q(0.67)=0.25$, eleven times too large.'},
 
@@ -857,7 +857,7 @@ window.C4 = [
 ]},
 {t:'p', text:'For example, $X$ and $Y$ are independent with variances $4$ and $1$. Then $\\operatorname{VAR}(X-2Y)=1^2(4)+(-2)^2(1)=8$. The minus sign is squared away.'},
 
-{t:'ex', hd:'Example 4.3 — covariance of two sums', rows:[
+{t:'ex', hd:'Example 5.3 — covariance of two sums', rows:[
  ['Given','$X\\sim\\mathcal N(2,1)$ and $Y\\sim\\mathcal N(-1,4)$ are independent. Let $Z=X+Y$ and $W=2X-Y$.'],
  ['Find','$\\operatorname{COV}(W,Z)$ and $\\rho_{W,Z}$.'],
  ['Method','Find the means and second moments of $X$ and $Y$. Expand $E[WZ]$ term by term and subtract the product of the means. Then divide by the two standard deviations.'],
@@ -869,8 +869,8 @@ window.C4 = [
  ['Check','$|\\rho_{W,Z}|\\le1$, as it must be. Also $E[W^2]=4E[X^2]-4E[XY]+E[Y^2]=20+8+5=33$, and $33-5^2=8=\\operatorname{VAR}(W)$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figCovEx(false), cap:'Example 4.3: $260$ draws of the independent pair $(X,Y)$. The cloud has no tilt, and its centre is the red point.'},
- {svg:()=>figCovEx(true), cap:'Example 4.3: the same draws as $(Z,W)$. The cloud tilts slightly down: $\\rho_{W,Z}=-0.32$.'}
+ {svg:()=>figCovEx(false), cap:'Example 5.3: $260$ draws of the independent pair $(X,Y)$. The cloud has no tilt, and its centre is the red point.'},
+ {svg:()=>figCovEx(true), cap:'Example 5.3: the same draws as $(Z,W)$. The cloud tilts slightly down: $\\rho_{W,Z}=-0.32$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $E[WZ]-E[W]E[Z]=-2$, not $E[WZ]=3$, for the covariance. The product of the means, $5$, must be taken away.'},
 
@@ -896,8 +896,8 @@ window.C4 = [
 ...gallery(GAL_PROB),
 {t:'box', kind:'warn', hd:'The tail', html:'Errors and deep fades live in the tail of a density. $Q(x)$ measures that tail for a Gaussian.'},
 
-/* ---------------------------------------------------------------- 4.2 */
-{t:'h2', num:'4.2', text:'Random processes and their averages'},
+/* ---------------------------------------------------------------- 5.2 */
+{t:'h2', num:'5.2', text:'Random processes and their averages'},
 
 {t:'h3', text:'Random processes'},
 {t:'p', text:'A noise voltage is not one known waveform. It is one of many waveforms that could have appeared. A <b>random process</b> gives a whole waveform to each outcome of an experiment.'},
@@ -924,7 +924,7 @@ window.C4 = [
 {t:'eqbox', cap:'Step · A half-range phase', tex:'\\begin{aligned}m_X(t)&=\\frac1\\pi\\int_0^{\\pi}\\cos(2\\pi t+\\theta)\\,\\mathrm{d}\\theta\\\\&=\\frac1\\pi\\Bigl[\\sin(2\\pi t+\\theta)\\Bigr]_0^{\\pi}\\\\&=\\frac1\\pi\\bigl[\\sin(2\\pi t+\\pi)-\\sin(2\\pi t)\\bigr]\\\\&=-\\frac2\\pi\\sin(2\\pi t)\\end{aligned}',
  after:'The last line uses $\\sin(\\phi+\\pi)=-\\sin\\phi$. This mean depends on $t$.'},
 
-{t:'ex', hd:'Example 4.4 — a random-phase sinusoid', rows:[
+{t:'ex', hd:'Example 5.4 — a random-phase sinusoid', rows:[
  ['Given','$X(t)=3\\cos(2\\pi 60t+\\Theta)$ V, with $\\Theta$ uniform on $[0,2\\pi)$.'],
  ['Find','$m_X(t)$ and $R_X(t_1,t_2)$.'],
  ['Method','$\\Theta$ has density $f_\\Theta(\\theta)=1/(2\\pi)$ on $[0,2\\pi)$, so its area is $1$. The expectation of a function of $\\Theta$ is its integral against $f_\\Theta$. A product-to-sum identity isolates the term of $X(t_1)X(t_2)$ that holds $\\Theta$.'],
@@ -935,15 +935,15 @@ window.C4 = [
  ['Check','$R_X(t,t)=4.5$ V$^2$ is the power $A^2/2=9/2$ of a sinusoid of amplitude $3$ V.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExPhase(0), cap:'Example 4.4: five sample functions of $3\\cos(2\\pi 60t+\\Theta)$. At every time the values spread evenly about $0$, the mean (violet).'},
- {svg:()=>figExPhase(1), cap:'Example 4.4: $R_X(\\tau)=4.5\\cos(2\\pi 60\\tau)$. It peaks at $\\tau=0$ with the power $4.5$ V$^2$.'}
+ {svg:()=>figExPhase(0), cap:'Example 5.4: five sample functions of $3\\cos(2\\pi 60t+\\Theta)$. At every time the values spread evenly about $0$, the mean (violet).'},
+ {svg:()=>figExPhase(1), cap:'Example 5.4: $R_X(\\tau)=4.5\\cos(2\\pi 60\\tau)$. It peaks at $\\tau=0$ with the power $4.5$ V$^2$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Find the mean from the density of the phase, not by assuming it is $0$. With $\\Theta$ uniform on $[0,\\pi)$, $m_X(t)=-\\tfrac{6}{\\pi}\\sin(2\\pi 60t)$.'},
 
-{t:'ex', hd:'Example 4.5 — random amplitude and phase', rows:[
+{t:'ex', hd:'Example 5.5 — random amplitude and phase', rows:[
  ['Given','$X(t)=A\\cos(2\\pi 50t+\\Theta)$. $A$ is uniform on $[0,2]$, $\\Theta$ is uniform on $[0,2\\pi)$, and the two are independent.'],
  ['Find','$m_X(t)$, $R_X(t_1,t_2)$ and $E[X^2(t)]$.'],
- ['Method','Independence splits each expectation into an $A$ part and a $\\Theta$ part. The $\\Theta$ part is the random-phase result of Example 4.4. The $A$ part is a moment of $A$.'],
+ ['Method','Independence splits each expectation into an $A$ part and a $\\Theta$ part. The $\\Theta$ part is the random-phase result of Example 5.4. The $A$ part is a moment of $A$.'],
  ['Step 1 · The mean','The expectation of a product of independent variables is the product of their expectations. The mean of a uniform variable is the midpoint of its interval, so $E[A]=(0+2)/2=1$. $$\\begin{aligned}m_X(t)&=E[A]\\,E[\\cos(2\\pi 50t+\\Theta)]\\\\&=1\\cdot0=0\\end{aligned}$$'],
  ['Step 2 · Split the expectation','Write $\\alpha_i=2\\pi 50t_i$. The phase factor is the random-phase result with amplitude $1$: half the cosine of the difference. $$\\begin{aligned}R_X(t_1,t_2)&=E[A^2]\\,E[\\cos(\\alpha_1+\\Theta)\\cos(\\alpha_2+\\Theta)]\\\\&=E[A^2]\\cdot\\tfrac12\\cos\\bigl(100\\pi(t_1-t_2)\\bigr)\\end{aligned}$$'],
  ['Step 3 · The second moment of $A$','$A$ has density $\\tfrac12$ on $[0,2]$. $$\\begin{aligned}E[A^2]&=\\int_0^2a^2\\cdot\\tfrac12\\,\\mathrm{d}a=\\Bigl[\\frac{a^3}{6}\\Bigr]_0^2\\\\&=\\frac86=\\frac43\\end{aligned}$$ So $R_X(\\tau)=\\tfrac12\\cdot\\tfrac43\\cos(100\\pi\\tau)=\\tfrac23\\cos(100\\pi\\tau)$.'],
@@ -951,8 +951,8 @@ window.C4 = [
  ['Check','A uniform variable on an interval of length $2$ has variance $2^2/12=\\tfrac4{12}$. So $E[A^2]=\\operatorname{VAR}(A)+(E[A])^2=\\tfrac4{12}+1=\\tfrac43$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExAmp(0), cap:'Example 4.5: five sample functions of $A\\cos(2\\pi 50t+\\Theta)$, each with its own height $A$ between $0$ and $2$ and its own phase.'},
- {svg:()=>figExAmp(1), cap:'Example 4.5: $R_X(\\tau)=\\tfrac23\\cos(100\\pi\\tau)$ (violet). The dashed red curve uses $(E[A])^2=1$ in place of $E[A^2]$ and is too small.'}
+ {svg:()=>figExAmp(0), cap:'Example 5.5: five sample functions of $A\\cos(2\\pi 50t+\\Theta)$, each with its own height $A$ between $0$ and $2$ and its own phase.'},
+ {svg:()=>figExAmp(1), cap:'Example 5.5: $R_X(\\tau)=\\tfrac23\\cos(100\\pi\\tau)$ (violet). The dashed red curve uses $(E[A])^2=1$ in place of $E[A^2]$ and is too small.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $E[A^2]=\\tfrac43$, not $(E[A])^2=1$. The wrong value gives the power $\\tfrac12$ in place of $\\tfrac23$.'},
 
@@ -962,8 +962,8 @@ window.C4 = [
 ...gallery(GAL_RP),
 {t:'box', kind:'warn', hd:'A nonzero mean', html:'The temperature has $m_X(t)=21$ $^\\circ$C. A mains voltage, a bit stream and a noise voltage have mean $0$.'},
 
-/* ---------------------------------------------------------------- 4.3 */
-{t:'h2', num:'4.3', text:'Stationary processes and two processes'},
+/* ---------------------------------------------------------------- 5.3 */
+{t:'h2', num:'5.3', text:'Stationary processes and two processes'},
 
 {t:'h3', text:'Stationary processes'},
 {t:'p', text:'Many processes look the same whatever time we start to watch them. Stationarity makes that precise.'},
@@ -1017,7 +1017,7 @@ window.C4 = [
 ]},
 {t:'p', text:'For example, take $X(t)=A$ for all $t$, with $A$ uniform on $[0,2]$. It is WSS with $m_X=E[A]=1$. A sample function with $A=a$ is the constant $a$, so its time average is $a$. That is not $1$ in general, so the process is not ergodic in the mean.'},
 
-{t:'ex', hd:'Example 4.6 — a discrete random phase', rows:[
+{t:'ex', hd:'Example 5.6 — a discrete random phase', rows:[
  ['Given','$X(t)=2\\cos(20\\pi t+\\Theta)$, with $\\Theta$ one of $0$, $\\tfrac\\pi2$, $\\pi$, $\\tfrac{3\\pi}2$, each with probability $\\tfrac14$.'],
  ['Find','$m_X(t)$ and $R_X(t_1,t_2)$. Decide whether $X(t)$ is WSS, and whether it is ergodic in the mean.'],
  ['Method','Each of the four phases gives one sample function, so there are four. A discrete phase turns each expectation into a sum of four terms, each weighted $\\tfrac14$. Product to sum isolates the term that holds $\\Theta$.'],
@@ -1029,8 +1029,8 @@ window.C4 = [
  ['Check','$R_X(0)=2$ is the power $A^2/2=4/2$ of a sinusoid of amplitude $2$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExDisc(0), cap:'Example 4.6: the four sample functions. At every time they sum to $0$, so the mean (violet) is $0$.'},
- {svg:()=>figExDisc(1), cap:'Example 4.6: $R_X(\\tau)=2\\cos(20\\pi\\tau)$. It depends only on $\\tau$.'}
+ {svg:()=>figExDisc(0), cap:'Example 5.6: the four sample functions. At every time they sum to $0$, so the mean (violet) is $0$.'},
+ {svg:()=>figExDisc(1), cap:'Example 5.6: $R_X(\\tau)=2\\cos(20\\pi\\tau)$. It depends only on $\\tau$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use all four phases, not two. With $\\Theta$ in $\\{0,\\pi\\}$, $2\\Theta$ is $0$ or $2\\pi$ and $E[\\cos(\\beta+2\\Theta)]=\\cos\\beta$. Then $R_X$ depends on $t_1+t_2$, and that process is not WSS.'},
 
@@ -1043,7 +1043,7 @@ window.C4 = [
 {t:'p', text:'Two processes are <b>uncorrelated</b> when $R_{XY}(\\tau)=m_Xm_Y$. They are <b>orthogonal</b> when $R_{XY}(\\tau)=0$.'},
 {t:'p', text:'Take $X(t)=\\cos(2\\pi t+\\Theta)$ and $Y(t)=\\sin(2\\pi t+\\Theta)$, with one uniform phase $\\Theta$ shared by both.'},
 {t:'eqbox', cap:'Step · A cosine and a sine', tex:'\\begin{aligned}R_{XY}(\\tau)&=E\\bigl[\\cos(2\\pi(t+\\tau)+\\Theta)\\sin(2\\pi t+\\Theta)\\bigr]\\\\&=\\tfrac12E\\bigl[\\sin(2\\pi(2t+\\tau)+2\\Theta)\\bigr]-\\tfrac12\\sin(2\\pi\\tau)\\\\&=-\\tfrac12\\sin(2\\pi\\tau)\\end{aligned}',
- after:'Use $\\cos a\\sin b=\\tfrac12[\\sin(a+b)-\\sin(a-b)]$, with $a-b=2\\pi\\tau$. The term in $2\\Theta$ averages to $0$, as in Example 4.4.'},
+ after:'Use $\\cos a\\sin b=\\tfrac12[\\sin(a+b)-\\sin(a-b)]$, with $a-b=2\\pi\\tau$. The term in $2\\Theta$ averages to $0$, as in Example 5.4.'},
 {t:'fig', svg:()=>narrow(figCross(),60), cap:'$R_{XY}(\\tau)=-\\tfrac12\\sin(2\\pi\\tau)$ (solid) is the mirror image of $R_{YX}(\\tau)=\\tfrac12\\sin(2\\pi\\tau)$ (dashed).', short:'A cross-correlation and its mirror image.'},
 {t:'p', text:'For example, $X(t)$ and $Y(t)$ at the same time have $R_{XY}(0)=-\\tfrac12\\sin0=0$. So they are orthogonal: a cosine and a sine of the same phase are orthogonal at one time.'},
 
@@ -1059,7 +1059,7 @@ window.C4 = [
 {t:'fig', svg:()=>narrow(figSumAcf(),60), cap:'$Z(t)=X(t)+X(t-0.1)$. The full $R_Z(\\tau)$ (violet) has the peak $1.81$. Without the cross terms (red, dashed) it is only $1$.', short:'The autocorrelation of a sum with its cross terms.'},
 {t:'p', text:'For example, $X(t)$ and $Y(t)$ are uncorrelated with zero mean, with powers $3$ W and $2$ W. The cross terms vanish, so the power of $Z$ is $R_Z(0)=R_X(0)+R_Y(0)=5$ W.'},
 
-{t:'ex', hd:'Example 4.7 — a quadrature sum', rows:[
+{t:'ex', hd:'Example 5.7 — a quadrature sum', rows:[
  ['Given','$Z(t)=X\\cos(50\\pi t)+Y\\sin(50\\pi t)$. $X$ and $Y$ have zero mean and variance $4$, and they are uncorrelated.'],
  ['Find','$m_Z(t)$ and $R_Z(t_1,t_2)$. Decide whether $Z(t)$ is WSS.'],
  ['Method','The cosine and sine are fixed functions of time, so only $X$ and $Y$ are averaged. Uncorrelated with zero means gives $E[XY]=E[X]E[Y]=0$. A zero mean makes each second moment equal the variance, $4$.'],
@@ -1070,7 +1070,7 @@ window.C4 = [
  ['Check','$E[Z^2(t)]=4\\cos^2(50\\pi t)+4\\sin^2(50\\pi t)=4$ at every $t$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExQuad(0), cap:'Example 4.7: five sample functions with Gaussian weights of variance $4$. Each is a sinusoid of random height and phase.'},
+ {svg:()=>figExQuad(0), cap:'Example 5.7: five sample functions with Gaussian weights of variance $4$. Each is a sinusoid of random height and phase.'},
  {svg:()=>figExQuad(1), cap:'With unequal variances $4$ and $1$, $R_Z(t_1,t_1-\\tau)$ at $t_1=0$ (solid) and $t_1=10$ ms (dashed) differ.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Check that the two variances are equal before calling $Z(t)$ WSS. With $4$ and $1$, $R_Z=2.5\\cos(50\\pi\\tau)+1.5\\cos\\bigl(50\\pi(t_1+t_2)\\bigr)$, which is not WSS.'},
@@ -1081,8 +1081,8 @@ window.C4 = [
 ...gallery(GAL_WSS),
 {t:'box', kind:'warn', hd:'Cyclostationary', html:'Network load has a mean that repeats with the day. Its statistics are periodic in $t$.'},
 
-/* ---------------------------------------------------------------- 4.4 */
-{t:'h2', num:'4.4', text:'LTI systems and the power spectrum'},
+/* ---------------------------------------------------------------- 5.4 */
+{t:'h2', num:'5.4', text:'LTI systems and the power spectrum'},
 
 {t:'h3', text:'A process through an LTI system'},
 {t:'p', text:'A receiver filters its input. When the input is a random process, so is the output. Each sample function passes through the filter by convolution.'},
@@ -1118,7 +1118,7 @@ window.C4 = [
 {t:'p', text:'The power is the autocorrelation at zero. Write $R_X$ as the inverse transform of $S_X$ and set $\\tau=0$.'},
 {t:'eqbox', cap:'Power', tex:'\\begin{aligned}R_X(\\tau)&=\\int_{-\\infty}^{\\infty}S_X(f)e^{j2\\pi f\\tau}\\,\\mathrm{d}f\\\\P_X=R_X(0)&=\\int_{-\\infty}^{\\infty}S_X(f)\\,\\mathrm{d}f\\end{aligned}',
  after:'At $\\tau=0$ the exponential is $1$. The area under $S_X(f)$ is the power.'},
-{t:'p', text:'The random-phase sinusoid of Example 4.4 has all its power at one frequency. Its PSD is two impulses.'},
+{t:'p', text:'The random-phase sinusoid of Example 5.4 has all its power at one frequency. Its PSD is two impulses.'},
 {t:'eqbox', cap:'Step · A sinusoid', tex:'\\begin{aligned}S_X(f)&=\\mathcal F[4.5\\cos(2\\pi 60\\tau)]\\\\&=2.25\\bigl[\\delta(f-60)+\\delta(f+60)\\bigr]\\end{aligned}',
  after:'Use $\\mathcal F[\\cos2\\pi f_0\\tau]=\\tfrac12[\\delta(f-f_0)+\\delta(f+f_0)]$. Each weight is $4.5/2=2.25$, and the two add to the power $4.5$.'},
 {t:'p', text:'A process whose correlation dies out spreads its power over a band. Take $R_X(\\tau)=4e^{-2|\\tau|}$, and first transform $e^{-a|\\tau|}$ with $a>0$.'},
@@ -1150,7 +1150,7 @@ window.C4 = [
 {t:'fig', svg:()=>narrow(figPsdSum(),60), cap:'$S_X(f)$ flat over $|f|<1$ kHz (dashed) and $S_Z(f)=2S_X(f)(1+\\cos 2\\pi fT)$ with $T=1$ ms. The two copies cancel at $f=\\pm0.5$ kHz.', short:'The power spectrum of a signal plus its delayed copy.'},
 {t:'p', text:'For example, with $T=1$ ms and $f=500$ Hz, $\\cos(2\\pi\\cdot500\\cdot0.001)=\\cos\\pi=-1$. So $1+\\cos2\\pi fT=0$ and $S_Z(500\\ \\text{Hz})=0$.'},
 
-{t:'ex', hd:'Example 4.8 — a moving average', rows:[
+{t:'ex', hd:'Example 5.8 — a moving average', rows:[
  ['Given','$X(t)$ is WSS with zero mean and $R_X(\\tau)=4\\Lambda(\\tau/T)$ V$^2$, a triangle of height $4$ and half-width $T=1$ ms. $Y(t)=\\frac1T\\int_{t-T}^{t}X(s)\\,\\mathrm{d}s$.'],
  ['Find','$m_Y$, $H(f)$, $S_Y(f)$ and $E[Y^2]$.'],
  ['Method','Find $h(t)$ by feeding in $\\delta(t)$. Then use $m_Y=m_XH(0)$ and $S_Y=S_X|H|^2$. The area under $S_Y$ is the output power.'],
@@ -1163,8 +1163,8 @@ window.C4 = [
  ['Check','In time, $h(\\tau)*h(-\\tau)=\\tfrac1T\\Lambda(\\tau/T)$, so $R_Y(0)=\\int R_X(\\tau)\\tfrac1T\\Lambda(\\tau/T)\\,\\mathrm{d}\\tau$. $$\\frac1T\\int_{-T}^{T}\\Bigl(1-\\frac{|\\tau|}{T}\\Bigr)R_X(\\tau)\\,\\mathrm{d}\\tau=\\frac4T\\cdot\\frac{2T}{3}=\\frac83$$']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExInteg(0), cap:'Example 4.8: $R_X(\\tau)=4\\Lambda(\\tau/T)$ and the impulse response, drawn as $T\\,h(t)=1$ on $[0,T]$, with $T=1$ ms.'},
- {svg:()=>figExInteg(2), cap:'Example 4.8: $S_X=4T\\operatorname{sinc}^2(fT)$ (dashed) and $S_Y=4T\\operatorname{sinc}^4(fT)$ (green), with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. The green area is $\\tfrac83$ V$^2$.'}
+ {svg:()=>figExInteg(0), cap:'Example 5.8: $R_X(\\tau)=4\\Lambda(\\tau/T)$ and the impulse response, drawn as $T\\,h(t)=1$ on $[0,T]$, with $T=1$ ms.'},
+ {svg:()=>figExInteg(2), cap:'Example 5.8: $S_X=4T\\operatorname{sinc}^2(fT)$ (dashed) and $S_Y=4T\\operatorname{sinc}^4(fT)$ (green), with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. The green area is $\\tfrac83$ V$^2$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Keep the $\\tfrac1T$ in $h(t)$. Without it the answer is $\\tfrac83T^2$, which has the wrong units.'},
 
@@ -1174,8 +1174,8 @@ window.C4 = [
 ...gallery(GAL_PSD),
 {t:'box', kind:'warn', hd:'A filter', html:'A filter multiplies the power spectrum by $|H(f)|^2$. Its phase does not matter.'},
 
-/* ---------------------------------------------------------------- 4.5 */
-{t:'h2', num:'4.5', text:'Gaussian and white processes'},
+/* ---------------------------------------------------------------- 5.5 */
+{t:'h2', num:'5.5', text:'Gaussian and white processes'},
 
 {t:'h3', text:'Gaussian processes'},
 {t:'p', text:'A <b>Gaussian process</b> has jointly Gaussian samples, for any number of samples taken at any times.'},
@@ -1193,7 +1193,7 @@ window.C4 = [
 ]},
 {t:'p', text:'For example, $X(t)$ is Gaussian with zero mean and $R_X(0)=4$. The variance is $R_X(0)-m_X^2=4$, so $\\sigma=2$. Then $P(X(t)>4)=Q(4/2)=Q(2)$, with $Q$ the Gaussian tail.'},
 
-{t:'ex', hd:'Example 4.9 — two samples of a Gaussian process', rows:[
+{t:'ex', hd:'Example 5.9 — two samples of a Gaussian process', rows:[
  ['Given','$X(t)$ is a WSS Gaussian process with $m_X=1$ and $R_X(\\tau)=1+4e^{-2|\\tau|}$.'],
  ['Find','$P(X(0)>5)$, the density of $Y=X(0)+X(0.5)$, and $P(Y>8)$.'],
  ['Method','Remove the mean to get the covariance $C_X(\\tau)=R_X(\\tau)-m_X^2$. Its value at $0$ is the variance. The two samples are jointly Gaussian, so their sum is Gaussian. A tail is $P(X>x)=Q\\big((x-m)/\\sigma\\big)$, with $Q(x)=\\tfrac{1}{\\sqrt{2\\pi}}\\int_x^{\\infty}e^{-t^2/2}\\,\\mathrm{d}t$.'],
@@ -1203,7 +1203,7 @@ window.C4 = [
  ['Solution','$P(X(0)>5)=Q(2)=0.0228$. $Y\\sim\\mathcal N(2,\\,10.94)$ and $P(Y>8)=Q(1.814)=0.0349$.'],
  ['Check','The two samples have $\\rho=C_X(0.5)/C_X(0)=e^{-1}=0.37$. Independent samples would give $\\operatorname{VAR}(Y)=8$ and identical ones $16$. The value $10.94$ lies between.']
 ]},
-{t:'fig', svg:()=>narrow(figExGproc(),60), cap:'Example 4.9: the density of $Y$, Gaussian with mean $2$ and variance $10.94$, and its tail above $8$ (red area). The dashed curve leaves out the covariance term.', short:'Example 4.9: the density of the sum of two samples.'},
+{t:'fig', svg:()=>narrow(figExGproc(),60), cap:'Example 5.9: the density of $Y$, Gaussian with mean $2$ and variance $10.94$, and its tail above $8$ (red area). The dashed curve leaves out the covariance term.', short:'Example 5.9: the density of the sum of two samples.'},
 {t:'box', kind:'err', hd:'Common error', html:'Keep $2C_X(0.5)$ in the variance. Treating the samples as independent gives $\\operatorname{VAR}(Y)=8$ and $P(Y>8)=Q(2.12)=0.017$, half the true value.'},
 
 {t:'h3', text:'Thermal noise'},
@@ -1225,14 +1225,14 @@ window.C4 = [
  after:'Use $\\mathcal F[\\delta(\\tau)]=1$. The power $\\int S_n\\,\\mathrm{d}f$ is infinite, so a white process is a model, not a signal. Every real receiver filters it first.'},
 {t:'p', text:'Thermal noise has three properties. The noise model of the rest of the course takes all three.'},
 {t:'ol', items:['Stationary, with zero mean.','Gaussian.','White, with $S_n(f)=N_0/2$.']},
-{t:'p', text:'A process with all three is <b>white Gaussian noise</b>. Chapter 5 adds it to a modulated signal at the receiver input.'},
+{t:'p', text:'A process with all three is <b>white Gaussian noise</b>. Chapter 6 adds it to a modulated signal at the receiver input.'},
 {t:'figrow', n:2, items:[
  {svg:()=>figWhite(0), cap:'A white process has a flat power spectrum $N_0/2$.'},
  {svg:()=>figWhite(1), cap:'Its autocorrelation is an impulse at $\\tau=0$ of weight $N_0/2$.'}
 ]},
 {t:'p', text:'For example, take two times $t_1\\ne t_2$. Then $R_n(t_1-t_2)=0$, so $n(t_1)$ and $n(t_2)$ are uncorrelated. Being jointly Gaussian, they are independent.'},
 
-{t:'ex', hd:'Example 4.10 — white noise through a lowpass filter', rows:[
+{t:'ex', hd:'Example 5.10 — white noise through a lowpass filter', rows:[
  ['Given','White Gaussian noise with $N_0/2=10^{-8}$ W/Hz enters an ideal lowpass filter with $|H(f)|=1$ for $|f|<W=5$ kHz. The output $Y$ is a voltage across $1\\ \\Omega$.'],
  ['Find','$S_Y(f)$, $P_Y$, $R_Y(\\tau)$ and $P(Y(t)>0.02)$.'],
  ['Method','Multiply the flat density by $|H(f)|^2$. Integrate over both sides of the passband, $-W<f<W$, which is $10$ kHz wide. Transform back for $R_Y$. The output is Gaussian with zero mean, so a tail is a value of $Q$.'],
@@ -1243,8 +1243,8 @@ window.C4 = [
  ['Check','$R_Y(0)=10^{-4}$ W, which is $P_Y$. The zeros of $R_Y$ sit at multiples of $1/(2W)=0.1$ ms, so samples that far apart are uncorrelated.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExWhite(0), cap:'Example 4.10: the white input density $N_0/2=10^{-8}$ W/Hz (dashed) and the output $S_Y(f)$, cut to $|f|<5$ kHz. Its area is the output power.'},
- {svg:()=>figExWhite(1), cap:'Example 4.10: $R_Y(\\tau)=10^{-4}\\operatorname{sinc}(10^4\\tau)$ W, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Its zeros sit at multiples of $0.1$ ms.'}
+ {svg:()=>figExWhite(0), cap:'Example 5.10: the white input density $N_0/2=10^{-8}$ W/Hz (dashed) and the output $S_Y(f)$, cut to $|f|<5$ kHz. Its area is the output power.'},
+ {svg:()=>figExWhite(1), cap:'Example 5.10: $R_Y(\\tau)=10^{-4}\\operatorname{sinc}(10^4\\tau)$ W, with $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$. Its zeros sit at multiples of $0.1$ ms.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Integrate over $-W<f<W$, not $0<f<W$. The one-sided area gives $P_Y=N_0W/2$, a $3$ dB error, and $P(Y>0.02)=Q(2.83)$.'},
 
@@ -1254,8 +1254,8 @@ window.C4 = [
 ...gallery(GAL_WHITE),
 {t:'box', kind:'warn', hd:'Bandwidth', html:'The noise power a receiver collects grows in step with its bandwidth: $10$ dB a decade.'},
 
-/* ---------------------------------------------------------------- 4.6 */
-{t:'h2', num:'4.6', text:'Filtered noise and bandpass noise'},
+/* ---------------------------------------------------------------- 5.6 */
+{t:'h2', num:'5.6', text:'Filtered noise and bandpass noise'},
 
 {t:'h3', text:'Filtered noise and noise bandwidth'},
 {t:'p', text:'A receiver filter shapes white noise. The output density takes the shape of $|H(f)|^2$. Its power is the area of that shape times $N_0/2$.'},
@@ -1266,7 +1266,7 @@ window.C4 = [
 {t:'fig', svg:()=>narrow(figBneq(),60), cap:'$|H(f)|^2$ of an RC lowpass and the rectangle of the same height and area (dashed). Its half-width is $B_{neq}=\\tfrac\\pi2f_{3\\text{dB}}$.', short:'The equivalent noise bandwidth of an RC lowpass.'},
 {t:'p', text:'For example, an ideal lowpass filter with $|H(f)|=1$ for $|f|<W$ has $\\int|H|^2\\,\\mathrm{d}f=2W$ and $H_{\\max}=1$. So $B_{neq}=2W/2=W$, its own width.'},
 
-{t:'ex', hd:'Example 4.11 — noise through an RC filter', rows:[
+{t:'ex', hd:'Example 5.11 — noise through an RC filter', rows:[
  ['Given','White noise with $N_0/2=10^{-9}$ W/Hz enters an RC lowpass, $H(f)=\\frac{1}{1+j2\\pi fRC}$, with $R=1$ k$\\Omega$ and $C=0.1\\ \\mu$F.'],
  ['Find','$B_{neq}$, $P_Y$ and $R_Y(\\tau)$.'],
  ['Method','First $RC=10^3\\times0.1\\times10^{-6}=10^{-4}$ s $=0.1$ ms. Integrate $|H|^2$ by an arctangent substitution, then divide by $2H_{\\max}^2$. Write $S_Y$ as a constant times a known transform pair to find $R_Y$.'],
@@ -1278,8 +1278,8 @@ window.C4 = [
  ['Check','$R_Y(0)=\\frac{2\\times10^{-9}}{4\\times10^{-4}}=5\\ \\mu$W, which is $P_Y$. Also $f_{3\\text{dB}}=1/(2\\pi RC)=1.59$ kHz, and $B_{neq}/f_{3\\text{dB}}=\\pi/2$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExRc(0), cap:'Example 4.11: $|H(f)|^2$ for $RC=0.1$ ms. It falls to half at $f_{3\\text{dB}}=1.59$ kHz (red dots), but the rectangle of equal area reaches $2.5$ kHz.'},
- {svg:()=>figExRc(1), cap:'Example 4.11: $R_Y(\\tau)=5e^{-|\\tau|/RC}\\ \\mu$W. Its peak $R_Y(0)=5\\ \\mu$W is the output power.'}
+ {svg:()=>figExRc(0), cap:'Example 5.11: $|H(f)|^2$ for $RC=0.1$ ms. It falls to half at $f_{3\\text{dB}}=1.59$ kHz (red dots), but the rectangle of equal area reaches $2.5$ kHz.'},
+ {svg:()=>figExRc(1), cap:'Example 5.11: $R_Y(\\tau)=5e^{-|\\tau|/RC}\\ \\mu$W. Its peak $R_Y(0)=5\\ \\mu$W is the output power.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use $B_{neq}$, not $f_{3\\text{dB}}=1.59$ kHz. The $3$ dB width gives $P_Y=3.2\\ \\mu$W, $36\\,\\%$ too low.'},
 
@@ -1288,7 +1288,7 @@ window.C4 = [
 {t:'p', text:'Like any bandpass signal, it is written with two lowpass processes. They are the <b>in-phase part</b> $n_I(t)$ and the <b>quadrature part</b> $n_Q(t)$.'},
 {t:'eqbox', cap:'In-phase and quadrature parts', tex:'n(t)=n_I(t)\\cos(2\\pi f_ct)-n_Q(t)\\sin(2\\pi f_ct)',
  after:'Mix $n(t)$ with $2\\cos 2\\pi f_ct$ and with $-2\\sin 2\\pi f_ct$, then lowpass filter. The two outputs are $n_I(t)$ and $n_Q(t)$.'},
-{t:'p', text:'Let $n(t)$ be zero-mean WSS Gaussian noise in a band of width $2W$ about $f_c$. Four properties of its parts carry into Chapter 5.'},
+{t:'p', text:'Let $n(t)$ be zero-mean WSS Gaussian noise in a band of width $2W$ about $f_c$. Four properties of its parts carry into Chapter 6.'},
 {t:'ol', items:[
  '$n_I$ and $n_Q$ have zero mean, and they are jointly WSS and jointly Gaussian.',
  '$P_{n_I}=P_{n_Q}=P_n$.',
@@ -1323,7 +1323,7 @@ window.C4 = [
 ]},
 {t:'p', text:'For example, white noise of density $N_0/2$ passes $H_1$. It has two bands, each of width $2W$ and height $N_0/2$. So $P_n=2\\cdot2W\\cdot N_0/2=2N_0W$, and $P_{n_I}=2N_0W$ too.'},
 
-{t:'ex', hd:'Example 4.12 — a sloped bandpass spectrum', rows:[
+{t:'ex', hd:'Example 5.12 — a sloped bandpass spectrum', rows:[
  ['Given','Bandpass noise has $S_n(f)=\\frac{N_0}{2}\\cdot\\frac{|f|-f_c+W}{2W}$ for $f_c-W\\le|f|\\le f_c+W$, and $0$ elsewhere. $N_0/2=10^{-8}$ W/Hz, $f_c=1$ MHz and $W=10$ kHz.'],
  ['Find','$P_n$, $S_{n_I}(f)$ and $P_{n_I}$.'],
  ['Method','Each band is a triangle, so $P_n$ is two triangle areas. Shift and add: move each band to zero frequency, add the two, and integrate.'],
@@ -1335,7 +1335,7 @@ window.C4 = [
  ['Check','$P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so property 4, which makes $n_I$ and $n_Q$ independent, does not apply here.']
 ]},
 {t:'figrow', n:3, items:[
- {svg:()=>figExBpf(0), cap:'Example 4.12: $S_n(f)$ rises across each band, drawn with $f_c=4W$ so both bands show.'},
+ {svg:()=>figExBpf(0), cap:'Example 5.12: $S_n(f)$ rises across each band, drawn with $f_c=4W$ so both bands show.'},
  {svg:()=>figExBpf(1), cap:'The two bands moved to zero frequency: one ramp rises and one falls (violet, dashed).'},
  {svg:()=>figExBpf(2), cap:'The two ramps add to a flat $S_{n_I}(f)=N_0/2=10^{-8}$ W/Hz on $|f|<W$.'}
 ]},
@@ -1347,8 +1347,8 @@ window.C4 = [
 ...gallery(GAL_BP),
 {t:'box', kind:'warn', hd:'Noise bandwidth', html:'A real filter passes more noise than its $3$ dB width suggests. $B_{neq}$ counts it exactly.'},
 
-/* ---------------------------------------------------------------- 4.7 */
-{t:'h2', num:'4.7', text:'Summary'},
+/* ---------------------------------------------------------------- 5.7 */
+{t:'h2', num:'5.7', text:'Summary'},
 
 {t:'h3', text:'The noise chain'},
 {t:'p', text:'One chain carries white noise from the receiver input to the demodulator. It joins the results of the chapter in four steps.'},
@@ -1359,7 +1359,7 @@ window.C4 = [
  'Shift and add gives $S_{n_I}=S_{n_Q}$, each with power $P_n$.'
 ]},
 {t:'fig', svg:()=>narrow(figChain(),70), cap:'White Gaussian noise passes the receiver filter and becomes bandpass noise $n(t)$. Two mixers and lowpass filters split it into $n_I(t)$ and $n_Q(t)$.', short:'The noise chain of a receiver.'},
-{t:'box', kind:'ok', hd:'Next chapter', html:'Chapter 5 adds this noise to an AM or FM signal at the receiver input. The signal-to-noise ratio at the output then follows from $P_n$ and the demodulator.'},
+{t:'box', kind:'ok', hd:'Next chapter', html:'Chapter 6 adds this noise to an AM or FM signal at the receiver input. The signal-to-noise ratio at the output then follows from $P_n$ and the demodulator.'},
 {t:'p', text:'For example, the receiver filter passes $2W$ about $f_c$ with gain $1$. Then $P_{n_I}=P_n=2\\cdot2W\\cdot N_0/2=2N_0W$.'},
 
 {t:'h3', text:'Quick check'},
@@ -1372,7 +1372,7 @@ window.C4 = [
 {t:'q', n:'6', text:'Quadrature part. Bandpass noise has $P_n=8$ mW. What is the power of $n_Q(t)$?', ans:'$8$ mW. $P_{n_Q}=P_{n_I}=P_n=8$ mW.'},
 
 {t:'h3', text:'Summary of results'},
-{t:'table', cap:'Summary of Chapter 4: probability and random processes.', head:['Question','Result','Anchor'], rows:[
+{t:'table', cap:'Summary of Chapter 5: probability and random processes.', head:['Question','Result','Anchor'], rows:[
  ['What are total probability and Bayes\' rule?','$P(E)=\\sum_iP(E_i)P(E|E_i)$ over a partition, and $P(E_j|E)=P(E_j)P(E|E_j)/P(E)$.','PS CH5.1.2'],
  ['How is a Gaussian probability found?','For $X\\sim\\mathcal N(m,\\sigma^2)$, $P(X>x)=Q\\big((x-m)/\\sigma\\big)$, with $Q(x)=\\tfrac{1}{\\sqrt{2\\pi}}\\int_x^\\infty e^{-t^2/2}\\,\\mathrm{d}t$ and $Q(-x)=1-Q(x)$.','PS CH5.1.3'],
  ['What are the mean and autocorrelation of a process?','$m_X(t)=E[X(t)]$ and $R_X(t_1,t_2)=E[X(t_1)X(t_2)]$, both averages over the ensemble.','PS CH5.2.1'],
@@ -1386,7 +1386,7 @@ window.C4 = [
  ['What is the equivalent noise bandwidth?','$B_{neq}=\\int|H(f)|^2\\,\\mathrm{d}f/(2H_{\\max}^2)$, so filtered white noise has power $N_0B_{neq}H_{\\max}^2$. An RC lowpass has $B_{neq}=1/(4RC)$.','PS CH5.3.3'],
  ['What are the in-phase and quadrature parts of bandpass noise?','$n=n_I\\cos2\\pi f_ct-n_Q\\sin2\\pi f_ct$, with $S_{n_I}=S_{n_Q}=S_n(f-f_c)+S_n(f+f_c)$ on $|f|<W$ and $P_{n_I}=P_{n_Q}=P_n$.','PS CH5.3.3']
 ]},
-{t:'box', kind:'ok', hd:'Method', html:'Find the mean and the autocorrelation, check that the process is WSS, and transform to $S_X(f)$. Multiply by $|H(f)|^2$ at each filter and integrate for the power. Shift and add for the in-phase and quadrature parts. Chapter 5 uses this noise model.'},
+{t:'box', kind:'ok', hd:'Method', html:'Find the mean and the autocorrelation, check that the process is WSS, and transform to $S_X(f)$. Multiply by $|H(f)|^2$ at each filter and integrate for the power. Shift and add for the in-phase and quadrature parts. Chapter 6 uses this noise model.'},
 
 {t:'h3', text:'Projects to try'},
 {t:'p', text:'Four optional projects use the chapter on real and computed signals. Each gives an aim, what it practises, a few steps and what to look for.'},

@@ -1,7 +1,7 @@
-# Section 1.1: signals and systems
+# Section 2.1: signals and systems
 part(2)
-S = '1.1 · Signals and systems'
-opener('1.1', 'Signals and systems', 'Five basic signals, the impulse, and the convolution integral of a linear time-invariant system.', ['PS 2.1.3', 'PS 2.1.4', 'PS 2.1.5'])
+S = '2.1 · Signals and systems'
+opener('2.1', 'Signals and systems', 'Five basic signals, the impulse, and the convolution integral of a linear time-invariant system.', ['PS 2.1.3', 'PS 2.1.4', 'PS 2.1.5'])
 
 slide(S, 'Five basic signals: the pulse and the triangle',
  cols(p('Five signals recur through the course. Each one, shifted and scaled, builds the signals of the later chapters.')
@@ -68,29 +68,29 @@ slide(S, 'The convolution integral (derivation)',
 
 CONV_GIVEN = '$x(t)=2\\,\\Pi(t/2)$, of height $2$ and width $2$, and $h(t)=\\Pi(t-\\tfrac12)$, of height $1$ and width $1$.'
 CONV_FIND = [('(a)', 'Find and sketch $y(t)=x(t)*h(t)$.'), ('(b)', 'Find the largest value of $y(t)$.')]
-example(S, 'Example 1.1: convolving two pulses', 'Example 1.1 · part 1 of 3', 'EXAMPLE 1.1', CONV_GIVEN, CONV_FIND, [0],
+example(S, 'Example 2.1: convolving two pulses', 'Example 2.1 · part 1 of 3', 'EXAMPLE 2.1', CONV_GIVEN, CONV_FIND, [0],
  sol('SOLUTION (a): SET-UP')
  + p('<b>Method.</b> Flip $h$, slide it across $x$, and integrate the product over the overlap. Both signals are constant where they are nonzero.', 'tx sm', style='margin:0 0 4px')
  + step(1, r'\begin{aligned}y(t)&=\int_{-\infty}^{\infty}x(\tau)\,h(t-\tau)\,\mathrm{d}\tau=\int_{[-1,1]\cap[t-1,t]}2\,\mathrm{d}\tau\end{aligned}', '$x(\\tau)=2$ on $[-1,1]$. $h(t-\\tau)=1$ where $0<t-\\tau<1$, that is on $[t-1,t]$.', mt=4, size=32)
  + cols(step(2, r'\begin{array}{ll}t<-1:&\text{no overlap}\\-1\le t<0:&[-1,t]\\0\le t<1:&[t-1,t]\\1\le t<2:&[t-1,1]\\t\ge2:&\text{no overlap}\end{array}', 'The window $[t-1,t]$ enters $[-1,1]$ at $t=-1$ and leaves at $t=2$.', size=29),
         fig('exConvK', 430, 260, 'Dashed: $x(t)$ and $h(t)$.'), '1fr', '430px', 20),
- aside='Example 1.1, part 1: the set-up.')
+ aside='Example 2.1, part 1: the set-up.')
 
-example(S, 'Example 1.1: convolving two pulses', 'Example 1.1 · part 2 of 3', 'EXAMPLE 1.1', CONV_GIVEN, CONV_FIND, [0],
+example(S, 'Example 2.1: convolving two pulses', 'Example 2.1 · part 2 of 3', 'EXAMPLE 2.1', CONV_GIVEN, CONV_FIND, [0],
  sol('SOLUTION (a): EACH CASE')
  + step(3, r'-1\le t<0:\quad y(t)=\int_{-1}^{t}2\,\mathrm{d}\tau=2\big(t-(-1)\big)=\R{2(t+1)}', 'Entering: the overlap runs from the left edge of $x$ to the right edge of the window.', mt=0, size=32)
  + step(4, r'0\le t<1:\quad y(t)=\int_{t-1}^{t}2\,\mathrm{d}\tau=2\big(t-(t-1)\big)=\R{2}', 'Inside: the whole window lies in $[-1,1]$, so the overlap has its full length $1$.', size=32)
  + step(5, r'1\le t<2:\quad y(t)=\int_{t-1}^{1}2\,\mathrm{d}\tau=2\big(1-(t-1)\big)=\R{2(2-t)}', 'Leaving: from the left edge of the window to the right edge of $x$. Outside $-1\\le t<2$, $y(t)=0$.', size=32),
- aside='Example 1.1, part 2: the integral in each case of overlap.')
+ aside='Example 2.1, part 2: the integral in each case of overlap.')
 
-example(S, 'Example 1.1: convolving two pulses', 'Example 1.1 · part 3 of 3', 'EXAMPLE 1.1', CONV_GIVEN, CONV_FIND, [0, 1],
+example(S, 'Example 2.1: convolving two pulses', 'Example 2.1 · part 3 of 3', 'EXAMPLE 2.1', CONV_GIVEN, CONV_FIND, [0, 1],
  sol('SOLUTION AND CHECK')
  + cols(eq(r'y(t)=\begin{cases}2(t+1),&-1\le t<0\\2,&0\le t<1\\2(2-t),&1\le t<2\\0,&\text{otherwise}\end{cases}', 'a ramp up, a flat top, a ramp down: a trapezoid', size=32)
         + p('(b) The largest value is $\\R{2}$, on $0\\le t\\le1$.', 'tx sm'),
         fig('exConv', 430, 260, 'Green: $y(t)$, from $t=-1$ to $t=2$.'), '1fr', '430px', 20)
  + p('<b>Check.</b> Area of $y$ = (area of $x$)(area of $h$) $=4\\times1=4$. The trapezoid: $\\tfrac12\\cdot1\\cdot2+1\\cdot2+\\tfrac12\\cdot1\\cdot2=4$.', 'tx sm', style='margin-top:4px'),
  below=err('Use the sum of the widths, $2+1=3$, not the larger width, for the width of $y$.', ),
- aside='Example 1.1, part 3: the answer, its sketch and the area check.')
+ aside='Example 2.1, part 3: the answer, its sketch and the area check.')
 
 example(S, 'The step response of a system', 'Extra example', 'EXTRA EXAMPLE',
  'An LTI system has $h(t)=4e^{-2t}u(t)$, with $t$ in s. The input is the step $x(t)=u(t)$.',
@@ -126,8 +126,8 @@ example(S, 'Convolving with impulses', 'Extra example', 'EXTRA EXAMPLE',
 
 
 tryit(S, 'Try it: convolution',
- '<p><b>Shows:</b> $x(\\tau)$ and the flipped, shifted $h(t-\\tau)$; their product; and the output $y(t)$ built up to the chosen $t$.</p><p><b>Change:</b> the pair of signals ($\\Pi*\\Pi$; the pair of Example 1.1; $e^{-2t}u(t)*\\Pi(t-\\tfrac12)$) and the shift $t$ (for Example 1.1 from $-2$ to $3$).</p><p><b>Predict, then check:</b> for Example 1.1 at $t=0.5$ the overlap is $[-0.5,\\,0.5]$ and $y=2$.</p>',
- [('conv-pulses', 'Example 1.1 as a sum with step $1$ ms', '$y(-0.5)=1.00$, $y(0.5)=2.00$, $y(1.5)=1.00$; area $4.000$'),
+ '<p><b>Shows:</b> $x(\\tau)$ and the flipped, shifted $h(t-\\tau)$; their product; and the output $y(t)$ built up to the chosen $t$.</p><p><b>Change:</b> the pair of signals ($\\Pi*\\Pi$; the pair of Example 2.1; $e^{-2t}u(t)*\\Pi(t-\\tfrac12)$) and the shift $t$ (for Example 2.1 from $-2$ to $3$).</p><p><b>Predict, then check:</b> for Example 2.1 at $t=0.5$ the overlap is $[-0.5,\\,0.5]$ and $y=2$.</p>',
+ [('conv-pulses', 'Example 2.1 as a sum with step $1$ ms', '$y(-0.5)=1.00$, $y(0.5)=2.00$, $y(1.5)=1.00$; area $4.000$'),
   ('impulse-sift', '$(t^2+1)$ times a pulse of area $1$ and width $\\varepsilon$ at $t=2$', '$5.083333$, $5.000833$, $5.000008$ for $\\varepsilon=1$, $0.1$, $0.01$; limit $5$'),
   ('lti-stable', 'Area of $|h|$ up to $T$ for $e^{-3t}u(t)$ and $u(t)$', '$0.3167$, $0.3333$, $0.3333$ for the exponential at $T=1$, $10$, $100$; $T$ for the step, so only the first is stable')],
- aside='Laboratory and code page of Section 1.1 on the course site; each program exists in MATLAB and Python.')
+ aside='Laboratory and code page of Section 2.1 on the course site; each program exists in MATLAB and Python.')

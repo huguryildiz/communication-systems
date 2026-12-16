@@ -809,12 +809,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 window.DRILL_M4 = [
 
-{ id:'m4-drill', module:'M4', nav:'Module 4 · practice questions',
-  title:'Module 4 — practice questions',
+{ id:'m4-drill', module:'M4', nav:'Module 5 · practice questions',
+  title:'Module 5 — practice questions',
   objective:'Thirty open-ended questions with worked solutions, in the form they are asked in.',
-  keywords:'practice questions module 4 probability random variable gaussian q function random process mean autocorrelation wide sense stationary power spectral density lti filter white noise bandpass noise in-phase quadrature noise equivalent bandwidth',
+  keywords:'practice questions module 5 probability random variable gaussian q function random process mean autocorrelation wide sense stationary power spectral density lti filter white noise bandpass noise in-phase quadrature noise equivalent bandwidth',
   steps:0, blocks:[
-  {t:'eyebrow', text:'Module 4 · Practice D4-01 … D4-30'},
+  {t:'eyebrow', text:'Module 5 · Practice D4-01 … D4-30'},
   {t:'title', text:'Practice questions'},
   {t:'small', html:'Work each question before opening its solution. Use these checks:<ul><li>Standardise a Gaussian with $\\sigma$, the square root of the variance.</li><li>Average over every random variable in the process, one at a time when they are independent.</li><li>A WSS process has a constant mean and an autocorrelation that depends on $\\tau$ alone.</li><li>White noise has the two-sided density $N_0/2$: integrate it over both the positive and the negative band.</li></ul>'},
   {t:'rule', short:true},

@@ -26,15 +26,17 @@ and must be backed up with the working copy.
 ## Facts
 
 - The artifact is `dist/Communication_Systems.html`, built by `build/build.js` from `build/src/*`.
-- Six modules, M0–M5 as declared in `build/src/80_content_core.js` (`CONTENT.MODULES`). M0 is the
-  orientation with textbook Chapter 1; M1–M5 follow Chapters 2–6 of Proakis and Salehi,
+- Six modules, shown to students as 1–6, with internal ids M0–M5 declared in
+  `build/src/80_content_core.js` (`CONTENT.MODULES`): displayed number = id + 1. Module 1 (M0) is the
+  orientation; Modules 1–6 follow Chapters 1–6 of Proakis and Salehi,
   *Fundamentals of Communication Systems*, 2nd edition. Chapter 7 onward belongs to the sibling
   course `digital-communications`. Addresses, sections and textbook anchors are declared once in
   `build/src/89_sections.js`.
 - Module 2 (amplitude modulation) is the reference design for the other modules. `TODO.md` carries
   the state of each module.
 - Textbook anchors are marked `PS` (for example PS 3.2.2). Course chapter `n` is textbook Chapter
-  `n+1`. The book's printed page number plus 21 is its page in `source/book.pdf`. The scan's text
+  `n`; section numbers still differ, so keep the mark. "Module k" in `DESIGN.md`, `TODO.md` and
+  `.claude/rules/` means the internal id `Mk`, shown to students as `k+1`. The book's printed page number plus 21 is its page in `source/book.pdf`. The scan's text
   layer is poor: read every equation from the page image.
 - Each teaching module has thirty practice questions. Past examinations (`source/exams/`, two years
   and a make-up) are the first source for them. Where they do not reach thirty, the rest are written

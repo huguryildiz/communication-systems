@@ -1,7 +1,7 @@
-# Section 4.1: review of probability
+# Section 5.1: review of probability
 part(1)
-S = '4.1 · Review of probability'
-opener('4.1', 'Review of probability', 'Events, random variables, the Gaussian density and its tail, two variables, and sums of many variables.',
+S = '5.1 · Review of probability'
+opener('5.1', 'Review of probability', 'Events, random variables, the Gaussian density and its tail, two variables, and sums of many variables.',
        ['PS 5.1.1', 'PS 5.1.2', 'PS 5.1.3', 'PS 5.1.4', 'PS 5.1.5', 'PS 5.1.6'])
 
 slide(S, 'Probability and conditional probability',
@@ -38,22 +38,22 @@ slide(S, "Total probability and Bayes' rule",
 
 G41 = 'Given $P(X=0)=0.4$ and $P(X=1)=0.6$. A $0$ is received as $1$ with probability $0.02$. A $1$ is received as $0$ with probability $0.05$.'
 F41 = [('(a)', 'Find $P(Y=1)$.'), ('(b)', 'Find $P(X=1|Y=1)$.'), ('(c)', 'Find the error probability $P_e$.')]
-example(S, 'Example 4.1: a binary channel', 'Example 4.1 · part 1 of 2', 'EXAMPLE 4.1', G41, F41, [0],
+example(S, 'Example 5.1: a binary channel', 'Example 5.1 · part 1 of 2', 'EXAMPLE 5.1', G41, F41, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Multiply along each path of the tree to get $P(X=x,\\,Y=y)$. Add the paths that end at $Y=1$.', 'tx sm')
  + step(1, r'P(Y=1|X=1)=1-0.05=0.95', 'A $1$ either arrives as $1$ or is flipped.', mt=4)
  + step(2, r'\begin{aligned}P(Y=1)&=P(X=0)\,P(Y=1|X=0)\\&\quad+P(X=1)\,P(Y=1|X=1)\\&=0.4\times0.02+0.6\times0.95\\&=0.008+0.570=\R{0.578}\end{aligned}', 'Total probability: two paths end at $Y=1$.', size=32),
  below=fig('treeEx', 600, 200, ''),
- aside='Example 4.1, part 1.')
+ aside='Example 5.1, part 1.')
 
-example(S, 'Example 4.1: a binary channel', 'Example 4.1 · part 2 of 2', 'EXAMPLE 4.1', G41, F41, [1, 2],
+example(S, 'Example 5.1: a binary channel', 'Example 5.1 · part 2 of 2', 'EXAMPLE 5.1', G41, F41, [1, 2],
  sol('SOLUTION (b), (c)')
  + step(3, r'\begin{aligned}P(X=1|Y=1)&=\frac{P(X=1)P(Y=1|X=1)}{P(Y=1)}\\&=\frac{0.570}{0.578}=\R{0.986}\end{aligned}', "Bayes' rule: the numerator is the one path from $X=1$ to $Y=1$.", mt=4, size=32)
  + step(4, r'\begin{aligned}P_e&=P(X=0)\,P(Y=1|X=0)+P(X=1)\,P(Y=0|X=1)\\&=0.008+0.6\times0.05=\R{0.038}\end{aligned}', 'An error is either path that changes the bit.', size=29)
  + p('<b>Check.</b> $P(Y=0)=0.392+0.030=0.422=1-0.578$. A received $1$ is wrong $1.4\\,\\%$ of the time.', 'tx sm', style='margin-top:6px')
  + err("Divide by $P(Y=1)=0.578$ in Bayes' rule, not by $P(X=1)=0.6$. The condition is $Y=1$."),
  below=fig('jointBars', 600, 200, ''),
- aside='Example 4.1, part 2. The red stems are the two ways a bit arrives wrong.')
+ aside='Example 5.1, part 2. The red stems are the two ways a bit arrives wrong.')
 
 slide(S, 'Random variables, CDF and PDF',
  cols(p('A <b>random variable</b> $X$ gives a number to each outcome. Its <b>cumulative distribution function</b> (CDF) is the probability that $X$ is at most $x$.')
@@ -98,22 +98,22 @@ slide(S, 'Standardising a Gaussian tail',
 
 G42 = 'A sensor voltage is $X\\sim\\mathcal N(2,9)$, in volts.'
 F42 = [('(a)', 'Find $P(X>8)$.'), ('(b)', 'Find $P(-1<X<5)$.')]
-example(S, 'Example 4.2: Gaussian probabilities', 'Example 4.2 · part 1 of 2', 'EXAMPLE 4.2', G42, F42, [0],
+example(S, 'Example 5.2: Gaussian probabilities', 'Example 5.2 · part 1 of 2', 'EXAMPLE 5.2', G42, F42, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Take $\\sigma$ as the square root of the variance. Write each event through $P(X>x)=Q\\big((x-m)/\\sigma\\big)$.', 'tx sm')
  + step(1, r'\sigma=\sqrt9=3\ \text{V}', 'The variance is $9$ V$^2$.', mt=4)
  + step(2, r'\begin{aligned}P(X>8)&=Q\Bigl(\frac{8-2}{3}\Bigr)=Q(2)\\&=\R{0.0228}\end{aligned}', 'Standardise; $Q(2)=0.02275$. About $2.3\\,\\%$ of the readings exceed $8$ V.')
  + err('Divide by $\\sigma=3$, not by the variance $9$. Dividing by $9$ gives $Q(0.67)=0.25$, eleven times too large.'),
  below=fig('exGaussT', 600, 200, ''),
- aside='Example 4.2, part 1. The red tail above 8 V starts two standard deviations above the mean.')
+ aside='Example 5.2, part 1. The red tail above 8 V starts two standard deviations above the mean.')
 
-example(S, 'Example 4.2: Gaussian probabilities', 'Example 4.2 · part 2 of 2', 'EXAMPLE 4.2', G42, F42, [1],
+example(S, 'Example 5.2: Gaussian probabilities', 'Example 5.2 · part 2 of 2', 'EXAMPLE 5.2', G42, F42, [1],
  sol('SOLUTION (b)')
  + step(3, r'\begin{aligned}P(-1<X<5)&=P(X>-1)-P(X>5)\\&=Q\Bigl(\frac{-1-2}{3}\Bigr)-Q\Bigl(\frac{5-2}{3}\Bigr)\\&=Q(-1)-Q(1)\end{aligned}', 'The event $X>-1$ contains $X>5$; their difference is $-1<X\\le5$, and $P(X=5)=0$.', mt=4, size=34)
  + step(4, r'Q(-1)-Q(1)=1-2Q(1)=1-2(0.1587)=\R{0.683}', 'Use $Q(-x)=1-Q(x)$ to make the argument positive.', size=34)
  + p('<b>Check.</b> The band runs from $m-\\sigma=-1$ to $m+\\sigma=5$. Every Gaussian holds $68.3\\,\\%$ of its probability within one standard deviation of its mean.', 'tx sm', style='margin-top:12px'),
  below=fig('exGaussB', 600, 200, ''),
- aside='Example 4.2, part 2.')
+ aside='Example 5.2, part 2.')
 
 slide(S, 'A function of a random variable (1/2)',
  cols(p('A random voltage often passes an amplifier with a gain and an offset. Then $Y=aX+b$, and we need the density of $Y$.')
@@ -154,22 +154,22 @@ slide(S, 'Correlation in a scatter of samples',
 
 G43 = '$X\\sim\\mathcal N(2,1)$ and $Y\\sim\\mathcal N(-1,4)$ are independent. Let $Z=X+Y$ and $W=2X-Y$.'
 F43 = [('(a)', 'Find $\\operatorname{COV}(W,Z)$.'), ('(b)', 'Find $\\rho_{W,Z}$.')]
-example(S, 'Example 4.3: covariance of two sums', 'Example 4.3 · part 1 of 2', 'EXAMPLE 4.3', G43, F43, [0],
+example(S, 'Example 5.3: covariance of two sums', 'Example 5.3 · part 1 of 2', 'EXAMPLE 5.3', G43, F43, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Find the means and second moments of $X$ and $Y$. Expand $E[WZ]$ term by term and subtract the product of the means.', 'tx sm')
  + step(1, r'\begin{aligned}E[Z]&=2+(-1)=1,\qquad E[W]=2(2)-(-1)=5\\E[X^2]&=\operatorname{VAR}(X)+(E[X])^2=1+4=5\\E[Y^2]&=4+1=5,\qquad E[XY]=E[X]E[Y]=-2\end{aligned}', 'The mean of a sum is the sum of the means. Independence gives $E[XY]=E[X]E[Y]$.', mt=4, size=30)
  + step(2, r'\begin{aligned}E[WZ]&=E[2X^2+2XY-XY-Y^2]\\&=2E[X^2]+E[XY]-E[Y^2]=10-2-5=3\end{aligned}', 'Expand $(2X-Y)(X+Y)$ and average each term.', size=30),
  below=fig('covXY', 600, 200, ''),
- aside='Example 4.3, part 1. The cloud of (X, Y) has no tilt.')
+ aside='Example 5.3, part 1. The cloud of (X, Y) has no tilt.')
 
-example(S, 'Example 4.3: covariance of two sums', 'Example 4.3 · part 2 of 2', 'EXAMPLE 4.3', G43, F43, [0, 1],
+example(S, 'Example 5.3: covariance of two sums', 'Example 5.3 · part 2 of 2', 'EXAMPLE 5.3', G43, F43, [0, 1],
  sol('SOLUTION (a), (b)')
  + step(3, r'\operatorname{COV}(W,Z)=E[WZ]-E[W]E[Z]=3-5\times1=\R{-2}', 'The definition, with the numbers of Steps 1 and 2.', mt=4, size=32)
  + step(4, r'\begin{aligned}\operatorname{VAR}(Z)&=1+4=5,\qquad\operatorname{VAR}(W)=2^2(1)+(-1)^2(4)=8\\\rho_{W,Z}&=\frac{-2}{\sqrt{5\times8}}=\R{-0.316}\end{aligned}', 'Independent terms add their variances, each times the square of its coefficient.', size=32)
  + p('<b>Check.</b> $|\\rho_{W,Z}|\\le1$. Also $E[W^2]=4E[X^2]-4E[XY]+E[Y^2]=20+8+5=33$, and $33-5^2=8$.', 'tx sm', style='margin-top:10px')
  + err('Use $E[WZ]-E[W]E[Z]=-2$, not $E[WZ]=3$, for the covariance. The product of the means, $5$, must be taken away.'),
  below=fig('covZW', 600, 200, ''),
- aside='Example 4.3, part 2. The cloud of (Z, W) tilts slightly down.')
+ aside='Example 5.3, part 2. The cloud of (Z, W) tilts slightly down.')
 
 example(S, 'Uncorrelated but not independent', 'Extra example', 'EXTRA EXAMPLE',
  '$X_1$ and $X_2$ are independent. Each is $+1$ or $-1$ with probability $\\tfrac12$. Let $U=X_1+X_2$ and $V=X_1-X_2$.',
@@ -218,7 +218,7 @@ example(S, 'A bit in Gaussian noise', 'Extra example', 'EXTRA EXAMPLE',
 tryit(S, 'Try it: probability on the course site',
  '<p><b>Laboratory: sums of random variables.</b> Pick a variable (uniform, Bernoulli or a die) and the number of terms $n$. Compare the distribution of the average and its tail with the Gaussian of the same mean and variance.</p>'
  '<p><b>Change:</b> raise $n$ from $1$ to $12$ and watch the tail approach $Q$.</p>',
- [('A binary channel', 'Example 4.1 by total probability and Bayes\' rule, then a million random bits.', '$P(Y=1)=0.578$, $P(X=1|Y=1)=0.986$, $P_e=0.038$'),
-  ('Gaussian probabilities by integration', 'Integrates the density of $\\mathcal N(2,9)$ over each event of Example 4.2.', '$P(X>8)=0.0228$, $P(-1<X<5)=0.6827$, $P(|X-2|>6)=0.0455$'),
+ [('A binary channel', 'Example 5.1 by total probability and Bayes\' rule, then a million random bits.', '$P(Y=1)=0.578$, $P(X=1|Y=1)=0.986$, $P_e=0.038$'),
+  ('Gaussian probabilities by integration', 'Integrates the density of $\\mathcal N(2,9)$ over each event of Example 5.2.', '$P(X>8)=0.0228$, $P(-1<X<5)=0.6827$, $P(|X-2|>6)=0.0455$'),
   ('The variance of an average', 'Averages $n$ uniforms on $[0,1]$ and compares with $1/(12n)$.', '$n=1$: $0.0833$; $n=4$: $0.0208$; $n=12$: $0.0069$')],
  aside='The laboratory runs on the course site. The Python programs run there; the MATLAB versions run in MATLAB.')

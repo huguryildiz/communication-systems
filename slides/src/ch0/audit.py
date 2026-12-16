@@ -1,4 +1,4 @@
-"""Recompute every number on the Chapter 0 slides. Run from the repository root:
+"""Recompute every number on the Chapter 1 slides. Run from the repository root:
    .venv/bin/python slides/src/ch0/audit.py
 It needs src/c0.body.html, so build the deck first. Each check prints PASS/FAIL with its slide.
 The course's own checks of the shared examples (verify/scenes_m0.py) run first. A last sweep lists
@@ -86,12 +86,12 @@ close(s, 'lambda at 1 MHz (m)', C / 1e6, 300); close(s, 'L_min at 1 MHz (m)', C 
 close(s, 'lambda at 3 kHz (m)', C / 3e3, 1e5, '100000'); close(s, 'L_min at 3 kHz (km)', C / 3e3 / 10 / 1e3, 10)
 ok(s, 'figure points: 3 kHz -> 10 km and 1 MHz -> 30 m lie on lambda/10', abs(C / 3e3 / 10 - 1e4) < 1e-6 and abs(C / 1e6 / 10 - 30) < 1e-9)
 
-s = slide('Example 0.1')
+s = slide('Example 1.1')
 close(s, 'f_c in Hz', 100 * 1e6, 1e8, '100000000'); close(s, 'lambda (m)', C / 1e8, 3); close(s, 'L_min (m)', C / 1e8 / 10, 0.3)
 close(s, 'check: ratio of frequencies', 100e6 / 1e6, 100); close(s, 'check: 30 m / 100', 30 / 100, 0.3)
 close(s, 'common error: lambda with f_c = 100 is a million times too long', (C / 100) / (C / 1e8), 1e6, '1000000')
 
-s = slide('Example 0.2')
+s = slide('Example 1.2')
 close(s, 'lambda at 4 kHz (m)', C / 4e3, 75000, '75000'); close(s, 'L_min at 4 kHz (km)', C / 4e3 / 10 / 1e3, 7.5)
 close(s, 'lambda at 900 MHz (m)', C / 9e8, 1 / 3, '0.333', tol=1e-12); close(s, 'L_min at 900 MHz (cm)', C / 9e8 / 10 * 100, 3.3, '3.3', tol=0.02)
 close(s, 'L_min at 900 MHz is 1/30 m', C / 9e8 / 10, 1 / 30, '0.0333', tol=1e-12)
@@ -106,13 +106,13 @@ ok(s, 'band edges are decades: 3 kHz x 10^k for k = 0..8', all(abs(3e3 * 10 ** k
 CHECKED.update({'30', '300', '0.3', '3', '2', '10'})   # band edges and the stated 30 MHz, 10 GHz, 2 dB/km at 30 GHz (stated, not derived)
 
 def delta(f): return 250 / math.sqrt(f)          # seawater skin depth in metres, f in hertz
-s = slide('Example 0.3')
+s = slide('Example 1.3')
 close(s, 'f in Hz', 10e3, 1e4, '10000'); close(s, 'sqrt f', math.sqrt(1e4), 100); close(s, 'delta at 10 kHz (m)', delta(1e4), 2.5)
 close(s, 'common error: 250/sqrt(10) (m)', 250 / math.sqrt(10), 79)
 ok(s, 'figure point 10 kHz -> 2.5 m lies on 250/sqrt(f)', abs(delta(1e4) - 2.5) < 1e-12)
 CHECKED.update({'250'})
 
-s = slide('Example 0.4')
+s = slide('Example 1.4')
 close(s, 'd / delta', 10 / delta(1e4), 4); close(s, 'amplitude factor e^-4', math.exp(-4), 0.018)
 close(s, 'loss in dB, 20 log10 (A(0)/A(d)) = 20 log10 e^4', 20 * math.log10(1 / math.exp(-4)), 34.7)
 close(s, '80 log10 e', 80 * math.log10(math.e), 34.7); CHECKED.add('80')

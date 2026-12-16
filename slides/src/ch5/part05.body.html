@@ -2,20 +2,20 @@
  <div class="hd"><p class="eb" style="display:none">Comparison of analog modulation systems</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 5 &nbsp;•&nbsp; Effect of Noise on Analog Communication Systems</p>
+   <p class="op-eb">CHAPTER 6 &nbsp;•&nbsp; Effect of Noise on Analog Communication Systems</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 5.5</p>
+   <p class="op-n">Section 6.5</p>
    <p class="op-t" style="margin-top:20px">Comparison of analog modulation systems</p>
    <p class="op-s">Three measures rank the systems: the bandwidth they use, the power they need, and the receiver they ask for.</p>
    <div class="gvs"><p class="gv">PS 6.3</p></div>
   </div>
   <p class="bignum">5</p>
  </div>
- <aside>Section 5.5: Comparison of analog modulation systems.</aside>
+ <aside>Section 6.5: Comparison of analog modulation systems.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>Bandwidth efficiency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>Bandwidth efficiency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 640px;gap:44px;align-items:center"><div><p class="tx">Three measures compare the analog systems: bandwidth, power and ease of implementation. Bandwidth comes first.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">B_T=\begin{cases}W,&amp;\text{SSB}\\2W,&amp;\text{DSB-SC, AM}\\2(\beta+1)W,&amp;\text{FM, PM}\end{cases}</div><p class="ann" style="margin-top:4px">VSB lies between SSB and DSB-SC. The FM value is Carson's rule.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">\frac{W}{B_T}=1,\quad\frac12,\quad\frac{1}{2(\beta+1)}</div><p class="ann" style="margin-top:4px">The <b>bandwidth efficiency</b> <span class="m">W/B_T</span> is the share of the channel the message itself would fill. A busy band, such as short-wave radio, favours SSB.</p></div></div></div></div><p class="tx sm f"><b>Example.</b> A <span class="m">120</span> kHz channel carries <span class="m">W=8</span> kHz by FM: <span class="m">2(\beta+1)\times8=120</span> gives <span class="m">\beta+1=7.5</span>, so the largest index is <span class="m">\beta=6.5</span>.</p></div><div><div class="fg ctl" style=""><svg data-fig="cmpBw" width="640" height="380" viewBox="0 0 640 380" style="display:block" aria-label="Transmission bandwidth over message bandwidth: SSB 1, DSB-SC and AM 2, FM 2(\beta+1): 6 at \beta=2 and 12 at \beta=5."></svg><p class="cap">Transmission bandwidth over message bandwidth: SSB <span class="m">1</span>, DSB-SC and AM <span class="m">2</span>, FM <span class="m">2(\beta+1)</span>: <span class="m">6</span> at <span class="m">\beta=2</span> and <span class="m">12</span> at <span class="m">\beta=5</span>.</p></div></div></div>
  </div>
@@ -23,15 +23,15 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>Power efficiency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>Power efficiency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-<div style="display:grid;grid-template-columns:1fr 640px;gap:44px;align-items:center"><div><p class="tx">The second measure is the output SNR each system gives at the same received power, as a gain over <span class="m">(S/N)_b</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\frac{(S/N)_o}{(S/N)_b}=\begin{cases}1,&amp;\text{DSB-SC, SSB}\\\eta&lt;1,&amp;\text{AM}\\3\beta_f^2P_{m_n},&amp;\text{FM above threshold}\end{cases}</div><p class="ann" style="margin-top:4px">The key results of 5.1 to 5.3.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\frac{P_{T,\text{AM}}}{P_{T,\text{SSB}}}=\frac{1}{\eta},\qquad \frac{P_{T,\text{FM}}}{P_{T,\text{SSB}}}=\frac{1}{3\beta_f^2P_{m_n}}</div><p class="ann" style="margin-top:4px"><span class="m">(S/N)_b</span> grows in step with <span class="m">P_T</span>, so a system with gain <span class="m">g</span> needs <span class="m">1/g</span> times the power of a system with gain <span class="m">1</span>.</p></div></div></div><div class="tbox ctl green" style=""><p class="tab">Result</p><div class="tbody"><p>Above threshold and with <span class="m">3\beta_f^2P_{m_n}&gt;1</span>, FM is the most power-efficient and AM the least. FM pays for it in bandwidth. A narrowband FM link with <span class="m">3\beta_f^2P_{m_n}&lt;1</span> is worse than baseband.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="cmpSnr" width="640" height="400" viewBox="0 0 640 400" style="display:block" aria-label="(S/N)_o of a tone against (S/N)_b: SSB and DSB-SC (green), AM with a=1 (amber, dashed), FM for \beta=2 and \beta=5, dotted below threshold."></svg><p class="cap"><span class="m">(S/N)_o</span> of a tone against <span class="m">(S/N)_b</span>: SSB and DSB-SC (green), AM with <span class="m">a=1</span> (amber, dashed), FM for <span class="m">\beta=2</span> and <span class="m">\beta=5</span>, dotted below threshold.</p></div><p class="tx sm f" style="margin-top:8px"><b>Example.</b> A tone by AM, <span class="m">a=1</span>, or by FM, <span class="m">\beta=5</span>: gains <span class="m">\tfrac13</span> and <span class="m">37.5</span>. Above threshold, FM needs <span class="m">1/112.5</span> of the AM power, <span class="m">20.5</span> dB less.</p></div></div>
+<div style="display:grid;grid-template-columns:1fr 640px;gap:44px;align-items:center"><div><p class="tx">The second measure is the output SNR each system gives at the same received power, as a gain over <span class="m">(S/N)_b</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\frac{(S/N)_o}{(S/N)_b}=\begin{cases}1,&amp;\text{DSB-SC, SSB}\\\eta&lt;1,&amp;\text{AM}\\3\beta_f^2P_{m_n},&amp;\text{FM above threshold}\end{cases}</div><p class="ann" style="margin-top:4px">The key results of 6.1 to 6.3.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:30px;margin:0">\frac{P_{T,\text{AM}}}{P_{T,\text{SSB}}}=\frac{1}{\eta},\qquad \frac{P_{T,\text{FM}}}{P_{T,\text{SSB}}}=\frac{1}{3\beta_f^2P_{m_n}}</div><p class="ann" style="margin-top:4px"><span class="m">(S/N)_b</span> grows in step with <span class="m">P_T</span>, so a system with gain <span class="m">g</span> needs <span class="m">1/g</span> times the power of a system with gain <span class="m">1</span>.</p></div></div></div><div class="tbox ctl green" style=""><p class="tab">Result</p><div class="tbody"><p>Above threshold and with <span class="m">3\beta_f^2P_{m_n}&gt;1</span>, FM is the most power-efficient and AM the least. FM pays for it in bandwidth. A narrowband FM link with <span class="m">3\beta_f^2P_{m_n}&lt;1</span> is worse than baseband.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="cmpSnr" width="640" height="400" viewBox="0 0 640 400" style="display:block" aria-label="(S/N)_o of a tone against (S/N)_b: SSB and DSB-SC (green), AM with a=1 (amber, dashed), FM for \beta=2 and \beta=5, dotted below threshold."></svg><p class="cap"><span class="m">(S/N)_o</span> of a tone against <span class="m">(S/N)_b</span>: SSB and DSB-SC (green), AM with <span class="m">a=1</span> (amber, dashed), FM for <span class="m">\beta=2</span> and <span class="m">\beta=5</span>, dotted below threshold.</p></div><p class="tx sm f" style="margin-top:8px"><b>Example.</b> A tone by AM, <span class="m">a=1</span>, or by FM, <span class="m">\beta=5</span>: gains <span class="m">\tfrac13</span> and <span class="m">37.5</span>. Above threshold, FM needs <span class="m">1/112.5</span> of the AM power, <span class="m">20.5</span> dB less.</p></div></div>
  </div>
  <aside>PS 6.3. Power efficiency.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>Ease of implementation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>Ease of implementation</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:start"><div><p class="tx">The third measure is the receiver each system needs.</p><div class="ctl grp"><div class="tbox ctl " style=""><p class="tab">Conventional AM</p><div class="tbody"><p>The envelope detector needs no locally generated carrier. One transmitter serves many cheap receivers, so broadcast AM spends power on the carrier.</p></div></div><div class="tbox ctl " style=""><p class="tab">DSB-SC and SSB</p><div class="tbody"><p>A phase error multiplies the DSB-SC output SNR by <span class="m">\cos^2\phi</span>, so the receiver must recover the carrier. In SSB a phase error mixes in <span class="m">\hat m(t)</span> and distorts the message. SSB also needs a sharp sideband filter.</p></div></div><div class="tbox ctl green" style=""><p class="tab">FM</p><div class="tbody"><p>The message is in the phase. A limiter removes amplitude changes, and the transmitter amplifier may be nonlinear.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="cmpImpl" width="760" height="560" viewBox="0 0 760 560" style="display:block" aria-label="Three receivers. AM: a diode and an RC filter. DSB-SC and SSB: a local carrier in phase, from a phase-locked loop. FM: a limiter and a discriminator."></svg><p class="cap">Three receivers. AM: a diode and an <span class="m">RC</span> filter. DSB-SC and SSB: a local carrier in phase, from a phase-locked loop. FM: a limiter and a discriminator.</p></div></div></div>
  </div>
@@ -39,11 +39,11 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>Example 5.7: AM, SSB and FM in one channel</h2><p class="st">Example 5.7 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>Example 6.7: AM, SSB and FM in one channel</h2><p class="st">Example 6.7 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 5.7</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 6.7</p></div>
    <p class="gx">A message with <span class="m">W=8</span> kHz and <span class="m">P_{m_n}=0.2</span> is sent with <span class="m">P_T=5</span> kW over a <span class="m">120</span> kHz channel. The loss is <span class="m">80</span> dB, and <span class="m">N_0/2=10^{-12}</span> W/Hz.</p>
    <p class="q on"><b>(a)</b> Find <span class="m">(S/N)_b</span>, and <span class="m">(S/N)_o</span> for SSB and for AM with <span class="m">a=0.9</span>.</p><p class="q"><b>(b)</b> Find <span class="m">(S/N)_o</span> for FM with the largest <span class="m">\beta</span> the channel allows.</p>
   </div>
@@ -52,15 +52,15 @@
   </div>
  </div>
  </div>
- <aside>Example 5.7, part 1. PS 6.3.</aside>
+ <aside>Example 6.7, part 1. PS 6.3.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>Example 5.7: AM, SSB and FM in one channel</h2><p class="st">Example 5.7 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>Example 6.7: AM, SSB and FM in one channel</h2><p class="st">Example 6.7 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 5.7</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 6.7</p></div>
    <p class="gx">A message with <span class="m">W=8</span> kHz and <span class="m">P_{m_n}=0.2</span> is sent with <span class="m">P_T=5</span> kW over a <span class="m">120</span> kHz channel. The loss is <span class="m">80</span> dB, and <span class="m">N_0/2=10^{-12}</span> W/Hz.</p>
    <p class="q"><b>(a)</b> Find <span class="m">(S/N)_b</span>, and <span class="m">(S/N)_o</span> for SSB and for AM with <span class="m">a=0.9</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">(S/N)_o</span> for FM with the largest <span class="m">\beta</span> the channel allows.</p>
   </div>
@@ -69,11 +69,11 @@
   </div>
  </div>
  </div>
- <aside>Example 5.7, part 2.</aside>
+ <aside>Example 6.7, part 2.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>One target, three systems</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>One target, three systems</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -90,7 +90,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>A channel shared or spent</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>A channel shared or spent</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -107,7 +107,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 5 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">5.5 · Comparison of analog modulation systems</p></div><h2>The baseband SNR each system needs</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 6 &nbsp;|&nbsp; Effect of Noise on Analog Communication Systems</p><p class="eb">6.5 · Comparison of analog modulation systems</p></div><h2>The baseband SNR each system needs</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">

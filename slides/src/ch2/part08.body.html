@@ -2,20 +2,20 @@
  <div class="hd"><p class="eb" style="display:none">AM radio broadcasting</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Amplitude Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.8</p>
+   <p class="op-n">Section 3.8</p>
    <p class="op-t" style="margin-top:20px">AM radio broadcasting</p>
    <p class="op-s">The superheterodyne receiver: every station moved to one fixed frequency, and the image that comes with it.</p>
    <div class="gvs"><p class="gv">PS 3.5</p></div>
   </div>
   <p class="bignum">8</p>
  </div>
- <aside>Section 2.8: AM radio broadcasting.</aside>
+ <aside>Section 3.8: AM radio broadcasting.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>The superheterodyne receiver</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>The superheterodyne receiver</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 720px;gap:36px;align-items:center"><div><p class="tx sm">A radio must pick one station out of many. The <b>superheterodyne</b> receiver first moves the chosen station to one fixed frequency.</p><div class="ctl grp"><div class="nstep f" style="margin-top:4px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:29px;margin:0">\begin{aligned}\cos(2\pi f_ct)\cos(2\pi f_{LO}t)&amp;=\tfrac12\cos\big(2\pi(f_{LO}-f_c)t\big)\\&amp;\quad+\tfrac12\cos\big(2\pi(f_{LO}+f_c)t\big)\end{aligned}</div><p class="ann" style="margin-top:4px">The <b>mixer</b> multiplies the station by a <b>local oscillator</b> (LO) at <span class="m">f_{LO}</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">f_{LO}-f_c=f_{IF}\ \Rightarrow\ \R{f_{LO}=f_c+f_{IF}},\qquad f_{IF}=455\ \text{kHz}</div><p class="ann" style="margin-top:4px">The LO sits above the station (<b>high-side injection</b>). Tuning moves <span class="m">f_{LO}</span> with <span class="m">f_c</span>, so the difference stays at <span class="m">f_{IF}</span>; the sum <span class="m">2f_c+f_{IF}</span> is filtered out.</p></div></div></div><div class="tbox ctl  f" style=""><p class="tab">The fixed IF stage</p><div class="tbody"><p>The <b>intermediate frequency</b> (IF) amplifier is a fixed filter about <span class="m">10</span> kHz wide, one AM station. An envelope detector follows it.</p></div></div></div><p class="tx sm f" style="margin-top:10px"><b>Example.</b> Tuned to <span class="m">1000</span> kHz: <span class="m">f_{LO}=1000+455=1455</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="superhet" width="720" height="320" viewBox="0 0 720 320" style="display:block" aria-label="Automatic volume control (AVC) sets the IF gain from the detector output."></svg><p class="cap">Automatic volume control (AVC) sets the IF gain from the detector output.</p></div></div></div>
  </div>
@@ -23,7 +23,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>The image frequency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>The image frequency</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 720px;gap:36px;align-items:center"><div><p class="tx sm">The difference term of the mixer depends only on <span class="m">|f-f_{LO}|</span>. A station on the other side of the oscillator also lands at <span class="m">f_{IF}</span>.</p><div class="eqb ctl" style=""><div class="M" style="font-size:36px">f_c=f_{LO}-f_{IF},\qquad f_c^{\prime}=f_{LO}+f_{IF}=\R{f_c+2f_{IF}}</div><p class="ann">the <b>image frequency</b>: the IF filter cannot tell it from the wanted one</p></div><p class="tx sm">So the image must be stopped before the mixer, by the radio-frequency (RF) filter centred on <span class="m">f_c</span>. The image lies <span class="m">2f_{IF}</span> away.</p><div class="ctl grp"><div class="eqb ctl" style=""><div class="M" style="font-size:36px">B_c&lt;B_{RF}&lt;2f_{IF}</div><p class="ann">design rule: pass the station of width <span class="m">B_c</span>; keep the RF band well short of the image</p></div><div class="tbox ctl  f" style=""><p class="tab">Two filters</p><div class="tbody"><p>The RF filter can be wide; how far it weakens the image depends on its shape. The narrow filter at the fixed IF removes adjacent channels.</p></div></div></div><p class="tx sm f" style="margin-top:8px"><b>Example.</b> Tuned to <span class="m">700</span> kHz: image at <span class="m">700+910=1610</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="image" width="720" height="420" viewBox="0 0 720 420" style="display:block" aria-label="Tuned to 1000 kHz: IF filter at 455, RF filter around the station, LO at 1455, image at 1910 kHz. Widths not to scale."></svg><p class="cap">Tuned to <span class="m">1000</span> kHz: IF filter at <span class="m">455</span>, RF filter around the station, LO at <span class="m">1455</span>, image at <span class="m">1910</span> kHz. Widths not to scale.</p></div></div></div>
  </div>
@@ -31,11 +31,11 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Example 2.7: planning a receiver</h2><p class="st">Example 2.7 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>Example 3.7: planning a receiver</h2><p class="st">Example 3.7 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.7</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.7</p></div>
    <p class="gx">An AM receiver with <span class="m">f_{IF}=455</span> kHz covers <span class="m">540</span> to <span class="m">1600</span> kHz and is tuned to <span class="m">1200</span> kHz.</p>
    <p class="q on"><b>(a)</b> Find the oscillator frequency, the image, and the RF bandwidth the design rule allows.</p><p class="q"><b>(b)</b> Find the range the oscillator must cover, above and below the station.</p>
   </div>
@@ -44,15 +44,15 @@
   </div>
  </div>
  </div>
- <aside>Example 2.7, part 1.</aside>
+ <aside>Example 3.7, part 1.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Example 2.7: planning a receiver</h2><p class="st">Example 2.7 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>Example 3.7: planning a receiver</h2><p class="st">Example 3.7 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.7</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 3.7</p></div>
    <p class="gx">An AM receiver with <span class="m">f_{IF}=455</span> kHz covers <span class="m">540</span> to <span class="m">1600</span> kHz and is tuned to <span class="m">1200</span> kHz.</p>
    <p class="q"><b>(a)</b> Find the oscillator frequency, the image, and the RF bandwidth the design rule allows.</p><p class="q on"><b>(b)</b> Find the range the oscillator must cover, above and below the station.</p>
   </div>
@@ -61,11 +61,11 @@
   </div>
  </div>
  </div>
- <aside>Example 2.7, part 2.</aside>
+ <aside>Example 3.7, part 2.</aside>
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>A short-wave receiver</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>A short-wave receiver</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -82,7 +82,7 @@
 </section>
 
 <section class="slide tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.8 · AM radio broadcasting</p></div><h2>Which station is the image?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.8 · AM radio broadcasting</p></div><h2>Which station is the image?</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -102,20 +102,20 @@
  <div class="hd"><p class="eb" style="display:none">Summary</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
+   <p class="op-eb">CHAPTER 3 &nbsp;•&nbsp; Amplitude Modulation</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.9</p>
+   <p class="op-n">Section 3.9</p>
    <p class="op-t" style="margin-top:20px">Summary</p>
    <p class="op-s">One message sent four ways, six quick predictions, and the results the next chapters use.</p>
    <div class="gvs"><p class="gv">PS 3.2</p><p class="gv">PS 3.3</p><p class="gv">PS 3.4</p><p class="gv">PS 3.5</p></div>
   </div>
   <p class="bignum">9</p>
  </div>
- <aside>Section 2.9: Summary.</aside>
+ <aside>Section 3.9: Summary.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>The AM family: DSB-SC</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>The AM family: DSB-SC</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
 <div style="display:grid;grid-template-columns:660px 1fr;gap:40px;align-items:start"><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="famTd" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="The chapter message on a carrier at 8 kHz."></svg><p class="cap">The chapter message on a carrier at <span class="m">8</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="famFd" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="A separate spectrum sketch: W=5 kHz at f_c=20 kHz, f&gt;0."></svg><p class="cap">A separate spectrum sketch: <span class="m">W=5</span> kHz at <span class="m">f_c=20</span> kHz, <span class="m">f&gt;0</span>.</p></div></div></div><div><div class="ctl tblw"><table class="tbl2"><tr><th>Step</th><th>DSB-SC</th></tr><tr><td>Wave</td><td><span class="m">s(t)=A_c\,m(t)\cos(2\pi f_ct)</span>; the phase jumps by <span class="m">\pi</span> each time <span class="m">m(t)</span> changes sign</td></tr><tr><td>Spectrum</td><td><span class="m">S(f)=\tfrac{A_c}{2}[M(f-f_c)+M(f+f_c)]</span>; no carrier line for a message of zero mean</td></tr><tr><td>Bandwidth</td><td><span class="m">B_T=2W</span></td></tr><tr><td>Power</td><td><span class="m">P_s=A_c^2P_m/2</span>, all in the sidebands</td></tr><tr><td>Modulator</td><td>product device: balanced modulator or ring modulator</td></tr><tr><td>Demodulator</td><td>coherent: multiply by <span class="m">\cos(2\pi f_ct+\phi)</span>, lowpass; output <span class="m">\tfrac{A_c}{2}m(t)\cos\phi</span>; carrier from a Costas or squaring loop</td></tr></table></div></div></div>
  </div>
@@ -123,7 +123,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>The AM family: Conventional AM</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>The AM family: Conventional AM</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
 <div style="display:grid;grid-template-columns:660px 1fr;gap:40px;align-items:start"><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="famTa" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="The chapter message on a carrier at 8 kHz."></svg><p class="cap">The chapter message on a carrier at <span class="m">8</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="famFa" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="A separate spectrum sketch: W=5 kHz at f_c=20 kHz, f&gt;0."></svg><p class="cap">A separate spectrum sketch: <span class="m">W=5</span> kHz at <span class="m">f_c=20</span> kHz, <span class="m">f&gt;0</span>.</p></div></div></div><div><div class="ctl tblw"><table class="tbl2"><tr><th>Step</th><th>Conventional AM</th></tr><tr><td>Wave</td><td><span class="m">s(t)=A_c[1+a\,m_n(t)]\cos(2\pi f_ct)</span>; envelope <span class="m">A_c[1+a\,m_n(t)]</span> for <span class="m">a\le1</span></td></tr><tr><td>Spectrum</td><td><span class="m">\tfrac{A_c}{2}[\delta(f-f_c)+\delta(f+f_c)]+\tfrac{A_ca}{2}[M_n(f-f_c)+M_n(f+f_c)]</span></td></tr><tr><td>Bandwidth</td><td><span class="m">B_T=2W</span></td></tr><tr><td>Power</td><td><span class="m">P_s=\tfrac{A_c^2}{2}(1+a^2P_{m_n})</span>; <span class="m">\eta=\tfrac{a^2P_{m_n}}{1+a^2P_{m_n}}\le\tfrac13</span> for one tone with <span class="m">a\le1</span></td></tr><tr><td>Modulator</td><td>power-law or switching modulator and a bandpass filter at <span class="m">f_c</span> (<span class="m">f_c&gt;3W</span> for the square law)</td></tr><tr><td>Demodulator</td><td>envelope detector, diode and <span class="m">RC</span> with <span class="m">1/f_c\ll RC\ll1/W</span>; needs <span class="m">1+a\,m_n(t)\ge0</span>, true for <span class="m">a\le1</span></td></tr></table></div></div></div>
  </div>
@@ -131,7 +131,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>The AM family: SSB</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>The AM family: SSB</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
 <div style="display:grid;grid-template-columns:660px 1fr;gap:40px;align-items:start"><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="famTs" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="The chapter message on a carrier at 8 kHz."></svg><p class="cap">The chapter message on a carrier at <span class="m">8</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="famFs" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="A separate spectrum sketch: W=5 kHz at f_c=20 kHz, f&gt;0."></svg><p class="cap">A separate spectrum sketch: <span class="m">W=5</span> kHz at <span class="m">f_c=20</span> kHz, <span class="m">f&gt;0</span>.</p></div></div></div><div><div class="ctl tblw"><table class="tbl2"><tr><th>Step</th><th>SSB</th></tr><tr><td>Wave</td><td><span class="m">s(t)=A_cm(t)\cos(2\pi f_ct)\mp A_c\hat m(t)\sin(2\pi f_ct)</span>; minus for the USB</td></tr><tr><td>Spectrum</td><td><span class="m">A_cM(f-f_c)u(f-f_c)+A_cM(f+f_c)u(-f-f_c)</span> for the USB</td></tr><tr><td>Bandwidth</td><td><span class="m">B_T=W</span></td></tr><tr><td>Power</td><td><span class="m">P_s=A_c^2P_m</span>, since <span class="m">P_{\hat m}=P_m</span> for a message with no DC term</td></tr><tr><td>Modulator</td><td>filter method (DSB-SC and a sharp filter) or phase-shift modulator</td></tr><tr><td>Demodulator</td><td>coherent, from a pilot or careful tuning; USB output <span class="m">\tfrac{A_c}{2}[m\cos\phi+\hat m\sin\phi]</span>, the sign flips for the LSB; a small frequency error moves every line by <span class="m">\Delta f</span></td></tr></table></div></div></div>
  </div>
@@ -139,7 +139,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>The AM family: VSB</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>The AM family: VSB</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
 <div style="display:grid;grid-template-columns:660px 1fr;gap:40px;align-items:start"><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="famTv" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="The chapter message on a carrier at 8 kHz, f_a=1 kHz."></svg><p class="cap">The chapter message on a carrier at <span class="m">8</span> kHz, <span class="m">f_a=1</span> kHz.</p></div><div class="fg ctl" style=""><svg data-fig="famFv" width="660" height="300" viewBox="0 0 660 300" style="display:block" aria-label="A separate spectrum sketch: W=5 kHz at f_c=20 kHz, f&gt;0, f_a=1.5 kHz."></svg><p class="cap">A separate spectrum sketch: <span class="m">W=5</span> kHz at <span class="m">f_c=20</span> kHz, <span class="m">f&gt;0</span>, <span class="m">f_a=1.5</span> kHz.</p></div></div></div><div><div class="ctl tblw"><table class="tbl2"><tr><th>Step</th><th>VSB</th></tr><tr><td>Wave</td><td>a DSB-SC wave through a filter <span class="m">H(f)</span> that keeps one sideband and a vestige of width <span class="m">f_a</span></td></tr><tr><td>Spectrum</td><td><span class="m">S(f)=\tfrac{A_c}{2}[M(f-f_c)+M(f+f_c)]H(f)</span></td></tr><tr><td>Bandwidth</td><td><span class="m">B_T=W+f_a</span></td></tr><tr><td>Power</td><td>the sum of the powers of the components the filter keeps</td></tr><tr><td>Modulator</td><td>DSB-SC modulator, then the VSB filter with <span class="m">H(f-f_c)+H(f+f_c)</span> constant for <span class="m">|f|\le W</span></td></tr><tr><td>Demodulator</td><td>coherent; analogue television sends a large carrier, so an envelope detector works closely enough</td></tr></table></div></div></div>
  </div>
@@ -147,7 +147,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>The trade between bandwidth, power and receiver</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>The trade between bandwidth, power and receiver</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start"><div><div class="ctl tblw"><table class="tbl2"><tr><th>Kind</th><th><span class="m">B_T</span></th><th>Power in the message</th><th>Receiver</th></tr><tr><td>DSB-SC</td><td><span class="m">2W</span></td><td>all</td><td>coherent</td></tr><tr><td>Conventional AM</td><td><span class="m">2W</span></td><td>at most <span class="m">\tfrac13</span> for one tone, <span class="m">a\le1</span></td><td>envelope detector</td></tr><tr><td>SSB</td><td><span class="m">W</span></td><td>all, less any pilot</td><td>coherent, pilot or tuning</td></tr><tr><td>VSB</td><td><span class="m">W+f_a</span></td><td>all, or a large carrier for TV</td><td>coherent, or envelope</td></tr></table></div></div><div><div class="tbox ctl green" style=""><p class="tab">The trade</p><div class="tbody"><p>Bandwidth, power and receiver cost cannot all be small at once. Broadcasting pays in power to keep receivers simple. Point-to-point links pay in receiver cost to save power and bandwidth.</p></div></div><p class="tx sm f" style="margin-top:20px"><b>Example.</b> A receiver with only a diode and an <span class="m">RC</span> circuit can demodulate conventional AM with <span class="m">a\le1</span>, because <span class="m">A_c[1+a\,m_n(t)]</span> then follows the message.</p></div></div>
  </div>
@@ -155,17 +155,17 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>Summary of results (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>Summary of results (1/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
 <div class="ctl tblw"><table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr><tr><td>Multiplying by <span class="m">\cos(2\pi f_ct)</span></td><td>moves a spectrum to <span class="m">\pm f_c</span> with half the height: <span class="m">m(t)\cos(2\pi f_ct)\leftrightarrow\tfrac12M(f-f_c)+\tfrac12M(f+f_c)</span></td><td style="white-space:nowrap">PS 2.3.2, 3.2.1</td></tr><tr><td>DSB-SC bandwidth and power</td><td><span class="m">B_T=2W</span> and <span class="m">P_s=A_c^2P_m/2</span></td><td style="white-space:nowrap">PS 3.2.1</td></tr><tr><td>Phase error in DSB-SC</td><td>output <span class="m">\tfrac{A_c}{2}m(t)\cos\phi</span>; zero at <span class="m">\phi=90^\circ</span></td><td style="white-space:nowrap">PS 3.2.1</td></tr><tr><td>Envelope detection of AM</td><td>works for <span class="m">a\le1</span>, so that <span class="m">1+a\,m_n(t)\ge0</span>; envelope <span class="m">A_c[1+a\,m_n(t)]</span></td><td style="white-space:nowrap">PS 3.2.2</td></tr><tr><td>AM efficiency</td><td><span class="m">\eta=a^2P_{m_n}/(1+a^2P_{m_n})</span>; for one tone and <span class="m">a\le1</span> at most <span class="m">\tfrac13</span>, at <span class="m">a=1</span></td><td style="white-space:nowrap">PS 3.2.2</td></tr><tr><td>Index from the envelope</td><td><span class="m">a=(A_{\max}-A_{\min})/(A_{\max}+A_{\min})</span> for <span class="m">a\le1</span> and a message with <span class="m">\max m_n=1</span>, <span class="m">\min m_n=-1</span></td><td style="white-space:nowrap">PS 3.2.2</td></tr></table></div>
  </div>
- <aside>Summary of the results of Chapter 2, the same table as the chapter summary in the appendix of the notes.</aside>
+ <aside>Summary of the results of Chapter 3, the same table as the chapter summary in the appendix of the notes.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.9 · Summary</p></div><h2>Summary of results (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 3 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">3.9 · Summary</p></div><h2>Summary of results (2/2)</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:8px">
-<div class="ctl grp"><div class="ctl tblw"><table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr><tr><td>SSB in time</td><td><span class="m">s(t)=A_cm(t)\cos(2\pi f_ct)\mp A_c\hat m(t)\sin(2\pi f_ct)</span>, minus for the USB; <span class="m">B_T=W</span>; <span class="m">P_s=A_c^2P_m</span> with no DC term</td><td style="white-space:nowrap">PS 3.2.3</td></tr><tr><td>VSB condition</td><td><span class="m">H(f-f_c)+H(f+f_c)</span> constant for <span class="m">|f|\le W</span>; <span class="m">B_T=W+f_a</span></td><td style="white-space:nowrap">PS 3.2.4</td></tr><tr><td>Modulators</td><td>a square law, a switch or a ring of diodes forms the product; a bandpass filter at <span class="m">f_c</span> keeps it</td><td style="white-space:nowrap">PS 3.3</td></tr><tr><td>Detector <span class="m">RC</span></td><td><span class="m">1/f_c\ll RC\ll1/W</span>, for a moderate index</td><td style="white-space:nowrap">PS 3.3</td></tr><tr><td>Phase error in QCM</td><td><span class="m">y_1=\tfrac{A_c}{2}[m_1\cos\phi-m_2\sin\phi]</span>: the other message leaks in as crosstalk</td><td style="white-space:nowrap">PS 3.4.2</td></tr><tr><td>Superheterodyne</td><td>LO above the station, <span class="m">f_{LO}=f_c+f_{IF}</span>: image <span class="m">f_c+2f_{IF}</span>; design rule <span class="m">B_c&lt;B_{RF}&lt;2f_{IF}</span></td><td style="white-space:nowrap">PS 3.5</td></tr></table></div><div class="tbox ctl green" style="margin-top:22px"><p class="tab">Method</p><div class="tbody"><p>Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 3 changes the phase or the frequency of the carrier instead.</p></div></div></div>
+<div class="ctl grp"><div class="ctl tblw"><table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr><tr><td>SSB in time</td><td><span class="m">s(t)=A_cm(t)\cos(2\pi f_ct)\mp A_c\hat m(t)\sin(2\pi f_ct)</span>, minus for the USB; <span class="m">B_T=W</span>; <span class="m">P_s=A_c^2P_m</span> with no DC term</td><td style="white-space:nowrap">PS 3.2.3</td></tr><tr><td>VSB condition</td><td><span class="m">H(f-f_c)+H(f+f_c)</span> constant for <span class="m">|f|\le W</span>; <span class="m">B_T=W+f_a</span></td><td style="white-space:nowrap">PS 3.2.4</td></tr><tr><td>Modulators</td><td>a square law, a switch or a ring of diodes forms the product; a bandpass filter at <span class="m">f_c</span> keeps it</td><td style="white-space:nowrap">PS 3.3</td></tr><tr><td>Detector <span class="m">RC</span></td><td><span class="m">1/f_c\ll RC\ll1/W</span>, for a moderate index</td><td style="white-space:nowrap">PS 3.3</td></tr><tr><td>Phase error in QCM</td><td><span class="m">y_1=\tfrac{A_c}{2}[m_1\cos\phi-m_2\sin\phi]</span>: the other message leaks in as crosstalk</td><td style="white-space:nowrap">PS 3.4.2</td></tr><tr><td>Superheterodyne</td><td>LO above the station, <span class="m">f_{LO}=f_c+f_{IF}</span>: image <span class="m">f_c+2f_{IF}</span>; design rule <span class="m">B_c&lt;B_{RF}&lt;2f_{IF}</span></td><td style="white-space:nowrap">PS 3.5</td></tr></table></div><div class="tbox ctl green" style="margin-top:22px"><p class="tab">Method</p><div class="tbody"><p>Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 4 changes the phase or the frequency of the carrier instead.</p></div></div></div>
  </div>
- <aside>Summary of the results of Chapter 2, the same table as the chapter summary in the appendix of the notes.</aside>
+ <aside>Summary of the results of Chapter 3, the same table as the chapter summary in the appendix of the notes.</aside>
 </section>

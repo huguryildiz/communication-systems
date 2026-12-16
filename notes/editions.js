@@ -65,7 +65,9 @@ ${extra}
 <script>${builder}</script>
 </body></html>`;
 
-const MODULE_TITLE = `const MT = Object.fromEntries(CONTENT.MODULES.map(m=>[m.id,m.title]));`;
+/* The number a student sees: module id Mk is printed as k+1, the textbook chapter. */
+const MODULE_TITLE = `const MT = Object.fromEntries(CONTENT.MODULES.map(m=>[m.id,m.title]));
+  const MN = id=>String(+id.replace('M','')+1);`;
 /* A question-type name may carry mathematics — `Inverse transform from a
    rational $X(j\\omega)$` is one — so it goes through the same md() the running
    text uses. Interpolated raw it prints the dollar signs and the backslash on
@@ -82,17 +84,17 @@ const GROUP = `const BY = {};
 const workbook = `
 ${MODULE_TITLE}${KIND}${GROUP}
 const B = [
- {t:'cover', kicker:'Signals &middot; Modulation &middot; Noise', text:'Communication Systems', sub:'Student Workbook', foot:CONTENT.DRILL.length + ' questions &middot; Modules 1&ndash;' + MODS.length},
+ {t:'cover', kicker:'Signals &middot; Modulation &middot; Noise', text:'Communication Systems', sub:'Student Workbook', foot:CONTENT.DRILL.length + ' questions &middot; Modules ' + MN(MODS[0]) + '&ndash;' + MN(MODS[MODS.length-1])},
  {t:'page'},
  {t:'h1', text:'Contents', rule:false},
  {t:'p', lead:true, text:'Every question in the course, with no answer and no solution. Work each one on the page, then check it against the artifact or against the instructor edition.'},
- {t:'toc', items: MODS.map(id=>[id.replace('M',''), MT[id], BY[id].length + ' questions'])},
+ {t:'toc', items: MODS.map(id=>[MN(id), MT[id], BY[id].length + ' questions'])},
  {t:'h3', text:'How to use it'},
  {t:'p', text:'The questions are in the order the course meets them, and each is labelled with what it asks for. Only the statement and its lettered parts are printed; the reasoning stays for you to supply. The question numbers are shared with every other edition, so D5-04 is the same question in the artifact, in this workbook and in the instructor solutions.'},
  {t:'page'}
 ];
 MODS.forEach((id,i)=>{
-  B.push({t:'h1', num:'MODULE ' + id.replace('M',''), text: MT[id]});
+  B.push({t:'h1', num:'MODULE ' + MN(id), text: MT[id]});
   B.push({t:'p', lead:true, text:BY[id].length + ' questions on ' + MT[id].toLowerCase() + '. Write your reasoning in the space under each one.'});
   BY[id].forEach(q=>{
     B.push({t:'raw', html:'<div class="qcard"><div class="qh">' + q.id + ' &middot; ' + KIND(id,q.type) + '</div>'});
@@ -116,11 +118,11 @@ const B = [
  {t:'h1', text:'Contents', rule:false},
  {t:'p', lead:true, text:'Every question with its worked solution, the error it is built to catch, and a teaching note. Not for distribution to students.'},
  {t:'box', kind:'warn', hd:'Instructor edition', html:'This document prints the worked solution and the source pages behind every question. The student workbook contains the same questions with none of it. Question ids are shared, so a number quoted in class resolves in either document.'},
- {t:'toc', items: MODS.map(id=>[id.replace('M',''), MT[id], BY[id].length + ' questions'])},
+ {t:'toc', items: MODS.map(id=>[MN(id), MT[id], BY[id].length + ' questions'])},
  {t:'page'}
 ];
 MODS.forEach((id,i)=>{
-  B.push({t:'h1', num:'MODULE ' + id.replace('M',''), text: MT[id]});
+  B.push({t:'h1', num:'MODULE ' + MN(id), text: MT[id]});
   BY[id].forEach(q=>{
     B.push({t:'raw', html:'<div class="qcard"><div class="qh">' + q.id + ' &middot; ' + KIND(id,q.type) +
       (q.src ? ' &middot; ref ' + q.src : '') + '</div>'});
@@ -170,7 +172,7 @@ const B = [
   after:'Written in hertz rather than in rad/s. Modulation, bandwidth and every spectrum in the course are stated in this form.'},
  {t:'eqbox', cap:'The yardstick for noise',
   tex:['\\\\left(\\\\frac{S}{N}\\\\right)_b=\\\\frac{P_R}{N_0W}'],
-  after:'The output signal-to-noise ratio of baseband transmission at received power $P_R$ through a message bandwidth $W$. Chapter 5 measures every modulation method against it.'},
+  after:'The output signal-to-noise ratio of baseband transmission at received power $P_R$ through a message bandwidth $W$. Chapter 6 measures every modulation method against it.'},
  {t:'page'},
  {t:'h1', num:'PART 2', text:'Summary of formulas'}
 ];

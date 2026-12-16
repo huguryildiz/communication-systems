@@ -1,24 +1,24 @@
-# Cover, contents, chapter opening and Section 2.1 (introduction to modulation)
+# Cover, contents, chapter opening and Section 3.1 (introduction to modulation)
 part(1)
 add('''<section class="slide cover" data-p="">
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
    <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
    <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
-   <p class="cv-ch">CHAPTER 2</p>
+   <p class="cv-ch">CHAPTER 3</p>
    <p class="cv-t" style="margin-top:18px">Amplitude<br>Modulation</p>
   </div>
-  <p class="bignum">2</p>
+  <p class="bignum">3</p>
  </div>
- <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 3</p></div>
- <aside>Cover of the Chapter 2 deck: amplitude modulation, textbook Chapter 3.</aside>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi</p></div>
+ <aside>Cover of the Chapter 3 deck: amplitude modulation.</aside>
 </section>''')
 
 slide('Contents', 'What this chapter covers', '''<div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
- <div><p><b>2.1</b>Introduction to modulation</p><p><b>2.3</b>Conventional AM</p><p><b>2.2</b>Double-sideband suppressed-carrier AM</p><p><b>2.4</b>Single-sideband AM</p><p><b>2.5</b>Vestigial-sideband AM</p></div>
- <div><p><b>2.6</b>Modulators and demodulators</p><p><b>2.7</b>Multiplexing</p><p><b>2.8</b>AM radio broadcasting</p><p><b>2.9</b>Summary</p></div>
+ <div><p><b>3.1</b>Introduction to modulation</p><p><b>3.3</b>Conventional AM</p><p><b>3.2</b>Double-sideband suppressed-carrier AM</p><p><b>3.4</b>Single-sideband AM</p><p><b>3.5</b>Vestigial-sideband AM</p></div>
+ <div><p><b>3.6</b>Modulators and demodulators</p><p><b>3.7</b>Multiplexing</p><p><b>3.8</b>AM radio broadcasting</p><p><b>3.9</b>Summary</p></div>
 </div>
-<p class="tx sm" style="margin-top:26px">Sections are taught in this order; their numbers, and the example numbers, match the course site.</p>''', aside='Sections of Chapter 2. Textbook: Proakis and Salehi, Chapter 3 (PS 3.1 to PS 3.5).')
+<p class="tx sm" style="margin-top:26px">Sections are taught in this order; their numbers, and the example numbers, match the course site.</p>''', aside='Sections of Chapter 3. Textbook: Proakis and Salehi, Chapter 3 (PS 3.1 to PS 3.5).')
 
 slide('Amplitude Modulation', 'The message on the amplitude of a carrier',
  cols(p('The message changes the <b>amplitude</b> of a sinusoidal carrier. The receiver moves it back to its own band.')
@@ -31,15 +31,15 @@ slide('Amplitude Modulation', 'The message on the amplitude of a carrier',
       '1fr', '760px'),
  aside='Chapter opening. PS 3.1.')
 
-# ---------------- 2.1 ----------------
-S1 = '2.1 · Introduction to modulation'
-opener('2.1', 'Introduction to modulation', 'Why a message rides on a carrier, and what a product with a cosine does to its spectrum.', ['PS 3.1', 'PS 3.2.1', 'PS 2.3.2'])
+# ---------------- 3.1 ----------------
+S1 = '3.1 · Introduction to modulation'
+opener('3.1', 'Introduction to modulation', 'Why a message rides on a carrier, and what a product with a cosine does to its spectrum.', ['PS 3.1', 'PS 3.2.1', 'PS 2.3.2'])
 
 slide(S1, 'The carrier',
  cols(p('A radio channel passes only a band of frequencies far above the message. So the message rides on a <b>carrier</b>, a sinusoid at a high frequency $f_c$.')
       + eq(r'c(t)=A_c\cos(2\pi f_ct+\phi_c)', 'three parameters: amplitude $A_c$, frequency $f_c$, phase $\\phi_c$', size=46)
       + p('<b>Modulation</b> changes one of these parameters in step with the message $m(t)$. The receiver reads the change and rebuilds $m(t)$.')
-      + box('Two families', '<p><b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This chapter treats the first; Chapter 3 treats the second.</p>', f=True),
+      + box('Two families', '<p><b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This chapter treats the first; Chapter 4 treats the second.</p>', f=True),
       fig('car0', 760, 400, 'An unmodulated carrier at $f_c=4$ kHz: constant amplitude, constant spacing of the cycles.'),
       '1fr', '760px'),
  aside='PS 3.1. A sinusoid has three parameters; modulation changes one of them.')
@@ -87,5 +87,5 @@ example(S1, 'Multiplying by the same cosine twice', 'Extra example', 'EXTRA EXAM
  + step(1, r'x(t)=m(t)\cos(2\pi f_1t)\ \longleftrightarrow\ X(f)=\tfrac12M(f-f_1)+\tfrac12M(f+f_1)', 'First product: the modulation property.', mt=0, size=34)
  + step(2, r'\begin{aligned}Y(f)&=\tfrac12X(f-f_1)+\tfrac12X(f+f_1)\\&=\tfrac14M(f-2f_1)+\tfrac14M(f)+\tfrac14M(f)+\tfrac14M(f+2f_1)\end{aligned}', 'Apply the property again to $x(t)$; shift each half copy both ways.', size=34)
  + step(3, r'Y(f)=\R{\tfrac12M(f)}+\R{\tfrac14M(f-2f_1)+\tfrac14M(f+2f_1)}', 'Two quarter copies land back at $f=0$ and add. The others sit at $\\pm2f_1=\\pm60$ kHz.', size=34)
- + p('Bands: $|f|\\le4$ kHz and $56\\le|f|\\le64$ kHz. Heights at the centres: $Y(0)=\\tfrac12$, $Y(\\pm60\\text{ kHz})=\\tfrac14$. A lowpass filter would return $\\tfrac12m(t)$: this is the idea of the coherent receiver in 2.2.', 'tx sm', style='margin-top:14px'),
+ + p('Bands: $|f|\\le4$ kHz and $56\\le|f|\\le64$ kHz. Heights at the centres: $Y(0)=\\tfrac12$, $Y(\\pm60\\text{ kHz})=\\tfrac14$. A lowpass filter would return $\\tfrac12m(t)$: this is the idea of the coherent receiver in 3.2.', 'tx sm', style='margin-top:14px'),
  aside='Extra example, new numbers. It previews coherent demodulation.')

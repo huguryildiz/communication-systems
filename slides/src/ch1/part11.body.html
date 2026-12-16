@@ -2,28 +2,28 @@
  <div class="hd"><p class="eb" style="display:none">Filters and bandwidth</p></div>
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
-   <p class="op-eb">CHAPTER 1 &nbsp;•&nbsp; Signals and Linear Systems</p>
+   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Signals and Linear Systems</p>
    <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 1.4</p>
+   <p class="op-n">Section 2.4</p>
    <p class="op-t" style="margin-top:20px">Filters and bandwidth</p>
    <p class="op-s">Which frequencies a system passes, and how wide a band a signal needs.</p>
    <div class="gvs"><p class="gv">PS 2.3.1</p><p class="gv">PS 2.3.2</p><p class="gv">PS 2.3.4</p><p class="gv">PS 2.4</p></div>
   </div>
   <p class="bignum">4</p>
  </div>
- <aside>Section 1.4: Filters and bandwidth.</aside>
+ <aside>Section 2.4: Filters and bandwidth.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Ideal filters</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Ideal filters</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-<div style="display:grid;grid-template-columns:1fr 720px;gap:44px;align-items:center"><div><p class="tx">A <b>filter</b> is an LTI system chosen for what it does to each frequency. Its magnitude response <span class="m">|H(f)|</span> says which frequencies pass.</p><p class="tx sm">From 1.3, convolution in time is a product in frequency: <span class="m">Y(f)=H(f)X(f)</span>.</p><div class="ctl grp"><div class="tbox ctl " style=""><p class="tab">Ideal filters</p><div class="tbody"><p><span class="m">|H(f)|=1</span> in the <b>passband</b> and <span class="m">0</span> in the <b>stopband</b>. Lowpass keeps <span class="m">|f|&lt;W</span>, highpass keeps <span class="m">|f|&gt;W</span>, bandpass keeps <span class="m">W_1&lt;|f|&lt;W_2</span>.</p></div></div><div class="eqb ctl" style=""><div class="M" style="font-size:36px">B=W\ \ \text{(lowpass)},\qquad B=W_2-W_1\ \ \text{(bandpass)}</div><p class="ann">The <b>bandwidth</b> <span class="m">B</span> of a filter counts positive frequencies only; for a real impulse response the negative half is a mirror image.</p></div></div><p class="tx sm f"><b>Example.</b> An ideal bandpass filter (not the one drawn) passes <span class="m">2&lt;|f|&lt;5</span> kHz. Its bandwidth is <span class="m">B=W_2-W_1=5-2=3</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="fIdeal" width="720" height="600" viewBox="0 0 720 600" style="display:block" aria-label="Ideal lowpass, highpass and bandpass magnitudes. The shaded parts are the passbands."></svg><p class="cap">Ideal lowpass, highpass and bandpass magnitudes. The shaded parts are the passbands.</p></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 720px;gap:44px;align-items:center"><div><p class="tx">A <b>filter</b> is an LTI system chosen for what it does to each frequency. Its magnitude response <span class="m">|H(f)|</span> says which frequencies pass.</p><p class="tx sm">From 2.3, convolution in time is a product in frequency: <span class="m">Y(f)=H(f)X(f)</span>.</p><div class="ctl grp"><div class="tbox ctl " style=""><p class="tab">Ideal filters</p><div class="tbody"><p><span class="m">|H(f)|=1</span> in the <b>passband</b> and <span class="m">0</span> in the <b>stopband</b>. Lowpass keeps <span class="m">|f|&lt;W</span>, highpass keeps <span class="m">|f|&gt;W</span>, bandpass keeps <span class="m">W_1&lt;|f|&lt;W_2</span>.</p></div></div><div class="eqb ctl" style=""><div class="M" style="font-size:36px">B=W\ \ \text{(lowpass)},\qquad B=W_2-W_1\ \ \text{(bandpass)}</div><p class="ann">The <b>bandwidth</b> <span class="m">B</span> of a filter counts positive frequencies only; for a real impulse response the negative half is a mirror image.</p></div></div><p class="tx sm f"><b>Example.</b> An ideal bandpass filter (not the one drawn) passes <span class="m">2&lt;|f|&lt;5</span> kHz. Its bandwidth is <span class="m">B=W_2-W_1=5-2=3</span> kHz.</p></div><div><div class="fg ctl" style=""><svg data-fig="fIdeal" width="720" height="600" viewBox="0 0 720 600" style="display:block" aria-label="Ideal lowpass, highpass and bandpass magnitudes. The shaded parts are the passbands."></svg><p class="cap">Ideal lowpass, highpass and bandpass magnitudes. The shaded parts are the passbands.</p></div></div></div>
  </div>
  <aside>PS 2.3.4, PS 2.4. Ideal filters and the bandwidth of a filter.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>What each filter does to a spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>What each filter does to a spectrum</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx">The output spectrum is the product <span class="m">Y(f)=X(f)H(f)</span>. An ideal filter keeps its <b>passband</b> and removes its <b>stopband</b>.</p><div class="fg ctl" style=""><svg data-fig="filtAct" width="1660" height="560" viewBox="0 0 1660 560" style="display:block" aria-label="Columns: lowpass, highpass, bandpass. Rows: the input X(f), the filter H(f), the output Y(f)."></svg><p class="cap">Columns: lowpass, highpass, bandpass. Rows: the input <span class="m">X(f)</span>, the filter <span class="m">H(f)</span>, the output <span class="m">Y(f)</span>.</p></div></div>
  </div>
@@ -31,15 +31,15 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Practical filters</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Practical filters</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 760px;gap:44px;align-items:center"><div><p class="tx">An ideal filter jumps from <span class="m">1</span> to <span class="m">0</span>. Its lowpass impulse response, a sinc, starts before <span class="m">t=0</span>: no circuit builds it.</p><div class="ctl grp"><div class="tbox ctl " style=""><p class="tab">Transition band</p><div class="tbody"><p>A real filter has a <b>transition band</b> between the passband and the stopband. Its edge is usually the <span class="m">3</span> dB point, where <span class="m">|H|</span> is <span class="m">1/\sqrt2</span> of its peak.</p></div></div><div class="tbox ctl green" style=""><p class="tab">Two common families</p><div class="tbody"><p>A <b>Butterworth</b> filter is flat in the passband and rolls off slowly. A <b>Chebyshev</b> (type I) filter of equal order ripples in the passband and rolls off faster.</p></div></div><div class="tbox ctl red f" style=""><p class="tab">Common error</p><div class="tbody"><p>Do not count the negative frequencies. A lowpass filter with edge <span class="m">W</span> has bandwidth <span class="m">W</span>, not <span class="m">2W</span>.</p></div></div></div></div><div><div class="fg ctl" style=""><svg data-fig="fPract" width="760" height="460" viewBox="0 0 760 460" style="display:block" aria-label="Two lowpass filters of order 5, both 3 dB down at 2 kHz: Butterworth 1/\sqrt{1+(f/2)^{10}} and a Chebyshev filter with 0.97 dB ripple."></svg><p class="cap">Two lowpass filters of order <span class="m">5</span>, both <span class="m">3</span> dB down at <span class="m">2</span> kHz: Butterworth <span class="m">1/\sqrt{1+(f/2)^{10}}</span> and a Chebyshev filter with <span class="m">0.97</span> dB ripple.</p></div></div></div>
  </div>
- <aside>PS 2.4. Butterworth and Chebyshev behaviour is described, not derived. The ideal-filter sinc response follows from the pair Pi &lt;-&gt; sinc of 1.3 by duality.</aside>
+ <aside>PS 2.4. Butterworth and Chebyshev behaviour is described, not derived. The ideal-filter sinc response follows from the pair Pi &lt;-&gt; sinc of 2.3 by duality.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Butterworth and Chebyshev filters compared</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Butterworth and Chebyshev filters compared</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><div class="ctl tblw"><table class="tbl2" style="font-size:32px"><tr><th>Feature</th><th>Butterworth</th><th>Chebyshev</th></tr><tr><td>Magnitude response</td><td>maximally flat in the passband, no ripple</td><td>ripple in the passband (type I) or in the stopband (type II)</td></tr><tr><td>Roll-off at equal order</td><td>slower</td><td>faster</td></tr><tr><td>Order for a given transition band</td><td>higher</td><td>lower</td></tr><tr><td>Design</td><td>simpler</td><td>the ripple size is one more choice</td></tr></table></div><p class="tx" style="margin-top:26px">A real filter has three regions: passband, <b>transition band</b> and stopband. The choice is between a flat passband and a narrow transition band.</p></div>
  </div>
@@ -47,7 +47,7 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Bandwidth of a signal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Bandwidth of a signal</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 720px;gap:44px;align-items:center"><div><p class="tx">The <b>bandwidth</b> <span class="m">B</span> of a signal is the range of positive frequencies it holds.</p><div class="eqb ctl" style=""><div class="M" style="font-size:40px">B=W_{\max}-W_{\min}</div><p class="ann"><span class="m">W_{\min}</span> and <span class="m">W_{\max}</span> are the lower and upper edges of the band <span class="m">X(f)</span> fills for <span class="m">f\ge0</span>.</p></div><p class="tx">A <b>baseband</b> signal has its spectrum around <span class="m">f=0</span>, so <span class="m">W_{\min}=0</span> and <span class="m">B=W_{\max}</span>. A <b>bandpass</b> signal has it around <span class="m">\pm f_c</span>.</p><div class="tbox ctl " style=""><p class="tab">Absolute bandwidth</p><div class="tbody"><p>When <span class="m">X(f)=0</span> outside a band, <span class="m">B</span> is the width of that band. This is the <b>absolute</b> bandwidth.</p></div></div><p class="tx sm f"><b>Example.</b> A spectrum fills <span class="m">18&lt;|f|&lt;22</span> kHz. Then <span class="m">B=22-18=4</span> kHz, a bandpass signal.</p></div><div><div class="fg ctl" style=""><svg data-fig="fAbs" width="720" height="420" viewBox="0 0 720 420" style="display:block" aria-label="A spectrum that is zero outside |f|&lt;W with W=2 kHz: its absolute bandwidth is 2 kHz."></svg><p class="cap">A spectrum that is zero outside <span class="m">|f|&lt;W</span> with <span class="m">W=2</span> kHz: its absolute bandwidth is <span class="m">2</span> kHz.</p></div></div></div>
  </div>
@@ -55,15 +55,15 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Main lobe and null-to-null bandwidth</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Main lobe and null-to-null bandwidth</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-<div style="display:grid;grid-template-columns:1fr 700px;gap:40px;align-items:center"><div><p class="tx">A rectangular pulse has a sinc spectrum, which never ends. So its <b>main lobe</b> is used: the band up to the first zeros.</p><p class="tx sm">From 1.3: <span class="m">\Pi(t/T)\leftrightarrow T\operatorname{sinc}(fT)</span>, and <span class="m">x(t)\cos(2\pi f_ct)\leftrightarrow\tfrac12X(f-f_c)+\tfrac12X(f+f_c)</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\operatorname{sinc}(fT)=\frac{\sin(\pi fT)}{\pi fT}=0\ \Rightarrow\ \pi fT=k\pi\ \Rightarrow\ f=\frac{k}{T},\ k\neq0</div><p class="ann" style="margin-top:4px">The sine is zero at whole multiples of <span class="m">\pi</span>; <span class="m">k=0</span> is excluded, since <span class="m">\operatorname{sinc}(0)=1</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">B_{\text{base}}=\frac1T,\qquad B_{\text{null}}=\Big(f_c+\frac1T\Big)-\Big(f_c-\frac1T\Big)=\frac2T</div><p class="ann" style="margin-top:4px">At baseband the main lobe ends at <span class="m">1/T</span>. On a carrier with <span class="m">f_c\gg1/T</span>, the copy at <span class="m">+f_c</span> has zeros at <span class="m">f_c\pm1/T</span>.</p></div></div></div></div><p class="tx sm f"><b>Example.</b> <span class="m">T=0.5</span> ms on <span class="m">f_c=100</span> kHz: zeros at <span class="m">98</span> and <span class="m">102</span> kHz, so <span class="m">B_{\text{null}}=2/T=4</span> kHz.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="fLobeB" width="700" height="300" viewBox="0 0 700 300" style="display:block" aria-label="A 0.5 ms pulse at baseband: first zeros at \pm1/T=\pm2 kHz."></svg><p class="cap">A <span class="m">0.5</span> ms pulse at baseband: first zeros at <span class="m">\pm1/T=\pm2</span> kHz.</p></div><div class="fg ctl" style="margin-top:8px"><svg data-fig="fLobeP" width="700" height="300" viewBox="0 0 700 300" style="display:block" aria-label="The same pulse on f_c=6 kHz: half copies at \pm6 kHz, each 2/T=4 kHz wide between zeros."></svg><p class="cap">The same pulse on <span class="m">f_c=6</span> kHz: half copies at <span class="m">\pm6</span> kHz, each <span class="m">2/T=4</span> kHz wide between zeros.</p></div></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 700px;gap:40px;align-items:center"><div><p class="tx">A rectangular pulse has a sinc spectrum, which never ends. So its <b>main lobe</b> is used: the band up to the first zeros.</p><p class="tx sm">From 2.3: <span class="m">\Pi(t/T)\leftrightarrow T\operatorname{sinc}(fT)</span>, and <span class="m">x(t)\cos(2\pi f_ct)\leftrightarrow\tfrac12X(f-f_c)+\tfrac12X(f+f_c)</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\operatorname{sinc}(fT)=\frac{\sin(\pi fT)}{\pi fT}=0\ \Rightarrow\ \pi fT=k\pi\ \Rightarrow\ f=\frac{k}{T},\ k\neq0</div><p class="ann" style="margin-top:4px">The sine is zero at whole multiples of <span class="m">\pi</span>; <span class="m">k=0</span> is excluded, since <span class="m">\operatorname{sinc}(0)=1</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">B_{\text{base}}=\frac1T,\qquad B_{\text{null}}=\Big(f_c+\frac1T\Big)-\Big(f_c-\frac1T\Big)=\frac2T</div><p class="ann" style="margin-top:4px">At baseband the main lobe ends at <span class="m">1/T</span>. On a carrier with <span class="m">f_c\gg1/T</span>, the copy at <span class="m">+f_c</span> has zeros at <span class="m">f_c\pm1/T</span>.</p></div></div></div></div><p class="tx sm f"><b>Example.</b> <span class="m">T=0.5</span> ms on <span class="m">f_c=100</span> kHz: zeros at <span class="m">98</span> and <span class="m">102</span> kHz, so <span class="m">B_{\text{null}}=2/T=4</span> kHz.</p></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="fLobeB" width="700" height="300" viewBox="0 0 700 300" style="display:block" aria-label="A 0.5 ms pulse at baseband: first zeros at \pm1/T=\pm2 kHz."></svg><p class="cap">A <span class="m">0.5</span> ms pulse at baseband: first zeros at <span class="m">\pm1/T=\pm2</span> kHz.</p></div><div class="fg ctl" style="margin-top:8px"><svg data-fig="fLobeP" width="700" height="300" viewBox="0 0 700 300" style="display:block" aria-label="The same pulse on f_c=6 kHz: half copies at \pm6 kHz, each 2/T=4 kHz wide between zeros."></svg><p class="cap">The same pulse on <span class="m">f_c=6</span> kHz: half copies at <span class="m">\pm6</span> kHz, each <span class="m">2/T=4</span> kHz wide between zeros.</p></div></div></div></div>
  </div>
  <aside>PS 2.3.1. Main-lobe and null-to-null bandwidth. Two-sided plots: the copy at -f_c is the mirror of the copy at +f_c.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>The 3 dB bandwidth</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>The 3 dB bandwidth</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage" style="justify-content:flex-start;padding-top:12px">
 <div class="ctl grp"><p class="tx">The band over which <span class="m">|H(f)|</span> stays at or above <span class="m">1/\sqrt2</span> of its peak <span class="m">A</span>, counted on positive frequencies.</p><div class="eqb ctl" style=""><div class="M" style="font-size:40px">20\log_{10}\frac{A/\sqrt2}{A}=20\log_{10}\frac{1}{\sqrt2}\approx-3\ \text{dB}</div><p class="ann">At the edge the power gain <span class="m">|H|^2</span> is half its peak.</p></div><div class="fg ctl" style=""><svg data-fig="bw3" width="1660" height="350" viewBox="0 0 1660 350" style="display:block" aria-label="Left, lowpass: from 0 to the edge. Right, bandpass: between the two edges around f_c."></svg><p class="cap">Left, lowpass: from <span class="m">0</span> to the edge. Right, bandpass: between the two edges around <span class="m">f_c</span>.</p></div><p class="tx" style="margin-top:14px">It can mislead when <span class="m">|H(f)|</span> falls slowly: much of the content then lies outside this band.</p></div>
  </div>
@@ -71,11 +71,11 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Example 1.8: a 3 dB bandwidth</h2><p class="st">Example 1.8 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Example 2.8: a 3 dB bandwidth</h2><p class="st">Example 2.8 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.8</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.8</p></div>
    <p class="gx">A filter has <span class="m">|H(f)|=1/\sqrt{1+(f/10^4)^2}</span>, with <span class="m">f</span> in Hz.</p>
    <p class="q on"><b>(a)</b> Find the type of the filter.</p><p class="q"><b>(b)</b> Find its <span class="m">3</span> dB bandwidth.</p>
   </div>
@@ -84,15 +84,15 @@
   </div>
  </div>
  </div>
- <aside>Example 1.8, part 1. PS 2.3.4.</aside>
+ <aside>Example 2.8, part 1. PS 2.3.4.</aside>
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Example 1.8: a 3 dB bandwidth</h2><p class="st">Example 1.8 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Example 2.8: a 3 dB bandwidth</h2><p class="st">Example 2.8 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.8</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.8</p></div>
    <p class="gx">A filter has <span class="m">|H(f)|=1/\sqrt{1+(f/10^4)^2}</span>, with <span class="m">f</span> in Hz.</p>
    <p class="q"><b>(a)</b> Find the type of the filter.</p><p class="q on"><b>(b)</b> Find its <span class="m">3</span> dB bandwidth.</p>
   </div>
@@ -101,15 +101,15 @@
   </div>
  </div>
  </div>
- <aside>Example 1.8, part 2. PS 2.3.4.</aside>
+ <aside>Example 2.8, part 2. PS 2.3.4.</aside>
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Example 1.9: an RMS bandwidth</h2><p class="st">Example 1.9 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Example 2.9: an RMS bandwidth</h2><p class="st">Example 2.9 · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.9</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.9</p></div>
    <p class="gx"><span class="m">G(f)=1</span> for <span class="m">|f|\le100</span> Hz and <span class="m">0</span> elsewhere.</p>
    <p class="q on"><b>(a)</b> Find the RMS bandwidth <span class="m">W_{\text{rms}}</span>.</p><p class="q"><b>(b)</b> Is it smaller or larger than <span class="m">100</span> Hz?</p>
   </div>
@@ -118,15 +118,15 @@
   </div>
  </div>
  </div>
- <aside>Example 1.9, part 1. RMS bandwidth has no textbook section.</aside>
+ <aside>Example 2.9, part 1. RMS bandwidth has no textbook section.</aside>
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Example 1.9: an RMS bandwidth</h2><p class="st">Example 1.9 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Example 2.9: an RMS bandwidth</h2><p class="st">Example 2.9 · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
-   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 1.9</p></div>
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXAMPLE 2.9</p></div>
    <p class="gx"><span class="m">G(f)=1</span> for <span class="m">|f|\le100</span> Hz and <span class="m">0</span> elsewhere.</p>
    <p class="q on"><b>(a)</b> Find the RMS bandwidth <span class="m">W_{\text{rms}}</span>.</p><p class="q on"><b>(b)</b> Is it smaller or larger than <span class="m">100</span> Hz?</p>
   </div>
@@ -135,11 +135,11 @@
   </div>
  </div>
  </div>
- <aside>Example 1.9, part 2.</aside>
+ <aside>Example 2.9, part 2.</aside>
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Duration and bandwidth: the scaling property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Duration and bandwidth: the scaling property</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
 <div style="display:grid;grid-template-columns:1fr 660px;gap:40px;align-items:center"><div><p class="tx">A short signal has a wide spectrum. The <b>scaling property</b> makes this exact. Substitute <span class="m">u=at</span> in the transform of <span class="m">x(at)</span>.</p><div class="ctl grp"><div class="nstep f" style="margin-top:6px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}\mathcal{F}[x(at)]&amp;=\int_{-\infty}^{\infty}x(at)\,e^{-j2\pi ft}\,\mathrm{d}t\\&amp;=\frac1a\int_{-\infty}^{\infty}x(u)\,e^{-j2\pi(f/a)u}\,\mathrm{d}u=\frac1a\,X\Big(\frac fa\Big)\end{aligned}</div><p class="ann" style="margin-top:4px">For <span class="m">a&gt;0</span>: <span class="m">t=u/a</span> and <span class="m">\mathrm{d}t=\mathrm{d}u/a</span>; the limits stay <span class="m">-\infty</span> to <span class="m">\infty</span>.</p></div></div></div><div class="nstep f" style="margin-top:12px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:32px;margin:0">a&lt;0:\quad\frac1a\int_{\infty}^{-\infty}(\cdot)\,\mathrm{d}u=\frac{1}{|a|}\int_{-\infty}^{\infty}(\cdot)\,\mathrm{d}u\ \Rightarrow\ x(at)\leftrightarrow\frac{1}{|a|}X\Big(\frac fa\Big)</div><p class="ann" style="margin-top:4px">For <span class="m">a&lt;0</span> the limits swap; swapping them back gives a minus sign, and <span class="m">-1/a=1/|a|</span>.</p></div></div></div><div class="tbox ctl green" style=""><p class="tab">Scaling property</p><div class="tbody"><p>For <span class="m">|a|&gt;1</span>, a squeeze in time by <span class="m">|a|</span> is a stretch in frequency by <span class="m">|a|</span>, and the height drops by <span class="m">|a|</span>. A negative <span class="m">a</span> also reverses the axis.</p></div></div></div></div><div><div class="ctl grp"><div class="fg ctl" style=""><svg data-fig="fTbpT" width="660" height="265" viewBox="0 0 660 265" style="display:block" aria-label="Pulses \Pi(t/T) with T=2, 1 and 0.5 ms: each is half as long as the one before."></svg><p class="cap">Pulses <span class="m">\Pi(t/T)</span> with <span class="m">T=2</span>, <span class="m">1</span> and <span class="m">0.5</span> ms: each is half as long as the one before.</p></div><div class="fg ctl" style="margin-top:8px"><svg data-fig="fTbpF" width="660" height="265" viewBox="0 0 660 265" style="display:block" aria-label="Their spectra |X(f)|/T=|\operatorname{sinc}(fT)|, \operatorname{sinc}(x)=\sin(\pi x)/(\pi x): the first zero moves from 0.5 to 1 to 2 kHz."></svg><p class="cap">Their spectra <span class="m">|X(f)|/T=|\operatorname{sinc}(fT)|</span>, <span class="m">\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)</span>: the first zero moves from <span class="m">0.5</span> to <span class="m">1</span> to <span class="m">2</span> kHz.</p></div></div></div></div>
  </div>
@@ -147,15 +147,15 @@
 </section>
 
 <section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Duration and bandwidth: the time-bandwidth product</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Duration and bandwidth: the time-bandwidth product</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
-<div style="display:grid;grid-template-columns:1fr 660px;gap:40px;align-items:center"><div><p class="tx">Apply the scaling property to the pulse pair of 1.3, <span class="m">\Pi(t)\leftrightarrow\operatorname{sinc}(f)</span>, with <span class="m">a=1/T</span>.</p><div class="nstep f" style="margin-top:6px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}\Pi(t/T)&amp;\leftrightarrow\frac{1}{1/T}\operatorname{sinc}\Big(\frac{f}{1/T}\Big)=T\operatorname{sinc}(fT)\\T\times\frac1T&amp;=1\end{aligned}</div><p class="ann" style="margin-top:4px">Here <span class="m">\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)</span>. The first zero is at <span class="m">1/T</span>, so duration times first-zero bandwidth is <span class="m">1</span> for every <span class="m">T</span>.</p></div></div></div><p class="tx sm"><b>Time-bandwidth product.</b> No signal is both short in time and narrow in band, so, with the same pulse shape, faster data needs more bandwidth.</p><p class="tx sm f"><b>Example.</b> A pulse of <span class="m">T=1\ \mu</span>s has its first spectral zero at <span class="m">1/T=10^6</span> Hz <span class="m">=1</span> MHz.</p><p class="tx sm f">The <span class="m">3</span> dB bandwidth scales the same way: <span class="m">\operatorname{sinc}(u)=1/\sqrt2</span> at <span class="m">u=0.443</span> (found numerically), so <span class="m">T\,B_{3\text{dB}}=0.443</span>.</p></div><div><div class="fg ctl" style=""><svg data-fig="fTbpF" width="660" height="265" viewBox="0 0 660 265" style="display:block" aria-label="|\operatorname{sinc}(fT)| for T=2, 1 and 0.5 ms. As T halves, the first zero 1/T doubles."></svg><p class="cap"><span class="m">|\operatorname{sinc}(fT)|</span> for <span class="m">T=2</span>, <span class="m">1</span> and <span class="m">0.5</span> ms. As <span class="m">T</span> halves, the first zero <span class="m">1/T</span> doubles.</p></div></div></div>
+<div style="display:grid;grid-template-columns:1fr 660px;gap:40px;align-items:center"><div><p class="tx">Apply the scaling property to the pulse pair of 2.3, <span class="m">\Pi(t)\leftrightarrow\operatorname{sinc}(f)</span>, with <span class="m">a=1/T</span>.</p><div class="nstep f" style="margin-top:6px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\begin{aligned}\Pi(t/T)&amp;\leftrightarrow\frac{1}{1/T}\operatorname{sinc}\Big(\frac{f}{1/T}\Big)=T\operatorname{sinc}(fT)\\T\times\frac1T&amp;=1\end{aligned}</div><p class="ann" style="margin-top:4px">Here <span class="m">\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)</span>. The first zero is at <span class="m">1/T</span>, so duration times first-zero bandwidth is <span class="m">1</span> for every <span class="m">T</span>.</p></div></div></div><p class="tx sm"><b>Time-bandwidth product.</b> No signal is both short in time and narrow in band, so, with the same pulse shape, faster data needs more bandwidth.</p><p class="tx sm f"><b>Example.</b> A pulse of <span class="m">T=1\ \mu</span>s has its first spectral zero at <span class="m">1/T=10^6</span> Hz <span class="m">=1</span> MHz.</p><p class="tx sm f">The <span class="m">3</span> dB bandwidth scales the same way: <span class="m">\operatorname{sinc}(u)=1/\sqrt2</span> at <span class="m">u=0.443</span> (found numerically), so <span class="m">T\,B_{3\text{dB}}=0.443</span>.</p></div><div><div class="fg ctl" style=""><svg data-fig="fTbpF" width="660" height="265" viewBox="0 0 660 265" style="display:block" aria-label="|\operatorname{sinc}(fT)| for T=2, 1 and 0.5 ms. As T halves, the first zero 1/T doubles."></svg><p class="cap"><span class="m">|\operatorname{sinc}(fT)|</span> for <span class="m">T=2</span>, <span class="m">1</span> and <span class="m">0.5</span> ms. As <span class="m">T</span> halves, the first zero <span class="m">1/T</span> doubles.</p></div></div></div>
  </div>
  <aside>PS 2.3.2. The value 0.443 is what the course program bw-tbp prints for T times the 3 dB bandwidth.</aside>
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>A second-order Butterworth filter</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>A second-order Butterworth filter</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -172,7 +172,7 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>A second-order Butterworth filter</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>A second-order Butterworth filter</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -189,7 +189,7 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>RMS bandwidth of a triangle</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>RMS bandwidth of a triangle</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -206,7 +206,7 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>RMS bandwidth of a triangle</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>RMS bandwidth of a triangle</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -223,7 +223,7 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Bandwidth of a fast pulse</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Bandwidth of a fast pulse</h2><p class="st">Extra example · part 1 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">
@@ -240,7 +240,7 @@
 </section>
 
 <section class="slide pb tint" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 1 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">1.4 · Filters and bandwidth</p></div><h2>Bandwidth of a fast pulse</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Signals and Linear Systems</p><p class="eb">2.4 · Filters and bandwidth</p></div><h2>Bandwidth of a fast pulse</h2><p class="st">Extra example · part 2 of 2</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stagex">
 <div class="ex">
   <div class="panel ctl ">

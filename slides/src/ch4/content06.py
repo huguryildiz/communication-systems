@@ -1,7 +1,7 @@
-# Section 4.6: filtered noise and bandpass noise
+# Section 5.6: filtered noise and bandpass noise
 part(6)
-S = '4.6 · Filtered noise and bandpass noise'
-opener('4.6', 'Filtered noise and bandpass noise', 'White noise behind a receiver filter: its power, its noise bandwidth, and its in-phase and quadrature parts.', ['PS 5.3.3'])
+S = '5.6 · Filtered noise and bandpass noise'
+opener('5.6', 'Filtered noise and bandpass noise', 'White noise behind a receiver filter: its power, its noise bandwidth, and its in-phase and quadrature parts.', ['PS 5.3.3'])
 
 slide(S, 'Filtered noise and noise bandwidth',
  cols(p('A receiver filter shapes white noise. The output density takes the shape of $|H(f)|^2$, and its power is that area times $N_0/2$.')
@@ -16,22 +16,22 @@ slide(S, 'Filtered noise and noise bandwidth',
 
 G411 = 'White noise with $N_0/2=10^{-9}$ W/Hz enters an RC lowpass, $H(f)=\\dfrac{1}{1+j2\\pi fRC}$, with $R=1$ k$\\Omega$ and $C=0.1\\ \\mu$F.'
 F411 = [('(a)', 'Find $B_{neq}$.'), ('(b)', 'Find $P_Y$.'), ('(c)', 'Find $R_Y(\\tau)$.')]
-example(S, 'Example 4.11: noise through an RC filter', 'Example 4.11 · part 1 of 2', 'EXAMPLE 4.11', G411, F411, [0],
+example(S, 'Example 5.11: noise through an RC filter', 'Example 5.11 · part 1 of 2', 'EXAMPLE 5.11', G411, F411, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> $RC=10^3\\times0.1\\times10^{-6}=10^{-4}$ s $=0.1$ ms. Integrate $|H|^2$ by an arctangent substitution, then divide by $2H_{\\max}^2$.', 'tx sm')
  + step(1, r'\begin{aligned}\int_{-\infty}^{\infty}\frac{\mathrm{d}f}{1+(2\pi fRC)^2}&=\frac{1}{2\pi RC}\int_{-\infty}^{\infty}\frac{\mathrm{d}u}{1+u^2}\\&=\frac{1}{2\pi RC}\Bigl[\arctan u\Bigr]_{-\infty}^{\infty}=\frac{\pi}{2\pi RC}=\frac{1}{2RC}\end{aligned}', 'Put $u=2\\pi fRC$, so $\\mathrm{d}f=\\mathrm{d}u/(2\\pi RC)$; the limits stay $\\pm\\infty$. The arctangent rises by $\\pi$.', mt=4, size=30)
  + step(2, r'B_{neq}=\frac{1/(2RC)}{2\cdot1}=\frac{1}{4RC}=\frac{1}{4\times10^{-4}}=\R{2500\ \text{Hz}}', 'The peak gain is $|H(0)|=1$.', size=30),
  below=fig('exRcH', 600, 180, ''),
- aside='Example 4.11, part 1. |H|^2 falls to half at 1.59 kHz (red dots), but the rectangle of equal area reaches 2.5 kHz.')
+ aside='Example 5.11, part 1. |H|^2 falls to half at 1.59 kHz (red dots), but the rectangle of equal area reaches 2.5 kHz.')
 
-example(S, 'Example 4.11: noise through an RC filter', 'Example 4.11 · part 2 of 2', 'EXAMPLE 4.11', G411, F411, [1, 2],
+example(S, 'Example 5.11: noise through an RC filter', 'Example 5.11 · part 2 of 2', 'EXAMPLE 5.11', G411, F411, [1, 2],
  sol('SOLUTION (b), (c)')
  + step(3, r'P_Y=N_0B_{neq}H_{\max}^2=2\times10^{-9}\times2500=\R{5\ \mu\text{W}}', 'Use $N_0=2\\times10^{-9}$ W/Hz and $H_{\\max}=1$.', mt=4, size=30)
  + step(4, r'\begin{aligned}S_Y(f)&=\frac{N_0/2}{1+(2\pi fRC)^2}=\frac{N_0}{4RC}\cdot\frac{2RC}{1+(2\pi fRC)^2}\\R_Y(\tau)&=\frac{N_0}{4RC}e^{-|\tau|/RC}=\R{5\times10^{-6}e^{-|\tau|/RC}\ \text{W}}\end{aligned}', 'Write $S_Y$ as a constant times the pair $e^{-|\\tau|/RC}\\leftrightarrow 2RC/\\big(1+(2\\pi fRC)^2\\big)$.', size=28)
  + p('<b>Check.</b> $R_Y(0)=5\\ \\mu$W $=P_Y$. Also $f_{3\\text{dB}}=1/(2\\pi RC)=1.59$ kHz and $B_{neq}/f_{3\\text{dB}}=\\pi/2$.', 'tx sm', style='margin-top:8px')
  + err('Use $B_{neq}$, not $f_{3\\text{dB}}=1.59$ kHz. The $3$ dB width gives $P_Y=3.2\\ \\mu$W, $36\\,\\%$ too low.'),
  below=fig('exRcR', 600, 180, ''),
- aside='Example 4.11, part 2. The peak R_Y(0) = 5 microwatts is the output power.')
+ aside='Example 5.11, part 2. The peak R_Y(0) = 5 microwatts is the output power.')
 
 example(S, 'The noise bandwidth of a two-stage filter', 'Extra example', 'EXTRA EXAMPLE',
  'Two identical RC stages, with a buffer between them, give $H(f)=\\dfrac{1}{(1+jf/f_0)^2}$ with $f_0=1$ kHz.',
@@ -46,7 +46,7 @@ example(S, 'The noise bandwidth of a two-stage filter', 'Extra example', 'EXTRA 
 slide(S, 'Bandpass noise',
  cols(p('A receiver filter that passes a band about a carrier $f_c$ leaves <b>bandpass noise</b>. When $W\\ll f_c$, it looks like a carrier with a slowly wandering envelope and phase.')
       + p('Like any bandpass signal, it is written with two lowpass processes: the <b>in-phase part</b> $n_I(t)$ and the <b>quadrature part</b> $n_Q(t)$.')
-      + eq(r'n(t)=n_I(t)\cos(2\pi f_ct)-n_Q(t)\sin(2\pi f_ct)', 'the same form as a bandpass signal in Chapter 1', size=40)
+      + eq(r'n(t)=n_I(t)\cos(2\pi f_ct)-n_Q(t)\sin(2\pi f_ct)', 'the same form as a bandpass signal in Chapter 2', size=40)
       + p('Mix $n(t)$ with $2\\cos 2\\pi f_ct$ and with $-2\\sin 2\\pi f_ct$, then lowpass filter. The two outputs are $n_I(t)$ and $n_Q(t)$; the next slides show why.')
       + p('The envelope is $\\sqrt{n_I^2+n_Q^2}$; the next slide draws it in violet.', 'tx sm'),
       fig('iqDiag', 720, 360, 'The mixer-and-lowpass split of bandpass noise into its in-phase and quadrature parts.'),
@@ -54,7 +54,7 @@ slide(S, 'Bandpass noise',
  aside='PS 5.3.3.')
 
 slide(S, 'Four properties of the in-phase and quadrature parts',
- p('Let $n(t)$ be zero-mean WSS Gaussian noise in a band of width $2W$ about $f_c$, with $f_c>W$. Four properties of its parts carry into Chapter 5:')
+ p('Let $n(t)$ be zero-mean WSS Gaussian noise in a band of width $2W$ about $f_c$, with $f_c>W$. Four properties of its parts carry into Chapter 6:')
  + cols('<p class="li"><span class="sq">■</span><span><b>1.</b> $n_I$ and $n_Q$ have zero mean, and they are jointly WSS and jointly Gaussian.</span></p>'
         + '<p class="li"><span class="sq">■</span><span><b>2.</b> $P_{n_I}=P_{n_Q}=P_n$.</span></p>',
         '<p class="li"><span class="sq">■</span><span><b>3.</b> $S_{n_I}=S_{n_Q}=S_n(f-f_c)+S_n(f+f_c)$ for $|f|<W$.</span></p>'
@@ -84,27 +84,27 @@ slide(S, 'Shift and add: two filters',
 
 G412 = 'Bandpass noise has $S_n(f)=\\frac{N_0}{2}\\cdot\\frac{|f|-f_c+W}{2W}$ for $f_c-W\\le|f|\\le f_c+W$, and $0$ elsewhere. $N_0/2=10^{-8}$ W/Hz, $f_c=1$ MHz, $W=10$ kHz.'
 F412 = [('(a)', 'Find $P_n$.'), ('(b)', 'Find $S_{n_I}(f)$.'), ('(c)', 'Find $P_{n_I}$.')]
-example(S, 'Example 4.12: a sloped bandpass spectrum', 'Example 4.12 · part 1 of 3', 'EXAMPLE 4.12', G412, F412, [0],
+example(S, 'Example 5.12: a sloped bandpass spectrum', 'Example 5.12 · part 1 of 3', 'EXAMPLE 5.12', G412, F412, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Each band is a triangle, so $P_n$ is two triangle areas. Then shift and add: move each band to zero frequency, add the two, and integrate.', 'tx sm')
  + step(1, r'\begin{aligned}P_n&=2\cdot\tfrac12\cdot2W\cdot\frac{N_0}{2}=N_0W\\&=2\times10^{-8}\times10^{4}=\R{2\times10^{-4}\ \text{W}}\end{aligned}', 'Each band is a triangle of base $2W$, one at $+f_c$ and one at $-f_c$. The density grows with $|f|$ up to $N_0/2$.', mt=4, size=32),
  below=fig('bpf0', 600, 180, 'Drawn with $f_c=4W$ so both bands show.'),
- aside='Example 4.12, part 1. S_n(f) grows with |f| across each band, drawn with f_c = 4W so both bands show.')
+ aside='Example 5.12, part 1. S_n(f) grows with |f| across each band, drawn with f_c = 4W so both bands show.')
 
-example(S, 'Example 4.12: a sloped bandpass spectrum', 'Example 4.12 · part 2 of 3', 'EXAMPLE 4.12', G412, F412, [1],
+example(S, 'Example 5.12: a sloped bandpass spectrum', 'Example 5.12 · part 2 of 3', 'EXAMPLE 5.12', G412, F412, [1],
  sol('SOLUTION (b)')
  + step(2, r'S_n(f+f_c)=\frac{N_0}{2}\cdot\frac{(f+f_c)-f_c+W}{2W}=\frac{N_0}{2}\cdot\frac{f+W}{2W},\quad|f|<W', 'The upper band moved down: for $|f|<W$, $f+f_c>0$, so $|f+f_c|=f+f_c$. It rises from $0$ at $f=-W$ to $N_0/2$ at $f=W$.', mt=4, size=28)
  + step(3, r'S_n(f-f_c)=\frac{N_0}{2}\cdot\frac{(f_c-f)-f_c+W}{2W}=\frac{N_0}{2}\cdot\frac{W-f}{2W},\quad|f|<W', 'The lower band moved up: $f-f_c<0$, so $|f-f_c|=f_c-f$. The ramp falls across the same interval.', size=28),
  below=fig('bpf1', 600, 180, 'Drawn with $f_c=4W$ so both bands show.'),
- aside='Example 4.12, part 2. One ramp rises and one falls (violet, dashed).')
+ aside='Example 5.12, part 2. One ramp rises and one falls (violet, dashed).')
 
-example(S, 'Example 4.12: a sloped bandpass spectrum', 'Example 4.12 · part 3 of 3', 'EXAMPLE 4.12', G412, F412, [1, 2],
+example(S, 'Example 5.12: a sloped bandpass spectrum', 'Example 5.12 · part 3 of 3', 'EXAMPLE 5.12', G412, F412, [1, 2],
  sol('SOLUTION (b), (c)')
  + step(4, r'\begin{aligned}S_{n_I}(f)&=\frac{N_0}{2}\cdot\frac{(f+W)+(W-f)}{2W}=\R{\frac{N_0}{2}=10^{-8}\ \text{W/Hz}},\ \ |f|<W\\P_{n_I}&=\frac{N_0}{2}\cdot2W=N_0W=\R{2\times10^{-4}\ \text{W}}\end{aligned}', 'Add the two ramps: the $f$ terms cancel. $n_Q(t)$ has the same spectrum and power.', mt=4, size=28)
  + p('<b>Check.</b> $P_{n_I}=P_n$, as property 2 requires. $S_n$ is not symmetric about $f_c$, so property 4, which makes $n_I$ and $n_Q$ independent, does not apply here.', 'tx sm', style='margin-top:8px')
  + err('Use $P_{n_I}=P_n$, not $P_n/2=10^{-4}$ W, for each part. The power is not halved between $n_I$ and $n_Q$.'),
  below=fig('bpf2', 600, 180, 'Drawn with $f_c=4W$ so both bands show.'),
- aside='Example 4.12, part 3. The two ramps add to a flat S_nI(f) = N0/2 on |f| < W.')
+ aside='Example 5.12, part 3. The two ramps add to a flat S_nI(f) = N0/2 on |f| < W.')
 
 example(S, 'An ideal bandpass filter with gain', 'Extra example', 'EXTRA EXAMPLE',
  'White Gaussian noise with $N_0/2=10^{-10}$ W/Hz passes an ideal bandpass filter of gain $2$ over $|f\\mp f_c|<5$ kHz, with $f_c=1$ MHz.',
@@ -132,5 +132,5 @@ tryit(S, 'Try it: filtered and bandpass noise on the course site',
  '<p><b>Change:</b> switch from the symmetric band to its upper half and watch $S_{n_I}$ drop to half its height.</p>',
  [('The noise bandwidth of an RC filter', 'Integrates $|H|^2$ for $RC=0.1$ ms and finds $P_Y=N_0B_{neq}$.', '$B_{neq}=2500$ Hz, $f_{3\\text{dB}}=1592$ Hz, $P_Y=5.00\\times10^{-6}$ W'),
   ('In-phase and quadrature parts of bandpass noise', 'White noise in $10$ kHz about $40$ kHz, mixed down and lowpass filtered.', '$P_n=2N_0W=2.000\\times10^{-4}$ W; $P_{n_I}$, $P_{n_Q}$ within $3\\,\\%$'),
-  ('Shift and add for a sloped spectrum', 'The sloped density of Example 4.12, shifted and added.', '$S_{n_I}=1.000\\times10^{-8}$ W/Hz; $P_n=P_{n_I}=2.000\\times10^{-4}$ W')],
+  ('Shift and add for a sloped spectrum', 'The sloped density of Example 5.12, shifted and added.', '$S_{n_I}=1.000\\times10^{-8}$ W/Hz; $P_n=P_{n_I}=2.000\\times10^{-4}$ W')],
  aside='The laboratory runs on the course site. The Python programs run there; the MATLAB versions run in MATLAB.')

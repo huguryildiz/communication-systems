@@ -1,7 +1,7 @@
-# Section 2.9: summary (the AM family, results)
+# Section 3.9: summary (the AM family, results)
 part(8)
-S = '2.9 · Summary'
-opener('2.9', 'Summary', 'One message sent four ways, six quick predictions, and the results the next chapters use.', ['PS 3.2', 'PS 3.3', 'PS 3.4', 'PS 3.5'])
+S = '3.9 · Summary'
+opener('3.9', 'Summary', 'One message sent four ways, six quick predictions, and the results the next chapters use.', ['PS 3.2', 'PS 3.3', 'PS 3.4', 'PS 3.5'])
 
 
 def chain(name, kind, f, rows, aside):
@@ -73,8 +73,8 @@ RES = [
  ('Superheterodyne', 'LO above the station, $f_{LO}=f_c+f_{IF}$: image $f_c+2f_{IF}$; design rule $B_c<B_{RF}<2f_{IF}$', 'PS 3.5')]
 for k, (a, b) in enumerate([(0, 6), (6, 12)]):
     rows = ''.join(f'<tr><td>{q}</td><td>{r}</td><td style="white-space:nowrap">{an}</td></tr>' for q, r, an in RES[a:b])
-    extra = box('Method', '<p>Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 3 changes the phase or the frequency of the carrier instead.</p>', 'green', style='margin-top:22px') if k else ''
+    extra = box('Method', '<p>Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 4 changes the phase or the frequency of the carrier instead.</p>', 'green', style='margin-top:22px') if k else ''
     slide(S, f'Summary of results ({k + 1}/2)',
      f'<table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr>{rows}</table>' + extra,
-     aside='Summary of the results of Chapter 2, the same table as the chapter summary in the appendix of the notes.',
+     aside='Summary of the results of Chapter 3, the same table as the chapter summary in the appendix of the notes.',
      sstyle='justify-content:flex-start;padding-top:8px')

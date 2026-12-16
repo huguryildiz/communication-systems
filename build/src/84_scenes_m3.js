@@ -931,7 +931,7 @@ function realGallery(cfg){
 /* 3.1. A violin vibrato; a two-tone siren; an FM station; a radar altimeter
    sweep. Each is drawn as its instantaneous frequency. */
 const REAL_ANGLE = realGallery({ id:'m3-real-angle', nav:'Angle modulation around us',
-  title:'Angle modulation around us', eyebrow:'Module 3 · Representation of FM and PM',
+  title:'Angle modulation around us', eyebrow:'Module 4 · Representation of FM and PM',
   objective:'Recognise a frequency that follows a signal in music, a siren, FM radio and a radar altimeter.',
   keywords:'examples vibrato violin siren two tone fm radio station deviation 75 kHz radar altimeter chirp sweep instantaneous frequency',
   figs:[
@@ -959,7 +959,7 @@ const REAL_ANGLE = realGallery({ id:'m3-real-angle', nav:'Angle modulation aroun
 /* 3.2. The lines of a vibrato; setting the deviation by the carrier null;
    a two-way radio channel; an FM station with a 15 kHz test tone. */
 const REAL_BESSEL = realGallery({ id:'m3-real-bessel', nav:'Line spectra around us',
-  title:'Line spectra around us', eyebrow:'Module 3 · Angle modulation by a tone',
+  title:'Line spectra around us', eyebrow:'Module 4 · Angle modulation by a tone',
   objective:'Recognise the Bessel line spectrum in a vibrato, in a transmitter test and in radio channel plans.',
   keywords:'examples vibrato spectrum carrier null bessel zero 2.405 deviation calibration two-way radio 12.5 kHz channel carson fm broadcast 15 kHz tone 180 kHz',
   figs:[
@@ -998,7 +998,7 @@ function bandPanel(xr, ch, bc, unit, xt){
   return a;
 }
 const REAL_CARSON = realGallery({ id:'m3-real-carson', nav:'Carson\'s rule around us',
-  title:'Carson\'s rule around us', eyebrow:'Module 3 · Angle modulation by an arbitrary message',
+  title:'Carson\'s rule around us', eyebrow:'Module 4 · Angle modulation by an arbitrary message',
   objective:'Apply Carson\'s rule to the channels of television sound, analog cellular telephony, land-mobile radio and a radar sweep.',
   keywords:'examples carson rule channel television sound 25 kHz deviation analog cellular 30 kHz 12 kHz land mobile 25 kHz channel radar altimeter sweep 200 MHz wideband limit',
   figs:[
@@ -1022,7 +1022,7 @@ const REAL_CARSON = realGallery({ id:'m3-real-carson', nav:'Carson\'s rule aroun
    the S-curve of an FM tuner's discriminator, and the phase error of a PLL
    that tracks a broadcast tone. */
 const REAL_MOD = realGallery({ id:'m3-real-mod', nav:'Modulators and demodulators around us',
-  title:'Modulators and demodulators around us', eyebrow:'Module 3 · Modulators and demodulators',
+  title:'Modulators and demodulators around us', eyebrow:'Module 4 · Modulators and demodulators',
   objective:'Recognise the VCO, the frequency multiplier, the discriminator and the PLL in the circuits of a radio.',
   keywords:'examples varactor tuning curve vco frequency multiplier clipped carrier harmonics tripler discriminator s curve 10.7 MHz pll phase error tracking',
   figs:[
@@ -1051,7 +1051,7 @@ const REAL_MOD = realGallery({ id:'m3-real-mod', nav:'Modulators and demodulator
    pre-emphasis curves of two regions, and the transfer curve of a limiter
    amplifier. */
 const REAL_FM = realGallery({ id:'m3-real-fm', nav:'FM broadcasting around us',
-  title:'FM broadcasting around us', eyebrow:'Module 3 · FM radio broadcasting',
+  title:'FM broadcasting around us', eyebrow:'Module 4 · FM radio broadcasting',
   objective:'Recognise the channel plan, the composite signal, pre-emphasis and the limiter in everyday FM radio.',
   keywords:'examples fm dial 88 108 MHz 100 channels composite rds 57 kHz third harmonic pilot preemphasis 50 75 microseconds limiter amplifier tanh',
   figs:[
@@ -1089,11 +1089,11 @@ const REAL_FM = realGallery({ id:'m3-real-fm', nav:'FM broadcasting around us',
 const SC = [
 
 /* ---------------------------------------------------------------- 3.0 ---- */
-{ id:'m3-open', module:'M3', nav:'Module 3 opening', title:'Angle Modulation',
+{ id:'m3-open', module:'M3', nav:'Module 4 opening', title:'Angle Modulation',
   objective:'Put a message on the phase or the frequency of a carrier and take it off again.',
-  keywords:'module 3 overview angle modulation frequency modulation phase modulation bessel carson bandwidth vco pll fm broadcasting',
+  keywords:'module 4 overview angle modulation frequency modulation phase modulation bessel carson bandwidth vco pll fm broadcasting',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation'},
   {t:'title', level:1, text:'Angle Modulation'},
   {t:'lede', text:'The message changes the frequency or the phase of a carrier. The amplitude stays fixed.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
@@ -1115,7 +1115,7 @@ const SC = [
   objective:'Write an angle-modulated wave and derive its instantaneous frequency from its angle.',
   keywords:'angle modulation total angle theta phase phi instantaneous frequency derivative definition constant envelope',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'The Angle of a Carrier'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\phi(t)$','$f_i(t)$']}, svg:figAngle,
@@ -1140,7 +1140,7 @@ const SC = [
   objective:'Define PM and FM, and derive the phase of an FM wave as the integral of the message.',
   keywords:'phase modulation pm frequency modulation fm deviation constant kp kf integral of message phase',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'Phase and Frequency Modulation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['carrier','PM','FM']}, svg:figPmFm,
@@ -1165,7 +1165,7 @@ const SC = [
   objective:'Show that FM of a message is PM of its integral, and PM of a message is FM of its derivative.',
   keywords:'relation fm pm integrator differentiator square wave triangle phase jumps two frequencies',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'FM and PM as One Family'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$m(t)$','PM','FM']}, svg:figLink,
@@ -1189,7 +1189,7 @@ const SC = [
   objective:'Define the peak phase deviation, the peak frequency deviation and the modulation indices of PM and FM.',
   keywords:'peak phase deviation peak frequency deviation modulation index beta_p beta_f bandwidth W definition',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'Deviation and the Modulation Index'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figDev,
@@ -1214,7 +1214,7 @@ const SC = [
   objective:'Derive the phase that a single tone produces in a PM wave and in an FM wave.',
   keywords:'sinusoidal message tone phase pm cosine fm integral sine antiderivative constant',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'A Tone in PM and FM (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$m(t)$','PM phase','FM phase']}, svg:figTone,
@@ -1239,7 +1239,7 @@ const SC = [
   objective:'Read the modulation index of a tone in PM and in FM, and see how each depends on the tone frequency.',
   keywords:'modulation index tone beta_p k_p a beta_f k_f a over f_m same form sine cosine message frequency',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'A Tone in PM and FM (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figIndex,
@@ -1250,7 +1250,7 @@ const SC = [
       note:'The peak of $|\\phi(t)|$ is $\\beta_p$ in PM. In FM it is $k_fa/f_m$, which is $\\Delta f_{\\max}/W$ with $\\Delta f_{\\max}=k_fa$ and $W=f_m$.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Result · One form for both', tex:'u(t)=\\begin{cases}A_c\\cos\\bigl(2\\pi f_ct+\\beta_p\\cos(2\\pi f_mt)\\bigr),&\\text{PM}\\\\[2pt]A_c\\cos\\bigl(2\\pi f_ct+\\beta_f\\sin(2\\pi f_mt)\\bigr),&\\text{FM}\\end{cases}',
-        note:'The two waves differ only in a cosine or a sine, a quarter period of delay. Section 3.2 treats both with one formula.'}]},
+        note:'The two waves differ only in a cosine or a sine, a quarter period of delay. Section 4.2 treats both with one formula.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'warn', head:'The tone frequency', html:'Doubling $f_m$ leaves $\\beta_p$ unchanged and halves $\\beta_f$. In FM a faster tone has less time to push the phase before it turns back.'}]},
     {t:'reveal', at:3, items:[
@@ -1264,7 +1264,7 @@ const SC = [
   objective:'Set up an FM wave from a two-tone message: its bandwidth and the form that makes its peak easy to find.',
   keywords:'worked example fm two tones message bandwidth peak magnitude substitution double angle',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: an FM Wave from Two Tones (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExFmA,
@@ -1285,7 +1285,7 @@ const SC = [
   objective:'Find the peak magnitude of the two-tone message, the deviation constant and the peak frequency deviation.',
   keywords:'worked example peak magnitude derivative quadratic deviation constant kf peak frequency deviation',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: an FM Wave from Two Tones (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExFmB,
@@ -1306,7 +1306,7 @@ const SC = [
   objective:'Integrate the two-tone message for the phase, write the FM wave, and check it by differentiating.',
   keywords:'worked example integrate message phase fm wave expression check derivative instantaneous frequency',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: an FM Wave from Two Tones (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExFmC,
@@ -1325,7 +1325,7 @@ const SC = [
   objective:'Derive the small-angle form of an angle-modulated wave and compare it with conventional AM.',
   keywords:'narrowband angle modulation small angle approximation quadrature carrier phasor comparison conventional am bandwidth 2W',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'Narrowband Angle Modulation'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['conventional AM','narrowband angle']}, svg:figPhasor,
@@ -1349,7 +1349,7 @@ const SC = [
   objective:'Simplify a given angle-modulated wave, find its power and peak deviation, and decide whether it is narrowband.',
   keywords:'worked example angle modulated wave product to sum power peak frequency deviation narrowband test modulation index',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Narrowband Wave (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExNbA,
@@ -1372,7 +1372,7 @@ const SC = [
   objective:'Expand the narrowband wave into three cosines, draw its line spectrum, and check its power.',
   keywords:'worked example narrowband expansion product to sum three cosines line spectrum sidebands sign power check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Narrowband Wave (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExNbB,
@@ -1396,7 +1396,7 @@ REAL_ANGLE,
   objective:'Choose a message and a modulation, and watch the wave, its phase and its instantaneous frequency.',
   keywords:'laboratory fm pm phase instantaneous frequency deviation modulation index triangle tone interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Representation of FM and PM'},
+  {t:'eyebrow', text:'Module 4 · Representation of FM and PM'},
   {t:'title', text:'Laboratory {lab} · FM and PM'},
   {t:'lede', text:'Pick a message and PM or FM. Read the phase and the instantaneous frequency, and compare their peaks with the deviations.'},
   {t:'lab', id:'G'}
@@ -1406,7 +1406,7 @@ REAL_ANGLE,
   objective:'Build an FM wave, measure its instantaneous frequency, and compare PM and FM indices.',
   keywords:'code matlab python program fm pm instantaneous frequency peak deviation modulation index narrowband',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 3 · FM and PM in code'},
+  {t:'eyebrow', text:'Module 4 · FM and PM in code'},
   {t:'title', text:'FM and PM in code'},
   {t:'raw', html:()=>CODEBANK.page('m3-code-angle')}
 ]},
@@ -1416,7 +1416,7 @@ REAL_ANGLE,
   objective:'Write a tone-modulated wave through a periodic complex exponential and find its Fourier-series coefficients.',
   keywords:'sinusoidal message line spectrum complex exponential periodic fourier series coefficient bessel function integral substitution',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'A Tone Gives Lines (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['the exponential','its coefficients']}, svg:figExpSeries,
@@ -1440,7 +1440,7 @@ REAL_ANGLE,
   objective:'Put the Fourier series back into the wave and read off its line spectrum.',
   keywords:'line spectrum sum of cosines f_c plus n f_m amplitude A_c J_n beta infinite bandwidth impulses',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'A Tone Gives Lines (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLines,
@@ -1465,7 +1465,7 @@ REAL_ANGLE,
   objective:'Derive the symmetry of the Bessel functions in their order from the integral that defines them.',
   keywords:'bessel function plot symmetry negative order minus one to the n substitution periodic integrand lower sideband sign',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'Bessel Functions (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
@@ -1482,7 +1482,7 @@ REAL_ANGLE,
   objective:'Derive the small-index form of the Bessel functions, and read their zeros from the plot.',
   keywords:'bessel function small beta approximation j0 approximately 1 j1 approximately beta over 2 carrier null zero 2.405 5.520',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'Bessel Functions (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBessel,
@@ -1504,7 +1504,7 @@ REAL_ANGLE,
   objective:'Show that the power of a tone-modulated wave is A_c^2/2 for every index, and see it move from the carrier to the sidebands.',
   keywords:'power angle modulated wave sum of line powers parseval sum of J_n squared equals one carrier share J_0 squared constant envelope',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'The Power Stays the Same'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPower,
@@ -1528,7 +1528,7 @@ REAL_ANGLE,
   objective:'Count the lines that hold nearly all the power and state Carson\'s rule for a tone.',
   keywords:'effective bandwidth power fraction lines carson rule tone 2 beta plus 1 f_m 98 percent number of harmonics',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'Effective Bandwidth of a Tone'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figCarson,
@@ -1553,7 +1553,7 @@ REAL_ANGLE,
   objective:'Set up an FM wave from a carrier, a tone and a peak deviation, and write it as a sum of lines.',
   keywords:'worked example fm tone peak deviation modulation index bessel expansion lines carrier power threshold',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: the Strong Lines of an FM Wave (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExBesA,
@@ -1574,7 +1574,7 @@ REAL_ANGLE,
   objective:'Tabulate the line powers of the example and compare each with five per cent of the carrier power.',
   keywords:'worked example bessel table J_n 1.5 line amplitude line power threshold 62.5 W comparison',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: the Strong Lines of an FM Wave (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExBesB,
@@ -1592,7 +1592,7 @@ REAL_ANGLE,
   objective:'Write the strong lines of the example with their signs, check their power, and compare them with Carson\'s band.',
   keywords:'worked example solution signed lines power check 99 percent carson bandwidth 25 kHz sign of lower sideband',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: the Strong Lines of an FM Wave (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExBesC,
@@ -1611,14 +1611,14 @@ REAL_ANGLE,
   objective:'Compare how the bandwidth of FM and of PM grows with the amplitude and the frequency of the tone.',
   keywords:'bandwidth fm pm tone amplitude frequency carson 2 k_p a plus 1 f_m 2 k_f a plus f_m number of harmonics doubling f_m',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'Tone Frequency in FM and PM'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\beta=4$, $f_m=1$ kHz','FM, $f_m=2$ kHz','PM, $f_m=2$ kHz']}, svg:figFmPm,
       caption:'Start from $\\beta=4$ at $f_m=1$ kHz, then double $f_m$. FM halves $\\beta$ and spaces the lines wider. PM keeps $\\beta$, so the whole spectrum stretches.'}
   ], right:[
     {t:'eq', label:'Step 1 · Put each index into Carson\'s rule', tex:'B_c=\\begin{cases}2(k_pa+1)f_m,&\\text{PM}\\\\[2pt]2\\Bigl(\\dfrac{k_fa}{f_m}+1\\Bigr)f_m=2(k_fa+f_m),&\\text{FM}\\end{cases}',
-      note:'Use $\\beta_p=k_pa$ and $\\beta_f=k_fa/f_m$ from Section 3.1.'},
+      note:'Use $\\beta_p=k_pa$ and $\\beta_f=k_fa/f_m$ from Section 4.1.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'Doubling $f_m$', html:'In PM the bandwidth doubles: $\\beta$ and the number of lines stay, the spacing doubles. In FM it grows only by $2f_m$: fewer lines, wider apart.'}]},
     {t:'reveal', at:2, items:[
@@ -1636,7 +1636,7 @@ REAL_BESSEL,
   objective:'Set the index and the tone frequency, and read the lines, the power inside a band and Carson\'s band.',
   keywords:'laboratory bessel line spectrum modulation index tone frequency carson band power fraction carrier null interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by a tone'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by a tone'},
   {t:'title', text:'Laboratory {lab} · Bessel lines'},
   {t:'lede', text:'Set $\\beta$ and $f_m$. Count the lines that hold the power, and compare your count with Carson\'s rule.'},
   {t:'lab', id:'J'}
@@ -1646,7 +1646,7 @@ REAL_BESSEL,
   objective:'Measure the lines of a tone-modulated wave, check them against the Bessel functions, and find the power inside a band.',
   keywords:'code matlab python program bessel line spectrum fft power fraction carson strong lines threshold',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 3 · Bessel lines in code'},
+  {t:'eyebrow', text:'Module 4 · Bessel lines in code'},
   {t:'title', text:'Bessel lines in code'},
   {t:'raw', html:()=>CODEBANK.page('m3-code-bessel')}
 ]},
@@ -1656,7 +1656,7 @@ REAL_BESSEL,
   objective:'Extend Carson\'s rule from a tone to any message and write it in terms of the peak deviation.',
   keywords:'carson rule arbitrary message bandwidth W modulation index general peak frequency deviation 2 delta f plus W',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by an arbitrary message'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by an arbitrary message'},
   {t:'title', text:'Carson\'s Rule for Any Message'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figTwoTone,
@@ -1680,19 +1680,19 @@ REAL_BESSEL,
   objective:'Read the two limits of Carson\'s rule and compare the bandwidth of FM with that of AM.',
   keywords:'narrowband wideband limit carson 2W 2 delta f comparison am bandwidth broadcast fm 180 kHz six times',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by an arbitrary message'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by an arbitrary message'},
   {t:'title', text:'Narrowband and Wideband'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figWide,
       caption:'Carson\'s band in units of $W$, $2(\\beta+1)$, against $\\beta$. The dashed line $2\\beta$ is its wideband limit. AM needs $2W$ at every $\\beta$.'}
   ], right:[
     {t:'eq', label:'Step 1 · Small index', tex:'\\beta\\ll1:\\qquad B_c=2(\\beta+1)W\\approx2W',
-      note:'Narrowband FM needs the band of AM. Section 3.1 found the same from the small-angle form.'},
+      note:'Narrowband FM needs the band of AM. Section 4.1 found the same from the small-angle form.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Large index', tex:'\\beta\\gg1:\\qquad B_c\\approx2\\beta W=2\\Delta f_{\\max}',
         note:'The band is the swing of the frequency. The message bandwidth hardly matters.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'FM bandwidth against AM', html:'Wideband FM uses $\\beta$ of about $5$, so it needs about $12W$, six times the band of AM. Module 5 shows what this buys: less noise at the output.'}]},
+      {t:'note', kind:'warn', head:'FM bandwidth against AM', html:'Wideband FM uses $\\beta$ of about $5$, so it needs about $12W$, six times the band of AM. Module 6 shows what this buys: less noise at the output.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'FM broadcasting: $\\Delta f_{\\max}=75$ kHz and $W=15$ kHz.<div class="nsep"></div>How many times wider than AM is the Carson band?',
         ask:{key:'m3-wideband', choices:['$3$','$6$','$12$'], answer:1,
@@ -1704,7 +1704,7 @@ REAL_BESSEL,
   objective:'Write the FM wave of a squared cosine message, with its deviation constant, power and phase.',
   keywords:'worked example fm cos squared message mean value dc bandwidth peak magnitude deviation constant power phase integral',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Message with a Mean (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExDcA,
@@ -1728,7 +1728,7 @@ REAL_BESSEL,
   objective:'Finish the example: the wave, its power, and its Carson band, and see what the mean of the message does to the spectrum.',
   keywords:'worked example fm wave power 5000 W carson 16 kHz mean shifts carrier tone fm at shifted centre 10 kHz occupied band',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Message with a Mean (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExDcB,
@@ -1747,7 +1747,7 @@ REAL_BESSEL,
   objective:'Sketch the phase of an FM wave driven by a square wave and estimate its Carson band.',
   keywords:'worked example fm square wave message triangle phase periodic slope two frequencies carson third harmonic bandwidth estimate',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Square-Wave Message (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSquareA,
@@ -1771,7 +1771,7 @@ REAL_BESSEL,
   objective:'Write the complex envelope of the square-wave FM wave on each half period and evaluate its Fourier coefficients.',
   keywords:'worked example periodic phase complex envelope fourier coefficient two half periods integral even lines zero c4 one half',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Square-Wave Message (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSquareEnv,
@@ -1792,7 +1792,7 @@ REAL_BESSEL,
   objective:'Find the power of the odd lines of the square-wave FM wave and the share inside Carson\'s band.',
   keywords:'worked example odd lines power 8 over 16 minus n squared carson band 14 kHz 99.4 percent parseval check narrow filter',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Square-Wave Message (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figSquareB,
@@ -1816,7 +1816,7 @@ REAL_CARSON,
   objective:'Choose a message and a deviation, and compare the measured spectrum of the FM wave with Carson\'s band.',
   keywords:'laboratory carson rule fft spectrum fm two tones square wave triangle deviation power inside band interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Angle modulation by an arbitrary message'},
+  {t:'eyebrow', text:'Module 4 · Angle modulation by an arbitrary message'},
   {t:'title', text:'Laboratory {lab} · Carson\'s rule'},
   {t:'lede', text:'Pick a message and a peak deviation. The spectrum is measured with the FFT. Read how much of it Carson\'s band holds.'},
   {t:'lab', id:'K'}
@@ -1826,7 +1826,7 @@ REAL_CARSON,
   objective:'Measure the spectrum of FM waves driven by general messages, and the share of their power inside Carson\'s band.',
   keywords:'code matlab python program carson rule fft two tones mean square wave lines power share',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 3 · Carson\'s rule in code'},
+  {t:'eyebrow', text:'Module 4 · Carson\'s rule in code'},
   {t:'title', text:'Carson\'s rule in code'},
   {t:'raw', html:()=>CODEBANK.page('m3-code-carson')}
 ]},
@@ -1836,7 +1836,7 @@ REAL_CARSON,
   objective:'Derive the instantaneous frequency of a varactor-tuned oscillator and find its deviation constant.',
   keywords:'direct fm voltage controlled oscillator vco varactor diode capacitance tuned circuit instantaneous frequency approximation deviation constant negative',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'Direct FM: the Varactor VCO'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figVco,
@@ -1858,14 +1858,14 @@ REAL_CARSON,
   objective:'Follow the carrier and the phase through the narrowband stage, the frequency multiplier and the mixer of the indirect method.',
   keywords:'indirect fm armstrong narrowband angle modulator frequency multiplier nonlinearity harmonic bandpass mixer local oscillator deviation multiplied',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'Indirect FM: Narrowband, then Multiply'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figIndirect,
       caption:'A narrowband stage makes a small phase. The multiplier scales it by $n$, and the mixer moves the band to the wanted carrier.'}
   ], right:[
     {t:'eq', label:'Step 1 · Narrowband stage', tex:'u_n(t)=A_c\\cos\\bigl(2\\pi f_ct+\\phi(t)\\bigr),\\qquad|\\phi(t)|\\ll1',
-      note:'Section 3.1 built this from an AM-like modulator: a carrier minus a small quadrature term.'},
+      note:'Section 4.1 built this from an AM-like modulator: a carrier minus a small quadrature term.'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · Frequency multiplier', tex:'y(t)=A_c\\cos\\bigl(2\\pi nf_ct+n\\phi(t)\\bigr)',
         note:'A nonlinearity makes harmonics of the whole angle, and a bandpass filter at $nf_c$ keeps the $n$th. The phase is multiplied by $n$, so $\\Delta f$ and $\\beta$ are too.'}]},
@@ -1883,7 +1883,7 @@ REAL_CARSON,
   objective:'Choose the multiplication factor and the local oscillator of an indirect FM transmitter.',
   keywords:'worked example armstrong indirect fm design multiplication factor 3000 carrier 300 MHz local oscillator 204 MHz 96 MHz deviation 75 kHz',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: an Armstrong Transmitter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figArmA,
@@ -1908,7 +1908,7 @@ REAL_CARSON,
   objective:'Check the index of every audio tone before and after the multiplier, and state the design.',
   keywords:'worked example armstrong narrowband index lowest tone 50 Hz 0.5 output index 1500 5 carson 180 kHz mixer keeps deviation',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: an Armstrong Transmitter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figArmB,
@@ -1929,7 +1929,7 @@ REAL_CARSON,
   objective:'Square an angle-modulated wave and find the carrier, the index and the line spectrum of the result.',
   keywords:'worked example square law nonlinearity frequency doubler cos squared angle doubled index 3 carrier 3 MHz bessel lines 5 kHz',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Square-Law Doubler (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$s(t)$','$y(t)$']}, svg:figDblA,
@@ -1954,7 +1954,7 @@ REAL_CARSON,
   objective:'Find what a narrow bandpass filter keeps from the doubled wave, and the bandwidths of both signals.',
   keywords:'worked example bandpass filter one line n 2 3.01 MHz J2(3) 7.78 V power 30.2 W bandwidth unbounded single sinusoid',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Square-Law Doubler (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figDblB,
@@ -1975,7 +1975,7 @@ REAL_CARSON,
   objective:'Show that a filter with a straight-line gain turns FM into AM, and that a differentiator is such a filter.',
   keywords:'fm demodulator discriminator fm to am conversion straight line frequency response slope envelope detector differentiator 2 pi f envelope instantaneous frequency',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'FM to AM: the Discriminator'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figDisc,
@@ -2000,7 +2000,7 @@ REAL_CARSON,
   objective:'Explain why the difference of two tuned circuits is straight over a wider band than either circuit.',
   keywords:'balanced discriminator two tuned circuits resonance half bandwidth difference odd function linear region cancel bend noise carson band',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'The Balanced Discriminator'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figBalanced,
@@ -2012,7 +2012,7 @@ REAL_CARSON,
       {t:'eq', label:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|=h(f-f_1)-h(f-f_2)\\\\D(f_c-x)&=h(-x-d)-h(-x+d)=h(x+d)-h(x-d)=-D(f_c+x)\\end{aligned}',
         note:'Here $f_{1,2}=f_c\\pm d$ and $h(y)=1/\\sqrt{1+(y/b)^2}$ is even, so $D$ is odd. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Module 5 measures what that costs.'}]},
+      {t:'note', kind:'warn', head:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Module 6 measures what that costs.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'The balanced discriminator of the figure receives an unmodulated carrier.<div class="nsep"></div>What is its output at $f=f_c$?',
         ask:{key:'m3-balanced', choices:['$0$','$|H_1(f_c)|$','$2|H_1(f_c)|$'], answer:0,
@@ -2024,7 +2024,7 @@ REAL_CARSON,
   objective:'Write the VCO phase and the phase comparator output of a PLL, and reduce the loop to its linear model.',
   keywords:'phase locked loop pll vco phase comparator multiplier loop filter phase error sin small lock linearized model k_v control voltage',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'The Phase-Locked Loop (1/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPll,
@@ -2043,7 +2043,7 @@ REAL_CARSON,
   objective:'Find the phase comparator output from the VCO output, and linearise the loop for a small phase error.',
   keywords:'phase-locked loop phase comparator vco output product to sum small phase error linearized pll',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'The Phase-Locked Loop (2/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPll,
@@ -2061,7 +2061,7 @@ REAL_CARSON,
   objective:'Write the error equation of the linearized loop and solve it in the frequency domain.',
   keywords:'phase locked loop linearized model error equation fourier transform loop filter G(f) phase error transfer control voltage loop gain K',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'The Phase-Locked Loop (3/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figPllLin,
@@ -2083,7 +2083,7 @@ REAL_CARSON,
   objective:'Show that the control voltage of a PLL with a large loop gain is the message, and what a finite loop gain does.',
   keywords:'phase locked loop large loop gain control voltage k_f over k_v m(t) demodulated constant loop filter first order lowpass corner K tracking',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'The Phase-Locked Loop (4/4)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$K=20$ kHz','$K=1$ kHz']}, svg:figPllOut,
@@ -2107,7 +2107,7 @@ REAL_MOD,
   objective:'Demodulate an FM wave with a differentiator and with a PLL, and see where each one fails.',
   keywords:'laboratory fm demodulator differentiator envelope pll phase error loop gain lock cycle slip deviation interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators'},
   {t:'title', text:'Laboratory {lab} · FM demodulators'},
   {t:'lede', text:'Pick a demodulator, a peak deviation and, for the PLL, a loop gain. Compare the recovered message with the true one.'},
   {t:'lab', id:'P'}
@@ -2117,7 +2117,7 @@ REAL_MOD,
   objective:'Simulate a varactor VCO, a square-law doubler, a differentiator demodulator and a phase-locked loop.',
   keywords:'code matlab python program varactor vco doubler square law bessel line discriminator differentiator envelope pll loop simulation',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 3 · Modulators and demodulators in code'},
+  {t:'eyebrow', text:'Module 4 · Modulators and demodulators in code'},
   {t:'title', text:'Modulators and demodulators in code'},
   {t:'raw', html:()=>CODEBANK.page('m3-code-mod')}
 ]},
@@ -2127,7 +2127,7 @@ REAL_MOD,
   objective:'Find the number of FM broadcast channels, the Carson band of a station and the guard between stations.',
   keywords:'fm broadcasting band 88 108 MHz channel spacing 200 kHz peak deviation 75 kHz audio 15 kHz carson 180 kHz guard index 5 preemphasis',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'The FM Broadcast Band'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmBand,
@@ -2139,7 +2139,7 @@ REAL_MOD,
       {t:'eq', label:'Step 2 · Index and Carson band', tex:'\\begin{aligned}\\beta&=\\frac{\\Delta f_{\\max}}{W}=\\frac{75}{15}=5\\\\B_c&=2(75+15)=180\\;\\text{kHz}\\end{aligned}',
         note:'The peak deviation is fixed at $75$ kHz, and the audio reaches $W=15$ kHz.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'warn', head:'Pre-emphasis', html:'Transmitters lift the high audio frequencies before modulation, and receivers lower them again. Module 5 shows why this reduces noise.'}]},
+      {t:'note', kind:'warn', head:'Pre-emphasis', html:'Transmitters lift the high audio frequencies before modulation, and receivers lower them again. Module 6 shows why this reduces noise.'}]},
     {t:'reveal', at:3, items:[
       {t:'note', kind:'def', head:'Given', html:'An FM station has a $200$ kHz channel and a Carson band of $180$ kHz.<div class="nsep"></div>How much guard is left on each side?',
       ask:{key:'m3-fmband', choices:['$10$ kHz','$20$ kHz','$90$ kHz'], answer:0,
@@ -2151,7 +2151,7 @@ REAL_MOD,
   objective:'Follow an FM station through the stages of a superheterodyne receiver and state what each stage does.',
   keywords:'fm receiver superheterodyne rf amplifier mixer local oscillator common tuning if 10.7 MHz 200 kHz limiter discriminator de-emphasis audio',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'The FM Superheterodyne Receiver'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFmRx,
@@ -2175,7 +2175,7 @@ REAL_MOD,
   objective:'Find the local oscillator, the image and the IF band for a station, and check where the image falls.',
   keywords:'worked example fm receiver 98.1 MHz local oscillator 108.8 MHz image 119.5 MHz if band 10.6 10.8 MHz high side low side',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: Tuning an FM Receiver'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExFmRx,
@@ -2199,7 +2199,7 @@ REAL_MOD,
   objective:'Show that a hard limiter followed by a bandpass filter removes amplitude changes from an FM wave.',
   keywords:'limiter hard limiting sign function square wave fourier series odd harmonics 4 over pi bandpass filter constant amplitude fm',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'The Limiter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLimiter,
@@ -2217,7 +2217,7 @@ REAL_MOD,
   objective:'Filter the limiter output at the IF and find the constant-amplitude FM wave it leaves.',
   keywords:'limiter bandpass filter if constant amplitude four over pi fundamental fm receiver',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'The Limiter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figLimiter,
@@ -2236,7 +2236,7 @@ REAL_MOD,
   objective:'Build the stereo composite baseband from the left and right channels and find its bandwidth.',
   keywords:'fm stereo multiplex composite baseband left right sum difference pilot 19 kHz dsb-sc 38 kHz 23 53 kHz compatibility mono receiver',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'FM Stereo: the Composite Signal'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figStereo,
@@ -2261,7 +2261,7 @@ REAL_MOD,
   objective:'Recover the left and right channels from the composite signal with the pilot, a frequency doubler and a synchronous demodulator.',
   keywords:'fm stereo decoder pilot filter frequency doubler 38 kHz synchronous demodulation bandpass 23 53 kHz matrix left right',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'FM Stereo: the Decoder'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figStereoRx,
@@ -2286,7 +2286,7 @@ REAL_MOD,
   objective:'Write the composite signal of two tones, list its spectral lines and find its bandwidth.',
   keywords:'worked example fm stereo composite two tones 2 kHz 5 kHz pilot 0.2 lines 33 36 40 43 kHz bandwidth 43 kHz product to sum',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Stereo Composite (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExStA,
@@ -2309,7 +2309,7 @@ REAL_MOD,
   objective:'Decode the example composite in a mono receiver and in a stereo receiver.',
   keywords:'worked example fm stereo decode mono receiver sum stereo decoder difference matrix left right recovered tones',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 3 · Worked example'},
+  {t:'eyebrow', text:'Module 4 · Worked example'},
   {t:'title', text:'Worked Example: a Stereo Composite (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$S(t)$','$D(t)$','$L$, $R$']}, svg:figExStB,
@@ -2332,7 +2332,7 @@ REAL_FM,
   objective:'Build a stereo composite from two tones, see its spectrum, and decode it in a mono and a stereo receiver.',
   keywords:'laboratory fm stereo composite spectrum pilot 19 kHz 38 kHz subcarrier left right tones mono stereo decoder interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · FM radio broadcasting'},
+  {t:'eyebrow', text:'Module 4 · FM radio broadcasting'},
   {t:'title', text:'Laboratory {lab} · FM stereo'},
   {t:'lede', text:'Set a tone in each channel. Watch where its lines go in the composite, and what each receiver plays.'},
   {t:'lab', id:'W'}
@@ -2342,7 +2342,7 @@ REAL_FM,
   objective:'Plan the FM band, show what a limiter does to an FM wave, and build and decode a stereo composite.',
   keywords:'code matlab python program fm band channels carson guard image limiter sign fundamental stereo composite decode left right',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 3 · FM broadcasting in code'},
+  {t:'eyebrow', text:'Module 4 · FM broadcasting in code'},
   {t:'title', text:'FM broadcasting in code'},
   {t:'raw', html:()=>CODEBANK.page('m3-code-fm')}
 ]},
@@ -2353,7 +2353,7 @@ REAL_FM,
   objective:'Compare conventional AM, narrowband FM and wideband FM by bandwidth, power and the receiver each needs.',
   keywords:'summary comparison am narrowband fm wideband fm bandwidth carson constant amplitude limiter discriminator pll trade',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 3 · Summary'},
+  {t:'eyebrow', text:'Module 4 · Summary'},
   {t:'title', text:'AM and FM Compared'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['AM, $a=0.5$','FM, $\\beta=0.2$','FM, $\\beta=5$']}, svg:figFmFamily,
@@ -2361,7 +2361,7 @@ REAL_FM,
   ], right:[
     {t:'note', kind:'def', head:'Three ways to send one tone', html:'<ol class="steps"><li>Conventional AM: the amplitude carries the message. $B_T=2W$, and an envelope detector receives it.</li><li>Narrowband FM, $\\beta\\ll1$: the same $2W$, with the sidebands in quadrature to the carrier.</li><li>Wideband FM: $B_c=2(\\beta+1)W$. The amplitude stays constant, and a discriminator or a PLL receives it.</li></ol>'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'ok', head:'The trade', html:'Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes from the channel. Module 5 measures what the extra bandwidth buys against noise.'}]},
+      {t:'note', kind:'ok', head:'The trade', html:'Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes from the channel. Module 6 measures what the extra bandwidth buys against noise.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A channel changes the amplitude of the wave slowly, by up to $\\pm30\\,\\%$.<div class="nsep"></div>Which wave still gives the message exactly after the receiver?',
         ask:{key:'m3-chain', choices:['conventional AM','wideband FM with a limiter','both'], answer:1,
@@ -2374,7 +2374,7 @@ REAL_FM,
   keywords:'quick check predict modulation index carson bandwidth bessel zero carrier frequency multiplier deviation fm power image frequency',
   budget:'a set of six prediction cards. The questions carry no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Quick check'},
+  {t:'eyebrow', text:'Module 4 · Quick check'},
   {t:'title', text:'Quick check'},
   {t:'grid', cols:3, gap:'22px 20px', style:'flex:1;grid-auto-rows:1fr;padding-bottom:8px', items:[
     [{t:'note', kind:'def', head:'Modulation index', html:'FM by $m(t)=\\cos(2\\pi\\,1000\\,t)$ with $k_f=4$ kHz per unit of $m$. The index is',
@@ -2398,12 +2398,12 @@ REAL_FM,
   ]}
 ]},
 
-{ id:'m3-synth', module:'M3', nav:'Summary', title:'Module 3 summary',
+{ id:'m3-synth', module:'M3', nav:'Summary', title:'Module 4 summary',
   objective:'Collect the results this module contributes to the rest of the course.',
   keywords:'summary angle modulation pm fm deviation index narrowband bessel power carson armstrong discriminator pll stereo recall',
   dark:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 3 · Summary'},
-  {t:'title', text:'Module 3 summary'},
+  {t:'eyebrow', text:'Module 4 · Summary'},
+  {t:'title', text:'Module 4 summary'},
   /* Twelve results as prompts, in the order of the module: the student answers
      each one aloud, then opens the card. */
   {t:'raw', html:()=>RECALL.deck('m3', [
@@ -2433,7 +2433,7 @@ REAL_FM,
      a:'$x(t)=S(t)+A_p\\cos(2\\pi f_pt)+D(t)\\cos(4\\pi f_pt)$, with $f_p=19$ kHz. A mono receiver keeps $S$ below $15$ kHz, and a stereo one doubles the pilot to recover $D$.'}
   ], {cols:2})},
   {t:'reveal', at:1, items:[
-    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Write the phase, find $\\beta$, and read the lines and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Module 4 adds the random processes that model noise.</span>'}]}
+    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Write the phase, find $\\beta$, and read the lines and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Module 5 adds the random processes that model noise.</span>'}]}
 ]},
 
 /* Four optional projects for students who want to try the module on their own
@@ -2443,7 +2443,7 @@ REAL_FM,
   objective:'Offer four optional projects that use the module on real and computed signals.',
   keywords:'projects matlab python fm radio in software bessel zero carrier calibration pll demodulator stereo decoder pilot',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 3 · Projects'},
+  {t:'eyebrow', text:'Module 4 · Projects'},
   {t:'title', text:'Projects to try'},
   {t:'raw', html:()=>PROJECTS.deck('m3', [
     {title:'An FM radio in software', glyph:G3.radio,

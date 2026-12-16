@@ -225,7 +225,7 @@ const HR_AVG = HR.map(([t]) => { const T = 10; let s = 0, n = 0;
   HR.forEach(([u,v]) => { if(u <= t && u > t - T){ s += v; n++; } });
   return [t, s/n]; });
 const REAL_BASICS = realGallery({ id:'m1-real-basics', nav:'Signals and systems around us',
-  title:'Signals and systems around us', eyebrow:'Module 1 · Signals and systems',
+  title:'Signals and systems around us', eyebrow:'Module 2 · Signals and systems',
   objective:'Recognise pulses, impulse responses, steps and convolution in everyday signals.',
   keywords:'examples camera flash pulse rectangular hall echo impulse response capacitor charging step rc moving average heart rate convolution',
   figs:[
@@ -302,7 +302,7 @@ function figFsLti(v){
 /* 1.2. An LED dimmer, a full-wave rectifier, a note with its harmonics, a
    clock square wave. */
 const REAL_FS = realGallery({ id:'m1-real-fs', nav:'Periodic signals around us',
-  title:'Periodic signals around us', eyebrow:'Module 1 · Fourier series',
+  title:'Periodic signals around us', eyebrow:'Module 2 · Fourier series',
   objective:'Recognise harmonics and Fourier-series coefficients in everyday periodic signals.',
   keywords:'examples pwm led dimmer duty cycle full wave rectifier mains 100 Hz harmonics musical note 440 Hz clock square wave odd harmonics',
   figs:[
@@ -462,7 +462,7 @@ function figFtPeriodic(v){
 /* 1.3. A camera flash, a lightning stroke, a radar pulse and a Gaussian
    pulse, each by its transform. */
 const REAL_FT = realGallery({ id:'m1-real-ft', nav:'Spectra around us',
-  title:'Spectra around us', eyebrow:'Module 1 · Fourier transform',
+  title:'Spectra around us', eyebrow:'Module 2 · Fourier transform',
   objective:'Read the spectrum of a single event: a flash, a lightning stroke, a radar pulse and a smooth pulse.',
   keywords:'examples spectrum camera flash sinc lightning static exponential radar pulse modulated gaussian pulse transform pair',
   figs:[
@@ -566,7 +566,7 @@ function figTbp(v){
 /* 1.4. A telephone line, a loudspeaker crossover, an audio amplifier and a
    10 ns pulse. */
 const REAL_BW = realGallery({ id:'m1-real-bw', nav:'Bandwidth around us',
-  title:'Bandwidth around us', eyebrow:'Module 1 · Filters and bandwidth',
+  title:'Bandwidth around us', eyebrow:'Module 2 · Filters and bandwidth',
   objective:'Read passbands and bandwidths from a telephone line, a loudspeaker crossover, an amplifier and a fast pulse.',
   keywords:'examples telephone channel 300 3400 hz bandpass loudspeaker crossover woofer tweeter butterworth audio amplifier 3 db bandwidth fast pulse first zero',
   figs:[
@@ -701,7 +701,7 @@ function figExPsd(){
 /* 1.5. A mains supply and its rms value, a transmitter spreading its power
    over a channel, a radar pulse's main lobe, a hum line under a notch. */
 const REAL_PE = realGallery({ id:'m1-real-pe', nav:'Power and energy around us',
-  title:'Power and energy around us', eyebrow:'Module 1 · Power and energy',
+  title:'Power and energy around us', eyebrow:'Module 2 · Power and energy',
   objective:'Read power, energy and their spectra from a mains supply, a radio channel, a radar pulse and a notch filter.',
   keywords:'examples mains voltage rms value 230 v power spectral density channel transmitter radar pulse energy main lobe 90 percent hum notch filter',
   figs:[
@@ -795,7 +795,7 @@ function figExHil(){
 /* 1.6. Single-sideband modulation, an envelope from the analytic signal, a
    90 degree phase shifter, the frequency of a chirp. */
 const REAL_HIL = realGallery({ id:'m1-real-hilbert', nav:'The Hilbert transform around us',
-  title:'The Hilbert transform around us', eyebrow:'Module 1 · Hilbert transform',
+  title:'The Hilbert transform around us', eyebrow:'Module 2 · Hilbert transform',
   objective:'See the Hilbert transform at work in single-sideband modulation, envelope detection, phase shifters and chirp analysis.',
   keywords:'examples hilbert transform single sideband ssb analytic signal envelope detection 90 degree phase shifter quadrature chirp instantaneous frequency',
   figs:[
@@ -885,7 +885,7 @@ function figExCenv(){
 /* 1.7. A radio channel, a mains phasor, an I/Q receiver's outputs, a
    constant-envelope phase-modulated carrier. */
 const REAL_BP = realGallery({ id:'m1-real-bandpass', nav:'Bandpass signals around us',
-  title:'Bandpass signals around us', eyebrow:'Module 1 · Lowpass and bandpass signals',
+  title:'Bandpass signals around us', eyebrow:'Module 2 · Lowpass and bandpass signals',
   objective:'Recognise bandpass signals, their envelopes and their in-phase and quadrature parts in radios and power systems.',
   keywords:'examples bandpass signal fm radio channel carrier phasor mains i q receiver in phase quadrature constant envelope phase modulation',
   figs:[
@@ -977,11 +977,11 @@ const G1 = (()=>{
 const SC = [
 
 /* ---------------------------------------------------------------- 1.0 ---- */
-{ id:'m1-open', module:'M1', nav:'Module 1 opening', title:'Signals and Linear Systems',
+{ id:'m1-open', module:'M1', nav:'Module 2 opening', title:'Signals and Linear Systems',
   objective:'Describe a signal by its frequencies and a linear system by what it does to each frequency.',
-  keywords:'module 1 overview signals linear systems fourier series fourier transform filter bandwidth power energy hilbert transform bandpass complex envelope',
+  keywords:'module 2 overview signals linear systems fourier series fourier transform filter bandwidth power energy hilbert transform bandpass complex envelope',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and linear systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and linear systems'},
   {t:'title', level:1, text:'Signals and Linear Systems'},
   {t:'lede', text:'Every signal in this course is a sum of sinusoids. A linear system changes each sinusoid on its own.'},
   {t:'cols', ratio:'c-6-6', vcenter:true, left:[
@@ -1003,7 +1003,7 @@ const SC = [
   objective:'Define the rectangular pulse, the triangle, the sinc, the sign and the unit step.',
   keywords:'rectangular pulse pi triangle lambda sinc sign signum unit step u_-1 width height zero crossings definitions',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems'},
   {t:'title', text:'Five Basic Signals'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\Pi(t)$','$\\Lambda(t)$','$\\operatorname{sinc}(t)$','$\\operatorname{sgn}(t)$','$u_{-1}(t)$']},
@@ -1026,7 +1026,7 @@ const SC = [
   objective:'Define the impulse as the limit of narrow pulses of area one and use its sifting property.',
   keywords:'impulse delta dirac unit area limit narrow pulse sifting property shift convolution with delta weight arrow',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems'},
   {t:'title', text:'The Impulse'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['narrow pulses','$\\delta(t)$','$x(t)\\,\\delta(t-1)$']},
@@ -1049,7 +1049,7 @@ const SC = [
   objective:'Define linearity, time invariance, causality and stability, and write the output as a convolution with the impulse response.',
   keywords:'lti system linear time invariant impulse response convolution integral causal stable bibo absolutely integrable superposition',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems'},
   {t:'title', text:'Linear Time-Invariant Systems'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figLti,
@@ -1071,7 +1071,7 @@ const SC = [
   objective:'Derive the convolution integral from the sifting property, linearity and time invariance.',
   keywords:'derivation convolution integral sifting property input as a sum of impulses linearity time invariance impulse response',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems'},
   {t:'title', text:'Linear Time-Invariant Systems (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figLti,
@@ -1093,7 +1093,7 @@ const SC = [
   objective:'Set up the convolution of two rectangular pulses: flip one, slide it, and list the cases of overlap.',
   keywords:'worked example convolution two rectangular pulses flip slide overlap window cases set up',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: Convolving Two Pulses (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExConv),
@@ -1115,7 +1115,7 @@ const SC = [
   objective:'Evaluate the convolution integral of the two pulses in each case of overlap.',
   keywords:'worked example convolution two rectangular pulses integral each case ramp flat top limits',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: Convolving Two Pulses (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExConv),
@@ -1136,7 +1136,7 @@ const SC = [
   objective:'Collect the cases of the pulse convolution into one trapezoid and check its area and width.',
   keywords:'worked example convolution two rectangular pulses trapezoid piecewise sketch area check width common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: Convolving Two Pulses (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $y(t)$ on the axes, then check it.'}, svg:figExConv,
@@ -1157,7 +1157,7 @@ REAL_BASICS,
   objective:'Slide a flipped impulse response across an input and watch the convolution integral build the output.',
   keywords:'laboratory convolution flip slide overlap product integral pulse triangle exponential interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems'},
   {t:'title', text:'Laboratory {lab} · Convolution'},
   {t:'lede', text:'Choose a pair of signals and move $t$. The shaded area under the product is the output at that $t$.'},
   {t:'lab', id:'C'}
@@ -1167,7 +1167,7 @@ REAL_BASICS,
   objective:'Convolve two pulses numerically, approximate the sifting property, and test the stability integral.',
   keywords:'code matlab python program convolution numerical pulses impulse approximation sifting stability integral',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Signals and systems in code'},
+  {t:'eyebrow', text:'Module 2 · Signals and systems in code'},
   {t:'title', text:'Signals and systems in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-basics')}
 ]},
@@ -1177,7 +1177,7 @@ REAL_BASICS,
   objective:'Write a periodic signal as a sum of complex exponentials at the harmonics, and find each coefficient.',
   keywords:'fourier series periodic signal fundamental frequency harmonics complex exponential coefficients synthesis analysis real signal conjugate symmetry partial sum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series'},
+  {t:'eyebrow', text:'Module 2 · Fourier series'},
   {t:'title', text:'The Fourier Series'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$N=1$','$N=3$','$N=9$']}, svg:figFs,
@@ -1199,7 +1199,7 @@ REAL_BASICS,
   objective:'Derive the coefficient formula of the Fourier series from the orthogonality of the harmonics, and the symmetry of a real signal.',
   keywords:'derivation fourier series coefficients orthogonality complex exponentials one period swap sum and integral real signal conjugate symmetry',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series'},
+  {t:'eyebrow', text:'Module 2 · Fourier series'},
   {t:'title', text:'The Fourier Series (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFs,
@@ -1221,7 +1221,7 @@ REAL_BASICS,
   objective:'Set up the Fourier-series coefficient of a rectangular pulse train and evaluate the integral over the pulse.',
   keywords:'worked example fourier series rectangular pulse train coefficient integral over the pulse sinc set up',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Series of a Pulse Train (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExFs),
@@ -1243,7 +1243,7 @@ REAL_BASICS,
   objective:'Put the numbers of the pulse train into its coefficient formula, read the lines and check the average.',
   keywords:'worked example fourier series rectangular pulse train sinc n over 4 line spectrum missing harmonics sketch check average',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Series of a Pulse Train (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch the lines $x_n$ on the axes, then check them.'}, svg:figExFs,
@@ -1265,7 +1265,7 @@ REAL_BASICS,
   objective:'Derive the response of an LTI system to a complex exponential, and from it the output for a periodic input.',
   keywords:'periodic input lti system frequency response complex exponential eigenfunction convolution harmonics scaled',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series'},
+  {t:'eyebrow', text:'Module 2 · Fourier series'},
   {t:'title', text:'A Periodic Signal through an LTI System (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['input and $H(f)$','output']}, svg:figFsLti,
@@ -1287,7 +1287,7 @@ REAL_BASICS,
   objective:'Pass the pulse train through an ideal lowpass filter and write the output as a sum of cosines.',
   keywords:'pulse train ideal lowpass filter 600 hz lines inside the band cosines output coefficients 0.450 0.318',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series'},
+  {t:'eyebrow', text:'Module 2 · Fourier series'},
   {t:'title', text:'A Periodic Signal through an LTI System (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['input and $H(f)$','output']}, svg:figFsLti,
@@ -1311,7 +1311,7 @@ REAL_FS,
   objective:'Add harmonics one by one and watch the partial sum approach a periodic signal.',
   keywords:'laboratory fourier series partial sum harmonics pulse train duty triangle sawtooth gibbs overshoot line spectrum interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series'},
+  {t:'eyebrow', text:'Module 2 · Fourier series'},
   {t:'title', text:'Laboratory {lab} · Fourier series'},
   {t:'lede', text:'Choose a signal and the number of harmonics $N$. The partial sum uses every $|n|\\le N$.'},
   {t:'lab', id:'F'}
@@ -1321,7 +1321,7 @@ REAL_FS,
   objective:'Compute Fourier-series coefficients numerically, watch the overshoot of partial sums, and filter a pulse train.',
   keywords:'code matlab python program fourier series coefficients numerical integration partial sums gibbs overshoot ideal lowpass filter fft',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier series in code'},
+  {t:'eyebrow', text:'Module 2 · Fourier series in code'},
   {t:'title', text:'Fourier series in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-fs')}
 ]},
@@ -1331,7 +1331,7 @@ REAL_FS,
   objective:'Reach the Fourier transform from the series as the period grows, and read a spectrum by its magnitude and phase.',
   keywords:'fourier transform inverse transform pair series to transform period to infinity continuous spectrum magnitude phase conjugate symmetry real signal area',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'The Fourier Transform'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$T_0=2$ ms','$T_0=4$ ms','$T_0=8$ ms','$T_0\\to\\infty$']}, svg:figFt,
@@ -1353,7 +1353,7 @@ REAL_FS,
   objective:'Derive the Fourier transform pair from the Fourier series of a signal repeated with a growing period.',
   keywords:'derivation fourier transform from fourier series period to infinity line spacing integral sum riemann sum inverse transform',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'The Fourier Transform (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$T_0=2$ ms','$T_0=4$ ms','$T_0=8$ ms','$T_0\\to\\infty$']}, svg:figFt,
@@ -1375,7 +1375,7 @@ REAL_FS,
   objective:'Set up the transform of a rectangular pulse from the definition and evaluate the integral.',
   keywords:'worked example fourier transform rectangular pulse definition limits integral exponential sine',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Transform of a Pulse (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExRect),
@@ -1397,7 +1397,7 @@ REAL_FS,
   objective:'Write the transform of a pulse as a sinc, find its value at zero frequency and its zeros, and check the area.',
   keywords:'worked example fourier transform rectangular pulse sinc zero crossings l hopital area sketch check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Transform of a Pulse (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $X(f)$ on the axes, then check it.'}, svg:figExRect,
@@ -1419,7 +1419,7 @@ REAL_FS,
   objective:'Find the transform of a one-sided exponential from the definition.',
   keywords:'worked example fourier transform one sided exponential decaying step integral limits convergence',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A Decaying Exponential (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figExExp,
@@ -1441,7 +1441,7 @@ REAL_FS,
   objective:'Find the magnitude and the phase of the transform of a one-sided exponential and check them.',
   keywords:'worked example fourier transform one sided exponential magnitude phase arctangent half power check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A Decaying Exponential (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figExExp,
@@ -1463,7 +1463,7 @@ REAL_FS,
   objective:'Write the sign function as a limit of two exponentials and transform each of them.',
   keywords:'worked example fourier transform sign signum function limit exponentials not absolutely integrable time reversal',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Sign Function (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figExSgn,
@@ -1485,7 +1485,7 @@ REAL_FS,
   objective:'Take the limit of the two transforms to find the transform of the sign function, with its magnitude and phase.',
   keywords:'worked example fourier transform sign signum function common denominator limit magnitude phase 90 degrees check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Sign Function (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, svg:figExSgn,
@@ -1508,7 +1508,7 @@ REAL_FS,
   keywords:'properties fourier transform linearity scaling duality time shift frequency shift area differentiation integration conjugate multiplication convolution rayleigh parseval table',
   budget:'a reference slide: the property table as two cards, with no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Properties of the Fourier Transform'},
   {t:'lede', text:'Each line holds for any pair $x(t)\\leftrightarrow X(f)$. The six in bold are the ones the course uses most.'},
   {t:'cols', ratio:'c-6-6', fill:true, left:[
@@ -1522,7 +1522,7 @@ REAL_FS,
   objective:'Use the time shift, the frequency shift and duality to find new transform pairs from known ones.',
   keywords:'time shift linear phase frequency shift modulation complex exponential duality pair read backwards sinc pulse',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Shifts and Duality'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\Pi(t)$','delayed','times $e^{j2\\pi4t}$']}, svg:figShiftFt,
@@ -1544,7 +1544,7 @@ REAL_FS,
   objective:'Derive the time-shift and frequency-shift properties from the definition of the transform.',
   keywords:'derivation time shift substitution linear phase frequency shift modulation complex exponential',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Time and Frequency Shifts (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\Pi(t)$','delayed','times $e^{j2\\pi4t}$']}, svg:figShiftFt,
@@ -1566,7 +1566,7 @@ REAL_FS,
   objective:'Set up the inverse transform of a spectrum that is flat over a band, and evaluate the integral.',
   keywords:'worked example inverse fourier transform flat band ideal lowpass rectangular spectrum integral limits',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Signal of a Flat Band (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExDual),
@@ -1588,7 +1588,7 @@ REAL_FS,
   objective:'Write the signal of a flat band as a sinc, find its peak and zeros, and check the peak against the area of the band.',
   keywords:'worked example inverse fourier transform flat band sinc pulse zero crossings peak duality sketch check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Signal of a Flat Band (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $g(t)$ on the axes, then check it.'}, svg:figExDual,
@@ -1610,7 +1610,7 @@ REAL_FS,
   objective:'Transform the carrier and use the multiplication property to write the spectrum of a pulse on a carrier.',
   keywords:'worked example multiplication property convolution with impulses cosine carrier transform sifting half copies',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A Pulse on a Carrier (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExMod),
@@ -1632,7 +1632,7 @@ REAL_FS,
   objective:'Put the transform of the pulse into the two copies, find the spectrum at the carrier and check it.',
   keywords:'worked example modulated pulse spectrum two sinc copies value at carrier sketch check half height',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A Pulse on a Carrier (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $|G(f)|$ on the axes, then check it.'}, svg:figExMod,
@@ -1654,7 +1654,7 @@ REAL_FS,
   objective:'Use the convolution and multiplication properties, and write an LTI system as a product of spectra.',
   keywords:'convolution property multiplication property lti system frequency response output spectrum product triangle sinc squared filter',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Convolution and Multiplication'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, frames:{labels:['$\\Pi$ and its transform','$\\Pi*\\Pi$ and its transform']}, svg:figFtConv,
@@ -1676,7 +1676,7 @@ REAL_FS,
   objective:'Derive the convolution property of the Fourier transform from the definition, by swapping the order of integration.',
   keywords:'derivation convolution property swap order of integration time shift product of transforms triangle sinc squared',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Convolution and Multiplication (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, frames:{labels:['$\\Pi$ and its transform','$\\Pi*\\Pi$ and its transform']}, svg:figFtConv,
@@ -1698,7 +1698,7 @@ REAL_FS,
   objective:'Derive the multiplication property of the Fourier transform, then apply it to a pulse on a carrier.',
   keywords:'derivation multiplication property product in time convolution in frequency inverse transform swap order carrier modulation two copies',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'The Product Property (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExMod,
@@ -1716,7 +1716,7 @@ REAL_FS,
   objective:'Write the transform of a periodic signal as impulses at the harmonics, and transform an impulse train.',
   keywords:'periodic signal fourier transform impulses harmonics line spectrum impulse train cosine transform weight',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Transform of a Periodic Signal'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['impulse train, $T_0=2$','its transform']}, svg:figFtPeriodic,
@@ -1738,7 +1738,7 @@ REAL_FS,
   objective:'Derive the transform of a complex exponential, and from it the transform of a periodic signal.',
   keywords:'derivation transform of complex exponential inverse transform sifting periodic signal impulses at harmonics impulse train',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Transform of a Periodic Signal (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['impulse train, $T_0=2$','its transform']}, svg:figFtPeriodic,
@@ -1761,7 +1761,7 @@ REAL_FS,
   keywords:'fourier transform pairs table impulse constant exponential cosine sine rectangular sinc triangle sinc squared one sided exponential gaussian sign step impulse train',
   budget:'a reference slide: the pair table as two cards, with no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Fourier Transform Pairs'},
   {t:'lede', text:'Here $\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$ and $\\alpha>0$. A pair read backwards is again a pair, by duality.'},
   {t:'cols', ratio:'c-6-6', fill:true, left:[
@@ -1777,7 +1777,7 @@ REAL_FT,
   objective:'Change the width, the delay and the carrier of a pulse and watch its magnitude and phase spectra.',
   keywords:'laboratory fourier transform pulse triangle exponential width delay carrier magnitude phase spectrum scaling shift modulation interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform'},
   {t:'title', text:'Laboratory {lab} · Fourier transform'},
   {t:'lede', text:'Pick a pulse, then stretch it, delay it and put it on a carrier. Watch which part of $X(f)$ each change moves.'},
   {t:'lab', id:'T'}
@@ -1787,7 +1787,7 @@ REAL_FT,
   objective:'Compute a transform by numerical integration, read a delay from the phase, and move a pulse onto a carrier.',
   keywords:'code matlab python program fourier transform numerical integral sinc fft phase slope delay modulation carrier',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Fourier transform in code'},
+  {t:'eyebrow', text:'Module 2 · Fourier transform in code'},
   {t:'title', text:'Fourier transform in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-ft')}
 ]},
@@ -1797,7 +1797,7 @@ REAL_FT,
   objective:'Name the ideal lowpass, highpass and bandpass filters, their bandwidths, and the trade-off of practical filters.',
   keywords:'ideal filter lowpass highpass bandpass passband stopband transition band butterworth chebyshev ripple roll off filter bandwidth',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Filters and bandwidth'},
+  {t:'eyebrow', text:'Module 2 · Filters and bandwidth'},
   {t:'title', text:'Ideal and Practical Filters'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['lowpass','highpass','bandpass','practical']}, svg:figFilters,
@@ -1819,7 +1819,7 @@ REAL_FT,
   objective:'Define the bandwidth of a signal, and measure it as absolute, main-lobe or null-to-null bandwidth.',
   keywords:'bandwidth signal positive frequencies baseband bandpass absolute bandwidth main lobe null to null first zero sinc spectrum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Filters and bandwidth'},
+  {t:'eyebrow', text:'Module 2 · Filters and bandwidth'},
   {t:'title', text:'Bandwidth of a Signal'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['absolute','main lobe','null to null']}, svg:figBw,
@@ -1840,7 +1840,7 @@ REAL_FT,
   objective:'Find the type of a filter from its magnitude response and set up the condition for its 3 dB edge.',
   keywords:'worked example 3 db bandwidth half power filter type lowpass magnitude squared condition',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A 3 dB Bandwidth (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:fig3db,
@@ -1862,7 +1862,7 @@ REAL_FT,
   objective:'Solve for the 3 dB edge of a lowpass filter and check it on the magnitude response.',
   keywords:'worked example 3 db bandwidth solve edge 10 khz check 0.707 minus 3 db six db common error',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: A 3 dB Bandwidth (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:fig3db,
@@ -1881,7 +1881,7 @@ REAL_FT,
   objective:'Write the definition of the RMS bandwidth for a flat spectrum and evaluate its denominator.',
   keywords:'worked example rms bandwidth root mean square spectral spread definition denominator flat spectrum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: An RMS Bandwidth (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figRms,
@@ -1903,7 +1903,7 @@ REAL_FT,
   objective:'Evaluate the numerator of the RMS bandwidth of a flat spectrum, take the root and check the result.',
   keywords:'worked example rms bandwidth numerator second moment f cubed over 3 square root 57.74 hz check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: An RMS Bandwidth (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figRms,
@@ -1925,7 +1925,7 @@ REAL_FT,
   objective:'Relate the duration of a signal to its bandwidth through the time-bandwidth product.',
   keywords:'time bandwidth product duration bandwidth inverse relation scaling property short pulse wide spectrum',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Filters and bandwidth'},
+  {t:'eyebrow', text:'Module 2 · Filters and bandwidth'},
   {t:'title', text:'Duration and Bandwidth'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, frames:{labels:['$T=2$ ms','$T=1$ ms','$T=0.5$ ms']}, svg:figTbp,
@@ -1949,7 +1949,7 @@ REAL_BW,
   objective:'Measure the 3 dB, null-to-null and RMS bandwidths of three pulses as their duration changes.',
   keywords:'laboratory bandwidth 3 db null to null rms pulse triangle gaussian duration time bandwidth product baseband bandpass interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Filters and bandwidth'},
+  {t:'eyebrow', text:'Module 2 · Filters and bandwidth'},
   {t:'title', text:'Laboratory {lab} · Bandwidth'},
   {t:'lede', text:'Choose a pulse and its duration. Compare the three measures of bandwidth, and their product with the duration.'},
   {t:'lab', id:'B'}
@@ -1959,7 +1959,7 @@ REAL_BW,
   objective:'Find a 3 dB bandwidth numerically, compute RMS bandwidths, and check the time-bandwidth product of pulses.',
   keywords:'code matlab python program 3 db bandwidth root finding rms bandwidth numerical integral time bandwidth product pulse',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Filters and bandwidth in code'},
+  {t:'eyebrow', text:'Module 2 · Filters and bandwidth in code'},
   {t:'title', text:'Filters and bandwidth in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-bw')}
 ]},
@@ -1969,7 +1969,7 @@ REAL_BW,
   objective:'Compute the energy and the power of a signal, and tell energy-type signals from power-type signals.',
   keywords:'energy power energy type power type signal one ohm resistor time average periodic signal pulse sinusoid',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'Energy and Power'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['a pulse','a sinusoid']}, svg:figEnergy,
@@ -1990,7 +1990,7 @@ REAL_BW,
   objective:'Define the autocorrelation and the energy spectral density of an energy-type signal, and relate both to its energy.',
   keywords:'autocorrelation function energy spectral density esd rayleigh theorem energy spectrum filter output |x(f)|^2 energy in a band',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'Energy Spectral Density'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$R_x(\\tau)$','$\\mathcal{G}_x(f)$']}, svg:figEsd,
@@ -2012,7 +2012,7 @@ REAL_BW,
   objective:'Derive that the transform of the autocorrelation of an energy-type signal is the squared magnitude of its transform.',
   keywords:'derivation autocorrelation as a convolution conjugate time reversal energy spectral density squared magnitude',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'Energy Spectral Density (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$R_x(\\tau)$','$\\mathcal{G}_x(f)$']}, svg:figEsd,
@@ -2034,7 +2034,7 @@ REAL_BW,
   objective:'Find the transform and the energy spectral density of a decaying exponential.',
   keywords:'worked example energy spectral density decaying exponential transform squared magnitude conjugate',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: An Energy Spectrum (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExEsdG(false),
@@ -2056,7 +2056,7 @@ REAL_BW,
   objective:'Invert the energy spectral density of the decaying exponential to its autocorrelation, and read the energy.',
   keywords:'worked example autocorrelation inverse transform two sided exponential pair energy r x 0 sketch',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: An Energy Spectrum (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $R_x(\\tau)$ on the axes, then check it.'}, svg:figExEsd,
@@ -2074,7 +2074,7 @@ REAL_BW,
   objective:'Find the energy an ideal lowpass filter keeps from the decaying exponential, and check the total energy.',
   keywords:'worked example energy in a band ideal lowpass filter arctan half the energy rayleigh check common error even autocorrelation',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: An Energy Spectrum (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:()=>figExEsdG(true),
@@ -2096,7 +2096,7 @@ REAL_BW,
   objective:'Define the power spectral density of a power-type signal, find it for a periodic signal, and pass it through a filter.',
   keywords:'power spectral density psd power spectrum time average autocorrelation periodic signal parseval relation line spectrum filter |h(f)|^2 square wave',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'Power Spectral Density'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['input','filtered']}, svg:figPsd,
@@ -2118,7 +2118,7 @@ REAL_BW,
   objective:'Derive the time-average autocorrelation of a periodic signal from its Fourier series.',
   keywords:'derivation time average autocorrelation periodic signal one period fourier series orthogonality sum of squared coefficients',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'The Power Spectrum of a Periodic Signal (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['input','filtered']}, svg:figPsd,
@@ -2140,7 +2140,7 @@ REAL_BW,
   objective:'Transform the autocorrelation of a periodic signal into its line power spectrum, and pass it through a filter.',
   keywords:'derivation power spectral density periodic signal impulses at harmonics parseval relation filter output squared magnitude',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'The Power Spectrum of a Periodic Signal (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['input','filtered']}, svg:figPsd,
@@ -2162,7 +2162,7 @@ REAL_BW,
   objective:'Find the power spectral density and the power of two tones.',
   keywords:'worked example power spectral density two tones line spectrum weights a squared over 4 input power parseval',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: Power Through a Filter (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExPsd),
@@ -2184,7 +2184,7 @@ REAL_BW,
   objective:'Scale each line of the two-tone spectrum by the squared filter response and add the output power.',
   keywords:'worked example power spectral density lowpass filter |h(f)|^2 output lines 3.2 0.2 output power 6.8 w sketch check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: Power Through a Filter (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch the lines of $S_y(f)$ on the axes, then check them.'}, svg:figExPsd,
@@ -2208,7 +2208,7 @@ REAL_PE,
   objective:'Measure the share of a signal\'s energy or power an ideal lowpass filter keeps as the cutoff and the duration change.',
   keywords:'laboratory energy spectral density power spectral density ideal lowpass filter cutoff share of energy pulse exponential square wave parseval interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy'},
+  {t:'eyebrow', text:'Module 2 · Power and energy'},
   {t:'title', text:'Laboratory {lab} · Energy through a filter'},
   {t:'lede', text:'Choose a signal, its duration and a cutoff. Watch how much of the energy or power the filter keeps.'},
   {t:'lab', id:'E'}
@@ -2218,7 +2218,7 @@ REAL_PE,
   objective:'Check Rayleigh\'s theorem and Parseval\'s relation numerically, and find the power a filter passes.',
   keywords:'code matlab python program rayleigh theorem parseval relation energy power spectral density filter output power',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Power and energy in code'},
+  {t:'eyebrow', text:'Module 2 · Power and energy in code'},
   {t:'title', text:'Power and energy in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-pe')}
 ]},
@@ -2228,7 +2228,7 @@ REAL_PE,
   objective:'Define the Hilbert transform as a 90 degree phase shift, in frequency and in time.',
   keywords:'hilbert transform x hat minus j sgn f 90 degree phase shift quadrature filter 1 over pi t cosine to sine',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform'},
   {t:'title', text:'The Hilbert Transform'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\cos\\to\\sin$','$-j\\operatorname{sgn}(f)$','$1/(\\pi t)$']}, svg:figHilbert,
@@ -2249,7 +2249,7 @@ REAL_PE,
   objective:'Derive the impulse response of the Hilbert transform by duality, and show that it turns a cosine into a sine.',
   keywords:'derivation hilbert transform impulse response 1 over pi t duality sign function cosine to sine impulses minus j sgn',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform'},
   {t:'title', text:'The Hilbert Transform (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$\\cos\\to\\sin$','$-j\\operatorname{sgn}(f)$','$1/(\\pi t)$']}, svg:figHilbert,
@@ -2271,7 +2271,7 @@ REAL_PE,
   objective:'Use four properties of the Hilbert transform: evenness and oddness, sign reversal, energy and orthogonality.',
   keywords:'hilbert transform properties even odd sign reversal applied twice minus x energy same orthogonal inner product zero',
   slide:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform'},
   {t:'title', text:'Properties of the Hilbert Transform'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['applied twice','orthogonal']}, svg:figHilProps,
@@ -2290,7 +2290,7 @@ REAL_PE,
   objective:'Derive the sign reversal, the energy and the orthogonality properties of the Hilbert transform in the frequency domain.',
   keywords:'derivation hilbert transform applied twice minus x energy rayleigh orthogonality parseval sgn odd |X|^2 even',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform'},
   {t:'title', text:'Properties of the Hilbert Transform (Derivation)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['applied twice','orthogonal']}, svg:figHilProps,
@@ -2312,7 +2312,7 @@ REAL_PE,
   objective:'Transform a sinc pulse and multiply its spectrum by the transfer function of the Hilbert transform.',
   keywords:'worked example hilbert transform sinc pulse frequency domain scaling rectangle minus j sgn two halves sketch',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Hilbert Transform of a Sinc (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $\\operatorname{Im}\\mathcal{F}[\\hat{x}(t)]$ on the axes, then check it.'}, svg:figExHil,
@@ -2334,7 +2334,7 @@ REAL_PE,
   objective:'Invert the two halves of the spectrum to find the Hilbert transform of a sinc pulse, and check it.',
   keywords:'worked example hilbert transform sinc inverse transform shifted rectangles sine times sinc analytic signal check',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: The Hilbert Transform of a Sinc (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figExHil,
@@ -2358,7 +2358,7 @@ REAL_HIL,
   objective:'Compare signals with their Hilbert transforms, apply the transform twice, and check energy and orthogonality.',
   keywords:'laboratory hilbert transform tone square wave pulse sinc applied twice orthogonality energy envelope analytic signal interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform'},
   {t:'title', text:'Laboratory {lab} · Hilbert transform'},
   {t:'lede', text:'Choose a signal and see its Hilbert transform. Apply the transform twice, and read the energy and the product integral.'},
   {t:'lab', id:'H'}
@@ -2368,7 +2368,7 @@ REAL_HIL,
   objective:'Compute a Hilbert transform with the FFT, check the worked example, and find an envelope from the analytic signal.',
   keywords:'code matlab python program hilbert transform fft minus j sgn analytic signal envelope sinc',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Hilbert transform in code'},
+  {t:'eyebrow', text:'Module 2 · Hilbert transform in code'},
   {t:'title', text:'The Hilbert transform in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-hilbert')}
 ]},
@@ -2378,7 +2378,7 @@ REAL_HIL,
   objective:'Write a bandpass signal by its envelope and phase, and by its in-phase and quadrature components.',
   keywords:'lowpass signal bandpass signal carrier envelope phase in phase quadrature components x_i x_q phasor narrowband',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Lowpass and bandpass signals'},
+  {t:'eyebrow', text:'Module 2 · Lowpass and bandpass signals'},
   {t:'title', text:'Lowpass and Bandpass Signals'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['spectrum','waveform']}, svg:figBandpass,
@@ -2399,7 +2399,7 @@ REAL_HIL,
   objective:'Define the complex envelope of a bandpass signal and state how its spectrum follows from the spectrum of the signal.',
   keywords:'complex envelope lowpass equivalent x tilde analytic signal pre envelope hilbert transform spectrum shift 2x(f+fc) u(f+fc)',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Lowpass and bandpass signals'},
+  {t:'eyebrow', text:'Module 2 · Lowpass and bandpass signals'},
   {t:'title', text:'The Complex Envelope (1/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$X(f)$','$Z(f)$','$\\tilde{X}(f)$']}, svg:figCenv,
@@ -2421,7 +2421,7 @@ REAL_HIL,
   objective:'Show that the real part of the complex envelope on the carrier is the bandpass signal, and split it into two exponentials.',
   keywords:'derivation complex envelope real part carrier in phase quadrature expansion conjugate two exponentials positive negative frequencies',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Lowpass and bandpass signals'},
+  {t:'eyebrow', text:'Module 2 · Lowpass and bandpass signals'},
   {t:'title', text:'The Complex Envelope (2/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$X(f)$','$Z(f)$','$\\tilde{X}(f)$']}, svg:figCenv,
@@ -2443,7 +2443,7 @@ REAL_HIL,
   objective:'Derive the spectrum of the complex envelope from the spectrum of the bandpass signal, and link it to the analytic signal.',
   keywords:'derivation complex envelope spectrum positive frequencies shift down analytic signal hilbert transform one plus sgn twice the positive half',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Lowpass and bandpass signals'},
+  {t:'eyebrow', text:'Module 2 · Lowpass and bandpass signals'},
   {t:'title', text:'The Complex Envelope (3/3)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$X(f)$','$Z(f)$','$\\tilde{X}(f)$']}, svg:figCenv,
@@ -2465,7 +2465,7 @@ REAL_HIL,
   objective:'Expand the carrier of a bandpass signal and read off its in-phase and quadrature components.',
   keywords:'worked example passband signal in phase quadrature components expand carrier cosine of a sum phase shift s_i s_q',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: In-Phase, Quadrature and Envelope (1/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:keyless(figExCenv),
@@ -2487,7 +2487,7 @@ REAL_HIL,
   objective:'Find the envelope and the magnitude spectrum of the bandpass signal from its in-phase and quadrature components.',
   keywords:'worked example envelope square root s_i s_q magnitude spectrum product to sum lines 48 52 hz sketch',
   slide:true, steps:3, blocks:[
-  {t:'eyebrow', text:'Module 1 · Worked example'},
+  {t:'eyebrow', text:'Module 2 · Worked example'},
   {t:'title', text:'Worked Example: In-Phase, Quadrature and Envelope (2/2)'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, sketch:{label:'Sketch $|S(f)|$ on the axes, then check it.'}, svg:figExCenv,
@@ -2511,7 +2511,7 @@ REAL_BP,
   objective:'Build bandpass signals from their in-phase and quadrature parts and watch the complex envelope trace its path.',
   keywords:'laboratory complex envelope in phase quadrature envelope phase phasor locus dsb am ssb phase modulation carrier interactive',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Lowpass and bandpass signals'},
+  {t:'eyebrow', text:'Module 2 · Lowpass and bandpass signals'},
   {t:'title', text:'Laboratory {lab} · Complex envelope'},
   {t:'lede', text:'Choose how the message enters $x_I$ and $x_Q$. Watch the waveform, its envelope, and the path of $\\tilde{x}(t)$.'},
   {t:'lab', id:'L'}
@@ -2521,7 +2521,7 @@ REAL_BP,
   objective:'Recover the in-phase and quadrature components by mixing, form the complex envelope with the Hilbert transform, and read a bandpass spectrum.',
   keywords:'code matlab python program in phase quadrature mixing lowpass filter complex envelope hilbert transform fft spectrum',
   slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
-  {t:'eyebrow', text:'Module 1 · Bandpass signals in code'},
+  {t:'eyebrow', text:'Module 2 · Bandpass signals in code'},
   {t:'title', text:'Bandpass signals in code'},
   {t:'raw', html:()=>CODEBANK.page('m1-code-bandpass')}
 ]},
@@ -2531,7 +2531,7 @@ REAL_BP,
   objective:'Follow one pulse through the tools of the module: its spectrum, a filter, its bandwidth and its place on a carrier.',
   keywords:'summary signal spectrum fourier transform filter bandwidth main lobe carrier bandpass chain tools of the module',
   slide:true, steps:2, blocks:[
-  {t:'eyebrow', text:'Module 1 · Summary'},
+  {t:'eyebrow', text:'Module 2 · Summary'},
   {t:'title', text:'From Signal to Spectrum'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, frames:{labels:['$x(t)$','$|X(f)|$','filter','carrier']}, svg:figChain,
@@ -2552,7 +2552,7 @@ REAL_BP,
   keywords:'quick check predict convolution fourier series dc coefficient 3 db bandwidth power of two tones hilbert transform in phase component',
   budget:'a set of six prediction cards. The questions carry no figure',
   slide:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Quick check'},
+  {t:'eyebrow', text:'Module 2 · Quick check'},
   {t:'title', text:'Quick check'},
   {t:'grid', cols:3, gap:'22px 20px', style:'flex:1;grid-auto-rows:1fr;padding-bottom:8px', items:[
     [{t:'note', kind:'def', head:'Convolution', html:'The peak of $\\Pi(t)\\star\\Pi(t)$ is',
@@ -2576,12 +2576,12 @@ REAL_BP,
   ]}
 ]},
 
-{ id:'m1-synth', module:'M1', nav:'Summary', title:'Module 1 summary',
+{ id:'m1-synth', module:'M1', nav:'Summary', title:'Module 2 summary',
   objective:'Collect the results this module contributes to the rest of the course.',
   keywords:'summary signals linear systems convolution fourier series fourier transform filters bandwidth energy power spectral density hilbert transform complex envelope recall',
   dark:true, steps:1, blocks:[
-  {t:'eyebrow', text:'Module 1 · Summary'},
-  {t:'title', text:'Module 1 summary'},
+  {t:'eyebrow', text:'Module 2 · Summary'},
+  {t:'title', text:'Module 2 summary'},
   /* Twelve results as prompts, in the order of the module: the student answers
      each one aloud, then opens the card. */
   {t:'raw', html:()=>RECALL.deck('m1', [
@@ -2611,7 +2611,7 @@ REAL_BP,
      a:'$x=x_I\\cos(2\\pi f_ct)-x_Q\\sin(2\\pi f_ct)=\\operatorname{Re}[\\tilde{x}e^{j2\\pi f_ct}]$, with $\\tilde{x}=x_I+jx_Q=Ve^{j\\theta}$.'}
   ], {cols:2})},
   {t:'reveal', at:1, items:[
-    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Move to the frequency domain whenever a system or a carrier is involved. Read the bandwidth, the energy or the power from the spectrum. Write a bandpass signal by its complex envelope. Module 2 uses these steps for amplitude modulation.</span>'}]}
+    {t:'note', kind:'ok', head:'Method', html:'<span style="color:var(--graphite)">Move to the frequency domain whenever a system or a carrier is involved. Read the bandwidth, the energy or the power from the spectrum. Write a bandpass signal by its complex envelope. Module 3 uses these steps for amplitude modulation.</span>'}]}
 ]},
 
 /* Four optional projects for students who want to try the module on their own
@@ -2621,7 +2621,7 @@ REAL_BP,
   objective:'Offer four optional projects that use the module on real and computed signals.',
   keywords:'projects matlab python gibbs phenomenon square wave audio room echo convolution impulse response bandwidth of speech and music analytic signal envelope',
   dark:true, steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Projects'},
+  {t:'eyebrow', text:'Module 2 · Projects'},
   {t:'title', text:'Projects to try'},
   {t:'raw', html:()=>PROJECTS.deck('m1', [
     {title:'Hear a Fourier series', glyph:G1.gibbs,

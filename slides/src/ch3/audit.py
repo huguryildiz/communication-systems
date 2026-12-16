@@ -1,4 +1,4 @@
-"""Recompute every numerical answer on the Chapter 3 slides. Run from the repository root:
+"""Recompute every numerical answer on the Chapter 4 slides. Run from the repository root:
    .venv/bin/python slides/src/ch3/audit.py
 Each check prints PASS/FAIL with the slide it belongs to. The course's own checks of the shared
 examples (verify/scenes_m3.py, verify/notes_c3.py) are run first and their counts reported."""
@@ -73,23 +73,23 @@ t = tgrid(0.01); close(s, 'beta_f = max|k_f m|/W, k_f 4k, 2 V, W 2k', np.max(np.
 s = slide('A tone in PM and FM (2/2)')
 close(s, 'FM peak phase 1 kHz', np.ptp(fm_phase(cos(2 * pi * 1000 * t), 2000)) / 2, 2)
 close(s, 'FM peak phase 2 kHz', np.ptp(fm_phase(cos(2 * pi * 2000 * t), 2000)) / 2, 1)
-# Example 3.1
-s = slide('Example 3.1: an FM wave from two tones (1/3)')
+# Example 4.1
+s = slide('Example 4.1: an FM wave from two tones (1/3)')
 t = tgrid(2e-3); m = cos(6000 * pi * t) + 4 * sin(3000 * pi * t)
 close(s, 'max|m|', np.max(np.abs(m)), 5); close(s, 'W', 6000 * pi / (2 * pi), 3000)
 x = sp.symbols('x'); ok(s, 'cos 2x = 1-2 sin^2 x, g(s)=1+4s-2s^2 at -1, 1 = -5, 3', sp.simplify(sp.cos(2 * x) - (1 - 2 * sp.sin(x) ** 2)) == 0 and (1 - 4 - 2, 1 + 4 - 2) == (-5, 3))
-s = slide('Example 3.1: an FM wave from two tones (2/3)')
+s = slide('Example 4.1: an FM wave from two tones (2/3)')
 kf = 2 * 3000 / 5; close(s, 'k_f', kf, 1200)
 dev = finst(fm_phase(m, kf))[5:-5]
 close(s, 'Delta f_max', np.max(np.abs(dev)), 6000); close(s, 'f_i - f_c min', dev.min(), -6000); close(s, 'f_i - f_c max (figure 3.6 kHz)', dev.max(), 3600, 2e-2)
-s = slide('Example 3.1: an FM wave from two tones (3/3)')
+s = slide('Example 4.1: an FM wave from two tones (3/3)')
 tt = sp.symbols('t'); ph = 2 * sp.pi * 1200 * sp.integrate(sp.cos(6000 * sp.pi * tt) + 4 * sp.sin(3000 * sp.pi * tt), tt)
 ok(s, f'phi = {sp.simplify(ph)}', sp.simplify(ph - (sp.Rational(2, 5) * sp.sin(6000 * sp.pi * tt) - sp.Rational(16, 5) * sp.cos(3000 * sp.pi * tt))) == 0)
-# Example 3.2
-s = slide('Example 3.2: a narrowband wave (1/2)')
+# Example 4.2
+s = slide('Example 4.2: a narrowband wave (1/2)')
 close(s, 'power', 20 ** 2 / 2, 200); t = tgrid(4e-3); phi = 0.5 * sin(1500 * pi * t) * cos(1500 * pi * t)
 close(s, 'beta', np.max(np.abs(phi)), 0.25); close(s, 'Delta f_max', np.max(np.abs(finst(phi)[2:-2])), 375)
-s = slide('Example 3.2: a narrowband wave (2/2)')
+s = slide('Example 4.2: a narrowband wave (2/2)')
 close(s, 'carrier 20 J0(0.25)', 20 * jv(0, 0.25), 19.69, 1e-3)
 close(s, 'exact J1(0.25)*20 vs 2.5 (approx)', 20 * jv(1, 0.25), 2.4805, 1e-4)
 close(s, 'approx power', 200 + 2 * 2.5 ** 2 / 2, 206.25); close(s, '3 % high', 206.25 / 200 - 1, 0.03, 0.05)
@@ -125,13 +125,13 @@ print(f'INFO  beta=9 share {sh[9]:.5f}, beta=10 share {sh[10]:.5f} (below 99 %: 
 grid = np.linspace(0.01, 10, 2000); worst = min(share(b, int(np.floor(b + 1))) for b in grid)
 print(f'INFO  worst share over real beta in (0, 10] with |n| <= floor(beta+1): {worst:.4f}')
 close(s, 'beta=3 share', share(3, 4), 0.996, 1e-3); close(s, 'B_c beta 3 f_m 5', 2 * 4 * 5, 40)
-# Example 3.3
-s = slide('Example 3.3: the strong lines of an FM wave (1/3)'); close(s, 'beta', 7500 / 5000, 1.5)
-s = slide('Example 3.3: the strong lines of an FM wave (2/3)')
+# Example 4.3
+s = slide('Example 4.3: the strong lines of an FM wave (1/3)'); close(s, 'beta', 7500 / 5000, 1.5)
+s = slide('Example 4.3: the strong lines of an FM wave (2/3)')
 for n, Jv, A, P in [(0, 0.5118, 25.59, 327.5), (1, 0.5579, 27.90, 389.1), (2, 0.2321, 11.60, 67.3), (3, 0.0610, 3.05, 4.65)]:
     close(s, f'J{n}(1.5)', jv(n, 1.5), Jv, 1e-3); close(s, f'50 J{n}', 50 * jv(n, 1.5), A, 2e-3); close(s, f'P{n}', (50 * jv(n, 1.5)) ** 2 / 2, P, 3e-3)
 ok(s, '0.05 P_c = 62.5; line 2 above, line 3 below', (50 * jv(2, 1.5)) ** 2 / 2 >= 62.5 > (50 * jv(3, 1.5)) ** 2 / 2)
-s = slide('Example 3.3: the strong lines of an FM wave (3/3)')
+s = slide('Example 4.3: the strong lines of an FM wave (3/3)')
 close(s, 'B_c', 2 * 2.5 * 5000, 25000); close(s, 'five lines power', 1250 * share(1.5, 2), 1240.3, 1e-4); close(s, 'share', share(1.5, 2), 0.992, 1e-3)
 t = tgrid(2e-3, 1e8); uu = 50 * cos(2 * pi * 1e7 * t + 1.5 * sin(2 * pi * 5000 * t))
 X = np.fft.rfft(uu) * 2 / len(uu); fr = np.fft.rfftfreq(len(uu), 1e-8)
@@ -163,15 +163,15 @@ N = 8192; u = np.arange(N) / N; c = lines_c(np.exp(1j * (4 * sin(2 * pi * u) + s
 close(s, 'two-tone share inside +-10 kHz (Try it 99.8 %)', sum(abs(c[n % N]) ** 2 for n in range(-10, 11)), 0.998, 1e-3)
 s = slide('Narrowband and wideband')
 close(s, 'broadcast B_c', 2 * (75 + 15), 180); close(s, 'beta 5: 2(beta+1)', 2 * 6, 12)
-s = slide('Example 3.4: a message with a mean (1/2)')
+s = slide('Example 4.4: a message with a mean (1/2)')
 close(s, 'k_f', 3 * 2000 / 6, 1000); close(s, 'Delta f', 1000 * 6, 6000)
-s = slide('Example 3.4: a message with a mean (2/2)')
+s = slide('Example 4.4: a message with a mean (2/2)')
 close(s, 'tone index', 2 * pi * 1000 * 3 / (4000 * pi), 1.5); close(s, 'P_u', 100 ** 2 / 2, 5000); close(s, 'B_c', 2 * 4 * 2, 16)
 sh8 = sum(jv(n, 1.5) ** 2 for n in range(-60, 61) if abs(3 + 2 * n) <= 8)        # lines at f_c+3+2n kHz inside f_c +- 8
 close(s, 'share in f_c +- 8 kHz', sh8, 0.996, 1e-3)
-s = slide('Example 3.5: a square-wave message (1/3)')
+s = slide('Example 4.5: a square-wave message (1/3)')
 close(s, 'Delta f', 4000 * 1, 4000); close(s, 'phase swing in half period', 8000 * pi * 0.5e-3 / pi, 4); close(s, 'B_c', 2 * (4 + 3), 14)
-s = slide('Example 3.5: a square-wave message (3/3)')
+s = slide('Example 4.5: a square-wave message (3/3)')
 N = 1 << 16; u = np.arange(N) / N; tri = np.where(u < 0.5, -2 * pi + 8 * pi * u, 6 * pi - 8 * pi * u)
 c = lines_c(np.exp(1j * tri)); P = {n: abs(c[n % N]) ** 2 for n in range(-12, 13)}
 for n, w in [(1, 0.0288), (3, 0.1323), (5, 0.0801), (7, 0.0060), (4, 0.25), (2, 0.0)]:
@@ -193,17 +193,17 @@ ex = 1 / (2 * pi * np.sqrt(L0 * (100e-12 + 0.5e-12 * mm))) - 1e7; ln = -1e7 * 0.
 close(s, 'line vs exact within 0.4 kHz', np.max(np.abs(ex - ln)) / 1e3, 0.4, 0.06)
 close(s, 'Delta f |m|<=2', 1e7 * 0.5 * 2 / 200 / 1e3, 50); close(s, 'exact at 40 V', 1e7 * (1 / math.sqrt(1.2) - 1) / 1e3, -871, 1e-3)
 s = slide('Indirect FM: narrowband'); close(s, 'n', 80000 / 20, 4000)
-s = slide('Example 3.6: an Armstrong transmitter (1/2)')
+s = slide('Example 4.6: an Armstrong transmitter (1/2)')
 close(s, 'n', 75000 / 25, 3000); close(s, 'n f_c1 MHz', 3000 * 0.1, 300); close(s, 'f_LO', 300 - 96, 204); close(s, 'sum', 300 + 204, 504)
-s = slide('Example 3.6: an Armstrong transmitter (2/2)')
+s = slide('Example 4.6: an Armstrong transmitter (2/2)')
 close(s, 'beta_1', 25 / 50, 0.5); close(s, 'beta_1 at 15 kHz', 25 / 15000, 0.0017, 2e-2); close(s, 'beta at 50 Hz', 3000 * 0.5, 1500); close(s, 'beta at 15 kHz', 75 / 15, 5)
-s = slide('Example 3.7: a square-law doubler (1/2)')
+s = slide('Example 4.7: a square-law doubler (1/2)')
 for n, A in enumerate([4.16, 5.42, 7.78, 4.95, 2.11]): close(s, f'16|J{n}(3)|', 16 * abs(jv(n, 3)), A, 3e-3)
 close(s, 'B_c', 2 * 4 * 5, 40)
 fs = 4e7; t = np.arange(int(fs * 2e-3)) / fs; y = 2 * (4 * cos(2 * pi * 1.5e6 * t + 1.5 * sin(2 * pi * 5000 * t))) ** 2
 Y = np.fft.rfft(y) / len(y); fr = np.fft.rfftfreq(len(y), 1 / fs)
 close(s, 'FFT DC', Y[0].real, 16, 1e-4); close(s, 'FFT line at 3.01 MHz', 2 * abs(Y[np.argmin(abs(fr - 3.01e6))]), 7.78, 2e-3)
-s = slide('Example 3.7: a square-law doubler (2/2)')
+s = slide('Example 4.7: a square-law doubler (2/2)')
 close(s, 'z amplitude', 16 * jv(2, 3), 7.78, 2e-3); close(s, 'J2(3)^2', jv(2, 3) ** 2, 0.2363, 1e-3); close(s, 'z power', 128 * jv(2, 3) ** 2, 30.2, 2e-3)
 ok(s, 'filter 3.007..3.013 holds only n=2', [n for n in range(-10, 11) if 3.007e6 <= 3e6 + 5000 * n <= 3.013e6] == [2])
 s = slide('FM to AM: the discriminator'); close(s, 'envelope ratio', 125 / 75, 5 / 3)
@@ -240,21 +240,21 @@ close(s, 'simulated peak phase error (sin)', np.max(np.abs(np.arcsin(pe[len(t) /
 s = slide('The FM broadcast band')
 close(s, 'channels', 20000 / 200, 100); close(s, 'B_c', 2 * (75 + 15), 180); close(s, 'guard', (200 - 180) / 2, 10)
 s = slide('The FM superheterodyne'); close(s, '2 f_IF', 2 * 10.7, 21.4)
-s = slide('Example 3.8'); close(s, 'f_LO', 98.1 + 10.7, 108.8); close(s, 'image', 108.8 + 10.7, 119.5); close(s, 'f_c - f_IF', 98.1 - 10.7, 87.4)
+s = slide('Example 4.8'); close(s, 'f_LO', 98.1 + 10.7, 108.8); close(s, 'image', 108.8 + 10.7, 119.5); close(s, 'f_c - f_IF', 98.1 - 10.7, 87.4)
 s = slide('The limiter (1/2)')
 th = np.linspace(-pi, pi, 200001); a1 = np.trapezoid(np.sign(cos(th)) * cos(th), th) / pi; a3 = np.trapezoid(np.sign(cos(th)) * cos(3 * th), th) / pi
 close(s, 'a1 = 4/pi', a1, 4 / pi, 1e-4); close(s, 'a3 = -4/(3 pi)', a3, -4 / (3 * pi), 1e-3); close(s, 'int |cos| = 4', np.trapezoid(np.abs(cos(th)), th), 4, 1e-4)
 s = slide('The limiter (2/2)'); close(s, '4/pi', 4 / pi, 1.27, 3e-3)
 s = slide('FM stereo: the composite'); close(s, 'DSB band', 38 - 15, 23); close(s, 'DSB band top', 38 + 15, 53)
 s = slide('FM stereo: the decoder'); close(s, 'R', (1.2 + 0.4) / 2, 0.8)
-s = slide('Example 3.9: a stereo composite (1/2)')
+s = slide('Example 4.9: a stereo composite (1/2)')
 fs = 1e6; t = np.arange(int(fs * 1e-2)) / fs; mL, mR = cos(2 * pi * 2000 * t), cos(2 * pi * 5000 * t)
 xc = (mL + mR) + 0.2 * cos(2 * pi * 19e3 * t) + (mL - mR) * cos(2 * pi * 38e3 * t)
 X = np.fft.rfft(xc) * 2 / len(xc); fr = np.fft.rfftfreq(len(xc), 1 / fs)
 want = {2: 1, 5: 1, 19: 0.2, 33: -0.5, 36: 0.5, 40: 0.5, 43: -0.5}
 ok(s, 'composite lines (signed)', all(abs(X[np.argmin(abs(fr - k * 1e3))].real - w) < 1e-9 for k, w in want.items()))
 ok(s, 'no other lines', np.sum(np.abs(X) > 1e-6) == len(want))
-s = slide('Example 3.9: a stereo composite (2/2)')
+s = slide('Example 4.9: a stereo composite (2/2)')
 def lp(x, fc):
     Xx = np.fft.rfft(x); Xx[fr > fc] = 0; return np.fft.irfft(Xx, len(x))
 Sx = lp(xc, 15e3); Dx = lp(2 * xc * cos(2 * pi * 38e3 * t), 15e3)

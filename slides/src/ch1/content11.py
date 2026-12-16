@@ -1,12 +1,12 @@
-# Section 1.4 (filters and bandwidth)
+# Section 2.4 (filters and bandwidth)
 part(1)
-# ---------------- 1.4 ----------------
-S = '1.4 · Filters and bandwidth'
-opener('1.4', 'Filters and bandwidth', 'Which frequencies a system passes, and how wide a band a signal needs.', ['PS 2.3.1', 'PS 2.3.2', 'PS 2.3.4', 'PS 2.4'])
+# ---------------- 2.4 ----------------
+S = '2.4 · Filters and bandwidth'
+opener('2.4', 'Filters and bandwidth', 'Which frequencies a system passes, and how wide a band a signal needs.', ['PS 2.3.1', 'PS 2.3.2', 'PS 2.3.4', 'PS 2.4'])
 
 slide(S, 'Ideal filters',
  cols(p(r'A <b>filter</b> is an LTI system chosen for what it does to each frequency. Its magnitude response $|H(f)|$ says which frequencies pass.')
-      + p(r'From 1.3, convolution in time is a product in frequency: $Y(f)=H(f)X(f)$.', 'tx sm')
+      + p(r'From 2.3, convolution in time is a product in frequency: $Y(f)=H(f)X(f)$.', 'tx sm')
       + box('Ideal filters', r'<p>$|H(f)|=1$ in the <b>passband</b> and $0$ in the <b>stopband</b>. Lowpass keeps $|f|<W$, highpass keeps $|f|>W$, bandpass keeps $W_1<|f|<W_2$.</p>')
       + eq(r'B=W\ \ \text{(lowpass)},\qquad B=W_2-W_1\ \ \text{(bandpass)}', 'The <b>bandwidth</b> $B$ of a filter counts positive frequencies only; for a real impulse response the negative half is a mirror image.', size=36)
       + p(r'<b>Example.</b> An ideal bandpass filter (not the one drawn) passes $2<|f|<5$ kHz. Its bandwidth is $B=W_2-W_1=5-2=3$ kHz.', 'tx sm f'),
@@ -21,7 +21,7 @@ slide(S, 'Practical filters',
       + err(r'Do not count the negative frequencies. A lowpass filter with edge $W$ has bandwidth $W$, not $2W$.'),
       fig('fPract', 760, 460, r'Two lowpass filters of order $5$, both $3$ dB down at $2$ kHz: Butterworth $1/\sqrt{1+(f/2)^{10}}$ and a Chebyshev filter with $0.97$ dB ripple.'),
       '1fr', '760px', 44),
- aside='PS 2.4. Butterworth and Chebyshev behaviour is described, not derived. The ideal-filter sinc response follows from the pair Pi <-> sinc of 1.3 by duality.')
+ aside='PS 2.4. Butterworth and Chebyshev behaviour is described, not derived. The ideal-filter sinc response follows from the pair Pi <-> sinc of 2.3 by duality.')
 
 slide(S, 'Bandwidth of a signal',
  cols(p(r'The <b>bandwidth</b> $B$ of a signal is the range of positive frequencies it holds.')
@@ -35,7 +35,7 @@ slide(S, 'Bandwidth of a signal',
 
 slide(S, 'Main lobe and null-to-null bandwidth',
  cols(p(r'A rectangular pulse has a sinc spectrum, which never ends. So its <b>main lobe</b> is used: the band up to the first zeros.')
-      + p(r'From 1.3: $\Pi(t/T)\leftrightarrow T\operatorname{sinc}(fT)$, and $x(t)\cos(2\pi f_ct)\leftrightarrow\tfrac12X(f-f_c)+\tfrac12X(f+f_c)$.', 'tx sm')
+      + p(r'From 2.3: $\Pi(t/T)\leftrightarrow T\operatorname{sinc}(fT)$, and $x(t)\cos(2\pi f_ct)\leftrightarrow\tfrac12X(f-f_c)+\tfrac12X(f+f_c)$.', 'tx sm')
       + step(1, r'\operatorname{sinc}(fT)=\frac{\sin(\pi fT)}{\pi fT}=0\ \Rightarrow\ \pi fT=k\pi\ \Rightarrow\ f=\frac{k}{T},\ k\neq0', r'The sine is zero at whole multiples of $\pi$; $k=0$ is excluded, since $\operatorname{sinc}(0)=1$.', size=34, mt=6)
       + step(2, r'B_{\text{base}}=\frac1T,\qquad B_{\text{null}}=\Big(f_c+\frac1T\Big)-\Big(f_c-\frac1T\Big)=\frac2T', r'At baseband the main lobe ends at $1/T$. On a carrier with $f_c\gg1/T$, the copy at $+f_c$ has zeros at $f_c\pm1/T$.', size=34)
       + p(r'<b>Example.</b> $T=0.5$ ms on $f_c=100$ kHz: zeros at $98$ and $102$ kHz, so $B_{\text{null}}=2/T=4$ kHz.', 'tx sm f'),
@@ -46,40 +46,40 @@ slide(S, 'Main lobe and null-to-null bandwidth',
 
 GIV = r'A filter has $|H(f)|=1/\sqrt{1+(f/10^4)^2}$, with $f$ in Hz.'
 FND = [('(a)', 'Find the type of the filter.'), ('(b)', 'Find its $3$ dB bandwidth.')]
-example(S, 'Example 1.8: a 3 dB bandwidth', 'Example 1.8 · part 1 of 2', 'EXAMPLE 1.8', GIV, FND, [0],
+example(S, 'Example 2.8: a 3 dB bandwidth', 'Example 2.8 · part 1 of 2', 'EXAMPLE 2.8', GIV, FND, [0],
  sol('SOLUTION (a)')
  + p(r'<b>Method.</b> Power goes as $|H|^2$, so work with $|H(f)|^2$. The <b>$3$ dB edge</b> $f_0$ is where the power gain falls to half its peak.', 'tx sm')
  + step(1, r'\begin{aligned}|H(f)|^2&=\frac{1}{1+(f/10^4)^2}\\|H(0)|^2&=1\end{aligned}', r'Square the magnitude. The peak is at $f=0$, and $|H|$ falls as $|f|$ grows: the filter is $\R{\text{lowpass}}$.', mt=4)
  + step(2, r'\begin{aligned}|H(f_0)|^2&=\tfrac12\,|H(0)|^2\\ \frac{1}{1+(f_0/10^4)^2}&=\frac12\end{aligned}', r'Half power is $10\log_{10}\tfrac12=-3.01$ dB, so this sets the $3$ dB edge.')
 ,
- aside='Example 1.8, part 1. PS 2.3.4.')
+ aside='Example 2.8, part 1. PS 2.3.4.')
 
-example(S, 'Example 1.8: a 3 dB bandwidth', 'Example 1.8 · part 2 of 2', 'EXAMPLE 1.8', GIV, FND, [1],
+example(S, 'Example 2.8: a 3 dB bandwidth', 'Example 2.8 · part 2 of 2', 'EXAMPLE 2.8', GIV, FND, [1],
  sol('SOLUTION (b)')
  + cols(step(3, r'\begin{aligned}1+(f_0/10^4)^2&=2\\(f_0/10^4)^2&=1\\f_0&=10^4\ \text{Hz}\end{aligned}', 'Invert both sides, subtract $1$, and take the positive root.', mt=0, size=34)
         + p(r'$B_{3\text{dB}}=\R{10\ \text{kHz}}$.', 'tx')
         + p(r'<b>Check.</b> $|H(10^4)|=0.707$; $20\log_{10}0.707=-3.01$ dB.', 'tx sm'),
         fig('f3db', 540, 290, r'$|H(f)|$ and the level $1/\sqrt2$: they meet at $\pm10$ kHz.'), '1fr', '540px', 24)
  + err(r'Solving $|H(f_0)|=\tfrac12$. That is $6$ dB down: $1+(f_0/10^4)^2=4$ gives $f_0=\sqrt3\times10=17.3$ kHz.'),
- aside='Example 1.8, part 2. PS 2.3.4.')
+ aside='Example 2.8, part 2. PS 2.3.4.')
 
 GIV = r'$G(f)=1$ for $|f|\le100$ Hz and $0$ elsewhere.'
 FND = [('(a)', 'Find the RMS bandwidth $W_{\\text{rms}}$.'), ('(b)', 'Is it smaller or larger than $100$ Hz?')]
-example(S, 'Example 1.9: an RMS bandwidth', 'Example 1.9 · part 1 of 2', 'EXAMPLE 1.9', GIV, FND, [0],
+example(S, 'Example 2.9: an RMS bandwidth', 'Example 2.9 · part 1 of 2', 'EXAMPLE 2.9', GIV, FND, [0],
  sol('SOLUTION (a)')
  + p(r'<b>Method.</b> The <b>RMS bandwidth</b> is the spread of $|G(f)|^2$ about $f=0$. It counts every frequency, outside the main lobe too. Find the denominator, then the numerator.', 'tx sm')
  + step(1, r'W_{\text{rms}}=\sqrt{\frac{\int_{-\infty}^{\infty}f^2|G(f)|^2\,\mathrm{d}f}{\int_{-\infty}^{\infty}|G(f)|^2\,\mathrm{d}f}}', r'The ratio is the mean of $f^2$, weighted by $|G(f)|^2$.', mt=4, size=36)
  + cols(step(2, r'\begin{aligned}\int_{-\infty}^{\infty}|G(f)|^2\,\mathrm{d}f&=\int_{-100}^{100}1\,\mathrm{d}f\\&=200\ \text{Hz}\end{aligned}', r'$|G(f)|^2=1$ on the band and $0$ outside it, so the integral is the width of the band.', size=30),
         fig('fRms', 460, 240, r'$|G(f)|^2$, the weight $(f/100)^2$, and $\pm W_{\text{rms}}$.'), '1fr', '460px', 20),
- aside='Example 1.9, part 1. RMS bandwidth has no textbook section.')
+ aside='Example 2.9, part 1. RMS bandwidth has no textbook section.')
 
-example(S, 'Example 1.9: an RMS bandwidth', 'Example 1.9 · part 2 of 2', 'EXAMPLE 1.9', GIV, FND, [0, 1],
+example(S, 'Example 2.9: an RMS bandwidth', 'Example 2.9 · part 2 of 2', 'EXAMPLE 2.9', GIV, FND, [0, 1],
  sol('SOLUTION (a), continued, and (b)')
  + step(3, r'\begin{aligned}\int_{-100}^{100}f^2\,\mathrm{d}f&=\Big[\tfrac{f^3}{3}\Big]_{-100}^{100}=\tfrac{10^6-(-10^6)}{3}\\&=\tfrac23\times10^6\ \text{Hz}^3\end{aligned}', 'The antiderivative of $f^2$ is $f^3/3$. The cube keeps the sign, so the two limits add.', mt=0, size=30)
  + step(4, r'\begin{aligned}W_{\text{rms}}^2&=\frac{\tfrac23\times10^6}{200}=\tfrac{10^4}{3}\ \text{Hz}^2\\W_{\text{rms}}&=\tfrac{100}{\sqrt3}=\R{57.74\ \text{Hz}}\end{aligned}', 'Divide, then take the square root.', size=29)
  + p(r'<b>Check.</b> A flat band of half-width $B$ gives $B^2/3$: $100/\sqrt3=57.74$ Hz, $\R{\text{smaller}}$ than $100$ Hz.', 'tx sm', style='margin-top:8px')
  + err(r'Leaving out the square root. $10^4/3\approx3333$ is $W_{\text{rms}}^2$, in hertz squared.'),
- aside='Example 1.9, part 2.')
+ aside='Example 2.9, part 2.')
 
 slide(S, 'Duration and bandwidth: the scaling property',
  cols(p(r'A short signal has a wide spectrum. The <b>scaling property</b> makes this exact. Substitute $u=at$ in the transform of $x(at)$.')
@@ -92,7 +92,7 @@ slide(S, 'Duration and bandwidth: the scaling property',
  aside='PS 2.3.2. Time scaling. The figure shows the signal and its spectrum before and after the squeeze.')
 
 slide(S, 'Duration and bandwidth: the time-bandwidth product',
- cols(p(r'Apply the scaling property to the pulse pair of 1.3, $\Pi(t)\leftrightarrow\operatorname{sinc}(f)$, with $a=1/T$.')
+ cols(p(r'Apply the scaling property to the pulse pair of 2.3, $\Pi(t)\leftrightarrow\operatorname{sinc}(f)$, with $a=1/T$.')
       + step(3, r'\begin{aligned}\Pi(t/T)&\leftrightarrow\frac{1}{1/T}\operatorname{sinc}\Big(\frac{f}{1/T}\Big)=T\operatorname{sinc}(fT)\\T\times\frac1T&=1\end{aligned}', r'Here $\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)$. The first zero is at $1/T$, so duration times first-zero bandwidth is $1$ for every $T$.', size=34, mt=6)
       + p(r'<b>Time-bandwidth product.</b> No signal is both short in time and narrow in band, so, with the same pulse shape, faster data needs more bandwidth.', 'tx sm')
       + p(r'<b>Example.</b> A pulse of $T=1\ \mu$s has its first spectral zero at $1/T=10^6$ Hz $=1$ MHz.', 'tx sm f')
@@ -153,7 +153,7 @@ example(S, 'Bandwidth of a fast pulse', 'Extra example · part 2 of 2', 'EXTRA E
 
 tryit(S, 'Try it: bandwidth',
  r'<p><b>Shows:</b> a pulse, a triangle or a Gaussian, its spectrum, and three bandwidths: $3$ dB, null-to-null and RMS.</p><p><b>Change:</b> the duration from $0.3$ to $2$ ms; baseband or a carrier at $8$ kHz.</p><p><b>Predict, then check:</b> halve the duration and every finite bandwidth doubles. On the carrier the $3$ dB and null-to-null widths of the copy at $+f_c$ double. The rectangular pulse has no finite RMS bandwidth, since $|X|^2$ falls only as $1/f^2$.</p>',
- [('bw-3db', r'The $3$ dB edge of Example 1.8, by bisection', r'$3$ dB bandwidth $10000.0$ Hz; $6$ dB point $17320.5$ Hz'),
+ [('bw-3db', r'The $3$ dB edge of Example 2.8, by bisection', r'$3$ dB bandwidth $10000.0$ Hz; $6$ dB point $17320.5$ Hz'),
   ('bw-rms', r'$W_{\text{rms}}$ as sums for a flat band and a triangle, both to $100$ Hz', r'$57.74$ Hz and $31.62$ Hz, the closed forms $100/\sqrt3$ and $100/\sqrt{10}$'),
   ('bw-tbp', r'$3$ dB bandwidth of pulses $T=2$, $1$, $0.5$ ms', r'$221.5$, $442.9$, $885.9$ Hz; $T\,B_{3\text{dB}}=0.443$, $T\times$ first zero $=1.000$')],
- aside='Laboratory and code page of Section 1.4. The interactive figure and the programs, in MATLAB and Python, are on the course site.')
+ aside='Laboratory and code page of Section 2.4. The interactive figure and the programs, in MATLAB and Python, are on the course site.')

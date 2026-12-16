@@ -1,7 +1,7 @@
-# Section 2.2: double-sideband suppressed-carrier AM
+# Section 3.2: double-sideband suppressed-carrier AM
 part(2)
-S = '2.2 · DSB-SC AM'
-opener('2.2', 'Double-sideband suppressed-carrier AM', 'The message times the carrier: its wave, spectrum, bandwidth, power and coherent receiver.', ['PS 3.2.1'])
+S = '3.2 · DSB-SC AM'
+opener('3.2', 'Double-sideband suppressed-carrier AM', 'The message times the carrier: its wave, spectrum, bandwidth, power and coherent receiver.', ['PS 3.2.1'])
 
 slide(S, 'The DSB-SC wave',
  cols(p('The simplest AM wave is the message times the carrier. It is called <b>double-sideband suppressed-carrier</b> AM, or DSB-SC.')
@@ -30,7 +30,7 @@ slide(S, 'The DSB-SC spectrum and its bandwidth',
       fig('dsbSpec', 820, 470, 'DSB-SC spectrum of a message with $W=5$ kHz at $f_c=20$ kHz.'), '1fr', '820px'),
  aside='PS 3.2.1. W is the message bandwidth, B_T the transmission bandwidth.')
 
-example(S, 'Example 2.1: DSB-SC with one tone', 'Example 2.1 · part 1 of 2', 'EXAMPLE 2.1',
+example(S, 'Example 3.1: DSB-SC with one tone', 'Example 3.1 · part 1 of 2', 'EXAMPLE 3.1',
  'A DSB-SC wave has $m(t)=2\\cos(2\\pi\\,1000\\,t)$, $A_c=5$ and $f_c=10$ kHz.',
  [('(a)', 'Write $s(t)$ as a sum of cosines.'), ('(b)', 'Find $S(f)$ with the weight of each impulse.')], [0],
  sol('SOLUTION (a)')
@@ -38,23 +38,23 @@ example(S, 'Example 2.1: DSB-SC with one tone', 'Example 2.1 · part 1 of 2', 'E
  + step(1, r'\begin{aligned}s(t)&=A_c\,m(t)\cos(2\pi f_ct)\\&=5\cdot2\cos(2\pi\,1000\,t)\cos(2\pi\,10^4t)\\&=10\cos(2\pi\,1000\,t)\cos(2\pi\,10^4t)\end{aligned}', 'Substitute and multiply the two constants.', mt=4, size=31)
  + step(2, r'\begin{aligned}s(t)&=10\cdot\tfrac12\big[\cos\big(2\pi(10^4-1000)t\big)+\cos\big(2\pi(10^4+1000)t\big)\big]\\&=\R{5\cos(2\pi\,9000\,t)+5\cos(2\pi\,11\,000\,t)}\end{aligned}', 'Use $\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$; the $\\tfrac12$ turns $10$ into $5$.', size=31)
  + err('Draw no impulse at $f_c=10$ kHz: a product of cosines holds only sum and difference frequencies.', style='margin-top:4px'),
- aside='Example 2.1, part 1.')
+ aside='Example 3.1, part 1.')
 
-example(S, 'Example 2.1: DSB-SC with one tone', 'Example 2.1 · part 2 of 2', 'EXAMPLE 2.1',
+example(S, 'Example 3.1: DSB-SC with one tone', 'Example 3.1 · part 2 of 2', 'EXAMPLE 3.1',
  'A DSB-SC wave has $m(t)=2\\cos(2\\pi\\,1000\\,t)$, $A_c=5$ and $f_c=10$ kHz.',
  [('(a)', 'Write $s(t)$ as a sum of cosines.'), ('(b)', 'Find $S(f)$ with the weight of each impulse.')], [1],
  sol('SOLUTION (b)')
  + step(3, r'\begin{aligned}S(f)&=\R{2.5\big[\delta(f-9000)+\delta(f+9000)\big]}\\&\quad\R{+\,2.5\big[\delta(f-11\,000)+\delta(f+11\,000)\big]}\end{aligned}', 'A cosine of amplitude $A$ gives $\\tfrac{A}{2}[\\delta(f-f_0)+\\delta(f+f_0)]$; here $A=5$, so each weight is $2.5$.', mt=0, size=31)
  + cols(fig('exDsbT', 520, 240, 'The wave; dashed curves $\\pm10\\cos(2\\pi\\,1000\\,t)$.'), fig('exDsbF', 520, 240, 'Four impulses of weight $2.5$.'), gap=20)
  + p('<b>Check.</b> Band $9$ to $11$ kHz: $B_T=2$ kHz $=2W$. And $u(0)=\\int S(f)\\,\\mathrm{d}f=4(2.5)=10$.', 'tx sm', style='margin-top:4px'),
- aside='Example 2.1, part 2. Left: s(t) between the curves ±10cos(2π1000t). Right: four impulses of weight 2.5.')
+ aside='Example 3.1, part 2. Left: s(t) between the curves ±10cos(2π1000t). Right: four impulses of weight 2.5.')
 
 slide(S, 'The power of a DSB-SC wave',
  cols(p('The <b>power</b> of a signal is the time average of its square, across $1\\ \\Omega$.')
       + step(1, r'P_s=\frac{A_c^2}{2}\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}m^2(t)\big[1+\cos(4\pi f_ct)\big]\,\mathrm{d}t', 'Square $s(t)$; use $\\cos^2x=\\tfrac12(1+\\cos2x)$; $A_c^2$ leaves the integral.', size=32, mt=4)
       + step(2, r'P_s=\frac{A_c^2}{2}\underbrace{\overline{m^2(t)}}_{P_m}+\frac{A_c^2}{2}\underbrace{\overline{m^2(t)\cos(4\pi f_ct)}}_{=0}=\R{\frac{A_c^2}{2}P_m}', 'Split the average. $m^2(t)$ holds frequencies up to $2W$ only; for $f_c>W$ none of them reaches $2f_c$, so the second average is $0$.', size=32)
       + p('<b>Example.</b> Doubling $A_c$ multiplies $P_s$ by $2^2=4$: $10\\log_{10}4=6.02$ dB more power.', 'tx sm f'),
-      fig('dsbPow', 740, 440, 'The square of the wave of Example 2.1. $P_m=2^2/2=2$, so $P_s=\\tfrac{25}{2}(2)=25$ W (dashed).'), '1fr', '740px', 40),
+      fig('dsbPow', 740, 440, 'The square of the wave of Example 3.1. $P_m=2^2/2=2$, so $P_s=\\tfrac{25}{2}(2)=25$ W (dashed).'), '1fr', '740px', 40),
  aside='PS 3.2.1. A bar denotes the time average.')
 
 slide(S, 'Coherent demodulation',
@@ -70,16 +70,16 @@ slide(S, 'Carrier synchronisation',
       + step(1, r'\cos\big(2\pi(f_c+\Delta f)t\big)=\cos\big(2\pi f_ct+\phi(t)\big),\quad\phi(t)=2\pi\,\Delta f\,t', 'Write the frequency error as a phase error.', size=32, mt=4)
       + step(2, r'y(t)=\frac{A_c}{2}m(t)\cos\phi(t)=\R{\frac{A_c}{2}\,m(t)\cos(2\pi\,\Delta f\,t)}', 'The product identity holds at every instant, so put $\\phi(t)$ into the coherent output. The lowpass filter must pass $W+\\Delta f$.', size=32)
       + p('The zeros of $\\cos(2\\pi\\Delta f\\,t)$ are $1/(2\\Delta f)$ apart: the output fades $2\\Delta f$ times a second. <b>Example:</b> $\\Delta f=2$ Hz gives $4$ fades a second.', 'tx sm')
-      + box('Pilot tone', '<p>The transmitter adds a small carrier, the <b>pilot</b>, where the spectrum leaves room; the receiver filters it out and uses it. A <b>Costas loop</b> or a squaring loop recovers the carrier without a pilot (2.6).</p>', f=True),
+      + box('Pilot tone', '<p>The transmitter adds a small carrier, the <b>pilot</b>, where the spectrum leaves room; the receiver filters it out and uses it. A <b>Costas loop</b> or a squaring loop recovers the carrier without a pilot (3.6).</p>', f=True),
       fig('sync', 740, 440, 'Output for a $10$ Hz tone when the local carrier is $\\Delta f=1$ Hz too high. Dashed: $\\pm\\cos(2\\pi\\Delta f\\,t)$.'), '1fr', '740px', 40),
  aside='PS 3.2.1.')
 
 tryit(S, 'Try it: DSB-SC AM',
  '<p><b>Shows:</b> the message, the DSB-SC wave, its spectrum and the coherent output.</p><p><b>Change:</b> the message (one, two or five tones), $f_c$ from $6$ to $18$ kHz, a phase error up to $180^\\circ$, a frequency error up to $500$ Hz.</p><p><b>Predict, then check:</b> at $\\phi=60^\\circ$ and $\\Delta f=0$ the readout shows $6.02$ dB of output power lost; with $\\Delta f>0$ the output fades $2\\Delta f$ times a second.</p>',
- [('dsb-spectrum', 'Lines of Example 2.1', 'four lines of weight $2.5$ at $\\pm9$ and $\\pm11$ kHz; $B_T=2000$ Hz'),
+ [('dsb-spectrum', 'Lines of Example 3.1', 'four lines of weight $2.5$ at $\\pm9$ and $\\pm11$ kHz; $B_T=2000$ Hz'),
   ('dsb-power', 'Two-tone message, $A_c=4$', '$P_m=0.625$ W; $P_s=5.000$ W $=A_c^2P_m/2$'),
   ('dsb-demod', 'Output amplitude against $\\phi$', '$1.000$, $0.866$, $0.500$, $0.000$ at $0^\\circ$, $30^\\circ$, $60^\\circ$, $90^\\circ$, equal to $\\cos\\phi$')],
- aside='Laboratory and code page of Section 2.2 on the course site; each program exists in MATLAB and Python.')
+ aside='Laboratory and code page of Section 3.2 on the course site; each program exists in MATLAB and Python.')
 
 example(S, 'A two-tone DSB-SC wave', 'Extra example', 'EXTRA EXAMPLE',
  'A DSB-SC wave has $A_c=2$, $f_c=40$ kHz and $m(t)=3\\cos(2\\pi\\,800\\,t)+\\cos(2\\pi\\,2500\\,t)$.',
@@ -108,5 +108,5 @@ example(S, 'A message with a DC term', 'Extra example', 'EXTRA EXAMPLE',
  + step(1, r's(t)=4\cos(2\pi f_ct)+4\cos(2\pi\,1000\,t)\cos(2\pi f_ct)', 'Multiply out: the DC term of $m(t)$ gives a pure carrier term.', mt=0, size=34)
  + step(2, r's(t)=4\cos(2\pi\,20\,000\,t)+2\cos(2\pi\,19\,000\,t)+2\cos(2\pi\,21\,000\,t)', 'Product to sum on the second term.', size=32)
  + step(3, r'S(f):\ \R{2\ \text{at}\ \pm20\ \text{kHz}},\quad\R{1\ \text{at}\ \pm19\ \text{and}\ \pm21\ \text{kHz}}', 'Each cosine of amplitude $A$ gives two impulses of weight $A/2$.', size=32)
- + p('(b) <b>No.</b> $M(f)$ has an impulse $\\delta(f)$ from the DC term, so $S(f)$ has one at $\\pm f_c$. The carrier is suppressed only for a message of zero mean. This wave is conventional AM, Section 2.3.', 'tx sm', style='margin-top:14px'),
+ + p('(b) <b>No.</b> $M(f)$ has an impulse $\\delta(f)$ from the DC term, so $S(f)$ has one at $\\pm f_c$. The carrier is suppressed only for a message of zero mean. This wave is conventional AM, Section 3.3.', 'tx sm', style='margin-top:14px'),
  aside='Extra example, new numbers. It leads into conventional AM.')

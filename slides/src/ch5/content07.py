@@ -1,20 +1,20 @@
-# Section 5.7: summary of Chapter 5 (chain, results)
+# Section 6.7: summary of Chapter 6 (chain, results)
 part(7)
-S = '5.7 · Summary'
-opener('5.7', 'Summary of Chapter 5', 'One chain from the transmitter power to the output SNR, six quick predictions, and the results of the chapter.', ['PS 6.1', 'PS 6.2', 'PS 6.3', 'PS 6.4'])
+S = '6.7 · Summary'
+opener('6.7', 'Summary of Chapter 6', 'One chain from the transmitter power to the output SNR, six quick predictions, and the results of the chapter.', ['PS 6.1', 'PS 6.2', 'PS 6.3', 'PS 6.4'])
 
 slide(S, 'The SNR chain',
  cols(p('One chain links the results of the chapter, from the transmitter power to the demodulator output.')
       + '<ol class="steps" style="font-size:31px;line-height:1.4;margin:6px 0 16px 0;padding-left:40px">'
-        r'<li>The channel loses $L$: $P_R=P_T/L$ (5.6).</li>'
-        r'<li>For a source at $T_0$, the receiver noise density is $N_0=kT_0F$, so $(S/N)_b=P_R/(N_0W)$ (5.1, 5.6).</li>'
-        r'<li>The modulation sets the gain $g$: $1$, $\eta$, $\beta_p^2P_{m_n}$ or $3\beta_f^2P_{m_n}$ (5.1 to 5.3).</li>'
-        r'<li>FM needs $(S/N)_b$ above $20(\beta+1)$ (5.4).</li></ol>'
+        r'<li>The channel loses $L$: $P_R=P_T/L$ (6.6).</li>'
+        r'<li>For a source at $T_0$, the receiver noise density is $N_0=kT_0F$, so $(S/N)_b=P_R/(N_0W)$ (6.1, 6.6).</li>'
+        r'<li>The modulation sets the gain $g$: $1$, $\eta$, $\beta_p^2P_{m_n}$ or $3\beta_f^2P_{m_n}$ (6.1 to 6.3).</li>'
+        r'<li>FM needs $(S/N)_b$ above $20(\beta+1)$ (6.4).</li></ol>'
       + box('Digital communication', r'<p>Digital communication replaces the output SNR by the probability of a wrong symbol. The same $P_R/N_0$, with the symbol rate, sets it.</p>', 'green')
       + p(r'<b>Example.</b> $P_T=10$ W, $L=100$ dB, $N_0W=10^{-13}$ W, a tone by FM with $\beta=5$: $(S/N)_b=10^{-9}/10^{-13}=10^4$ ($40$ dB), far above the threshold $120$. The gain $37.5$ adds $15.7$ dB, so $(S/N)_o=55.7$ dB.', 'tx sm f'),
       fig('chain5', 700, 330, r'The channel divides $P_T$ by $L$. The receiver noise $N_0W$, with $N_0=kT_0F$, sets $(S/N)_b$. The demodulator multiplies it by the gain $g$ of the modulation.'),
       '1fr', '700px', 44),
- aside='The receiver noise density N_0 = kT_0 F is stated as the link between 5.6 and 5.1.')
+ aside='The receiver noise density N_0 = kT_0 F is stated as the link between 6.6 and 6.1.')
 
 ROWS = [
  ('Baseband SNR', r'$(S/N)_b=P_R/(N_0W)$; every system is compared with it at the same $P_R$.', 'PS 6.1.1'),
@@ -34,5 +34,5 @@ for t, rows in (('Summary of results (1/2)', ROWS), ('Summary of results (2/2)',
     slide(S, t, '<table class="tbl2"><tr><th>Topic</th><th>Result</th><th>Anchor</th></tr>'
           + ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows) + '</table>'
           + (box('Method', r'<p>Find $P_R$ from $P_T$ and the loss, and $(S/N)_b$ from $N_0W$ and the noise figure. Multiply by the gain of the modulation. For FM, check the threshold first.</p>', 'green', style='margin-top:18px') if rows is ROWS2 else ''),
-          aside='Summary of the results of Chapter 5, the same table as the chapter summary in the appendix of the notes.',
+          aside='Summary of the results of Chapter 6, the same table as the chapter summary in the appendix of the notes.',
           sstyle='justify-content:flex-start;padding-top:16px')

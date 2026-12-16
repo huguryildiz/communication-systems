@@ -1,7 +1,7 @@
-# Section 4.2: random processes and their averages
+# Section 5.2: random processes and their averages
 part(2)
-S = '4.2 · Random processes and their averages'
-opener('4.2', 'Random processes and their averages', 'A random waveform, described by averages over all the waveforms that could have appeared.', ['PS 5.2', 'PS 5.2.1'])
+S = '5.2 · Random processes and their averages'
+opener('5.2', 'Random processes and their averages', 'A random waveform, described by averages over all the waveforms that could have appeared.', ['PS 5.2', 'PS 5.2.1'])
 
 slide(S, 'Random processes',
  cols(p('A noise voltage is not one known waveform. It is one of many waveforms that could have appeared. A <b>random process</b> gives a whole waveform to each outcome of an experiment.')
@@ -38,15 +38,15 @@ slide(S, 'The mean of a sinusoid with a half-range phase',
 
 G44 = '$X(t)=3\\cos(2\\pi 60t+\\Theta)$ V, with $\\Theta$ uniform on $[0,2\\pi)$.'
 F44 = [('(a)', 'Find $m_X(t)$.'), ('(b)', 'Find $R_X(t_1,t_2)$.')]
-example(S, 'Example 4.4: a random-phase sinusoid', 'Example 4.4 · part 1 of 2', 'EXAMPLE 4.4', G44, F44, [0],
+example(S, 'Example 5.4: a random-phase sinusoid', 'Example 5.4 · part 1 of 2', 'EXAMPLE 5.4', G44, F44, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> $\\Theta$ has density $f_\\Theta(\\theta)=1/(2\\pi)$ on $[0,2\\pi)$, an area of $1$. The expectation of a function of $\\Theta$ is its integral against $f_\\Theta$.', 'tx sm')
  + step(1, r'\begin{aligned}m_X(t)&=\int_0^{2\pi}3\cos(2\pi 60t+\theta)\,\frac{\mathrm{d}\theta}{2\pi}\\&=\frac{3}{2\pi}\Bigl[\sin(2\pi 60t+\theta)\Bigr]_0^{2\pi}=\R{0}\end{aligned}', 'The sine has period $2\\pi$, so the two ends cancel.', mt=4, size=34)
  + p('At every time the distribution of $X(t)$ is symmetric about $0$.', 'tx sm', style='margin-top:10px'),
  below=fig('exPhSf', 600, 200, ''),
- aside='Example 4.4, part 1. Five sample functions and the ensemble mean $m_X(t)$ (violet).')
+ aside='Example 5.4, part 1. Five sample functions and the ensemble mean $m_X(t)$ (violet).')
 
-example(S, 'Example 4.4: a random-phase sinusoid', 'Example 4.4 · part 2 of 2', 'EXAMPLE 4.4', G44, F44, [1],
+example(S, 'Example 5.4: a random-phase sinusoid', 'Example 5.4 · part 2 of 2', 'EXAMPLE 5.4', G44, F44, [1],
  sol('SOLUTION (b)')
  + step(2, r'\begin{aligned}X(t_1)X(t_2)&=9\cos(\alpha_1+\Theta)\cos(\alpha_2+\Theta)\\&=\tfrac92\cos(\alpha_1-\alpha_2)+\tfrac92\cos(\alpha_1+\alpha_2+2\Theta)\end{aligned}', 'Write $\\alpha_i=2\\pi 60t_i$. Use $\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$: $\\Theta$ moves into one term.', mt=4, size=30)
  + step(3, r'E[\cos(\beta+2\Theta)]=\int_0^{2\pi}\cos(\beta+2\theta)\,\frac{\mathrm{d}\theta}{2\pi}=\frac{1}{4\pi}\bigl[\sin(\beta+2\theta)\bigr]_0^{2\pi}=0', 'Write $\\beta=\\alpha_1+\\alpha_2$. The sine takes the same value at both limits.', size=29)
@@ -54,26 +54,26 @@ example(S, 'Example 4.4: a random-phase sinusoid', 'Example 4.4 · part 2 of 2',
  + p('<b>Check.</b> $R_X(t,t)=4.5$ V$^2=A^2/2$, the power of a sinusoid of amplitude $3$ V.', 'tx sm', style='margin-top:6px')
  + err('With $\\Theta$ uniform on $[0,\\pi)$ the mean is $m_X(t)=-\\tfrac{6}{\\pi}\\sin(2\\pi 60t)$, not $0$. Always find it from the density.'),
  below=fig('exPhR', 600, 200, ''),
- aside='Example 4.4, part 2. R_X peaks at tau = 0 with the power 4.5 V^2.')
+ aside='Example 5.4, part 2. R_X peaks at tau = 0 with the power 4.5 V^2.')
 
 G45 = '$X(t)=A\\cos(2\\pi 50t+\\Theta)$. $A$ is uniform on $[0,2]$, $\\Theta$ is uniform on $[0,2\\pi)$, and the two are independent.'
 F45 = [('(a)', 'Find $m_X(t)$.'), ('(b)', 'Find $R_X(t_1,t_2)$ and $E[X^2(t)]$.')]
-example(S, 'Example 4.5: random amplitude and phase', 'Example 4.5 · part 1 of 2', 'EXAMPLE 4.5', G45, F45, [0, 1],
+example(S, 'Example 5.5: random amplitude and phase', 'Example 5.5 · part 1 of 2', 'EXAMPLE 5.5', G45, F45, [0, 1],
  sol('SOLUTION (a), (b)')
- + p('<b>Method.</b> Independence splits each expectation into an $A$ part and a $\\Theta$ part. The $\\Theta$ part is the random-phase result of Example 4.4.', 'tx sm')
+ + p('<b>Method.</b> Independence splits each expectation into an $A$ part and a $\\Theta$ part. The $\\Theta$ part is the random-phase result of Example 5.4.', 'tx sm')
  + step(1, r'm_X(t)=E[A]\,E[\cos(2\pi 50t+\Theta)]=1\cdot0=\R{0}', 'Independent variables: the mean of a product is the product of the means. $E[A]=(0+2)/2=1$, the midpoint.', mt=4, size=32)
  + step(2, r'\begin{aligned}R_X(t_1,t_2)&=E[A^2]\,E[\cos(\alpha_1+\Theta)\cos(\alpha_2+\Theta)]\\&=E[A^2]\cdot\tfrac12\cos\bigl(100\pi(t_1-t_2)\bigr)\end{aligned}', 'Write $\\alpha_i=2\\pi 50t_i$. The phase factor is the random-phase result with amplitude $1$.', size=32),
  below=fig('exAmSf', 600, 200, ''),
- aside='Example 4.5, part 1. Each sample function has its own height A between 0 and 2 and its own phase.')
+ aside='Example 5.5, part 1. Each sample function has its own height A between 0 and 2 and its own phase.')
 
-example(S, 'Example 4.5: random amplitude and phase', 'Example 4.5 · part 2 of 2', 'EXAMPLE 4.5', G45, F45, [1],
+example(S, 'Example 5.5: random amplitude and phase', 'Example 5.5 · part 2 of 2', 'EXAMPLE 5.5', G45, F45, [1],
  sol('SOLUTION (b)')
  + step(3, r'E[A^2]=\int_0^2a^2\cdot\tfrac12\,\mathrm{d}a=\Bigl[\frac{a^3}{6}\Bigr]_0^2=\frac86=\frac43', '$A$ has density $\\tfrac12$ on $[0,2]$.', mt=4, size=32)
  + step(4, r'R_X(\tau)=\tfrac12\cdot\tfrac43\cos(100\pi\tau)=\R{\tfrac23\cos(100\pi\tau)},\qquad E[X^2(t)]=R_X(0)=\R{\tfrac23}', 'Put $E[A^2]$ into Step 2, with $\\tau=t_1-t_2$.', size=30)
  + p('<b>Check.</b> A uniform variable on an interval of length $2$ has variance $2^2/12=\\tfrac13$. So $E[A^2]=\\operatorname{VAR}(A)+(E[A])^2=\\tfrac13+1=\\tfrac43$.', 'tx sm', style='margin-top:10px')
  + err('Use $E[A^2]=\\tfrac43$, not $(E[A])^2=1$. The wrong value gives the power $\\tfrac12$ in place of $\\tfrac23$.'),
  below=fig('exAmR', 600, 200, ''),
- aside='Example 4.5, part 2. The dashed red curve uses (E[A])^2 = 1 and is too small.')
+ aside='Example 5.5, part 2. The dashed red curve uses (E[A])^2 = 1 and is too small.')
 
 GBW = 'A data line sends bits of length $T=1$ ms. Each bit is $+A$ or $-A$ with $A=2$ V, equally likely and independent of the others. The bit stream extends over all time. Its timing offset $t_d$ is uniform on $[0,T)$ and independent of the bits.'
 FBW = [('(a)', 'Find $m_X(t)$.'), ('(b)', 'Find $R_X(\\tau)$ for $|\\tau|\\ge T$ and for $|\\tau|<T$.')]
@@ -90,7 +90,7 @@ example(S, 'A random binary wave', 'Extra example · part 2 of 2', 'EXTRA EXAMPL
  + step(3, r'P(\text{boundary between }t_1\text{ and }t_2)=\frac{|\tau|}{T},\quad|\tau|<T', 'The boundaries are $T$ apart and $t_d$ is uniform, so a boundary falls in an interval of length $|\\tau|$ with probability $|\\tau|/T$.', mt=0, size=32)
  + step(4, r'E[X(t_1)X(t_2)]=A^2\Bigl(1-\frac{|\tau|}{T}\Bigr)+0\cdot\frac{|\tau|}{T}', 'Total expectation over the two cases. In one bit the product is $(\\pm A)^2=A^2$. Across a boundary it averages to $0$, as in Step 2.', size=32)
  + step(5, r'R_X(\tau)=\R{4\Bigl(1-\frac{|\tau|}{T}\Bigr)}\ \text{V}^2,\ \ |\tau|<T;\qquad 0\ \ \text{otherwise}', 'Put $A^2=4$ V$^2$. It depends only on $\\tau$: a triangle of height $4$ and half-width $T=1$ ms.', size=30)
- + p('<b>Check.</b> $R_X(0)=A^2=4$ V$^2$: the wave is always at $\\pm2$ V. Example 4.8 uses this triangle, $4\\Lambda(\\tau/T)$, as its input.', 'tx sm', style='margin-top:8px'),
+ + p('<b>Check.</b> $R_X(0)=A^2=4$ V$^2$: the wave is always at $\\pm2$ V. Example 5.8 uses this triangle, $4\\Lambda(\\tau/T)$, as its input.', 'tx sm', style='margin-top:8px'),
  below=fig('bwaveR', 600, 180, ''),
  aside='Extra example, new numbers.')
 
@@ -100,7 +100,7 @@ example(S, 'A sinusoid on a constant level', 'Extra example', 'EXTRA EXAMPLE',
  sol('SOLUTION')
  + step(1, r'm_X(t)=1+2E[\cos(2\pi 100t+\Theta)]=1+0=\R{1\ \text{V}}', 'The mean of a sum is the sum of the means; the random-phase cosine has mean $0$.', mt=0, size=32)
  + step(2, r'\begin{aligned}X(t_1)X(t_2)&=1+2\cos(\alpha_1+\Theta)+2\cos(\alpha_2+\Theta)\\&\quad+4\cos(\alpha_1+\Theta)\cos(\alpha_2+\Theta)\end{aligned}', 'Expand the product, with $\\alpha_i=2\\pi 100t_i$.', size=32)
- + step(3, r'R_X(t_1,t_2)=1+0+0+\tfrac42\cos(\alpha_1-\alpha_2)=\R{1+2\cos(200\pi\tau)}\ \text{V}^2', 'Single cosines average to $0$; the product gives $\\tfrac{A^2}{2}\\cos$ (Example 4.4). Here $\\tau=t_1-t_2$.', size=30)
+ + step(3, r'R_X(t_1,t_2)=1+0+0+\tfrac42\cos(\alpha_1-\alpha_2)=\R{1+2\cos(200\pi\tau)}\ \text{V}^2', 'Single cosines average to $0$; the product gives $\\tfrac{A^2}{2}\\cos$ (Example 5.4). Here $\\tau=t_1-t_2$.', size=30)
  + p('<b>Power.</b> $E[X^2(t)]=R_X(0)=1+2=3$ V$^2$: the constant gives $m_X^2=1$ and the sinusoid $2^2/2=2$.', 'tx sm', style='margin-top:10px')
  + err('Keep the constant term $m_X^2=1$ in $R_X$. Without it the power comes out as $2$ V$^2$.'),
  aside='Extra example, new numbers. A nonzero mean adds the constant m_X^2 to the autocorrelation.')

@@ -1,11 +1,11 @@
-# Section 5.2: noise in SSB and conventional AM
+# Section 6.2: noise in SSB and conventional AM
 part(2)
-S = '5.2 · Noise in SSB and conventional AM'
-opener('5.2', 'Noise in SSB and conventional AM', 'SSB reaches the baseband SNR in half the band. Conventional AM falls short by its efficiency, and its envelope detector fails at low SNR.', ['PS 6.1.3', 'PS 6.1.4'])
+S = '6.2 · Noise in SSB and conventional AM'
+opener('6.2', 'Noise in SSB and conventional AM', 'SSB reaches the baseband SNR in half the band. Conventional AM falls short by its efficiency, and its envelope detector fails at low SNR.', ['PS 6.1.3', 'PS 6.1.4'])
 
 slide(S, 'The SSB receiver with noise',
  cols(p(r'An SSB wave keeps one sideband of the message, so it fills only $W$ next to $f_c$. Its noise-limiting filter covers that band and no more.')
-      + p(r'The wave is $s(t)=A_cm(t)\cos2\pi f_ct\mp A_c\hat m(t)\sin2\pi f_ct$ (2.4). $\hat m(t)$ is the Hilbert transform of $m(t)$; the upper sign gives the upper sideband.', 'tx sm')
+      + p(r'The wave is $s(t)=A_cm(t)\cos2\pi f_ct\mp A_c\hat m(t)\sin2\pi f_ct$ (3.4). $\hat m(t)$ is the Hilbert transform of $m(t)$; the upper sign gives the upper sideband.', 'tx sm')
       + step(1, r'\begin{aligned}r(t)&=\bigl[A_cm+n_I\bigr]\cos2\pi f_ct+\bigl[\mp A_c\hat m-n_Q\bigr]\sin2\pi f_ct\end{aligned}', 'Add the bandpass noise, then collect the cosine terms and the sine terms.', mt=4, size=30)
       + step(2, r'y(t)=\tfrac12A_cm(t)+\tfrac12n_I(t)', r'Multiply by $\cos2\pi f_ct$ and keep $|f|<W$: $\cos^2x=\tfrac12+\tfrac12\cos2x$, $\sin x\cos x=\tfrac12\sin2x$. The sine term leaves only terms at $2f_c$.', size=32),
       fig('ssbBand', 680, 250, r'An upper-sideband signal (cyan) fills $f_c<|f|<f_c+W$. The filter (amber) passes the noise $N_0/2$ on that band only.')
@@ -14,7 +14,7 @@ slide(S, 'The SSB receiver with noise',
  aside='PS 6.1.3. The coherent SSB receiver with noise at its input.')
 
 slide(S, 'Output SNR of SSB',
- cols(step(3, r'\begin{aligned}P_o&=\frac{A_c^2}{4}P_m,\qquad P_n=\frac{N_0}{2}\cdot2W=N_0W\\P_{n_o}&=\tfrac14P_{n_I}=\tfrac14N_0W\end{aligned}', r'The filter passes $W$ at $+f_c$ and $W$ at $-f_c$. The in-phase part keeps the power, $P_{n_I}=P_n$ (4.6).', mt=0, size=30)
+ cols(step(3, r'\begin{aligned}P_o&=\frac{A_c^2}{4}P_m,\qquad P_n=\frac{N_0}{2}\cdot2W=N_0W\\P_{n_o}&=\tfrac14P_{n_I}=\tfrac14N_0W\end{aligned}', r'The filter passes $W$ at $+f_c$ and $W$ at $-f_c$. The in-phase part keeps the power, $P_{n_I}=P_n$ (5.6).', mt=0, size=30)
       + step(4, r'P_R=\frac{A_c^2}{2}P_m+\frac{A_c^2}{2}P_{\hat m}=A_c^2P_m', r'The Hilbert transform keeps the power of a message with no DC, $P_{\hat m}=P_m$; $m$ and $\hat m$ are orthogonal, so the cross term vanishes.', size=30)
       + step(5, r'\Bigl(\frac{S}{N}\Bigr)_o=\frac{A_c^2P_m/4}{N_0W/4}=\frac{A_c^2P_m}{N_0W}=\frac{P_R}{N_0W}=\R{\Bigl(\frac{S}{N}\Bigr)_b}', 'Divide the signal power by the noise power, then use Step 4.', size=30)
       + box('Key result', r'<p>SSB matches baseband and DSB-SC, in half the bandwidth of DSB-SC. Against DSB-SC it halves the noise and also halves the useful output power.</p>', 'green'),
@@ -36,7 +36,7 @@ slide(S, 'The SSB chain in spectra',
  aside='PS 6.1.3. The whole SSB receiver chain in one figure.')
 
 slide(S, 'Conventional AM, coherent detection',
- cols(p(r'Conventional AM adds a carrier: $s(t)=A_c[1+am_n(t)]\cos2\pi f_ct$ (2.3). The <b>normalised message</b> is $m_n(t)=m(t)/\max|m(t)|$, so $|m_n|\le1$; $a$ is the modulation index.', 'tx sm')
+ cols(p(r'Conventional AM adds a carrier: $s(t)=A_c[1+am_n(t)]\cos2\pi f_ct$ (3.3). The <b>normalised message</b> is $m_n(t)=m(t)/\max|m(t)|$, so $|m_n|\le1$; $a$ is the modulation index.', 'tx sm')
       + step(1, r'r(t)=\bigl[A_c(1+am_n(t))+n_I(t)\bigr]\cos2\pi f_ct-n_Q(t)\sin2\pi f_ct', 'Add the bandpass noise. The carrier and the in-phase noise share the cosine.', mt=4, size=29)
       + step(2, r'\begin{aligned}y_1(t)&=\tfrac12\bigl[A_c+A_cam_n(t)+n_I(t)\bigr]\\y(t)&=\tfrac12A_cam_n(t)+\tfrac12n_I(t)\end{aligned}', r'Mix with $\cos2\pi f_ct$ and filter, as for DSB-SC. A series capacitor removes the constant $\tfrac12A_c$, which carries no message.', size=30)
       + step(3, r'\Bigl(\frac{S}{N}\Bigr)_o=\frac{\tfrac14A_c^2a^2P_{m_n}}{\tfrac14\cdot2N_0W}=\frac{A_c^2a^2P_{m_n}}{2N_0W}', r'$P_{m_n}$ is the power of $m_n$. The noise is that of DSB-SC: $P_n=2N_0W$, $P_{n_o}=\tfrac14P_n$.', size=30),
@@ -93,28 +93,28 @@ slide(S, 'The AM chain in spectra',
 
 GIV = r'A message has $R_M(\tau)=8\operatorname{sinc}^2(5000\tau)$, $\operatorname{sinc}(x)=\frac{\sin\pi x}{\pi x}$, and $|m(t)|\le4$. The channel attenuates by $60$ dB and adds noise with $N_0/2=10^{-12}$ W/Hz.'
 FND = [('(a)', r'Find $W$, $P_M$ and $(S/N)_b$ as a multiple of $P_T$.'), ('(b)', r'Find $P_T$ and $B_T$ for $(S/N)_o=40$ dB with DSB-SC and SSB.'), ('(c)', r'The same with conventional AM, $a=0.8$.')]
-example(S, 'Example 5.3: transmitter power for each AM kind', 'Example 5.3 · part 1 of 3', 'EXAMPLE 5.3', GIV, FND, [0],
+example(S, 'Example 6.3: transmitter power for each AM kind', 'Example 6.3 · part 1 of 3', 'EXAMPLE 6.3', GIV, FND, [0],
  sol('SOLUTION (a)')
  + step(1, r'\begin{aligned}S_M(f)&=1.6\times10^{-3}\Lambda(f/5000)\ \text{W/Hz}\\ \R{W}&\R{=5\ \text{kHz}},\quad \R{P_M=R_M(0)=8\ \text{W}}\end{aligned}', r'$\operatorname{sinc}^2(B\tau)\leftrightarrow\frac1B\Lambda(f/B)$, a triangle that ends at $|f|=B$.', mt=4, size=28)
  + step(2, r'\Bigl(\frac{S}{N}\Bigr)_b=\frac{P_R}{N_0W}=\frac{P_R}{2\times10^{-12}\times5\times10^{3}}=10^{8}P_R', r'Two-sided $N_0/2=10^{-12}$, so $N_0=2\times10^{-12}$ W/Hz.', size=28)
  + step(3, r'P_R=10^{-60/10}P_T=10^{-6}P_T\ \Longrightarrow\ \Bigl(\frac{S}{N}\Bigr)_b=\R{100\,P_T}', r'A loss of $60$ dB is a factor $10^6$; $P_T$ in watts.', size=28)
  + fig('exPow0', 900, 160, r'$S_M(f)=1.6\times10^{-3}\Lambda(f/5000)$ W/Hz: it ends at $W=5$ kHz, and its area is $P_M=8$ W.', style='margin-top:4px'),
- aside='Example 5.3, part 1. PS 6.1.3 and PS 6.1.4.', panel_cls='long')
+ aside='Example 6.3, part 1. PS 6.1.3 and PS 6.1.4.', panel_cls='long')
 
-example(S, 'Example 5.3: transmitter power for each AM kind', 'Example 5.3 · part 2 of 3', 'EXAMPLE 5.3', GIV, FND, [1],
+example(S, 'Example 6.3: transmitter power for each AM kind', 'Example 6.3 · part 2 of 3', 'EXAMPLE 6.3', GIV, FND, [1],
  sol('SOLUTION (b)')
  + step(4, r'100P_T=10^{4}\ \Longrightarrow\ \R{P_T=100\ \text{W}},\quad \R{B_T=2W=10\ \text{kHz}}', r'DSB-SC: $(S/N)_o=(S/N)_b$, and $40$ dB is the ratio $10^4$.', mt=4, size=30)
  + step(5, r'\R{P_T=100\ \text{W}},\quad \R{B_T=W=5\ \text{kHz}}', 'SSB has the same output SNR as DSB-SC, in half the bandwidth.', size=30)
  + fig('exPow1', 900, 230, r'$(S/N)_o$ against $P_T$: DSB-SC and SSB share one line (green); AM with $a=0.8$ (dashed) is $6.2$ dB lower. Red: the $40$ dB target.', style='margin-top:8px'),
- aside='Example 5.3, part 2.', panel_cls='long')
+ aside='Example 6.3, part 2.', panel_cls='long')
 
-example(S, 'Example 5.3: transmitter power for each AM kind', 'Example 5.3 · part 3 of 3', 'EXAMPLE 5.3', GIV, FND, [2],
+example(S, 'Example 6.3: transmitter power for each AM kind', 'Example 6.3 · part 3 of 3', 'EXAMPLE 6.3', GIV, FND, [2],
  sol('SOLUTION (c)')
  + step(6, r'P_{m_n}=\frac{P_M}{(\max|m|)^2}=\frac{8}{16}=0.5,\quad\eta=\frac{0.64\times0.5}{1.32}=0.242', r'The bound is reached, so $\max|m|=4$, and $m_n=m/\max|m|$, so its power is $P_M$ over the square of the peak.', mt=4, size=27)
  + step(7, r'\begin{aligned}\eta\cdot100P_T&=10^{4}\\P_T&=\frac{100}{\eta}=\frac{100\times1.32}{0.32}=\R{412.5\ \text{W}},\quad \R{B_T=10\ \text{kHz}}\end{aligned}', r'AM gives $(S/N)_o=\eta(S/N)_b$; its band is $2W$.', size=27)
  + p(r'<b>Check.</b> $412.5/100=4.125=1/\eta$, that is $6.2$ dB more power than DSB-SC.', 'tx sm')
  + err(r'Use $P_{m_n}=0.5$, not $P_M=8$, in $\eta$. With $P_M$, $\eta=5.12/6.12=0.837$ and $P_T=119.5$ W, far too low.'),
- aside='Example 5.3, part 3.', panel_cls='long')
+ aside='Example 6.3, part 3.', panel_cls='long')
 
 GIV = r'An AM receiver with an envelope detector gets $P_R=10^{-9}$ W of a tone, $P_{m_n}=0.5$, with $a=0.5$. The message has $W=5$ kHz, and the noise has $N_0/2=5\times10^{-16}$ W/Hz.'
 FND = [('(a)', r'Find $\eta$, $(S/N)_b$ and $(S/N)_o$ in dB.'), ('(b)', r'Check the strong-carrier condition: compare $A_c(1-a)$ with the rms of $n_I$.')]
@@ -150,6 +150,6 @@ example(S, 'The modulation index and the output SNR', 'Extra example', 'EXTRA EX
 tryit(S, 'Try it: SSB and conventional AM',
  r'<p><b>Shows:</b> the output SNR of conventional AM with a coherent and with an envelope detector, against $(S/N)_b$.</p><p><b>Change:</b> the index $a$, the detector and $(S/N)_b$.</p><p><b>Predict, then check:</b> above threshold the two detectors agree at $\eta(S/N)_b$; below about $10$ dB the envelope detector falls away.</p>',
  [('The efficiency of conventional AM', r'$\eta$ and $(S/N)_o$ for a tone and for speech', r'tone, $a=1$: $\eta=0.333$, $35.2$ dB; speech, $a=0.9$: $\eta=0.075$, $28.7$ dB'),
-  ('Transmitter power for each AM kind', 'Example 5.3 in code', r'DSB-SC $100$ W, $10$ kHz; SSB $100$ W, $5$ kHz; AM $412.5$ W, $10$ kHz'),
+  ('Transmitter power for each AM kind', 'Example 6.3 in code', r'DSB-SC $100$ W, $10$ kHz; SSB $100$ W, $5$ kHz; AM $412.5$ W, $10$ kHz'),
   ('The envelope detector above and below threshold', 'Simulates the detector at two SNRs', r'at $30$ dB within $0.2$ dB of $\eta(S/N)_b$; at $2$ dB more than $1$ dB below it')],
- aside='Laboratory and code pages of Section 5.2 on the course site.')
+ aside='Laboratory and code pages of Section 6.2 on the course site.')

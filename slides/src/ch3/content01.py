@@ -1,17 +1,17 @@
-# Cover, course conventions, contents, chapter opening and Section 3.1 (representation of FM and PM)
+# Cover, course conventions, contents, chapter opening and Section 4.1 (representation of FM and PM)
 part(1)
 add('''<section class="slide cover" data-p="">
  <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
   <div>
    <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
    <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
-   <p class="cv-ch">CHAPTER 3</p>
+   <p class="cv-ch">CHAPTER 4</p>
    <p class="cv-t" style="margin-top:18px">Angle<br>Modulation</p>
   </div>
-  <p class="bignum">3</p>
+  <p class="bignum">4</p>
  </div>
- <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 4</p></div>
- <aside>Cover of the Chapter 3 deck: angle modulation, textbook Chapter 4.</aside>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi</p></div>
+ <aside>Cover of the Chapter 4 deck: angle modulation.</aside>
 </section>''')
 
 CONV = [
@@ -20,7 +20,7 @@ CONV = [
  ('Energy and power', 'Delivered to a $1\\ \\Omega$ resistor.'),
  ('Noise', 'White, with <b>two-sided</b> power spectral density $N_0/2$ watts per hertz.'),
  ('Bandwidths', '$W$ is the bandwidth of the message; $B_T$ is the bandwidth of the transmitted signal. For angle modulation, Carson\'s estimate of $B_T$ is written $B_c$.'),
- ('Textbook marker', '<b>PS 4.2.1</b> points to a section of Proakis and Salehi. Course chapter $n$ is textbook chapter $n+1$.')]
+ ('Textbook marker', '<b>PS 4.2.1</b> points to a section of Proakis and Salehi. Chapter numbers match the textbook; section numbers follow the course.')]
 slide('Conventions', 'Course conventions',
  '<table class="tbl2"><tr><th>Item</th><th>Convention used in every chapter</th></tr>'
  + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in CONV) + '</table>',
@@ -28,9 +28,9 @@ slide('Conventions', 'Course conventions',
  sstyle='justify-content:flex-start;padding-top:16px')
 
 slide('Contents', 'What this chapter covers', '''<div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
- <div><p><b>3.1</b>Representation of FM and PM</p><p><b>3.2</b>Angle modulation by a tone</p><p><b>3.3</b>Angle modulation by an arbitrary message</p></div>
- <div><p><b>3.4</b>Modulators and demodulators</p><p><b>3.5</b>FM radio broadcasting</p><p><b>3.6</b>Summary</p></div>
-</div>''', aside='Sections of Chapter 3. Textbook: Proakis and Salehi, Chapter 4 (PS 4.1 to PS 4.4).')
+ <div><p><b>4.1</b>Representation of FM and PM</p><p><b>4.2</b>Angle modulation by a tone</p><p><b>4.3</b>Angle modulation by an arbitrary message</p></div>
+ <div><p><b>4.4</b>Modulators and demodulators</p><p><b>4.5</b>FM radio broadcasting</p><p><b>4.6</b>Summary</p></div>
+</div>''', aside='Sections of Chapter 4. Textbook: Proakis and Salehi, Chapter 4 (PS 4.1 to PS 4.4).')
 
 slide('Angle Modulation', 'The message in the angle of a carrier',
  cols(p('The message changes the <b>frequency</b> or the <b>phase</b> of a carrier. The amplitude stays fixed.')
@@ -41,9 +41,9 @@ slide('Angle Modulation', 'The message in the angle of a carrier',
       '1fr', '760px', 48),
  aside='Chapter opening.')
 
-# ---------------- 3.1 ----------------
-S = '3.1 · Representation of FM and PM'
-opener('3.1', 'Representation of FM and PM', 'The angle of a carrier, its instantaneous frequency, and the two rules that tie it to the message.', ['PS 4.1'])
+# ---------------- 4.1 ----------------
+S = '4.1 · Representation of FM and PM'
+opener('4.1', 'Representation of FM and PM', 'The angle of a carrier, its instantaneous frequency, and the two rules that tie it to the message.', ['PS 4.1'])
 
 slide(S, 'The angle of a carrier',
  cols(p('An <b>angle-modulated</b> wave keeps its amplitude fixed. The message moves its angle. The <b>total angle</b> $\\theta(t)$ is the carrier term $2\\pi f_ct$ plus a <b>phase</b> $\\phi(t)$.')
@@ -126,28 +126,28 @@ slide(S, 'A tone in PM and FM (2/2)',
 
 EX1 = 'A message $m(t)=\\cos(6000\\pi t)+4\\sin(3000\\pi t)$ V frequency-modulates a carrier of amplitude $50$ V at $f_c=2$ MHz, with $\\beta=2$.'
 Q1 = [('(a)', 'Find the message bandwidth $W$ and $\\max|m(t)|$.'), ('(b)', 'Find $k_f$, $f_i(t)$ and $\\Delta f_{\\max}$.'), ('(c)', 'Write $s(t)$.')]
-example(S, 'Example 3.1: an FM wave from two tones (1/3)', 'Example 3.1 · part 1 of 3', 'EXAMPLE 3.1', EX1, Q1, [0],
+example(S, 'Example 4.1: an FM wave from two tones (1/3)', 'Example 4.1 · part 1 of 3', 'EXAMPLE 4.1', EX1, Q1, [0],
  sol('SOLUTION (a)')
  + step(1, r'\frac{6000\pi}{2\pi}=3000\ \text{Hz},\qquad\frac{3000\pi}{2\pi}=1500\ \text{Hz}\ \Rightarrow\ \R{W=3\ \text{kHz}}', 'Each tone frequency is its angular rate over $2\\pi$. The higher tone sets $W$.', mt=0, size=32)
  + step(2, r'\begin{aligned}\cos(6000\pi t)&=1-2\sin^2(3000\pi t)\\m(t)&=1+4s-2s^2=g(s),\quad s=\sin(3000\pi t)\end{aligned}', 'Use $\\cos2x=1-2\\sin^2x$ with $x=3000\\pi t$. As $t$ runs, $s$ takes every value in $[-1,1]$.', size=32)
  + cols(step(3, r"\begin{aligned}g'(s)&=4-4s\ge0\\g(-1)&=-5,\ \ g(1)=3\\\max|m|&=\R{5\ \text{V}}\end{aligned}", 'The slope is never negative on $[-1,1]$, so the extremes are at the ends.', size=30),
         fig('exFmB', 600, 230, '$g(s)$ rises over $[-1,1]$.'), '1fr', '470px', 20),
- aside='Example 3.1, part 1.')
+ aside='Example 4.1, part 1.')
 
-example(S, 'Example 3.1: an FM wave from two tones (2/3)', 'Example 3.1 · part 2 of 3', 'EXAMPLE 3.1', EX1, Q1, [1],
+example(S, 'Example 4.1: an FM wave from two tones (2/3)', 'Example 4.1 · part 2 of 3', 'EXAMPLE 4.1', EX1, Q1, [1],
  sol('SOLUTION (b)')
  + step(4, r'k_f=\frac{\beta W}{\max|m(t)|}=\frac{2\times3000}{5}=\R{1200\ \text{Hz/V}}', 'Rearrange $\\beta=k_f\\max|m(t)|/W$ for $k_f$.', mt=0, size=34)
  + step(5, r'\begin{aligned}f_i(t)&=2\times10^6+1200\cos(6000\pi t)+4800\sin(3000\pi t)\ \text{Hz}\\\Delta f_{\max}&=k_f\max|m(t)|=1200\times5=\R{6\ \text{kHz}}\end{aligned}', 'Use the FM rule $f_i=f_c+k_fm(t)$, then the peak deviation.', size=30)
  + cols(err('Find $\\max|m(t)|$ from the extremes, not by adding the amplitudes $1+4$. The sum gives $5$ V here only because both tones reach their troughs together.'),
         fig('exFmC', 600, 230, '$f_i-f_c$ reaches $-6$ kHz, but only $+3.6$ kHz.'), '1fr', '470px', 20),
- aside='Example 3.1, part 2.')
+ aside='Example 4.1, part 2.')
 
-example(S, 'Example 3.1: an FM wave from two tones (3/3)', 'Example 3.1 · part 3 of 3', 'EXAMPLE 3.1', EX1, Q1, [2],
+example(S, 'Example 4.1: an FM wave from two tones (3/3)', 'Example 4.1 · part 3 of 3', 'EXAMPLE 4.1', EX1, Q1, [2],
  sol('SOLUTION (c)')
  + step(6, r'\begin{aligned}\phi(t)&=2\pi k_f\int^{t}m(\tau)\,\mathrm{d}\tau\\&=2\pi(1200)\Big[\frac{\sin(6000\pi t)}{6000\pi}-\frac{4\cos(3000\pi t)}{3000\pi}\Big]\\&=0.4\sin(6000\pi t)-3.2\cos(3000\pi t)\end{aligned}', 'The antiderivative of $\\cos(bt)$ is $\\sin(bt)/b$; that of $\\sin(bt)$ is $-\\cos(bt)/b$. Coefficients: $2400\\pi/6000\\pi=0.4$, $9600\\pi/3000\\pi=3.2$.', mt=0, size=31)
  + step(7, r's(t)=\R{50\cos\big(2\pi\cdot2\times10^6t+0.4\sin(6000\pi t)-3.2\cos(3000\pi t)\big)}', 'Put the phase into the FM wave.', size=30)
  + p('<b>Check.</b> $\\phi\'(t)/2\\pi=1200[\\cos(6000\\pi t)+4\\sin(3000\\pi t)]=k_fm(t)$, and $\\Delta f_{\\max}/W=6/3=2=\\beta$.', 'tx sm', style='margin-top:12px'),
- aside='Example 3.1, part 3.')
+ aside='Example 4.1, part 3.')
 
 slide(S, 'Narrowband angle modulation',
  cols(p('When the phase stays small, an angle-modulated wave looks like AM. First expand the cosine of the sum.')
@@ -163,7 +163,7 @@ slide(S, 'The narrowband modulator',
  cols(p('The narrowband form can be built directly from a carrier, one product modulator and one adder.')
       + step(1, r's(t)\approx A_c\cos(2\pi f_ct)-\phi(t)\,A_c\sin(2\pi f_ct)', 'A carrier minus a product of the phase and a carrier shifted by $90^\\circ$.', size=32, mt=6)
       + step(2, r'\text{PM:}\ \phi=k_p\,m(t)\qquad\text{FM:}\ \phi=2\pi k_f\int_{-\infty}^{t}m(\tau)\,\mathrm{d}\tau', 'For FM, put an integrator in front of the same circuit.', size=30)
-      + box('Where it is used', '<p>This circuit holds only while $|\\phi|\\ll1$. Indirect FM starts with it and then multiplies the small phase (Section 3.4).</p>', 'green', f=True),
+      + box('Where it is used', '<p>This circuit holds only while $|\\phi|\\ll1$. Indirect FM starts with it and then multiplies the small phase (Section 4.4).</p>', 'green', f=True),
       fig('nbMod', 760, 440, 'Narrowband FM modulator. Without the integrator it is a narrowband phase modulator.'),
       '1fr', '760px', 40),
  aside='PS 4.1 and PS 4.3.')
@@ -178,22 +178,22 @@ slide(S, 'Narrowband FM and AM for one tone',
 
 EX2 = '$s(t)=20\\cos\\big(2\\pi f_ct+0.5\\sin(1500\\pi t)\\cos(1500\\pi t)\\big)$ with $f_c=500$ kHz, read as FM.'
 Q2 = [('(a)', 'Find the power and $\\Delta f_{\\max}$.'), ('(b)', 'Decide the type of modulation and find the line spectrum.')]
-example(S, 'Example 3.2: a narrowband wave (1/2)', 'Example 3.2 · part 1 of 2', 'EXAMPLE 3.2', EX2, Q2, [0],
+example(S, 'Example 4.2: a narrowband wave (1/2)', 'Example 4.2 · part 1 of 2', 'EXAMPLE 4.2', EX2, Q2, [0],
  sol('SOLUTION (a)')
  + step(1, r'P=\frac{20^2}{2}=\R{200\ \text{W}}', 'The amplitude is $20$ whatever the phase.', mt=0, size=34)
  + step(2, r'0.5\sin x\cos x=0.25\sin2x\ \Rightarrow\ \phi(t)=0.25\sin(3000\pi t)', 'Use $\\sin2x=2\\sin x\\cos x$ with $x=1500\\pi t$. So $f_m=1.5$ kHz and $\\beta=0.25$.', size=34)
  + step(3, r'\begin{aligned}f_i(t)-f_c&=\frac{1}{2\pi}\,\frac{\mathrm{d}\phi}{\mathrm{d}t}=\frac{0.25\times3000\pi}{2\pi}\cos(3000\pi t)\\&=375\cos(3000\pi t)\ \text{Hz}\ \Rightarrow\ \R{\Delta f_{\max}=375\ \text{Hz}}=\beta f_m\end{aligned}', 'Differentiate the phase and divide by $2\\pi$.', size=29)
  + fig('exNbA', 600, 250, 'The phase never leaves $\\pm0.25$ rad, so the small-angle form applies.', style='margin-top:6px'),
- aside='Example 3.2, part 1.')
+ aside='Example 4.2, part 1.')
 
-example(S, 'Example 3.2: a narrowband wave (2/2)', 'Example 3.2 · part 2 of 2', 'EXAMPLE 3.2', EX2, Q2, [1],
+example(S, 'Example 4.2: a narrowband wave (2/2)', 'Example 4.2 · part 2 of 2', 'EXAMPLE 4.2', EX2, Q2, [1],
  sol('SOLUTION (b)')
  + step(4, r's(t)\approx20\cos(2\pi f_ct)-20(0.25)\sin(3000\pi t)\sin(2\pi f_ct)', 'Since $\\beta=0.25\\ll1$, the wave is narrowband FM. Use the small-angle form.', mt=0, size=32)
  + step(5, r'\begin{aligned}-5\sin a\sin b&=-2.5\cos(a-b)+2.5\cos(a+b)\\s(t)&\approx20\cos(2\pi f_ct)+2.5\cos\big(2\pi(f_c+f_m)t\big)-2.5\cos\big(2\pi(f_c-f_m)t\big)\end{aligned}', 'Use $\\sin a\\sin b=\\tfrac12[\\cos(a-b)-\\cos(a+b)]$ with $a=2\\pi f_ct$, $b=3000\\pi t$.', size=28)
  + cols(p('Lines: $\\R{20}$, $\\R{2.5}$ and $\\R{-2.5}$ at $500$, $501.5$, $498.5$ kHz. <b>Check:</b> $200+2(2.5^2/2)=206.25$ W, $3\\,\\%$ high, mostly because $\\cos\\phi\\approx1$ keeps the full carrier; its exact amplitude is $19.69$ V.', 'tx sm')
         + err('Give the lower sideband a minus sign: $-\\sin a\\sin b=-\\tfrac12\\cos(a-b)+\\tfrac12\\cos(a+b)$.'),
         fig('exNbB', 600, 250, 'The three cosine amplitudes near $f_c$.'), '1fr', '400px', 20),
- aside='Example 3.2, part 2.')
+ aside='Example 4.2, part 2.')
 
 example(S, 'Deviation constant from a measured swing', 'Extra example', 'EXTRA EXAMPLE',
  'An FM transmitter swings between $99.95$ and $100.05$ MHz when a tone of amplitude $2.5$ V at $10$ kHz drives it.',
@@ -229,7 +229,7 @@ example(S, 'Lines of a narrowband FM tone', 'Extra example', 'EXTRA EXAMPLE',
 
 tryit(S, 'Try it: FM and PM',
  '<p><b>Shows:</b> the wave, its phase $\\phi(t)$ and its instantaneous frequency $f_i(t)$.</p><p><b>Change:</b> the message (one tone, two tones, a triangle), PM or FM, and the deviation constant.</p><p><b>Predict, then check:</b> for a triangle message, PM gives a square-wave $f_i(t)$ and FM gives a triangle.</p>',
- [('Instantaneous frequency', 'Example 3.1 by a running sum, then differentiated', '$\\max|m|=5$ V; peak deviation $6000$ Hz; $\\beta=2$'),
+ [('Instantaneous frequency', 'Example 4.1 by a running sum, then differentiated', '$\\max|m|=5$ V; peak deviation $6000$ Hz; $\\beta=2$'),
   ('PM and FM indices of a tone', '$1$ V tone, $k_p=2$ rad/V, $k_f=2$ kHz/V', '$\\beta_p=2$ at every $f_m$; $\\beta_f=4$, $2$, $1$, $0.5$ at $0.5$, $1$, $2$, $4$ kHz'),
-  ('How good is the narrowband form?', 'Example 3.2 and its three cosines', 'powers $200$ and $206.25$ W; line at $f_c+f_m$: $2.4805$ exact, $2.5$ approximate')],
- aside='Laboratory and code page of Section 3.1 on the course site.')
+  ('How good is the narrowband form?', 'Example 4.2 and its three cosines', 'powers $200$ and $206.25$ W; line at $f_c+f_m$: $2.4805$ exact, $2.5$ approximate')],
+ aside='Laboratory and code page of Section 4.1 on the course site.')

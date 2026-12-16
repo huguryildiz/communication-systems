@@ -4,7 +4,7 @@
    This file holds what is true of the course as a whole: its identity, the
    module list the contents rail filters on, the notation glossary, the
    conventions fixed for the whole artifact, and the mark that tells this
-   course's chapter numbers apart from the textbook's.
+   course's section numbers apart from the textbook's.
 
    Addresses and textbook anchors are not here. They are declared once in
    `89_sections.js` and derived onto the scenes at load time.
@@ -44,9 +44,9 @@ const CONTENT = {
      of what it points into. The full form is printed once, in the scene that
      introduces the convention, and nowhere else.
 
-     The mark is not decorative. This course numbers its modules from zero and
-     the textbook numbers its chapters from one, so course chapter 2 is the
-     textbook's Chapter 3. An anchor is never rendered as a bare chapter number. */
+     The mark is not decorative. Course chapter 3 is the textbook's Chapter 3,
+     but the sections are numbered differently: course section 3.3 is textbook
+     section 3.2.2. An anchor is never rendered as a bare section number. */
   BOOKMARK:'PS',
   BOOKREF:'Proakis and Salehi, <i>Fundamentals of Communication Systems</i>, 2nd edition',
 
@@ -68,20 +68,20 @@ const CONTENT = {
      is one whose scene is not written yet. A symbol is never reused for a
      second meaning. Each module adds its own entries with Object.assign. */
   GLOSS: {
-    /* Chapter 0 */
+    /* Chapter 1 */
     m:{ s:'m(t)', d:'The message: the information-bearing signal the source produces, such as speech or music.', go:'m0-system' },
     st:{ s:'s(t),\\;r(t)', d:'The signal the transmitter sends into the channel, and the signal the receiver takes out of it.', go:'m0-models' },
     nt:{ s:'n(t)', d:'Additive noise: a random signal the channel adds to everything it carries.', go:'m0-models' },
     fc:{ s:'f_c', d:'Carrier frequency, in hertz. Modulation moves the message to the band around $f_c$.', go:'m0-modulation' },
     lambda:{ s:'\\lambda', d:'Wavelength of a radio wave, $\\lambda=c/f$, with $c=3\\times10^{8}$ m/s.', go:'m0-modulation' },
     W:{ s:'W', d:'The bandwidth of the message: the highest frequency it contains, in hertz.', go:'m0-modulation' },
-    /* Chapter 1 */
+    /* Chapter 2 */
     Pi:{ s:'\\Pi(t),\\;\\Lambda(t)', d:'The rectangular pulse of height $1$ and width $1$, and the triangle of height $1$ and width $2$.', go:'m1-signals' },
     sinc:{ s:'\\operatorname{sinc}(t)', d:'$\\sin(\\pi t)/(\\pi t)$, with $\\operatorname{sinc}(0)=1$. It is zero at every nonzero integer.', go:'m1-signals' },
     step:{ s:'u_{-1}(t)', d:'The unit step: $1$ for $t\\ge0$ and $0$ for $t<0$.', go:'m1-signals' },
     delta:{ s:'\\delta(t)', d:'The impulse: zero except at $t=0$, with area $1$. $\\int x(t)\\delta(t-t_0)\\,\\mathrm{d}t=x(t_0)$.', go:'m1-impulse' },
     ht:{ s:'h(t)', d:'The impulse response of an LTI system: its output when the input is $\\delta(t)$. The output for any input is $x(t)*h(t)$.', go:'m1-lti' },
-    /* Chapter 2 */
+    /* Chapter 3 */
     Ac:{ s:'A_c', d:'The carrier amplitude: the peak value of the unmodulated carrier $A_c\\cos(2\\pi f_ct)$.', go:'m2-intro' },
     ut:{ s:'u(t)', d:'The modulated wave: the signal the transmitter sends, here the message on the amplitude of the carrier.', go:'m2-dsb' },
     BT:{ s:'B_T', d:'Transmission bandwidth: the band of positive frequencies the modulated wave occupies, $2W$ for double-sideband AM.', go:'m2-dsb-spec' },

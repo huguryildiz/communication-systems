@@ -1,5 +1,5 @@
 """Join template head, a chapter's slide body and figure script into one deck page.
-Usage: python3 assemble.py src/c2 "EE 312 · Ch. 2"   -> out/c2.html (KaTeX still from CDN)"""
+Usage: python3 assemble.py src/c2 "EE 312 · Ch. 3"   -> out/c2.html (KaTeX still from CDN)"""
 import sys, pathlib
 here = pathlib.Path(__file__).parent
 name, title = sys.argv[1], sys.argv[2]

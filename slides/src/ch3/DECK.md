@@ -1,6 +1,6 @@
-# Chapter 3 deck
+# Chapter 4 deck
 
-- Title: EE 312 · Ch. 3 · Angle Modulation
+- Title: EE 312 · Ch. 4 · Angle Modulation
 - Textbook: Proakis and Salehi, Chapter 4 (PS 4)
 - Slides: 96
 - Built file: `slides/out/c3.html`
@@ -34,7 +34,7 @@ It first runs the course's own checks of the shared examples (`verify/scenes_m3.
 ## Converting to Claude Slides
 
 ```sh
-python3 conv/build_slides.py /tmp/deckc3 --deck out/c3.html --title "EE 312 · Ch. 3 · Angle Modulation" \
+python3 conv/build_slides.py /tmp/deckc3 --deck out/c3.html --title "EE 312 · Ch. 4 · Angle Modulation" \
   --prefix c3 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 

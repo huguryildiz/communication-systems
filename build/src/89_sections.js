@@ -12,22 +12,23 @@
    time by `applyNumbering`. No scene file carries either field, so a
    renumbering is an edit to this file alone.
 
-   The two numbering systems are one apart: this course's chapter 2 is the
-   textbook's Chapter 3. The mark in `CONTENT.BOOKMARK` is what keeps the two
-   apart on the page, and it is not optional in any surface.
+   The chapter numbers agree: this course's chapter 3 is the textbook's
+   Chapter 3. The section numbers do not, so course section 3.3 is textbook
+   section 3.2.2. The mark in `CONTENT.BOOKMARK` is what keeps the two apart on
+   the page, and it is not optional in any surface.
    ========================================================================== */
 (function(){
 
 /* ---- chapters ----------------------------------------------------------
    `flat:true` marks a chapter with no section level: its scenes are numbered
-   two-part. Chapter 0 is the course opening. */
+   two-part. Chapter 1 is the course opening. */
 CONTENT.CHAPTERS = [
-  { n:'0', module:'M0', title:'Introduction', flat:true },
-  { n:'1', module:'M1', title:'Signals and linear systems' },
-  { n:'2', module:'M2', title:'Amplitude modulation' },
-  { n:'3', module:'M3', title:'Angle modulation' },
-  { n:'4', module:'M4', title:'Probability and random processes' },
-  { n:'5', module:'M5', title:'Effect of noise on analog communication systems' }
+  { n:'1', module:'M0', title:'Introduction', flat:true },
+  { n:'2', module:'M1', title:'Signals and linear systems' },
+  { n:'3', module:'M2', title:'Amplitude modulation' },
+  { n:'4', module:'M3', title:'Angle modulation' },
+  { n:'5', module:'M4', title:'Probability and random processes' },
+  { n:'6', module:'M5', title:'Effect of noise on analog communication systems' }
 ];
 
 /* ---- sections ----------------------------------------------------------
@@ -42,145 +43,145 @@ CONTENT.CHAPTERS = [
 CONTENT.SECTIONS = {
 
   M0: [
-    { n:'0', ids:['m0-system','m0-history','m0-problem','m0-modulation','m0-channels','m0-wireless',
+    { n:'1', ids:['m0-system','m0-history','m0-problem','m0-modulation','m0-channels','m0-wireless',
                   'm0-models','m0-apps','m0-books','m0-map','m0-howto'] }
   ],
 
   M1: [
-    { n:'1.0', title:'Opening',                          ids:['m1-open'] },
-    { n:'1.1', title:'Signals and systems', ids:[
+    { n:'2.0', title:'Opening',                          ids:['m1-open'] },
+    { n:'2.1', title:'Signals and systems', ids:[
         'm1-signals','m1-impulse','m1-lti','m1-lti-b','m1-ex-conv','m1-ex-conv-b','m1-ex-conv-c',
         'm1-real-basics','m1-lab-conv','m1-code-basics'] },
-    { n:'1.2', title:'Fourier series', ids:[
+    { n:'2.2', title:'Fourier series', ids:[
         'm1-fs','m1-fs-b','m1-ex-fs','m1-ex-fs-b','m1-fs-lti','m1-fs-lti-b',
         'm1-real-fs','m1-lab-fs','m1-code-fs'] },
-    { n:'1.3', title:'Fourier transform', ids:[
+    { n:'2.3', title:'Fourier transform', ids:[
         'm1-ft','m1-ft-b','m1-ex-rect','m1-ex-rect-b','m1-ex-exp','m1-ex-exp-b',
         'm1-ex-sgn','m1-ex-sgn-b','m1-ft-props','m1-ft-shift','m1-ft-shift-b',
         'm1-ex-dual','m1-ex-dual-b','m1-ex-mod','m1-ex-mod-b','m1-ft-conv','m1-ft-conv-b','m1-ft-conv-c',
         'm1-ft-periodic','m1-ft-periodic-b','m1-ft-pairs',
         'm1-real-ft','m1-lab-ft','m1-code-ft'] },
-    { n:'1.4', title:'Filters and bandwidth', ids:[
+    { n:'2.4', title:'Filters and bandwidth', ids:[
         'm1-filters','m1-bw','m1-ex-3db','m1-ex-3db-b','m1-ex-rms','m1-ex-rms-b','m1-tbp',
         'm1-real-bw','m1-lab-bw','m1-code-bw'] },
-    { n:'1.5', title:'Power and energy', ids:[
+    { n:'2.5', title:'Power and energy', ids:[
         'm1-energy','m1-esd','m1-esd-b','m1-ex-esd','m1-ex-esd-b','m1-ex-esd-c',
         'm1-psd','m1-psd-b','m1-psd-c','m1-ex-psd','m1-ex-psd-b',
         'm1-real-pe','m1-lab-pe','m1-code-pe'] },
-    { n:'1.6', title:'Hilbert transform', ids:[
+    { n:'2.6', title:'Hilbert transform', ids:[
         'm1-hilbert','m1-hilbert-b','m1-hilbert-props','m1-hilbert-props-b','m1-ex-hilbert','m1-ex-hilbert-b',
         'm1-real-hilbert','m1-lab-hilbert','m1-code-hilbert'] },
-    { n:'1.7', title:'Lowpass and bandpass signals', ids:[
+    { n:'2.7', title:'Lowpass and bandpass signals', ids:[
         'm1-bandpass','m1-cenv','m1-cenv-b','m1-cenv-c','m1-ex-cenv','m1-ex-cenv-b',
         'm1-real-bandpass','m1-lab-bandpass','m1-code-bandpass'] },
-    { n:'1.8', title:'Summary',                          ids:['m1-chain','m1-quick','m1-synth','m1-projects'] }
+    { n:'2.8', title:'Summary',                          ids:['m1-chain','m1-quick','m1-synth','m1-projects'] }
   ],
 
   M2: [
-    { n:'2.0', title:'Opening',                          ids:['m2-open'] },
-    { n:'2.1', title:'Introduction to modulation',       ids:['m2-intro','m2-shift'] },
-    { n:'2.2', title:'Double-sideband suppressed-carrier AM', ids:[
+    { n:'3.0', title:'Opening',                          ids:['m2-open'] },
+    { n:'3.1', title:'Introduction to modulation',       ids:['m2-intro','m2-shift'] },
+    { n:'3.2', title:'Double-sideband suppressed-carrier AM', ids:[
         'm2-dsb','m2-dsb-spec','m2-ex-dsb','m2-ex-dsb-b','m2-dsb-power','m2-dsb-demod','m2-dsb-sync',
         'm2-real-dsb','m2-lab-dsb','m2-code-dsb'] },
-    { n:'2.3', title:'Conventional AM', ids:[
+    { n:'3.3', title:'Conventional AM', ids:[
         'm2-am','m2-am-env','m2-am-spec','m2-am-power','m2-am-eff','m2-am-index','m2-ex-am','m2-ex-am-b',
         'm2-real-am','m2-lab-am','m2-code-am'] },
-    { n:'2.4', title:'Single-sideband AM', ids:[
+    { n:'3.4', title:'Single-sideband AM', ids:[
         'm2-ssb','m2-ssb-hilbert','m2-ssb-hilbert-b','m2-ssb-tone','m2-ssb-tone-b','m2-ssb-demod','m2-ssb-demod-b',
         'm2-real-ssb','m2-lab-ssb','m2-code-ssb'] },
-    { n:'2.5', title:'Vestigial-sideband AM', ids:[
+    { n:'3.5', title:'Vestigial-sideband AM', ids:[
         'm2-vsb','m2-vsb-cond','m2-vsb-cond-b','m2-ex-vsb','m2-ex-vsb-b','m2-ex-vsb-c',
         'm2-real-vsb','m2-lab-vsb','m2-code-vsb'] },
-    { n:'2.6', title:'Modulators and demodulators', ids:[
+    { n:'3.6', title:'Modulators and demodulators', ids:[
         'm2-powerlaw','m2-powerlaw-b','m2-switching','m2-switching-b','m2-balanced','m2-ring','m2-env-rc',
         'm2-ex-rc','m2-ex-rc-b','m2-demods',
         'm2-real-mod','m2-lab-mod','m2-code-mod'] },
-    { n:'2.7', title:'Multiplexing', ids:[
+    { n:'3.7', title:'Multiplexing', ids:[
         'm2-fdm','m2-qcm','m2-qcm-demod','m2-ex-qcm','m2-ex-qcm-b',
         'm2-real-mux','m2-lab-mux','m2-code-mux'] },
-    { n:'2.8', title:'AM radio broadcasting', ids:[
+    { n:'3.8', title:'AM radio broadcasting', ids:[
         'm2-superhet','m2-image','m2-ex-superhet','m2-ex-superhet-b',
         'm2-real-radio','m2-lab-radio','m2-code-radio'] },
-    { n:'2.9', title:'Summary',                          ids:['m2-chain','m2-quick','m2-synth','m2-projects'] }
+    { n:'3.9', title:'Summary',                          ids:['m2-chain','m2-quick','m2-synth','m2-projects'] }
   ],
 
   M3: [
-    { n:'3.0', title:'Opening',                          ids:['m3-open'] },
-    { n:'3.1', title:'Representation of FM and PM', ids:[
+    { n:'4.0', title:'Opening',                          ids:['m3-open'] },
+    { n:'4.1', title:'Representation of FM and PM', ids:[
         'm3-angle','m3-pmfm','m3-link','m3-dev','m3-tone','m3-tone-b',
         'm3-ex-fm','m3-ex-fm-b','m3-ex-fm-c','m3-narrow','m3-ex-nb','m3-ex-nb-b',
         'm3-real-angle','m3-lab-angle','m3-code-angle'] },
-    { n:'3.2', title:'Angle modulation by a tone', ids:[
+    { n:'4.2', title:'Angle modulation by a tone', ids:[
         'm3-bessel','m3-bessel-b','m3-bessel-fn','m3-bessel-fn-b','m3-power','m3-effbw',
         'm3-ex-bes','m3-ex-bes-b','m3-ex-bes-c','m3-fmpm-bw',
         'm3-real-bessel','m3-lab-bessel','m3-code-bessel'] },
-    { n:'3.3', title:'Angle modulation by an arbitrary message', ids:[
+    { n:'4.3', title:'Angle modulation by an arbitrary message', ids:[
         'm3-carson','m3-wideband','m3-ex-dc','m3-ex-dc-b','m3-ex-sq','m3-ex-sq-b','m3-ex-sq-c',
         'm3-real-carson','m3-lab-carson','m3-code-carson'] },
-    { n:'3.4', title:'Modulators and demodulators', ids:[
+    { n:'4.4', title:'Modulators and demodulators', ids:[
         'm3-vco','m3-indirect','m3-ex-arm','m3-ex-arm-b','m3-ex-dbl','m3-ex-dbl-b',
         'm3-disc','m3-balanced','m3-pll','m3-pll-cmp','m3-pll-b','m3-pll-c',
         'm3-real-mod','m3-lab-demod','m3-code-mod'] },
-    { n:'3.5', title:'FM radio broadcasting', ids:[
+    { n:'4.5', title:'FM radio broadcasting', ids:[
         'm3-fmband','m3-fmrx','m3-ex-fmrx','m3-limiter','m3-limiter-b','m3-stereo','m3-stereo-rx',
         'm3-ex-stereo','m3-ex-stereo-b',
         'm3-real-fm','m3-lab-stereo','m3-code-fm'] },
-    { n:'3.6', title:'Summary',                          ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
+    { n:'4.6', title:'Summary',                          ids:['m3-chain','m3-quick','m3-synth','m3-projects'] }
   ],
 
   M4: [
-    { n:'4.0', title:'Opening',                          ids:['m4-open'] },
-    { n:'4.1', title:'Review of probability', ids:[
+    { n:'5.0', title:'Opening',                          ids:['m4-open'] },
+    { n:'5.1', title:'Review of probability', ids:[
         'm4-prob','m4-bayes','m4-ex-bsc','m4-ex-bsc-b','m4-rv','m4-gauss','m4-ex-gauss','m4-ex-gauss-b',
         'm4-func','m4-func-b','m4-joint','m4-ex-cov','m4-ex-cov-b','m4-clt',
         'm4-real-prob','m4-lab-prob','m4-code-prob'] },
-    { n:'4.2', title:'Random processes and their averages', ids:[
+    { n:'5.2', title:'Random processes and their averages', ids:[
         'm4-rp','m4-mean','m4-ex-phase','m4-ex-phase-b','m4-ex-amp','m4-ex-amp-b',
         'm4-real-rp','m4-lab-rp','m4-code-rp'] },
-    { n:'4.3', title:'Stationary processes and two processes', ids:[
+    { n:'5.3', title:'Stationary processes and two processes', ids:[
         'm4-wss','m4-acf-props','m4-cyclo','m4-ergodic','m4-ex-disc','m4-ex-disc-b',
         'm4-cross','m4-sum-acf','m4-ex-quad','m4-ex-quad-b',
         'm4-real-wss','m4-lab-wss','m4-code-wss'] },
-    { n:'4.4', title:'LTI systems and the power spectrum', ids:[
+    { n:'5.4', title:'LTI systems and the power spectrum', ids:[
         'm4-lti-mean','m4-lti-xcorr','m4-lti-acf','m4-psd','m4-psd-lti','m4-psd-sum',
         'm4-ex-integ','m4-ex-integ-b','m4-ex-integ-c',
         'm4-real-psd','m4-lab-psd','m4-code-psd'] },
-    { n:'4.5', title:'Gaussian and white processes', ids:[
+    { n:'5.5', title:'Gaussian and white processes', ids:[
         'm4-gproc','m4-ex-gproc','m4-ex-gproc-b','m4-thermal','m4-white','m4-ex-white','m4-ex-white-b',
         'm4-real-white','m4-lab-white','m4-code-white'] },
-    { n:'4.6', title:'Filtered noise and bandpass noise', ids:[
+    { n:'5.6', title:'Filtered noise and bandpass noise', ids:[
         'm4-filtered','m4-ex-rc','m4-ex-rc-b','m4-bpnoise','m4-iq-psd','m4-iq-psd-b','m4-ex-bpf','m4-ex-bpf-b','m4-ex-bpf-c',
         'm4-real-bp','m4-lab-bp','m4-code-bp'] },
-    { n:'4.7', title:'Summary',                          ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
+    { n:'5.7', title:'Summary',                          ids:['m4-chain','m4-quick','m4-synth','m4-projects'] }
   ],
 
   M5: [
-    { n:'5.0', title:'Opening',                          ids:['m5-open'] },
-    { n:'5.1', title:'Noise in baseband and DSB-SC systems', ids:[
+    { n:'6.0', title:'Opening',                          ids:['m5-open'] },
+    { n:'6.1', title:'Noise in baseband and DSB-SC systems', ids:[
         'm5-model','m5-baseband','m5-ex-base','m5-ex-base-b','m5-dsb-rx','m5-dsb-snr','m5-dsb-snr-b',
         'm5-ex-dsb','m5-ex-dsb-b','m5-ex-dsb-c',
         'm5-real-dsb','m5-lab-dsb','m5-code-dsb'] },
-    { n:'5.2', title:'Noise in SSB and conventional AM', ids:[
+    { n:'6.2', title:'Noise in SSB and conventional AM', ids:[
         'm5-ssb','m5-ssb-snr','m5-am-coh','m5-am-eta','m5-am-env','m5-am-thresh',
         'm5-ex-power','m5-ex-power-b','m5-ex-power-c',
         'm5-real-am','m5-lab-am','m5-code-am'] },
-    { n:'5.3', title:'Noise in angle modulation', ids:[
+    { n:'6.3', title:'Noise in angle modulation', ids:[
         'm5-angle-rx','m5-angle-rx-b','m5-angle-noise','m5-angle-noise-b','m5-fm-psd','m5-fm-power','m5-fm-snr','m5-fm-snr-b','m5-bw-trade',
         'm5-ex-fm','m5-ex-fm-b',
         'm5-real-fm','m5-lab-fm','m5-code-fm'] },
-    { n:'5.4', title:'Threshold, pre-emphasis and de-emphasis', ids:[
+    { n:'6.4', title:'Threshold, pre-emphasis and de-emphasis', ids:[
         'm5-threshold','m5-thresh-design','m5-ex-thresh','m5-ex-thresh-b',
         'm5-preemph','m5-preemph-gain','m5-ex-preemph','m5-ex-preemph-b',
         'm5-real-pre','m5-lab-thresh','m5-code-thresh'] },
-    { n:'5.5', title:'Comparison of analog modulation systems', ids:[
+    { n:'6.5', title:'Comparison of analog modulation systems', ids:[
         'm5-cmp-bw','m5-cmp-snr','m5-cmp-impl','m5-ex-cmp','m5-ex-cmp-b',
         'm5-real-cmp','m5-lab-cmp','m5-code-cmp'] },
-    { n:'5.6', title:'Thermal noise, noise figure and transmission loss', ids:[
+    { n:'6.6', title:'Thermal noise, noise figure and transmission loss', ids:[
         'm5-thermal','m5-noise-bw','m5-noise-temp','m5-noise-fig','m5-friis',
         'm5-ex-friis','m5-ex-friis-b','m5-tx-loss','m5-lossy-line','m5-repeaters',
         'm5-ex-rep','m5-ex-rep-b','m5-ex-rep-c',
         'm5-real-loss','m5-lab-rep','m5-code-loss'] },
-    { n:'5.7', title:'Summary',                          ids:['m5-chain','m5-quick','m5-synth','m5-projects'] }
+    { n:'6.7', title:'Summary',                          ids:['m5-chain','m5-quick','m5-synth','m5-projects'] }
   ]
 
 };
@@ -368,11 +369,11 @@ CONTENT.BOOK = {
    module takes `Q1`.
 
    A converted module names a laboratory after the section it closes: the one
-   in section 1.4 is Laboratory 1.4 and has the address 1.4.L, and two in one
+   in section 2.4 is Laboratory 2.4 and has the address 2.4.L, and two in one
    section take a and b in declared order. Its scene file writes `{lab}` where
    the number goes, in `nav`, `title`, `keywords` and the text of its blocks,
    and it is filled in here. A module not yet converted keeps its letters and
-   numbers its laboratories through the chapter (2.L1, 2.L2). The single
+   numbers its laboratories through the chapter (3.L1, 3.L2). The single
    letters in code (`{t:'lab', id:'B'}`) are internal keys either way. */
 function nameLab(s){
   const fill = t => typeof t === 'string' ? t.split('{lab}').join(s.lab) : t;

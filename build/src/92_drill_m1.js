@@ -929,12 +929,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 window.DRILL_M1 = [
 
-{ id:'m1-drill', module:'M1', nav:'Module 1 · practice questions',
-  title:'Module 1 — practice questions',
+{ id:'m1-drill', module:'M1', nav:'Module 2 · practice questions',
+  title:'Module 2 — practice questions',
   objective:'Thirty open-ended questions with worked solutions, in the form they are asked in.',
-  keywords:'practice questions module 1 signals linear systems energy power impulse convolution impulse response frequency response multipath channel fourier series fourier transform hilbert transform bandpass envelope in phase quadrature',
+  keywords:'practice questions module 2 signals linear systems energy power impulse convolution impulse response frequency response multipath channel fourier series fourier transform hilbert transform bandpass envelope in phase quadrature',
   steps:0, blocks:[
-  {t:'eyebrow', text:'Module 1 · Practice D1-01 … D1-30'},
+  {t:'eyebrow', text:'Module 2 · Practice D1-01 … D1-30'},
   {t:'title', text:'Practice questions'},
   {t:'small', html:'Work each question before opening its solution. Use these checks:<ul><li>Tones at different frequencies add their powers, not their amplitudes.</li><li>A delay $\\tau$ multiplies a spectrum by $e^{-j2\\pi f\\tau}$ and leaves $|X(f)|$ alone.</li><li>$\\operatorname{sinc}(x)=\\sin(\\pi x)/(\\pi x)$.</li><li>An envelope is never negative.</li></ul>'},
   {t:'rule', short:true},

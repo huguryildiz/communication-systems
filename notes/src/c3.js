@@ -1,6 +1,6 @@
-/* Course notes — Chapter 3, angle modulation.
+/* Course notes — Chapter 4, angle modulation.
 
-   Chapter 3 carries the teaching slides of Module 3 in their order, one h3 to
+   Chapter 4 carries the teaching slides of Module 4 in their order, one h3 to
    a slide, with the step each slide leaves out written back in. A slide split
    into parts is one h3 here, and a split worked example is one example. Every
    figure below is drawn from the same data as the slide figure it stands for;
@@ -144,7 +144,7 @@ function figIndex(fm){
   a.curve(t=>2/fm*Math.sin(TAU*fm*t), {color:C.mid, width:2.4, dash:'7 5', n:800});
   return a.svg();
 }
-/* Example 3.1: m(t) = cos(6000 pi t) + 4 sin(3000 pi t), t in ms */
+/* Example 4.1: m(t) = cos(6000 pi t) + 4 sin(3000 pi t), t in ms */
 const exM = t => Math.cos(TAU*3*t) + 4*Math.sin(TAU*1.5*t);
 function figExFmA(){
   const a = P.Axes(SZ({xr:[0,4/3],yr:[-6,4.5],xlabel:'t\\;(\\text{ms})',ylabel:'m(t)\\;(\\text{V})',xticksOverride:[0,0.5,1],ystep:2}));
@@ -191,7 +191,7 @@ function figPhasor(f){
   a.note(0.45, 0.05, '\\text{carrier}', {tex:true, anchor:'middle', color:C.mid, fs:14});
   return a.svg();
 }
-/* Example 3.2: phi(t) = 0.25 sin(3000 pi t) and the three lines near 500 kHz */
+/* Example 4.2: phi(t) = 0.25 sin(3000 pi t) and the three lines near 500 kHz */
 function figExNbA(){
   const a = P.Axes(SZ({xr:[0,4/3],yr:[-0.35,0.35],xlabel:'t\\;(\\text{ms})',ylabel:'\\phi(t)\\;(\\text{rad})',
     xticksOverride:[0,0.5,1],yticksOverride:[-0.25,0,0.25]}));
@@ -276,7 +276,7 @@ function figCarson(b){
   a.note(0, 0.95, '\\text{Carson band, power inside }'+(100*inside).toFixed(1)+'\\,\\%', {tex:true, anchor:'middle', color:C.h, fs:14});
   return a.svg();
 }
-/* Example 3.3: 50 J_n(1.5) at f_c + 5n kHz */
+/* Example 4.3: 50 J_n(1.5) at f_c + 5n kHz */
 const EXB = n => 50*besselJ(n, 1.5);
 function figExBesA(){
   const a = P.Axes(SZ({xr:[-22,22],yr:[-36,36],xlabel:'f-f_c\\;(\\text{kHz})',ylabel:'\\text{line amplitude (V)}',
@@ -361,7 +361,7 @@ function figWide(){
   a.note(5.15, 9.6, '2\\beta', {tex:true, color:C.in, fs:14});
   return a.svg();
 }
-/* Example 3.4: m(t) = 6 cos^2(2000 pi t) = 3 + 3 cos(4000 pi t), k_f = 1000 Hz/V */
+/* Example 4.4: m(t) = 6 cos^2(2000 pi t) = 3 + 3 cos(4000 pi t), k_f = 1000 Hz/V */
 function figExDcA(){
   const a = P.Axes(SZ({xr:[0,1],yr:[-0.8,7.2],xlabel:'t\\;(\\text{ms})',ylabel:'m(t)\\;(\\text{V})',xstep:0.25,ystep:2}));
   a.hline(3, {color:C.mid, dash:'6 4'});
@@ -379,7 +379,7 @@ function figExDcB(){
   a.note(-2.4, 63, '\\text{tone FM about }f_c+3', {tex:true, anchor:'end', color:C.mid, fs:14});
   return a.svg();
 }
-/* Example 3.5: a square wave of period 1 ms, Delta f = 4 kHz, its triangular phase */
+/* Example 4.5: a square wave of period 1 ms, Delta f = 4 kHz, its triangular phase */
 function figSquareA(){
   P.hOverride = null;
   const sq1 = t => (((t % 1) + 1) % 1) < 0.5 ? 1 : -1;
@@ -478,7 +478,7 @@ function figIndirect(){
   });
   return stack(560, [[blk,150],[ax.svg(),230]]);
 }
-/* Example 3.6: the Armstrong chain with its numbers */
+/* Example 4.6: the Armstrong chain with its numbers */
 function figArmA(){
   return P.blocks({w:560,h:250,items:[
     {t:'box',x:8,y:40,w:104,h:52,label:'\\text{NB FM}',tex:true,fs:15},
@@ -517,7 +517,7 @@ function figArmB(){
   bot.note(X1, 1.08, '\\beta=5', {tex:true, anchor:'middle', color:C.in, fs:14});
   return stack(560, [[top.svg(),200],[bot.svg(),200]]);
 }
-/* Example 3.7: the lines of s about 1.5 MHz (f = 0) and of y about 3 MHz (f = 1) */
+/* Example 4.7: the lines of s about 1.5 MHz (f = 0) and of y about 3 MHz (f = 1) */
 function figDblA(f){
   const A = f ? 16 : 4, b = f ? 3 : 1.5, K = f ? 6 : 4;
   const a = P.Axes(SZ({xr:[-33,33],yr:f ? [-6.5,9.2] : [-3.2,3.6],xlabel:f ? 'f-3\\;\\text{MHz}\\;(\\text{kHz})' : 'f-1.5\\;\\text{MHz}\\;(\\text{kHz})',
@@ -662,7 +662,7 @@ function figFmRx(){
     {t:'arrow',x1:464,y1:212,x2:552,y2:212,label:'m(t)',tex:true,color:C.out}
   ]});
 }
-/* Example 3.8: the band, the station, the oscillator, the image and the IF, in MHz */
+/* Example 4.8: the band, the station, the oscillator, the image and the IF, in MHz */
 function figExFmRx(){
   const a = P.Axes(SZ({xr:[0,128],yr:[0,1.35],xlabel:'f\\;(\\text{MHz})',ylabel:'\\text{lines}',
     xticksOverride:[10.7,88,98.1,119.5],xtickfmt:v=>String(v),yticksOverride:[]}));
@@ -733,7 +733,7 @@ function figStereoRx(){
     {t:'text',x:540,y:184,label:'R',tex:true,fs:15,color:C.out}
   ]});
 }
-/* Example 3.9: the composite of m_L = cos(2 pi 2k t), m_R = cos(2 pi 5k t), pilot 0.2 */
+/* Example 4.9: the composite of m_L = cos(2 pi 2k t), m_R = cos(2 pi 5k t), pilot 0.2 */
 const STX = [[2,1],[5,1],[19,0.2],[33,-0.5],[36,0.5],[40,0.5],[43,-0.5]];
 function figExStA(){
   const a = P.Axes(SZ({xr:[0,50],yr:[-0.75,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'\\text{line amplitude}',
@@ -795,15 +795,15 @@ function figFmFamily(f){
 
 window.C3 = [
 
-/* ================= CHAPTER 3 ================= */
-{t:'h1', num:'CHAPTER 3', text:'Angle modulation'},
+/* ================= CHAPTER 4 ================= */
+{t:'h1', num:'CHAPTER 4', text:'Angle modulation'},
 {t:'p', lead:true, text:'The message changes the frequency or the phase of a carrier. The amplitude stays fixed.'},
 {t:'p', text:'Two results carry through the chapter. In FM the instantaneous frequency is $f_c+k_fm(t)$. A tone gives an infinite set of lines at $f_c+nf_m$, and Carson\'s rule gives the band that holds nearly all the power.'},
 {t:'p', text:'The power is $A_c^2/2$ whatever the message. The receiver reads the frequency, so a limiter can remove noise on the amplitude.'},
 {t:'fig', svg:()=>narrow(figOpen(),64), cap:'A message $m(t)$, the FM wave it makes on a $4$ kHz carrier, and its instantaneous frequency $f_i(t)=4+2.2\\,m(t)$ kHz. The amplitude of the wave never changes.', short:'A message, its FM wave and its instantaneous frequency.'},
 
-/* ---------------------------------------------------------------- 3.1 */
-{t:'h2', num:'3.1', text:'Representation of FM and PM'},
+/* ---------------------------------------------------------------- 4.1 */
+{t:'h2', num:'4.1', text:'Representation of FM and PM'},
 
 {t:'h3', text:'The angle of a carrier'},
 {t:'p', text:'An <b>angle-modulated</b> wave keeps its amplitude fixed and carries the message in its angle. The <b>total angle</b> $\\theta(t)$ is the carrier term $2\\pi f_ct$ plus a <b>phase</b> $\\phi(t)$ that the message moves.'},
@@ -862,7 +862,7 @@ window.C3 = [
 {t:'eqbox', cap:'Step 4 · Name the peak phase', tex:'\\beta_p=k_pa,\\qquad\\beta_f=\\frac{k_fa}{f_m}',
  after:'In FM, $\\Delta f_{\\max}=k_fa$ and $W=f_m$. So $k_fa/f_m$ is $\\Delta f_{\\max}/W$, the FM index.'},
 {t:'eqbox', cap:'Result · One form for both', tex:'u(t)=\\begin{cases}A_c\\cos\\big(2\\pi f_ct+\\beta_p\\cos(2\\pi f_mt)\\big),&\\text{PM}\\\\[2pt]A_c\\cos\\big(2\\pi f_ct+\\beta_f\\sin(2\\pi f_mt)\\big),&\\text{FM}\\end{cases}',
- after:'The two waves differ only in a cosine or a sine, a quarter period of delay. Section 3.2 treats both with one formula.'},
+ after:'The two waves differ only in a cosine or a sine, a quarter period of delay. Section 4.2 treats both with one formula.'},
 {t:'figrow', n:2, items:[
  {svg:()=>figTone(), cap:'A $1$ kHz tone of $1$ V, its PM phase with $k_p=2$ rad/V (solid) and its FM phase with $k_f=2$ kHz/V (dashed). The FM phase is a quarter period late.'},
  {svg:()=>figIndex(2), cap:'The same two phases for a $2$ kHz tone. The PM phase keeps its peak of $2$ rad. The FM phase falls to $k_fa/f_m=1$ rad.'}
@@ -871,7 +871,7 @@ window.C3 = [
 {t:'p', text:'For example, FM with $k_f=2$ kHz/V and the tone $1\\cdot\\cos(2\\pi\\,1000\\,t)$ V has a phase of peak $k_fa/f_m=2000\\times1/1000=2$ rad.'},
 {t:'p', text:'With $k_f=3$ kHz/V and a $2$ V tone at $f_m=1.5$ kHz, the index is $\\beta_f=k_fa/f_m=3000\\times2/1500=4$.'},
 
-{t:'ex', hd:'Example 3.1 — an FM wave from two tones', rows:[
+{t:'ex', hd:'Example 4.1 — an FM wave from two tones', rows:[
  ['Given','$m(t)=\\cos(6000\\pi t)+4\\sin(3000\\pi t)$ V frequency-modulates a carrier of amplitude $50$ V at $f_c=2$ MHz, with $\\beta=2$.'],
  ['Find','The message bandwidth $W$, then $k_f$, $f_i(t)$, $\\Delta f_{\\max}$ and $u(t)$.'],
  ['Method','Write $m(t)$ in one variable and find $\\max|m(t)|$. Get $k_f$ from $\\beta=k_f\\max|m(t)|/W$. Then write $f_i(t)$ and $\\Delta f_{\\max}$, and integrate $m(t)$ for $\\phi(t)$ and $u(t)$.'],
@@ -885,10 +885,10 @@ window.C3 = [
  ['Check','Differentiate the phase and divide by $2\\pi$. $$\\begin{aligned}\\frac{\\phi\'(t)}{2\\pi}&=\\frac{2400\\pi\\cos(6000\\pi t)+9600\\pi\\sin(3000\\pi t)}{2\\pi}\\\\&=1200\\big[\\cos(6000\\pi t)+4\\sin(3000\\pi t)\\big]\\end{aligned}$$ This is $k_fm(t)$. Also $\\Delta f_{\\max}/W=6/3=2=\\beta$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExFmA(), cap:'Example 3.1: the message over two of its periods. It reaches $3$ V at its highest and $-5$ V at its lowest.'},
- {svg:()=>figExFmB(), cap:'Example 3.1: $g(s)=1+4s-2s^2$ on $-1\\le s\\le1$. It rises over the whole interval, so its extremes are at the two ends.'}
+ {svg:()=>figExFmA(), cap:'Example 4.1: the message over two of its periods. It reaches $3$ V at its highest and $-5$ V at its lowest.'},
+ {svg:()=>figExFmB(), cap:'Example 4.1: $g(s)=1+4s-2s^2$ on $-1\\le s\\le1$. It rises over the whole interval, so its extremes are at the two ends.'}
 ]},
-{t:'fig', svg:()=>narrow(figExFmC(),60), cap:'Example 3.1: $f_i(t)-f_c=1200\\,m(t)$ Hz. It reaches $-6$ kHz, the peak deviation, and only $+3.6$ kHz on the other side.', short:'Example 3.1: the frequency deviation.'},
+{t:'fig', svg:()=>narrow(figExFmC(),60), cap:'Example 4.1: $f_i(t)-f_c=1200\\,m(t)$ Hz. It reaches $-6$ kHz, the peak deviation, and only $+3.6$ kHz on the other side.', short:'Example 4.1: the frequency deviation.'},
 {t:'box', kind:'err', hd:'Common error', html:'Find $\\max|m(t)|$ from the extremes of $m(t)$, not by adding the amplitudes $1+4$. The sum gives $5$ V here only because both tones reach their troughs together.'},
 
 {t:'h3', text:'Narrowband angle modulation'},
@@ -905,7 +905,7 @@ window.C3 = [
 ]},
 {t:'p', text:'For example, in narrowband PM, $\\phi(t)=k_pm(t)$ and $m(t)$ has bandwidth $W$. The term $\\phi(t)\\sin(2\\pi f_ct)$ is a DSB-SC wave of a signal of bandwidth $W$, so $u(t)$ occupies $2W$.'},
 
-{t:'ex', hd:'Example 3.2 — a narrowband wave', rows:[
+{t:'ex', hd:'Example 4.2 — a narrowband wave', rows:[
  ['Given','$s(t)=20\\cos\\big(2\\pi f_ct+0.5\\sin(1500\\pi t)\\cos(1500\\pi t)\\big)$ with $f_c=500$ kHz, read as FM.'],
  ['Find','The power, $\\Delta f_{\\max}$, the type of modulation, and the line spectrum.'],
  ['Method','The amplitude is fixed, so the power follows at once. A double-angle identity turns the phase into one sinusoid, whose index decides whether the small-angle form applies. A product-to-sum identity then gives the lines.'],
@@ -917,8 +917,8 @@ window.C3 = [
  ['Check','The three cosines have power $\\tfrac{20^2}{2}+2\\cdot\\tfrac{2.5^2}{2}=200+6.25=206.25$ W. The true power is $200$ W. The $3\\,\\%$ excess is the error of $\\sin\\phi\\approx\\phi$ and $\\cos\\phi\\approx1$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExNbA(), cap:'Example 3.2: the phase $\\phi(t)=0.25\\sin(3000\\pi t)$ rad. It never leaves $\\pm0.25$ rad, so the small-angle form applies.'},
- {svg:()=>figExNbB(), cap:'Example 3.2: the amplitudes of the three cosines near $f_c=500$ kHz. The lower sideband has a negative sign.'}
+ {svg:()=>figExNbA(), cap:'Example 4.2: the phase $\\phi(t)=0.25\\sin(3000\\pi t)$ rad. It never leaves $\\pm0.25$ rad, so the small-angle form applies.'},
+ {svg:()=>figExNbB(), cap:'Example 4.2: the amplitudes of the three cosines near $f_c=500$ kHz. The lower sideband has a negative sign.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Give the lower sideband a minus sign, not a plus sign. The product $-\\sin a\\sin b$ is $-\\tfrac12\\cos(a-b)+\\tfrac12\\cos(a+b)$.'},
 
@@ -928,8 +928,8 @@ window.C3 = [
 ...gallery(GAL_ANGLE),
 {t:'box', kind:'warn', hd:'A small swing', html:'The swing is small next to the carrier. An FM station moves by $75$ kHz on a carrier near $100$ MHz.'},
 
-/* ---------------------------------------------------------------- 3.2 */
-{t:'h2', num:'3.2', text:'Angle modulation by a tone'},
+/* ---------------------------------------------------------------- 4.2 */
+{t:'h2', num:'4.2', text:'Angle modulation by a tone'},
 
 {t:'h3', text:'A tone gives lines'},
 {t:'p', text:'A tone makes the angle of the wave periodic, and that makes its spectrum a set of lines. Take the FM form $u(t)=A_c\\cos\\big(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\big)$, with $\\beta=\\beta_f$. For PM the same steps hold with a cosine in place of the sine.'},
@@ -991,7 +991,7 @@ window.C3 = [
 {t:'fig', svg:()=>narrow(figCarson(3),60), cap:'The line heights $|J_n(\\beta)|$ for $\\beta=3$ and the band $|n|\\le\\beta+1=4$ (amber). The cyan lines inside it hold $99.6\\,\\%$ of the power.', short:'The lines inside Carson\'s band for $\\beta=3$.'},
 {t:'p', text:'For example, FM by a tone with $\\beta=3$ and $f_m=5$ kHz has $B_c=2(3+1)(5)=40$ kHz. That band holds the lines $n=-4$ to $4$.'},
 
-{t:'ex', hd:'Example 3.3 — the strong lines of an FM wave', rows:[
+{t:'ex', hd:'Example 4.3 — the strong lines of an FM wave', rows:[
  ['Given','The carrier $50\\cos(2\\pi\\,10^7t)$ is frequency-modulated by $m(t)=4\\cos(2\\pi\\,5000\\,t)$ with $\\Delta f_{\\max}=7.5$ kHz.'],
  ['Find','Every line with at least $5\\,\\%$ of the unmodulated carrier power, and the band $B_c$.'],
  ['Method','Find $\\beta$ and write $u(t)$ as a sum of lines. Tabulate $J_n(1.5)$, each amplitude and each power. Keep the lines at or above the threshold, with their signs.'],
@@ -1004,16 +1004,16 @@ window.C3 = [
  ['Check','The five lines hold $327.5+2(389.1)+2(67.3)=1240.3$ W. That is $99.2\\,\\%$ of $P_u=1250$ W, as Step 1 of the effective bandwidth predicts for $k=2$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExBesA(), cap:'Example 3.3: the signed amplitudes $50J_n(1.5)$ at $f_c+5n$ kHz. The carrier line is violet. The lines at $\\pm15$ kHz are only $\\pm3.05$ V.'},
- {svg:()=>figExBesB(), cap:'Example 3.3: the power of each line, $(50J_n)^2/2$. The amber line is $5\\,\\%$ of the carrier power, $62.5$ W. Cyan lines reach it and grey ones do not.'}
+ {svg:()=>figExBesA(), cap:'Example 4.3: the signed amplitudes $50J_n(1.5)$ at $f_c+5n$ kHz. The carrier line is violet. The lines at $\\pm15$ kHz are only $\\pm3.05$ V.'},
+ {svg:()=>figExBesB(), cap:'Example 4.3: the power of each line, $(50J_n)^2/2$. The amber line is $5\\,\\%$ of the carrier power, $62.5$ W. Cyan lines reach it and grey ones do not.'}
 ]},
-{t:'fig', svg:()=>narrow(figExBesC(),60), cap:'Example 3.3: the five strong lines and Carson\'s band, $\\pm12.5$ kHz about $f_c$. Every strong line is inside it.', short:'Example 3.3: the strong lines and Carson\'s band.'},
+{t:'fig', svg:()=>narrow(figExBesC(),60), cap:'Example 4.3: the five strong lines and Carson\'s band, $\\pm12.5$ kHz about $f_c$. Every strong line is inside it.', short:'Example 4.3: the strong lines and Carson\'s band.'},
 {t:'box', kind:'err', hd:'Common error', html:'Give the line at $f_c-5$ kHz the amplitude $50J_{-1}(1.5)=-27.90$ V, not $+27.90$ V. The odd lines below the carrier change sign.'},
 
 {t:'h3', text:'Tone frequency in FM and PM'},
 {t:'p', text:'The index of a tone depends on its frequency in FM but not in PM. So the two schemes react differently when $f_m$ changes. Put each index into Carson\'s rule.'},
 {t:'eqbox', cap:'Step 1 · Put each index into Carson\'s rule', tex:'B_c=\\begin{cases}2(k_pa+1)f_m,&\\text{PM}\\\\[2pt]2\\Big(\\dfrac{k_fa}{f_m}+1\\Big)f_m=2(k_fa+f_m),&\\text{FM}\\end{cases}',
- after:'Use $\\beta_p=k_pa$ and $\\beta_f=k_fa/f_m$ from Section 3.1. In FM the factor $f_m$ multiplies into the bracket.'},
+ after:'Use $\\beta_p=k_pa$ and $\\beta_f=k_fa/f_m$ from Section 4.1. In FM the factor $f_m$ multiplies into the bracket.'},
 {t:'box', kind:'warn', hd:'Doubling $f_m$', html:'In PM the bandwidth doubles: $\\beta$ and the number of lines stay, and the spacing doubles. In FM it grows only by $2f_m$: fewer lines, wider apart.'},
 {t:'box', kind:'def', hd:'Raising $a$', html:'A louder tone raises $\\beta$ in both, and with it the number of lines inside the band, about $2\\lfloor\\beta\\rfloor+3$ with the carrier.'},
 {t:'figrow', n:3, items:[
@@ -1029,13 +1029,13 @@ window.C3 = [
 ...gallery(GAL_BESSEL),
 {t:'box', kind:'warn', hd:'A channel plan', html:'Carson\'s rule decides how close two transmitters can sit. Each band plan leaves room for $2(\\Delta f_{\\max}+W)$ and a guard.'},
 
-/* ---------------------------------------------------------------- 3.3 */
-{t:'h2', num:'3.3', text:'Angle modulation by an arbitrary message'},
+/* ---------------------------------------------------------------- 4.3 */
+{t:'h2', num:'4.3', text:'Angle modulation by an arbitrary message'},
 
 {t:'h3', text:'Carson\'s rule for any message'},
 {t:'p', text:'A general message has no single line to count. Carson\'s rule keeps the tone result, with the tone frequency $f_m$ replaced by the message bandwidth $W$.'},
 {t:'eqbox', cap:'Step 1 · Replace the tone by the message band', tex:'B_c=2(\\beta+1)W,\\qquad\\beta=\\begin{cases}k_p\\max|m(t)|,&\\text{PM}\\\\[2pt]\\dfrac{k_f\\max|m(t)|}{W},&\\text{FM}\\end{cases}',
- after:'The index uses the peak magnitude of the message, as in Section 3.1.'},
+ after:'The index uses the peak magnitude of the message, as in Section 4.1.'},
 {t:'p', text:'For FM the index is $\\beta=\\Delta f_{\\max}/W$. Substitute it and multiply out.'},
 {t:'eqbox', cap:'Step 2 · FM in terms of the deviation', tex:'\\begin{aligned}B_c&=2\\Big(\\frac{\\Delta f_{\\max}}{W}+1\\Big)W\\\\&=2\\big(\\Delta f_{\\max}+W\\big)\\end{aligned}',
  after:'The factor $W$ multiplies into the bracket.'},
@@ -1047,14 +1047,14 @@ window.C3 = [
 {t:'h3', text:'Narrowband and wideband'},
 {t:'p', text:'Carson\'s rule has two limits, one for a small index and one for a large one.'},
 {t:'eqbox', cap:'Step 1 · Small index', tex:'\\beta\\ll1:\\qquad B_c=2(\\beta+1)W\\approx2W',
- after:'Narrowband FM needs the band of AM. Section 3.1 found the same from the small-angle form.'},
+ after:'Narrowband FM needs the band of AM. Section 4.1 found the same from the small-angle form.'},
 {t:'eqbox', cap:'Step 2 · Large index', tex:'\\beta\\gg1:\\qquad B_c\\approx2\\beta W=2\\Delta f_{\\max}',
  after:'The $1$ in $\\beta+1$ is now small, and $\\beta W=\\Delta f_{\\max}$. The band is the swing of the frequency, and the message bandwidth hardly matters.'},
-{t:'box', kind:'warn', hd:'FM bandwidth against AM', html:'Wideband FM uses $\\beta$ of about $5$, so it needs about $12W$, six times the band of AM. Chapter 5 shows what this buys: less noise at the output.'},
+{t:'box', kind:'warn', hd:'FM bandwidth against AM', html:'Wideband FM uses $\\beta$ of about $5$, so it needs about $12W$, six times the band of AM. Chapter 6 shows what this buys: less noise at the output.'},
 {t:'fig', svg:()=>narrow(figWide(),60), cap:'Carson\'s band in units of $W$, $2(\\beta+1)$, against $\\beta$. The dashed line $2\\beta$ is its wideband limit. AM needs $2W$ at every $\\beta$.', short:'Carson\'s band against the index.'},
 {t:'p', text:'For example, FM broadcasting has $\\Delta f_{\\max}=75$ kHz and $W=15$ kHz. Then $B_c=2(75+15)=180$ kHz against $2W=30$ kHz for AM, six times wider.'},
 
-{t:'ex', hd:'Example 3.4 — a message with a mean', rows:[
+{t:'ex', hd:'Example 4.4 — a message with a mean', rows:[
  ['Given','$m(t)=6\\cos^2(2000\\pi t)$ V frequency-modulates $c(t)=100\\cos(2\\pi f_ct)$ with $\\beta=3$.'],
  ['Find','$W$, $k_f$, $\\Delta f_{\\max}$, $u(t)$, the power and $B_c$.'],
  ['Method','Rewrite the message as a mean plus a tone, which gives $W$ and $\\max|m(t)|$. Get $k_f$ from the index, integrate for the phase, and apply Carson\'s rule.'],
@@ -1066,12 +1066,12 @@ window.C3 = [
  ['Check','Differentiate the phase and divide by $2\\pi$: $3000+\\tfrac{1.5\\times4000\\pi}{2\\pi}\\cos(4000\\pi t)=3000+3000\\cos(4000\\pi t)$ Hz. This is $k_fm(t)$, and its peak of $6000$ Hz is $\\Delta f_{\\max}$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExDcA(), cap:'Example 3.4: $m(t)=6\\cos^2(2000\\pi t)$ never goes negative. It swings between $0$ and $6$ V about a mean of $3$ V, once every $0.5$ ms.'},
- {svg:()=>figExDcB(), cap:'Example 3.4: the lines $100|J_n(1.5)|$ sit at $f_c+3+2n$ kHz, a tone FM about $f_c+3$ kHz. The rule\'s band $f_c\\pm8$ kHz (amber) holds $99.6\\,\\%$ of the power.'}
+ {svg:()=>figExDcA(), cap:'Example 4.4: $m(t)=6\\cos^2(2000\\pi t)$ never goes negative. It swings between $0$ and $6$ V about a mean of $3$ V, once every $0.5$ ms.'},
+ {svg:()=>figExDcB(), cap:'Example 4.4: the lines $100|J_n(1.5)|$ sit at $f_c+3+2n$ kHz, a tone FM about $f_c+3$ kHz. The rule\'s band $f_c\\pm8$ kHz (amber) holds $99.6\\,\\%$ of the power.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Use the peak of the whole message, $6$ V, not the tone alone, for $\\Delta f_{\\max}$. The tone alone gives $k_f(3)=3$ kHz, but $\\Delta f_{\\max}=6$ kHz.'},
 
-{t:'ex', hd:'Example 3.5 — a square-wave message', rows:[
+{t:'ex', hd:'Example 4.5 — a square-wave message', rows:[
  ['Given','A square wave $m(t)=\\pm1$ of period $T=1$ ms gives $u(t)=10\\cos\\big(2\\pi f_ct+\\phi(t)\\big)$, with $\\phi(t)=2\\pi(4000)\\int^tm(\\tau)\\,\\mathrm{d}\\tau$ of zero mean.'],
  ['Find','$\\Delta f_{\\max}$, a sketch of $\\phi(t)$, the Carson band, and which lines carry power.'],
  ['Method','A constant message gives a straight phase, so the phase is a triangle. A square wave has no finite $W$, so take $W$ at a harmonic for Carson\'s rule. The phase is periodic, so $e^{j\\phi(t)}$ has a Fourier series, whose coefficients give the lines.'],
@@ -1088,10 +1088,10 @@ window.C3 = [
  ['Check','By Parseval, $\\sum_n|c_n|^2$ is the mean of $|e^{j\\phi}|^2=1$. The lines $c_{\\pm4}$ give $0.5$, so all odd lines hold $0.5$. The eight inside the band hold $0.4944$ of it.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figSquareA(), cap:'Example 3.5: the square wave of period $1$ ms and its phase. On each half period the phase is a line of slope $\\pm2\\pi(4000)$ rad/s, a triangle between $-2\\pi$ and $2\\pi$.'},
- {svg:()=>figSquareEnv(), cap:'Example 3.5: $e^{j\\phi(t)}$ over one period. Its real part (cyan) is the same on both halves. Its imaginary part (violet) changes sign: the phasor turns forward at $4$ kHz, then backward.'}
+ {svg:()=>figSquareA(), cap:'Example 4.5: the square wave of period $1$ ms and its phase. On each half period the phase is a line of slope $\\pm2\\pi(4000)$ rad/s, a triangle between $-2\\pi$ and $2\\pi$.'},
+ {svg:()=>figSquareEnv(), cap:'Example 4.5: $e^{j\\phi(t)}$ over one period. Its real part (cyan) is the same on both halves. Its imaginary part (violet) changes sign: the phasor turns forward at $4$ kHz, then backward.'}
 ]},
-{t:'fig', svg:()=>narrow(figSquareB(),60), cap:'Example 3.5: the power of each line, $|c_n|^2$, at $f_c+n$ kHz. The even lines are empty except $\\pm4$, the two frequencies the wave actually takes.', short:'Example 3.5: the line powers of square-wave FM.'},
+{t:'fig', svg:()=>narrow(figSquareB(),60), cap:'Example 4.5: the power of each line, $|c_n|^2$, at $f_c+n$ kHz. The even lines are empty except $\\pm4$, the two frequencies the wave actually takes.', short:'Example 4.5: the line powers of square-wave FM.'},
 {t:'box', kind:'err', hd:'Common error', html:'Take $W$ at the third harmonic, $3$ kHz, not at the fundamental, $1$ kHz. The edges of a square wave need its harmonics, and $W=1$ kHz would give only $10$ kHz.'},
 
 {t:'h3', text:'Carson\'s rule around us'},
@@ -1100,8 +1100,8 @@ window.C3 = [
 ...gallery(GAL_CARSON),
 {t:'box', kind:'warn', hd:'The wideband limit', html:'When $\\Delta f_{\\max}\\gg W$, the band is just the swing $2\\Delta f_{\\max}$. The radar sweep is that limit.'},
 
-/* ---------------------------------------------------------------- 3.4 */
-{t:'h2', num:'3.4', text:'Modulators and demodulators'},
+/* ---------------------------------------------------------------- 4.4 */
+{t:'h2', num:'4.4', text:'Modulators and demodulators'},
 
 {t:'h3', text:'Direct FM: the varactor VCO'},
 {t:'p', text:'A <b>voltage-controlled oscillator</b> (VCO) makes FM directly. Its frequency is set by a tuned circuit whose capacitance follows the message. A <b>varactor</b> is a diode whose capacitance changes with its voltage, here $C(t)=C_0+k_0m(t)$.'},
@@ -1118,7 +1118,7 @@ window.C3 = [
 {t:'h3', text:'Indirect FM'},
 {t:'p', text:'The <b>indirect</b> method makes FM in three stages, with a steadier carrier than a VCO gives. A narrowband stage makes a small phase, a multiplier scales it, and a mixer sets the carrier.'},
 {t:'eqbox', cap:'Step 1 · Narrowband stage', tex:'u_n(t)=A_c\\cos\\big(2\\pi f_ct+\\phi(t)\\big),\\qquad|\\phi(t)|\\ll1',
- after:'Section 3.1 built this from an AM-like modulator: a carrier minus a small quadrature term.'},
+ after:'Section 4.1 built this from an AM-like modulator: a carrier minus a small quadrature term.'},
 {t:'p', text:'A <b>frequency multiplier</b> is a nonlinearity followed by a bandpass filter. The nonlinearity makes harmonics of the whole angle, and the filter at $nf_c$ keeps the $n$th.'},
 {t:'eqbox', cap:'Step 2 · Frequency multiplier', tex:'y(t)=A_c\\cos\\big(2\\pi nf_ct+n\\phi(t)\\big)',
  after:'The phase is multiplied by $n$, so $\\Delta f$ and $\\beta$ are too. The carrier is multiplied as well.'},
@@ -1128,7 +1128,7 @@ window.C3 = [
 {t:'fig', svg:()=>narrow(figIndirect(),64), cap:'Indirect FM. A narrowband stage makes a small phase. The multiplier scales it by $n$, and the mixer moves the band to the wanted carrier.', short:'Indirect FM.'},
 {t:'p', text:'For example, a narrowband stage with $\\Delta f=20$ Hz must reach $\\Delta f=80$ kHz at the output. Then $n=80\\,000/20=4000$. The mixer cannot help, because it does not change $\\Delta f$.'},
 
-{t:'ex', hd:'Example 3.6 — an Armstrong transmitter', rows:[
+{t:'ex', hd:'Example 4.6 — an Armstrong transmitter', rows:[
  ['Given','A narrowband FM stage at $f_{c1}=100$ kHz has $\\Delta f_1=25$ Hz. The transmitter must reach $f_c=96$ MHz with $\\Delta f=75$ kHz, for audio from $50$ Hz to $15$ kHz. A down-converting mixer follows the multiplier.'],
  ['Find','The factor $n$, the carrier after the multiplier, $f_{LO}$, and the index of the audio tones before and after the multiplier.'],
  ['Method','Only the multiplier changes the deviation, so the two deviations fix $n$. The multiplier moves the carrier too, and the mixer brings it to $96$ MHz. Then check the index at both ends of the audio band.'],
@@ -1141,12 +1141,12 @@ window.C3 = [
  ['Check','$3000\\times25$ Hz $=75$ kHz, and $300-204=96$ MHz.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figArmA(), cap:'Example 3.6: the chain with its numbers. The multiplier sets the deviation, and the mixer sets the carrier.'},
- {svg:()=>figArmB(), cap:'Example 3.6: the index of each audio tone, on logarithmic axes. The narrowband stage is worst at $50$ Hz, where $\\beta_1=0.5$. The output index runs from $1500$ down to $5$.'}
+ {svg:()=>figArmA(), cap:'Example 4.6: the chain with its numbers. The multiplier sets the deviation, and the mixer sets the carrier.'},
+ {svg:()=>figArmB(), cap:'Example 4.6: the index of each audio tone, on logarithmic axes. The narrowband stage is worst at $50$ Hz, where $\\beta_1=0.5$. The output index runs from $1500$ down to $5$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Keep $\\Delta f=75$ kHz through the mixer, and do not divide it there. A mixer shifts the band and keeps $n\\phi(t)$.'},
 
-{t:'ex', hd:'Example 3.7 — a square-law doubler', rows:[
+{t:'ex', hd:'Example 4.7 — a square-law doubler', rows:[
  ['Given','The wave $s(t)=4\\cos\\big(2\\pi(1.5\\times10^6)t+1.5\\sin(2\\pi\\,5000\\,t)\\big)$ enters the square law $y(t)=2s^2(t)$. An ideal bandpass filter at $3.01$ MHz, $6$ kHz wide, gives $z(t)$.'],
  ['Find','$y(t)$, $z(t)$ and their bandwidths.'],
  ['Method','Write $s(t)=4\\cos\\theta(t)$. A double-angle identity shows that squaring doubles the whole angle. The doubled wave is a tone FM, so the Bessel expansion gives its lines, and the filter keeps the lines inside its window.'],
@@ -1159,10 +1159,10 @@ window.C3 = [
  ['Check','The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W. The line of $z$ has amplitude $16J_2(3)=7.777$, and indeed $7.777^2/2=30.2$ W.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figDblA(0), cap:'Example 3.7: the lines of $s(t)$, $4|J_n(1.5)|$ every $5$ kHz about $1.5$ MHz.'},
- {svg:()=>figDblA(1), cap:'Example 3.7: the lines of $y(t)$, $16|J_n(3)|$ every $5$ kHz about $3$ MHz.'}
+ {svg:()=>figDblA(0), cap:'Example 4.7: the lines of $s(t)$, $4|J_n(1.5)|$ every $5$ kHz about $1.5$ MHz.'},
+ {svg:()=>figDblA(1), cap:'Example 4.7: the lines of $y(t)$, $16|J_n(3)|$ every $5$ kHz about $3$ MHz.'}
 ]},
-{t:'fig', svg:()=>narrow(figDblB(),60), cap:'Example 3.7: the filter passes $3.007$ to $3.013$ MHz. Only the line $n=2$, at $3.010$ MHz, falls inside.', short:'Example 3.7: the bandpass filter keeps one line.'},
+{t:'fig', svg:()=>narrow(figDblB(),60), cap:'Example 4.7: the filter passes $3.007$ to $3.013$ MHz. Only the line $n=2$, at $3.010$ MHz, falls inside.', short:'Example 4.7: the bandpass filter keeps one line.'},
 {t:'box', kind:'err', hd:'Common error', html:'Expect one line in $z(t)$, not the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'},
 
 {t:'h3', text:'FM to AM: the discriminator'},
@@ -1185,7 +1185,7 @@ window.C3 = [
 {t:'p', text:'Tune the two circuits to $f_{1,2}=f_c\\pm d$ and write $h(y)=1/\\sqrt{1+(y/b)^2}$. The function $h$ is even: $h(-y)=h(y)$.'},
 {t:'eqbox', cap:'Step 2 · Take the difference', tex:'\\begin{aligned}D(f)&=|H_1(f)|-|H_2(f)|=h(f-f_1)-h(f-f_2)\\\\D(f_c-x)&=h(-x-d)-h(-x+d)\\\\&=h(x+d)-h(x-d)\\\\&=-D(f_c+x)\\end{aligned}',
  after:'The second line puts $f=f_c-x$ into $D$. Evenness turns $h(-x-d)$ into $h(x+d)$ and $h(-x+d)$ into $h(x-d)$. So $D$ is odd about $f_c$. An odd curve has no $x^2$ term, so its first bend is of order $x^3$.'},
-{t:'box', kind:'warn', hd:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Chapter 5 measures what that costs.'},
+{t:'box', kind:'warn', hd:'Noise in the band', html:'Both discriminators pass the whole Carson band $B_c$, and the noise inside it. Chapter 6 measures what that costs.'},
 {t:'fig', svg:()=>narrow(figBalanced(),60), cap:'Two tuned circuits at $f_c\\pm1.5b$, where $b$ is the half-bandwidth of each. Their difference (green) stays within $5\\,\\%$ of a straight line over $|f-f_c|\\le1.35b$ (shaded).', short:'The balanced discriminator.'},
 {t:'p', text:'For example, the balanced discriminator of the figure receives an unmodulated carrier. At $f_c$ both circuits are $1.5b$ from their peaks, so $|H_1|=|H_2|$ and the output is $0$. No DC block is needed.'},
 
@@ -1229,20 +1229,20 @@ window.C3 = [
 ...gallery(GAL_MOD),
 {t:'box', kind:'warn', hd:'Small phase error', html:'The PLL analysis needs $\\sin\\phi_e\\approx\\phi_e$. A large loop gain $K$ keeps $\\phi_e\\approx\\Delta f/K$ small.'},
 
-/* ---------------------------------------------------------------- 3.5 */
-{t:'h2', num:'3.5', text:'FM radio broadcasting'},
+/* ---------------------------------------------------------------- 4.5 */
+{t:'h2', num:'4.5', text:'FM radio broadcasting'},
 
 {t:'h3', text:'The FM broadcast band'},
 {t:'p', text:'Broadcast FM uses the band from $88$ to $108$ MHz, with carriers $200$ kHz apart. Divide the band by the spacing to count the channels.'},
 {t:'eqbox', cap:'Step 1 · Number of channels', tex:'\\frac{108-88\\ \\text{MHz}}{200\\ \\text{kHz}}=\\frac{20\\,000}{200}=100'},
 {t:'p', text:'The peak deviation is fixed at $75$ kHz, and the audio reaches $W=15$ kHz. Carson\'s rule then gives the band of one station.'},
 {t:'eqbox', cap:'Step 2 · Index and Carson band', tex:'\\begin{aligned}\\beta&=\\frac{\\Delta f_{\\max}}{W}=\\frac{75}{15}=5\\\\B_c&=2(75+15)=180\\ \\text{kHz}\\end{aligned}'},
-{t:'box', kind:'warn', hd:'Pre-emphasis', html:'Transmitters lift the high audio frequencies before modulation, and receivers lower them again. Chapter 5 shows why this reduces noise.'},
+{t:'box', kind:'warn', hd:'Pre-emphasis', html:'Transmitters lift the high audio frequencies before modulation, and receivers lower them again. Chapter 6 shows why this reduces noise.'},
 {t:'fig', svg:()=>narrow(figFmBand(),60), cap:'Six neighbouring stations. Each $200$ kHz channel (amber, dashed) holds a Carson band of $180$ kHz (cyan), with $20$ kHz to spare.', short:'Channels of the FM broadcast band.'},
 {t:'p', text:'For example, a station with a $200$ kHz channel and a Carson band of $180$ kHz has $200-180=20$ kHz to spare. The two edges share it: $10$ kHz on each side.'},
 
 {t:'h3', text:'The FM superheterodyne receiver'},
-{t:'p', text:'An FM receiver is a <b>superheterodyne</b>, as the AM receiver of Chapter 2 is. A mixer moves every station to one <b>intermediate frequency</b> (IF), here $10.7$ MHz, where one fixed filter selects it.'},
+{t:'p', text:'An FM receiver is a <b>superheterodyne</b>, as the AM receiver of Chapter 3 is. A mixer moves every station to one <b>intermediate frequency</b> (IF), here $10.7$ MHz, where one fixed filter selects it.'},
 {t:'eqbox', cap:'Step 1 · Mixer', tex:'f_{LO}-f_c=f_{IF}=10.7\\ \\text{MHz}',
  after:'The RF stage and the local oscillator are tuned together. Every station then reaches the same IF filter, $200$ kHz wide.'},
 {t:'p', text:'A second frequency also reaches the IF. With the oscillator above the station, a signal at $f_{LO}+f_{IF}$ also mixes down to $f_{IF}$. It is the <b>image</b>.'},
@@ -1252,7 +1252,7 @@ window.C3 = [
 {t:'fig', svg:()=>narrow(figFmRx(),64), cap:'The FM superheterodyne receiver. The mixer moves every station to $10.7$ MHz. A limiter removes amplitude changes, a discriminator recovers $m(t)$, and de-emphasis undoes the pre-emphasis of the transmitter.', short:'The FM superheterodyne receiver.'},
 {t:'p', text:'For example, the FM band is $20$ MHz wide and $2f_{IF}=21.4$ MHz. The image lies $21.4$ MHz from the station, more than the width of the band. So it always falls outside $88$ to $108$ MHz.'},
 
-{t:'ex', hd:'Example 3.8 — tuning an FM receiver', rows:[
+{t:'ex', hd:'Example 4.8 — tuning an FM receiver', rows:[
  ['Given','A receiver with $f_{IF}=10.7$ MHz and its oscillator above the station tunes to $98.1$ MHz.'],
  ['Find','$f_{LO}$, the image and the IF band.'],
  ['Method','The oscillator sits $f_{IF}$ above the station, and the image sits $f_{IF}$ above the oscillator. The IF filter is centred on $f_{IF}$ and has the width of one channel.'],
@@ -1261,7 +1261,7 @@ window.C3 = [
  ['Solution','$f_{LO}=108.8$ MHz, $f_{im}=119.5$ MHz, and the IF band is $10.6$ to $10.8$ MHz.'],
  ['Check','$f_{LO}-f_c=108.8-98.1=10.7$ MHz, and $f_{im}-f_{LO}=119.5-108.8=10.7$ MHz.']
 ]},
-{t:'fig', svg:()=>narrow(figExFmRx(),60), cap:'Example 3.8: the FM band (amber) holds the station at $98.1$ MHz (cyan). The oscillator is $10.7$ MHz above it (violet), and the image another $10.7$ MHz up (red).', short:'Example 3.8: station, oscillator and image.'},
+{t:'fig', svg:()=>narrow(figExFmRx(),60), cap:'Example 4.8: the FM band (amber) holds the station at $98.1$ MHz (cyan). The oscillator is $10.7$ MHz above it (violet), and the image another $10.7$ MHz up (red).', short:'Example 4.8: station, oscillator and image.'},
 {t:'box', kind:'err', hd:'Common error', html:'Put the image at $f_c+2f_{IF}=119.5$ MHz, not at $f_c-f_{IF}=87.4$ MHz. The value $87.4$ MHz is $f_{LO}$ for an oscillator below the station.'},
 
 {t:'h3', text:'The limiter'},
@@ -1300,7 +1300,7 @@ window.C3 = [
 {t:'fig', svg:()=>narrow(figStereoRx(),64), cap:'The stereo decoder, in three branches. A lowpass filter gives $S$. The pilot, doubled, demodulates the $23$ to $53$ kHz band to give $D$. A matrix forms $L$ and $R$.', short:'The FM stereo decoder.'},
 {t:'p', text:'For example, at one instant the decoder has $S=1.2$ and $D=-0.4$. Then $R=\\tfrac12(S-D)=\\tfrac12(1.2+0.4)=0.8$.'},
 
-{t:'ex', hd:'Example 3.9 — a stereo composite', rows:[
+{t:'ex', hd:'Example 4.9 — a stereo composite', rows:[
  ['Given','A stereo transmitter sends $m_L(t)=\\cos(2\\pi\\,2000\\,t)$ and $m_R(t)=\\cos(2\\pi\\,5000\\,t)$, with a pilot $0.2\\cos(2\\pi\\,19000\\,t)$.'],
  ['Find','The composite $x(t)$, its lines and its bandwidth $W$, and what a mono and a stereo receiver play.'],
  ['Method','Form $S$ and $D$, then shift $D$ to $38$ kHz with a product-to-sum identity to list the lines. Decode with a lowpass filter for mono, and with synchronous demodulation and the matrix for stereo.'],
@@ -1314,8 +1314,8 @@ window.C3 = [
  ['Check','$L+R=S$ and $L-R=D$ at every $t$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExStA(), cap:'Example 3.9: the lines of $x(t)$ for $f>0$. The sum (cyan) is below $15$ kHz, the pilot (amber) at $19$ kHz, and the difference (violet) about $38$ kHz.'},
- {svg:()=>figExStB(), cap:'Example 3.9: the decoder outputs over $1$ ms. The left channel is the $2$ kHz tone and the right channel the $5$ kHz tone (dashed).'}
+ {svg:()=>figExStA(), cap:'Example 4.9: the lines of $x(t)$ for $f>0$. The sum (cyan) is below $15$ kHz, the pilot (amber) at $19$ kHz, and the difference (violet) about $38$ kHz.'},
+ {svg:()=>figExStB(), cap:'Example 4.9: the decoder outputs over $1$ ms. The left channel is the $2$ kHz tone and the right channel the $5$ kHz tone (dashed).'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Demodulate the $23$ to $53$ kHz band with the doubled pilot at $38$ kHz, not with the $19$ kHz pilot itself. The band is centred on $38$ kHz.'},
 
@@ -1325,8 +1325,8 @@ window.C3 = [
 ...gallery(GAL_FM),
 {t:'box', kind:'warn', hd:'Noise and pre-emphasis', html:'FM noise grows with audio frequency. Lifting the high audio before transmission, and lowering it after detection, reduces that noise.'},
 
-/* ---------------------------------------------------------------- 3.6 */
-{t:'h2', num:'3.6', text:'Summary'},
+/* ---------------------------------------------------------------- 4.6 */
+{t:'h2', num:'4.6', text:'Summary'},
 
 {t:'h3', text:'AM and FM compared'},
 {t:'p', text:'One tone with $f_m=5$ kHz can be sent three ways. Each way trades bandwidth against what the receiver must do.'},
@@ -1340,7 +1340,7 @@ window.C3 = [
  {svg:()=>figFmFamily(1), cap:'Narrowband FM with $\\beta=0.2$: the same $2W$, with the lower sideband negative.'},
  {svg:()=>figFmFamily(2), cap:'Wideband FM with $\\beta=5$: many lines, in a Carson band of $60$ kHz.'}
 ]},
-{t:'box', kind:'ok', hd:'The trade', html:'Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes from the channel. Chapter 5 measures what the extra bandwidth buys against noise.'},
+{t:'box', kind:'ok', hd:'The trade', html:'Wideband FM spends bandwidth. In return the amplitude carries nothing, so a limiter removes amplitude changes from the channel. Chapter 6 measures what the extra bandwidth buys against noise.'},
 {t:'p', text:'For example, a channel changes the amplitude of the wave slowly, by up to $\\pm30\\,\\%$. Wideband FM with a limiter still gives the message exactly, because the limiter removes the change. An envelope detector would pass it to the AM output.'},
 
 {t:'h3', text:'Quick check'},
@@ -1353,7 +1353,7 @@ window.C3 = [
 {t:'q', n:'6', text:'Image frequency. An FM receiver with $f_{IF}=10.7$ MHz and its oscillator above the station tunes to $90.1$ MHz. Where is the image?', ans:'At $111.5$ MHz. $f_{im}=f_c+2f_{IF}=90.1+21.4=111.5$ MHz.'},
 
 {t:'h3', text:'Summary of results'},
-{t:'table', cap:'Summary of Chapter 3: angle modulation.', head:['Question','Result','Anchor'], rows:[
+{t:'table', cap:'Summary of Chapter 4: angle modulation.', head:['Question','Result','Anchor'], rows:[
  ['How are PM and FM written through the phase $\\phi(t)$?','PM: $\\phi(t)=k_p\\,m(t)$. FM: $\\phi(t)=2\\pi k_f\\int_{-\\infty}^{t}m(\\tau)\\,\\mathrm{d}\\tau$, so $f_i(t)=f_c+k_f\\,m(t)$.','PS CH4.1'],
  ['How are FM and PM related?','FM by $m(t)$ is PM by the integral of $m(t)$. PM by $m(t)$ is FM by the derivative of $m(t)$.','PS CH4.1'],
  ['How are the deviations and indices defined?','$\\Delta\\phi_{\\max}=k_p\\max|m(t)|$ and $\\Delta f_{\\max}=k_f\\max|m(t)|$. Then $\\beta_p=\\Delta\\phi_{\\max}$ and $\\beta_f=\\Delta f_{\\max}/W$.','PS CH4.1'],
@@ -1367,7 +1367,7 @@ window.C3 = [
  ['What does a phase-locked loop give out?','With a large loop gain, $v(t)=(k_f/k_v)\\,m(t)$. With $G(f)=g$ the loop is a first-order lowpass with corner $K=k_vg$.','PS CH4.3'],
  ['How is FM stereo built and received?','$x(t)=S(t)+A_p\\cos(2\\pi f_pt)+D(t)\\cos(4\\pi f_pt)$, $f_p=19$ kHz. Mono keeps $S$. Stereo doubles the pilot to recover $D$.','PS CH4.4']
 ]},
-{t:'box', kind:'ok', hd:'Method', html:'Write the phase, find $\\beta$, and read the lines and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Chapter 4 adds the random processes that model noise.'},
+{t:'box', kind:'ok', hd:'Method', html:'Write the phase, find $\\beta$, and read the lines and the bandwidth from Carson\'s rule. The power does not depend on the message. At the receiver, turn frequency into amplitude, or track the phase with a loop. Chapter 5 adds the random processes that model noise.'},
 
 {t:'h3', text:'Projects to try'},
 {t:'p', text:'Four optional projects use the chapter on real and computed signals. Each gives an aim, what it practises, a few steps and what to look for.'},

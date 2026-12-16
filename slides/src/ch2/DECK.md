@@ -1,10 +1,10 @@
-# Chapter 2 deck
+# Chapter 3 deck
 
-- Title: EE 312 · Ch. 2 · Amplitude Modulation
+- Title: EE 312 · Ch. 3 · Amplitude Modulation
 - Textbook: Proakis and Salehi, Chapter 3 (PS 3)
 - Slides: 127
 - Files: 410 (136 slides, 272 drawings, `deck.json`, `deck.css`); the limit is 512
-- Section order: 2.1, 2.3, 2.2, 2.4, 2.5, 2.6, then 2.7 onward; section and example numbers are those of the course site
+- Section order: 3.1, 3.3, 3.2, 3.4, 3.5, 3.6, then 3.7 onward; section and example numbers are those of the course site
 - Built file: `slides/out/c2.html`
 - Footer: EE 312 · Communication Systems I
 - Slug: c2120399-d1df-4e35-ae82-8a127ba0d23e
@@ -34,7 +34,7 @@ The numerical audit runs with the repository virtual environment:
 ## Converting to Claude Slides
 
 ```sh
-python3 conv/build_slides.py /tmp/deckc2 --deck out/c2.html --title "EE 312 · Ch. 2 · Amplitude Modulation" \
+python3 conv/build_slides.py /tmp/deckc2 --deck out/c2.html --title "EE 312 · Ch. 3 · Amplitude Modulation" \
   --prefix c2 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 

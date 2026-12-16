@@ -1,4 +1,4 @@
-"""Recompute every numerical answer on the Chapter 1 (Part 2) slides. Run from the repository root:
+"""Recompute every numerical answer on the Chapter 2 (Part 2) slides. Run from the repository root:
    .venv/bin/python slides/src/ch1/audit_b.py
 Each check prints PASS/FAIL with the slide it belongs to. The course's own checks of the shared
 examples (verify/scenes_m1.py, verify/notes_c1.py) run first and their counts are reported."""
@@ -86,14 +86,14 @@ fp = lambda f: abs(0.5 * sinc((f - 100e3) * 0.5e-3) + 0.5 * sinc((f + 100e3) * 0
 close(s, 'zeros at 98 and 102 kHz on 100 kHz (|X| there ~ 0)', 1 + fp(98e3) + fp(102e3), 1, 1e-9)
 
 H8 = lambda f: 1 / np.sqrt(1 + (f / 1e4) ** 2)
-s = slide('Example 1.8', 'part 2')
+s = slide('Example 2.8', 'part 2')
 f0 = optimize.brentq(lambda f: H8(f) ** 2 - 0.5, 1, 1e6); close(s, '3 dB edge (Hz)', f0, 1e4, 1e-9)
 close(s, '|H(1e4)|', H8(1e4), 0.707, 1e-3); close(s, '20 log10 0.707 (dB)', 20 * math.log10(H8(1e4)), -3.01, 1e-3)
 f6 = optimize.brentq(lambda f: H8(f) - 0.5, 1, 1e6); close(s, '6 dB point (kHz)', f6 / 1e3, 17.3, 2e-3)
-close(slide('Example 1.8', 'part 1'), '10 log10(1/2) (dB)', 10 * math.log10(0.5), -3.01, 1e-3)
-ok(slide('Example 1.8', 'part 1'), 'H peaks at f = 0, so lowpass', H8(0) == 1 and H8(1e5) < H8(1e3))
+close(slide('Example 2.8', 'part 1'), '10 log10(1/2) (dB)', 10 * math.log10(0.5), -3.01, 1e-3)
+ok(slide('Example 2.8', 'part 1'), 'H peaks at f = 0, so lowpass', H8(0) == 1 and H8(1e5) < H8(1e3))
 
-s1, s2 = slide('Example 1.9', 'part 1'), slide('Example 1.9', 'part 2')
+s1, s2 = slide('Example 2.9', 'part 1'), slide('Example 2.9', 'part 2')
 den = quad(lambda f: 1.0, -100, 100); num = quad(lambda f: f * f, -100, 100)
 close(s1, 'denominator (Hz)', den, 200); close(s2, 'numerator (Hz^3)', num, 2 / 3 * 1e6)
 close(s2, 'W_rms^2 (Hz^2)', num / den, 3333, 2e-4); close(s2, 'W_rms (Hz)', math.sqrt(num / den), 57.74, 1e-4)
@@ -170,7 +170,7 @@ s = slide('Scaling and delay')
 E1 = quad(lambda t: 1.0, -0.5, 0.5); E3 = quad(lambda t: 9.0 * (abs(t - 2) < 0.5), 1, 3, points=[1.5, 2.5])
 close(s, 'energy of 3x(t-2) over energy of x', E3 / E1, 9, 1e-6)
 
-s1, s2, s3 = (slide('Example 1.10', f'part {k} of 3') for k in (1, 2, 3))
+s1, s2, s3 = (slide('Example 2.10', f'part {k} of 3') for k in (1, 2, 3))
 for fq in (0.0, 0.3, 1.7):
     got = ft(lambda t: 2 * np.exp(-4 * t), fq, 0, 20)
     ok(s1, f'X({fq}) = 2/(4 + j2 pi f): {got:.6f}', abs(got - 2 / (4 + 2j * pi * fq)) < 1e-7)
@@ -208,7 +208,7 @@ def thru(x, H):
     X = np.fft.fft(x); f = np.fft.fftfreq(len(x), 1 / FS); return np.real(np.fft.ifft(X * H(f)))
 x11 = 4 * np.cos(2 * pi * 50 * t1) + 2 * np.cos(2 * pi * 200 * t1)
 y11 = thru(x11, lambda f: 1 / (1 + 1j * f / 100))
-s1, s2 = slide('Example 1.11', 'part 1'), slide('Example 1.11', 'part 2')
+s1, s2 = slide('Example 2.11', 'part 1'), slide('Example 2.11', 'part 2')
 close(s1, 'P_x', np.mean(x11 ** 2), 10, 1e-6)
 close(s1, 'line weight (A/2)^2 at 50 Hz', abs(np.fft.fft(x11)[50] / FS) ** 2, 4, 1e-6)
 close(s2, '|H(50)|^2', 1 / (1 + 0.25), 0.8); close(s2, '|H(200)|^2', 1 / 5, 0.2)
@@ -267,7 +267,7 @@ ok(s, 'even x gives odd x-hat', np.max(abs(he + he[(-np.arange(FH)) % FH])) < 1e
 xo = np.roll(np.sin(2 * pi * th) * np.exp(-((th - 0.5) * 6) ** 2), -FH // 2); xo = xo - xo.mean(); ho = fft_hilbert(xo)
 ok(s, 'odd x gives even x-hat', np.max(abs(ho - ho[(-np.arange(FH)) % FH])) < 1e-9)
 
-s1, s2 = slide('Example 1.12', 'part 1'), slide('Example 1.12', 'part 2')
+s1, s2 = slide('Example 2.12', 'part 1'), slide('Example 2.12', 'part 2')
 L_, dt = 400.0, 1 / 256; tg = np.arange(-L_, L_, dt)
 xh = fft_hilbert(3 * sinc(4 * tg)); ref = 3 * np.sin(2 * pi * tg) * sinc(2 * tg)
 mid = np.abs(tg) < 3
@@ -313,7 +313,7 @@ s = slide('The complex envelope from the Hilbert transform')
 fs5 = 8000; t5 = np.arange(fs5) / fs5
 ok(s, 'V = |x + j x-hat| for an AM wave', np.max(abs(abs(cenv((1 + 0.5 * np.cos(2 * pi * 5 * t5)) * np.cos(2 * pi * 400 * t5), 400, fs5)) - (1 + 0.5 * np.cos(2 * pi * 5 * t5)))) < 1e-9)
 
-s1, s2 = slide('Example 1.13', 'part 1'), slide('Example 1.13', 'part 2')
+s1, s2 = slide('Example 2.13', 'part 1'), slide('Example 2.13', 'part 2')
 fs6 = 2000; t6 = np.arange(fs6) / fs6
 s6 = 2 * np.cos(4 * pi * t6) * np.cos(100 * pi * t6 + pi / 3); e6 = cenv(s6, 50, fs6)
 ok(s1, 's_I = cos(4 pi t)', np.max(abs(e6.real - np.cos(4 * pi * t6))) < 1e-9)
@@ -362,7 +362,7 @@ s = slide('Projects to try')
 tg = np.linspace(1e-6, 0.02, 200001)                   # near the jump, period 1
 gib = max(np.max(4 / pi * sum(np.sin(2 * pi * k * tg) / k for k in range(1, 2 * m, 2))) for m in [400])
 close(s, 'Gibbs overshoot of a +-1 square wave settles near 9% of the jump 2', (gib - 1) / 2, 0.0895, 2e-3)
-s = slide('Example 1.9', 'part 2')
+s = slide('Example 2.9', 'part 2')
 close(s, 'W_rms^2 = 10^4/3', (2e6 / 3) / 200, 1e4 / 3, 1e-12); close(s, 'W_rms = 100/sqrt3', 100 / math.sqrt(3), 57.74, 1e-4)
 
 s = slide('Projects to try')

@@ -13,8 +13,8 @@ This pipeline is separate from the site. It reads the vendored KaTeX in `build/s
 | Path | What it holds |
 | --- | --- |
 | `CHAPTER_MAP.md` | Coverage checklist: one table per chapter |
-| `src/chN/part*.body.html` | The slides of one chapter, split into parts |
-| `src/cN.figs.js` | Figure code for one deck, if it has drawn figures |
+| `src/chK/part*.body.html` | The slides of one chapter, split into parts; `K` is the internal number, one less than the displayed chapter |
+| `src/cK.figs.js` | Figure code for one deck, if it has drawn figures |
 | `src/tedu.head.html`, `src/*.css.html` | Fonts and the shared look (light, pen colours, academic style) |
 | `src/logo.svg` | Course mark, a copy of `assets/icon.svg`; it goes on the cover only |
 | `assemble.py`, `inline.py`, `template_*.html` | Join a chapter into one HTML deck and inline its assets |
@@ -22,18 +22,18 @@ This pipeline is separate from the site. It reads the vendored KaTeX in `build/s
 | `conv/build_slides.py` | Convert a built HTML deck into the files of a Claude Slides artifact |
 | `hub/project/` | The index deck: `deck.json`, `deck.css` and its cover slide. `LOGO_BLOB_ID` and `DECK_URL_N` are placeholders until the decks are published |
 
-Generated files (`out/`, `src/cN.body.html`) are not tracked. `NOTE_ERRORS.md`, the list of errors found in the site or the notes while writing slides, is kept locally and not tracked. A slide always shows the corrected form and never mentions the error.
+Generated files (`out/`, `src/cK.body.html`) are not tracked. `NOTE_ERRORS.md`, the list of errors found in the site or the notes while writing slides, is kept locally and not tracked. A slide always shows the corrected form and never mentions the error.
 
 ## Build one chapter
 
-Run from this folder. Replace `2` with the chapter.
+Run from this folder. Replace `2` with the source folder number; the deck it builds is displayed as Chapter 3 (see Titles and numbering).
 
 ```bash
 cat src/tedu.head.html src/light.css.html src/hybrid.css.html src/acad.css.html src/ch2/part*.body.html > src/c2.body.html
-python3 assemble.py src/c2 "EE 312 · Ch. 2"
+python3 assemble.py src/c2 "EE 312 · Ch. 3"
 python3 inline.py out/c2.html
 ./prev.sh c2
-python3 conv/build_slides.py /tmp/deckc2 --deck out/c2.html --title "EE 312 · Ch. 2 · Amplitude Modulation" --prefix c2 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
+python3 conv/build_slides.py /tmp/deckc2 --deck out/c2.html --title "EE 312 · Ch. 3 · Amplitude Modulation" --prefix c2 --svgpath --theme tedu --light --acad --foot "EE 312 · Communication Systems I"
 ```
 
 `inline.py` replaces the KaTeX CDN links with the course's own copy (`build/src/20_katex.css` and `build/src/30_katex.js`), so a built deck fetches no maths code at view time.
@@ -48,8 +48,10 @@ A transient Chrome failure in `build_slides.py` goes away on a retry.
 
 ## Titles and numbering
 
-- Deck title: `EE 312 · Ch. N · <Title>`, where `N` is the course chapter, the same number as site module `MN`.
-- The cover also gives the textbook chapter, which is `N+1` (Proakis and Salehi, *Fundamentals of Communication Systems*, 2nd edition). Textbook sections are cited as `PS 3.2.2` and never copied.
+- Displayed chapter `N` = textbook chapter `N` (Proakis and Salehi, *Fundamentals of Communication Systems*, 2nd edition) = site module internal id `M(N−1)`. Section and example numbers carry the displayed chapter number.
+- File and folder names, scene ids and `--prefix` keep the internal number, one less than the displayed chapter: the Chapter 3 deck is built from `src/ch2/` into `out/c2.html` with `--prefix c2`. Artifact slugs do not change.
+- Deck title: `EE 312 · Ch. N · <Title>`. The cover gives the chapter number once; it does not repeat it as the textbook chapter. Textbook sections are cited as `PS 3.2.2` and never copied.
+- The index deck is `EE 312 · Ch. 0 · Lecture Slides`, with rows Ch. 1 to Ch. 6.
 - Footer: `EE 312 · Communication Systems I`.
 
 ## What never goes on a slide

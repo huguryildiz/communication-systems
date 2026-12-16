@@ -1,7 +1,7 @@
-# Section 2.4: single-sideband AM
+# Section 3.4: single-sideband AM
 part(4)
-S = '2.4 · Single-sideband AM'
-opener('2.4', 'Single-sideband AM', 'One sideband holds the whole message: half the bandwidth, built with a filter or with the Hilbert transform.', ['PS 3.2.3', 'PS 2.6'])
+S = '3.4 · Single-sideband AM'
+opener('3.4', 'Single-sideband AM', 'One sideband holds the whole message: half the bandwidth, built with a filter or with the Hilbert transform.', ['PS 3.2.3', 'PS 2.6'])
 
 slide(S, 'One sideband is enough',
  p('A DSB-SC wave sends two sidebands. The spectrum of every real message is mirrored, so one is enough.')
@@ -46,7 +46,7 @@ slide(S, 'The power of an SSB wave',
  + box('Compare', '<p>DSB-SC with the same $A_c$ has $A_c^2P_m/2$. The SSB wave adds the $\\hat m$ term of equal power, so its power is twice that, in half the bandwidth.</p>', f=True),
  aside='PS 3.2.3. Equal power of m and its Hilbert transform; no cross term after averaging.')
 
-example(S, 'Example 2.3: SSB with one tone', 'Example 2.3 · part 1 of 2', 'EXAMPLE 2.3',
+example(S, 'Example 3.3: SSB with one tone', 'Example 3.3 · part 1 of 2', 'EXAMPLE 3.3',
  '$m(t)=\\cos(2\\pi f_mt)$ with $f_m=2$ kHz, $A_c=3$ and $f_c=10$ kHz.',
  [('(a)', 'Find $\\hat m(t)$.'), ('(b)', 'Find the USB and LSB waves and the frequency of each.')], [0],
  sol('SOLUTION (a)')
@@ -54,9 +54,9 @@ example(S, 'Example 2.3: SSB with one tone', 'Example 2.3 · part 1 of 2', 'EXAM
  + step(1, r'M(f)=\tfrac12\delta(f-f_m)+\tfrac12\delta(f+f_m)', 'Transform of the tone.', mt=4, size=34)
  + step(2, r'-j\,\operatorname{sgn}(f)M(f)=\tfrac{1}{2j}\big[\delta(f-f_m)-\delta(f+f_m)\big]', 'Multiply the impulse at $+f_m$ by $-j$, the one at $-f_m$ by $j$; $-\\tfrac{j}{2}=\\tfrac{1}{2j}$.', size=34)
  + step(3, r'\R{\hat m(t)=\sin(2\pi f_mt)}', 'This is the transform of a sine.', size=36),
- aside='Example 2.3, part 1.')
+ aside='Example 3.3, part 1.')
 
-example(S, 'Example 2.3: SSB with one tone', 'Example 2.3 · part 2 of 2', 'EXAMPLE 2.3',
+example(S, 'Example 3.3: SSB with one tone', 'Example 3.3 · part 2 of 2', 'EXAMPLE 3.3',
  '$m(t)=\\cos(2\\pi f_mt)$ with $f_m=2$ kHz, $A_c=3$ and $f_c=10$ kHz.',
  [('(a)', 'Find $\\hat m(t)$.'), ('(b)', 'Find the USB and LSB waves and the frequency of each.')], [1],
  sol('SOLUTION (b)')
@@ -65,7 +65,7 @@ example(S, 'Example 2.3: SSB with one tone', 'Example 2.3 · part 2 of 2', 'EXAM
  + cols(p('<b>Check.</b> Each wave has power $3^2/2=4.5$ W $=A_c^2P_m=9(0.5)$.', 'tx sm')
         + err('One-tone SSB has a constant envelope $A_c=3$: the message is in the offset $f_m$.'),
         fig('ssbToneF', 470, 226, 'USB: two lines at $\\pm12$ kHz, where DSB-SC had four (faint).'), '1fr', '470px', 20),
- aside='Example 2.3, part 2.')
+ aside='Example 3.3, part 2.')
 
 slide(S, 'Demodulating SSB: a phase error',
  cols(p('SSB is demodulated like DSB-SC: multiply by a local carrier, then lowpass filter. Take the USB wave and write $\\theta=2\\pi f_ct$.', 'tx sm')
@@ -89,13 +89,13 @@ tryit(S, 'Try it: SSB AM',
  [('ssb-hilbert', 'Builds $\\hat m$ by the FFT, then the USB', 'error $0.0000$; lines at $10\\,500$ Hz ($0.5$) and $11\\,500$ Hz ($0.2$)'),
   ('ssb-phase', 'USB demodulated with a phase error', 'output power $0.1450$ W at $\\phi=0^\\circ$, $30^\\circ$, $60^\\circ$, $90^\\circ$'),
   ('ssb-offset', 'Carrier $50$ Hz too low', 'lines at $550$ Hz and $1550$ Hz for message lines at $500$ and $1500$ Hz')],
- aside='Laboratory and code page of Section 2.4 on the course site.')
+ aside='Laboratory and code page of Section 3.4 on the course site.')
 
 example(S, 'A two-tone lower sideband', 'Extra example', 'EXTRA EXAMPLE',
  'A message $m(t)=2\\cos(2\\pi\\,300\\,t)+\\cos(2\\pi\\,1200\\,t)$ is sent as the LSB with $A_c=4$ and $f_c=50$ kHz.',
  [('(a)', 'Find $s(t)$ and its lines.'), ('(b)', 'Find $B_T$ and the power two ways.')], [0, 1],
  sol('SOLUTION')
- + step(1, r'\hat m(t)=2\sin(2\pi\,300\,t)+\sin(2\pi\,1200\,t)', 'The Hilbert transform turns each cosine into a sine (Example 2.3).', mt=0, size=33)
+ + step(1, r'\hat m(t)=2\sin(2\pi\,300\,t)+\sin(2\pi\,1200\,t)', 'The Hilbert transform turns each cosine into a sine (Example 3.3).', mt=0, size=33)
  + step(2, r's(t)=4m\cos\theta+4\hat m\sin\theta=\R{8\cos\big(2\pi(f_c-300)t\big)+4\cos\big(2\pi(f_c-1200)t\big)}', 'LSB: plus sign, $\\theta=2\\pi f_ct$; $\\cos a\\cos b+\\sin a\\sin b=\\cos(b-a)$ for each tone.', size=26)
  + p('Lines at $\\R{49.7}$ kHz (amplitude $8$) and $\\R{48.8}$ kHz (amplitude $4$). $B_T=W=\\R{1.2}$ kHz, the message bandwidth; the two lines lie $0.9$ kHz apart.', 'tx sm')
  + step(3, r'P_s=\tfrac{8^2}{2}+\tfrac{4^2}{2}=\R{40\ \text{W}},\qquad A_c^2P_m=16\Big(\tfrac{2^2}{2}+\tfrac{1^2}{2}\Big)=16(2.5)=40\ \text{W}', 'Sum of line powers, then the SSB formula.', size=30),

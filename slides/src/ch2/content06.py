@@ -1,7 +1,7 @@
-# Section 2.6: modulators and demodulators
+# Section 3.6: modulators and demodulators
 part(6)
-S = '2.6 · Modulators and demodulators'
-opener('2.6', 'Modulators and demodulators', 'A recap: the receiver each kind of AM needs. The circuits are taught with each kind of AM.', ['PS 3.3'])
+S = '3.6 · Modulators and demodulators'
+opener('3.6', 'Modulators and demodulators', 'A recap: the receiver each kind of AM needs. The circuits are taught with each kind of AM.', ['PS 3.3'])
 
 slide(S, 'The power-law modulator: the device',
  p('The product of message and carrier needs a circuit. A <b>nonlinear</b> device, whose output is not proportional to its input, can form it.')
@@ -61,21 +61,21 @@ slide(S, 'The RC of an envelope detector',
 
 GIV5 = 'An AM receiver detects a wave with $f_c=800$ kHz and audio up to $W=4$ kHz. The capacitor is $C=10$ nF.'
 FND5 = [('(a)', 'Choose a time constant $RC$.'), ('(b)', 'Find the resistor $R$.')]
-example(S, 'Example 2.5: choosing a detector RC', 'Example 2.5 · part 1 of 2', 'EXAMPLE 2.5', GIV5, FND5, [0],
+example(S, 'Example 3.5: choosing a detector RC', 'Example 3.5 · part 1 of 2', 'EXAMPLE 3.5', GIV5, FND5, [0],
  sol('SOLUTION (a)')
  + p('<b>Method.</b> Assume a moderate index. Compute $1/f_c$ and $1/W$; read $\\ll$ as a factor of at least ten; choose near the middle of the window in ratio.', 'tx sm')
  + step(1, r'\frac{1}{f_c}=\frac{1}{800\times10^{3}}\ \text{s}=1.25\ \mu\text{s},\qquad\frac{1}{W}=\frac{1}{4\times10^{3}}\ \text{s}=250\ \mu\text{s}', 'Hold across one carrier period; follow a message that changes over about $1/W$.', mt=4, size=31)
  + step(2, r'RC\ge10\times1.25=12.5\ \mu\text{s},\qquad RC\le250/10=25\ \mu\text{s}', 'A factor of ten inside each limit gives the window.', size=33)
  + step(3, r'\sqrt{12.5\times25}\ \mu\text{s}\approx17.7\ \mu\text{s}\ \Rightarrow\ \R{RC=20\ \mu\text{s}}', 'The geometric middle sits furthest, in ratio, from both ends; take a round value near it.', size=33),
- aside='Example 2.5, part 1. The window is 12.5 to 25 microseconds; the choice is 20.')
+ aside='Example 3.5, part 1. The window is 12.5 to 25 microseconds; the choice is 20.')
 
-example(S, 'Example 2.5: choosing a detector RC', 'Example 2.5 · part 2 of 2', 'EXAMPLE 2.5', GIV5, FND5, [1],
+example(S, 'Example 3.5: choosing a detector RC', 'Example 3.5 · part 2 of 2', 'EXAMPLE 3.5', GIV5, FND5, [1],
  sol('SOLUTION (b)')
  + step(4, r'R=\frac{RC}{C}=\frac{20\times10^{-6}}{10\times10^{-9}}\ \Omega=\R{2000\ \Omega=2\ \text{k}\Omega}', 'Divide the time constant by the given $C$.', mt=0, size=32)
  + fig('exRC', 900, 215, 'Log-scale $RC$ axis: limits (dashed), window (box), choice $20\\,\\mu$s.')
  + p('<b>Check.</b> $20\\,\\mu$s is $16$ times $1/f_c$ and $1/12.5$ of $1/W$.', 'tx sm', style='margin-top:4px')
  + err('Do not take $RC$ halfway, about $126\\,\\mu$s: the limits differ by a factor of $200$, so judge by ratios.'),
- aside='Example 2.5, part 2.')
+ aside='Example 3.5, part 2.')
 
 slide(S, 'Demodulating each kind of AM',
  cols(p('Conventional AM with $a\\le1$ needs only an envelope detector. A wave with a suppressed carrier needs a coherent receiver: a carrier in phase with the one sent.')
@@ -83,7 +83,7 @@ slide(S, 'Demodulating each kind of AM',
       + box('SSB and VSB', '<p>Speech by SSB has little power near $f_c$: the transmitter may add a small <b>pilot</b> carrier, or the receiver is tuned by ear. VSB for television sends a large carrier instead.</p>')
       + p('<b>Example.</b> A TV picture sent as VSB with a large carrier has an envelope that follows the message closely: a diode and an $RC$ circuit are enough.', 'tx sm f'),
       fig('pll', 720, 300, 'A Costas or squaring loop, built on a PLL, rebuilds the carrier from $r(t)$, up to a $180^\\circ$ ambiguity.'), '1fr', '720px', 40),
- aside='PS 3.3. The PLL is treated in Chapter 3.')
+ aside='PS 3.3. The PLL is treated in Chapter 4.')
 
 tryit(S, 'Try it: modulators and the envelope detector',
  '<p><b>Shows:</b> the AM wave, its envelope and the output of a diode and $RC$ detector at $f_c=40$ kHz.</p><p><b>Change:</b> $RC$ from $0.01$ to $5$ ms; the index from $0.1$ to $1$; the message frequency from $0.1$ to $1$ kHz.</p><p><b>Predict, then check:</b> at the default ($RC=0.5$ ms, $a=0.5$, $0.5$ kHz) the largest error is $0.088$ (shown as $0.09$), inside the $0.1$ limit of the readout; raise the index and watch it grow.</p>',
@@ -91,7 +91,7 @@ tryit(S, 'Try it: modulators and the envelope detector',
   ('mod-switching', 'Switch with $A_c=4$', 'carrier $2.000$; index $0.318=4/(\\pi A_c)$'),
   ('mod-ring', '$1$ kHz tone times a $\\pm1$ wave at $10$ kHz', '$0.637$ at $9$, $11$ kHz; $0.212$ at $29$, $31$ kHz; $0.000$ at $f_c$'),
   ('mod-envelope', 'Detector at $50$ kHz, $a=0.5$', 'largest error $1.175$, $0.101$, $0.607$ for $RC=10$, $300$, $3000\\,\\mu$s')],
- aside='Laboratory and code page of Section 2.6 on the course site.')
+ aside='Laboratory and code page of Section 3.6 on the course site.')
 
 example(S, 'A square-law modulator designed', 'Extra example', 'EXTRA EXAMPLE',
  'A square-law device has $a_1=2$ and $a_2=0.25$. Its input is $m(t)+3\\cos(2\\pi f_ct)$ with $m(t)=1.5\\cos(2\\pi\\,2000\\,t)$ and $f_c=20$ kHz.',

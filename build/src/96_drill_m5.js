@@ -831,12 +831,12 @@ CONTENT.DRILL = CONTENT.DRILL.concat([
 
 window.DRILL_M5 = [
 
-{ id:'m5-drill', module:'M5', nav:'Module 5 · practice questions',
-  title:'Module 5 — practice questions',
+{ id:'m5-drill', module:'M5', nav:'Module 6 · practice questions',
+  title:'Module 6 — practice questions',
   objective:'Thirty open-ended questions with worked solutions, in the form they are asked in.',
-  keywords:'practice questions module 5 noise output snr baseband dsb-sc ssb conventional am envelope detector fm pm threshold pre-emphasis noise figure friis transmission loss repeaters',
+  keywords:'practice questions module 6 noise output snr baseband dsb-sc ssb conventional am envelope detector fm pm threshold pre-emphasis noise figure friis transmission loss repeaters',
   steps:0, blocks:[
-  {t:'eyebrow', text:'Module 5 · Practice D5-01 … D5-30'},
+  {t:'eyebrow', text:'Module 6 · Practice D5-01 … D5-30'},
   {t:'title', text:'Practice questions'},
   {t:'small', html:'Work each question before opening its solution. Use these checks:<ul><li>White noise has the two-sided density $N_0/2$: integrate it over both the positive and the negative band.</li><li>The in-phase noise $n_I$ carries the full power of the bandpass noise.</li><li>Compare every answer with $(S/N)_b=P_R/(N_0W)$ at the same received power.</li></ul>'},
   {t:'rule', short:true},

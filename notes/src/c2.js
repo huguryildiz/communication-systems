@@ -1,6 +1,6 @@
-/* Course notes — Chapter 2, amplitude modulation.
+/* Course notes — Chapter 3, amplitude modulation.
 
-   Chapter 2 carries the teaching slides of Module 2 in their order, one h3 to
+   Chapter 3 carries the teaching slides of Module 3 in their order, one h3 to
    a slide, with the step each slide leaves out written back in. A slide split
    into parts is one h3 here, and a split worked example is one example. Every
    figure below is drawn from the same data as the slide figure it stands for;
@@ -117,7 +117,7 @@ function figDsbSpec(){
   a.span(fc-W, fc+W, 1.12, 'B_T=2W', {tex:true, color:C.h});
   return a.svg();
 }
-/* Example 2.1: the wave in time (f = 0) and its four impulses (f = 1) */
+/* Example 3.1: the wave in time (f = 0) and its four impulses (f = 1) */
 function figExDsb(f){
   if(f===0){
     const a = P.Axes(SZ({xr:[0,2],yr:[-12,12],xlabel:'t\\;(\\text{ms})',ylabel:'u(t)\\;(\\text{V})',xstep:0.5,ystep:5}));
@@ -136,7 +136,7 @@ function figExDsb(f){
   a.note(-10, 3.05, '-f_c', {tex:true, anchor:'middle', color:C.muted});
   return a.svg();
 }
-/* the square of the wave of Example 2.1 and its time average, 25 W */
+/* the square of the wave of Example 3.1 and its time average, 25 W */
 function figDsbPower(){
   const a = P.Axes(SZ({xr:[0,2],yr:[0,110],xlabel:'t\\;(\\text{ms})',ylabel:'u^2(t)\\;(\\text{V}^2)',xstep:0.5,ystep:25}));
   a.curve(t=>{ const u = 10*Math.cos(TAU*t)*Math.cos(TAU*10*t); return u*u; }, {color:C.in, width:1.6, n:3000});
@@ -279,7 +279,7 @@ function figIndex(){
   ax.note(2.03, 0.5, 'A_{\\min}', {tex:true, color:C.mid});
   return ax.svg();
 }
-/* Example 2.2: the lines of 3cos(19k) + 20cos(20k) + 3cos(21k) */
+/* Example 3.2: the lines of 3cos(19k) + 20cos(20k) + 3cos(21k) */
 function figExAm(){
   const ax = P.Axes(SZ({xr:[-25,25],yr:[0,12],xlabel:'f\\;(\\text{kHz})',ylabel:'U(f)',xticksOverride:[-20,-10,0,10,20],yticksOverride:[]}));
   [-20,20].forEach(x=>ax.impulse(x, 10, {color:C.mid, label:false}));
@@ -368,7 +368,7 @@ function figAnalytic(f){
   else ax.note(W+1, 1.6, '2|M(f)|\\,u_{-1}(f)', {tex:true, anchor:'start', color:C.mid});
   return ax.svg();
 }
-/* Example 2.3: the one USB line among the four DSB-SC lines (f = 0), the wave (1) */
+/* Example 3.3: the one USB line among the four DSB-SC lines (f = 0), the wave (1) */
 function figSsbTone(f){
   if(f===0){
     const ax = P.Axes(SZ({xr:[-14,14],yr:[0,1.3],xlabel:'f\\;(\\text{kHz})',ylabel:'U(f)',xticksOverride:[-12,-10,-8,0,8,10,12],yticksOverride:[]}));
@@ -459,7 +459,7 @@ function figVsbCond(){
   ax.note(VSB_FA, 1.24, 'f_a', {tex:true, anchor:'middle', color:C.muted, fs:13});
   return ax.svg();
 }
-/* Example 2.4: the six product lines and the filter that keeps |f| >= 4.7 kHz */
+/* Example 3.4: the six product lines and the filter that keeps |f| >= 4.7 kHz */
 function figExVsb(){
   const ax = P.Axes(SZ({xr:[4.1,5.9],yr:[0,0.42],xlabel:'f\\;(\\text{kHz})',ylabel:'U(f),\\;f>0',xticksOverride:[4.3,4.6,4.8,5,5.2,5.4,5.7],yticksOverride:[]}));
   [4.3,4.6,4.8,5.2,5.4,5.7].forEach(x=>ax.impulse(x, 0.25, {color:C.in, opacity: x >= 4.7 ? 1 : 0.2, label:false}));
@@ -468,7 +468,7 @@ function figExVsb(){
   ax.vline(5, {color:C.muted});
   return ax.svg();
 }
-/* Example 2.4 demodulated: the 200 Hz tone at 2, the others at 1 (green),
+/* Example 3.4 demodulated: the 200 Hz tone at 2, the others at 1 (green),
    over the message tones (faint) */
 function figExVsbOut(){
   const ax = P.Axes(SZ({xr:[0,0.9],yr:[0,2.5],xlabel:'f\\;(\\text{kHz})',ylabel:'\\text{line amplitude}',xticksOverride:[0.2,0.4,0.7],ystep:1}));
@@ -619,7 +619,7 @@ function figEnvRC(RC){
   ax.curve(t=>Math.abs(Y(t) - e(t)) > 0.15 ? Y(t) : NaN, {color:C.err, width:3, n:4000});
   return ax.svg();
 }
-/* Example 2.5 on a logarithmic RC axis: the limits, the window, the choice */
+/* Example 3.5 on a logarithmic RC axis: the limits, the window, the choice */
 function figExRC(){
   const L = Math.log10;
   const ax = P.Axes(SZ({h:300,xr:[-0.5,3.5],yr:[0.02,1],zeroAxes:false,xlabel:'RC\\;(\\mu\\text{s}),\\ \\text{log scale}',ylabel:'',
@@ -727,7 +727,7 @@ function figQcmRx(deg){
   ax.curve(t=>qcmM1(t)*Math.cos(phi) - qcmM2(t)*Math.sin(phi), {color:C.out, width:2.6, n:800});
   return ax.svg();
 }
-/* Example 2.6: one-sided line amplitudes of y_1 for phi = 0 (f = 0) and 15 deg (1) */
+/* Example 3.6: one-sided line amplitudes of y_1 for phi = 0 (f = 0) and 15 deg (1) */
 function figExQcm(f){
   const phi = f ? 15*Math.PI/180 : 0;
   const ax = P.Axes(SZ({xr:[0,4],yr:[-1,3.7],xlabel:'f\\;(\\text{kHz})',ylabel:'\\text{line amplitude of }y_1',xticksOverride:[1,2],yticksOverride:[]}));
@@ -805,7 +805,7 @@ function figImage(){
   ax.span(fc, fim, 1.32, '2f_{IF}', {tex:true, color:C.mid});
   return ax.svg();
 }
-/* Example 2.7: f_LO = f_c + 455 and the image f_c + 910 across the band, and
+/* Example 3.7: f_LO = f_c + 455 and the image f_c + 910 across the band, and
    the other choice f_c - 455 (dashed); the station at 1200 kHz marked */
 function figExSuperhet(){
   const ax = P.Axes(SZ({xr:[500,1650],yr:[0,2700],xlabel:'f_c\\;(\\text{kHz})',ylabel:'\\text{frequency (kHz)}',xticksOverride:[540,800,1000,1200,1600],ystep:500}));
@@ -859,8 +859,8 @@ function figAmFamily(f){
 
 window.C2 = [
 
-/* ================= CHAPTER 2 ================= */
-{t:'h1', num:'CHAPTER 2', text:'Amplitude modulation'},
+/* ================= CHAPTER 3 ================= */
+{t:'h1', num:'CHAPTER 3', text:'Amplitude modulation'},
 {t:'p', lead:true, text:'The message changes the amplitude of a sinusoidal carrier. The receiver moves it back to its own band.'},
 {t:'p', text:'Two results carry through the chapter. Multiplying by a carrier moves the message spectrum to $\\pm f_c$. Double-sideband AM needs a bandwidth of $2W$, and single-sideband AM needs only $W$.'},
 {t:'p', text:'Adding the carrier lets a diode and a capacitor recover the message. The price is power: for one tone at most a third of it carries the message.'},
@@ -869,15 +869,15 @@ window.C2 = [
  {svg:()=>figOpenRx(), cap:'The output of a simple detector, $y(t)=1+0.85\\,m(t)$ (green). It is the message (dashed), scaled and moved up by a constant.'}
 ]},
 
-/* ---------------------------------------------------------------- 2.1 */
-{t:'h2', num:'2.1', text:'Introduction to modulation'},
+/* ---------------------------------------------------------------- 3.1 */
+{t:'h2', num:'3.1', text:'Introduction to modulation'},
 
 {t:'h3', text:'The carrier'},
 {t:'p', text:'A radio channel passes only a band of frequencies far above the message. So the message rides on a <b>carrier</b>, a sinusoid at a high frequency $f_c$.'},
 {t:'eqbox', cap:'The carrier', tex:'c(t)=A_c\\cos(2\\pi f_ct+\\phi_c)',
  after:'A sinusoid has three parameters: the amplitude $A_c$, the frequency $f_c$ and the phase $\\phi_c$.'},
 {t:'p', text:'<b>Modulation</b> changes one of these parameters in step with the message $m(t)$. The receiver reads the change and rebuilds $m(t)$.'},
-{t:'box', kind:'def', hd:'Two families', html:'<b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This chapter treats the first. Chapter 3 treats the second.'},
+{t:'box', kind:'def', hd:'Two families', html:'<b>Amplitude modulation</b> changes $A_c$. <b>Angle modulation</b> changes $f_c$ or $\\phi_c$. This chapter treats the first. Chapter 4 treats the second.'},
 {t:'figrow', n:2, items:[
  {svg:()=>figCarrier(1), cap:'A $4$ kHz carrier with its amplitude changed by a message. The peaks of the wave follow the dashed curve.'},
  {svg:()=>figCarrier(2), cap:'The same carrier with its frequency changed by the message. The peaks stay at $\\pm1$, and the spacing of the cycles changes.'}
@@ -897,8 +897,8 @@ window.C2 = [
 {t:'fig', svg:()=>narrow(figShift(),60), cap:'A message spectrum of bandwidth $W=4$ kHz (dashed) and its two half copies at $\\pm f_c=\\pm20$ kHz.', short:'The modulation property moves a spectrum to $\\pm f_c$.'},
 {t:'p', text:'For example, a message occupies $|f|\\le5$ kHz and multiplies $\\cos(2\\pi f_ct)$ with $f_c=100$ kHz. The copy $\\tfrac12M(f-f_c)$ fills $f_c-5$ to $f_c+5$ kHz. So for $f>0$ the product occupies $95$ to $105$ kHz.'},
 
-/* ---------------------------------------------------------------- 2.2 */
-{t:'h2', num:'2.2', text:'Double-sideband suppressed-carrier AM'},
+/* ---------------------------------------------------------------- 3.2 */
+{t:'h2', num:'3.2', text:'Double-sideband suppressed-carrier AM'},
 
 {t:'h3', text:'The DSB-SC wave'},
 {t:'p', text:'The simplest AM wave is the message times the carrier. It is called <b>double-sideband suppressed-carrier</b> AM, or DSB-SC.'},
@@ -921,7 +921,7 @@ window.C2 = [
 {t:'fig', svg:()=>narrow(figDsbSpec(),60), cap:'The DSB-SC spectrum of a message with $W=5$ kHz at $f_c=20$ kHz. Each copy holds an upper and a lower sideband, and $B_T=2W$.', short:'The DSB-SC spectrum and its sidebands.'},
 {t:'p', text:'For example, a voice message of bandwidth $W=4$ kHz sent by DSB-SC needs $B_T=2W=2(4)=8$ kHz. Each of the two sidebands takes $W$.'},
 
-{t:'ex', hd:'Example 2.1 — DSB-SC with one tone', rows:[
+{t:'ex', hd:'Example 3.1 — DSB-SC with one tone', rows:[
  ['Given','$m(t)=2\\cos(2\\pi\\,1000\\,t)$, $A_c=5$ and $f_c=10$ kHz.'],
  ['Find','$u(t)$ as a sum of cosines, and its spectrum $U(f)$ with the weight of each impulse.'],
  ['Method','Put the values into $u(t)=A_cm(t)\\cos(2\\pi f_ct)$. Turn the product of two cosines into a sum. Then transform each cosine, which gives two impulses.'],
@@ -932,8 +932,8 @@ window.C2 = [
  ['Check','The band runs from $9$ to $11$ kHz, so $B_T=2$ kHz, which is $2W$ with $W=1$ kHz. Also $u(0)=\\int U(f)\\,\\mathrm{d}f=4(2.5)=10$, the value of $10\\cos0\\cos0$.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExDsb(0), cap:'Example 2.1: $u(t)=10\\cos(2\\pi\\,1000\\,t)\\cos(2\\pi\\,10^4t)$ in time. The dashed envelope is $\\pm10\\cos(2\\pi\\,1000\\,t)$.'},
- {svg:()=>figExDsb(1), cap:'Example 2.1: the spectrum $U(f)$, four impulses of weight $2.5$ at $\\pm9$ and $\\pm11$ kHz. No impulse sits at $\\pm f_c$ (dashed).'}
+ {svg:()=>figExDsb(0), cap:'Example 3.1: $u(t)=10\\cos(2\\pi\\,1000\\,t)\\cos(2\\pi\\,10^4t)$ in time. The dashed envelope is $\\pm10\\cos(2\\pi\\,1000\\,t)$.'},
+ {svg:()=>figExDsb(1), cap:'Example 3.1: the spectrum $U(f)$, four impulses of weight $2.5$ at $\\pm9$ and $\\pm11$ kHz. No impulse sits at $\\pm f_c$ (dashed).'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Draw no impulse at $f_c=10$ kHz. The product of two cosines holds only their sum and difference frequencies.'},
 
@@ -944,7 +944,7 @@ window.C2 = [
 {t:'p', text:'Split the average into two. The first part is the power of the message.'},
 {t:'eqbox', cap:'Step 2 · Split the average and drop the fast term', tex:'\\begin{aligned}P_u&=\\frac{A_c^2}{2}\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}m^2(t)\\,\\mathrm{d}t\\\\&\\quad+\\frac{A_c^2}{2}\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}m^2(t)\\cos(4\\pi f_ct)\\,\\mathrm{d}t\\\\&=\\frac{A_c^2}{2}P_m\\end{aligned}',
  after:'Here $P_m$ is the time average of $m^2(t)$. For $f_c\\gg W$, $m^2(t)$ is nearly constant over one period of $\\cos(4\\pi f_ct)$. So the second average is $0$.'},
-{t:'fig', svg:()=>narrow(figDsbPower(),60), cap:'The square of the wave of Example 2.1. There $P_m=2^2/2=2$, so $P_u=\\tfrac{25}{2}(2)=25$ W, the dashed line.', short:'The power of the DSB-SC wave of Example 2.1.'},
+{t:'fig', svg:()=>narrow(figDsbPower(),60), cap:'The square of the wave of Example 3.1. There $P_m=2^2/2=2$, so $P_u=\\tfrac{25}{2}(2)=25$ W, the dashed line.', short:'The power of the DSB-SC wave of Example 3.1.'},
 {t:'p', text:'For example, doubling the carrier amplitude $A_c$ multiplies $P_u=A_c^2P_m/2$ by $2^2=4$. That is $10\\log_{10}4=6.02$ dB more power.'},
 
 {t:'h3', text:'Coherent demodulation'},
@@ -964,7 +964,7 @@ window.C2 = [
 {t:'p', text:'The product identity of coherent demodulation holds at every instant, so $\\phi$ may change with time. Put $\\phi(t)$ into the coherent output.'},
 {t:'eqbox', cap:'Step 2 · Use the coherent output', tex:'\\begin{aligned}y(t)&=\\frac{A_c}{2}\\,m(t)\\cos\\phi(t)\\\\&=\\frac{A_c}{2}\\,m(t)\\cos(2\\pi\\,\\Delta f\\,t)\\end{aligned}',
  after:'The zeros of $\\cos(2\\pi\\Delta f\\,t)$ are $1/(2\\Delta f)$ apart. So the output fades to zero $2\\Delta f$ times a second.'},
-{t:'box', kind:'def', hd:'Pilot tone', html:'The transmitter adds a small carrier, the <b>pilot</b>, outside the message band. The receiver filters it out and uses it as its local carrier. A <b>phase-locked loop</b> needs no pilot. Chapter 3 treats it.'},
+{t:'box', kind:'def', hd:'Pilot tone', html:'The transmitter adds a small carrier, the <b>pilot</b>, outside the message band. The receiver filters it out and uses it as its local carrier. A <b>phase-locked loop</b> needs no pilot. Chapter 4 treats it.'},
 {t:'fig', svg:()=>narrow(figSync(1),60), cap:'The output for a $10$ Hz tone message when the local carrier is $\\Delta f=1$ Hz too high. The dashed curves are $\\pm\\cos(2\\pi\\Delta f\\,t)$.', short:'The output with a frequency error in the local carrier.'},
 {t:'p', text:'For example, with $\\Delta f=2$ Hz the factor $\\cos(2\\pi\\,2\\,t)$ has the period $0.5$ s. It is zero twice in each period, so the output fades $2\\cdot2=4$ times a second.'},
 
@@ -974,8 +974,8 @@ window.C2 = [
 ...gallery(GAL_DSB),
 {t:'box', kind:'warn', hd:'A carrier for the receiver', html:'A DSB-SC wave carries no carrier line. FM stereo sends a small pilot at half the carrier frequency, so the receiver can rebuild the carrier.'},
 
-/* ---------------------------------------------------------------- 2.3 */
-{t:'h2', num:'2.3', text:'Conventional AM'},
+/* ---------------------------------------------------------------- 3.3 */
+{t:'h2', num:'3.3', text:'Conventional AM'},
 
 {t:'h3', text:'The conventional AM wave'},
 {t:'p', text:'DSB-SC needs a coherent receiver. <b>Conventional AM</b> adds a large carrier to the DSB-SC wave, so that the envelope itself follows the message.'},
@@ -1044,7 +1044,7 @@ window.C2 = [
 {t:'fig', svg:()=>narrow(figIndex(),60), cap:'A tone at $a=0.5$. The envelope swings from $A_{\\min}=0.5A_c$ to $A_{\\max}=1.5A_c$.', short:'Reading the index from the envelope.'},
 {t:'p', text:'For example, a tone-modulated envelope runs between $4$ V and $12$ V. Then $a=(12-4)/(12+4)=8/16=0.5$, and $A_c=(12+4)/2=8$ V.'},
 
-{t:'ex', hd:'Example 2.2 — an AM wave written out', rows:[
+{t:'ex', hd:'Example 3.2 — an AM wave written out', rows:[
  ['Given','$u(t)=3\\cos(2\\pi\\,19\\,000\\,t)+20\\cos(2\\pi\\,20\\,000\\,t)+3\\cos(2\\pi\\,21\\,000\\,t)$.'],
  ['Find','The carrier $c(t)$, the message $m_n(t)$, the index $a$, and the ratio of the sideband power to the carrier power.'],
  ['Method','Pair the two outer cosines into a product with the carrier. Then factor out the carrier to reach the form $A_c[1+a\\,m_n(t)]\\cos(2\\pi f_ct)$. Each power is the power of a cosine.'],
@@ -1055,7 +1055,7 @@ window.C2 = [
  ['Solution','$c(t)=20\\cos(2\\pi\\,20\\,000\\,t)$, $m_n(t)=\\cos(2\\pi\\,1000\\,t)$, $a=0.3$, and $P_s/P_c=0.045$.'],
  ['Check','The two parts of the power are $A_c^2/2$ and $A_c^2a^2P_{m_n}/2$, so $P_s/P_c=a^2P_{m_n}$. Here $a^2P_{m_n}=0.09(0.5)=0.045$, the same ratio.']
 ]},
-{t:'fig', svg:()=>narrow(figExAm(),60), cap:'Example 2.2: the lines of $u(t)$. The carrier lines (violet) have the weight $10$ and the four side lines the weight $1.5$. A cosine of amplitude $A$ gives two lines of weight $A/2$.', short:'Example 2.2: the lines of an AM wave.'},
+{t:'fig', svg:()=>narrow(figExAm(),60), cap:'Example 3.2: the lines of $u(t)$. The carrier lines (violet) have the weight $10$ and the four side lines the weight $1.5$. A cosine of amplitude $A$ gives two lines of weight $A/2$.', short:'Example 3.2: the lines of an AM wave.'},
 {t:'box', kind:'err', hd:'Common error', html:'Take $a$ from the ratio of amplitudes $6/20$, not $3/20$. The two side cosines of amplitude $3$ come from one message cosine of amplitude $6$.'},
 
 {t:'h3', text:'Conventional AM around us'},
@@ -1064,8 +1064,8 @@ window.C2 = [
 ...gallery(GAL_AM),
 {t:'box', kind:'warn', hd:'Wasted power', html:'Most of the power sits in the carrier, which carries no information. The sideband share stays small for speech.'},
 
-/* ---------------------------------------------------------------- 2.4 */
-{t:'h2', num:'2.4', text:'Single-sideband AM'},
+/* ---------------------------------------------------------------- 3.4 */
+{t:'h2', num:'3.4', text:'Single-sideband AM'},
 
 {t:'h3', text:'One sideband is enough'},
 {t:'p', text:'A DSB-SC wave sends two sidebands, but one is enough. The reason is a property of the spectrum of every real message.'},
@@ -1103,7 +1103,7 @@ window.C2 = [
 {t:'p', text:'For example, a message occupies $|f|\\le5$ kHz. The factor $1+\\mathrm{sgn}(f)$ is $0$ for $f<0$. So the spectrum of $m(t)+j\\hat m(t)$ is nonzero only for $0<f\\le5$ kHz.'},
 {t:'p', text:'A second example: change the adder of the modulator so that it adds the lower branch. The output $A_cm\\cos(2\\pi f_ct)+A_c\\hat m\\sin(2\\pi f_ct)$ is the lower sideband.'},
 
-{t:'ex', hd:'Example 2.3 — SSB with one tone', rows:[
+{t:'ex', hd:'Example 3.3 — SSB with one tone', rows:[
  ['Given','$m(t)=\\cos(2\\pi f_mt)$ with $f_m=2$ kHz, $A_c=3$ and $f_c=10$ kHz.'],
  ['Find','The upper and the lower sideband waves, and the frequency of each.'],
  ['Method','Find $\\hat m(t)$ from its spectrum. Put it into $A_cm\\cos(2\\pi f_ct)\\mp A_c\\hat m\\sin(2\\pi f_ct)$, and join each pair of products with an angle identity.'],
@@ -1114,8 +1114,8 @@ window.C2 = [
  ['Check','Each wave has the power $3^2/2=4.5$ W. The signals $m(t)$ and $\\hat m(t)$ have the same power $P_m$, so an SSB wave has the power $A_c^2P_m=9(0.5)=4.5$ W.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figSsbTone(0), cap:'Example 2.3: the USB keeps one line at $12$ kHz where DSB-SC had four (faint). Its weight is $A_c/2$, twice a DSB-SC line.'},
- {svg:()=>figSsbTone(1), cap:'Example 2.3: the USB in time, one sinusoid at $12$ kHz with the constant envelope $A_c$ (dashed). The LSB at $8$ kHz has the same envelope.'}
+ {svg:()=>figSsbTone(0), cap:'Example 3.3: the USB keeps one line at $12$ kHz where DSB-SC had four (faint). Its weight is $A_c/2$, twice a DSB-SC line.'},
+ {svg:()=>figSsbTone(1), cap:'Example 3.3: the USB in time, one sinusoid at $12$ kHz with the constant envelope $A_c$ (dashed). The LSB at $8$ kHz has the same envelope.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Do not look for the message in the envelope. One-tone SSB has the constant envelope $A_c=3$. The message is in the frequency offset $f_m$.'},
 
@@ -1145,8 +1145,8 @@ window.C2 = [
 ...gallery(GAL_SSB),
 {t:'box', kind:'warn', hd:'Tuning', html:'A small error in the local carrier shifts the voice in frequency. The receiver needs a pilot or careful tuning.'},
 
-/* ---------------------------------------------------------------- 2.5 */
-{t:'h2', num:'2.5', text:'Vestigial-sideband AM'},
+/* ---------------------------------------------------------------- 3.5 */
+{t:'h2', num:'3.5', text:'Vestigial-sideband AM'},
 
 {t:'h3', text:'The VSB wave'},
 {t:'p', text:'An SSB filter must cut from full gain to zero exactly at $f_c$. No real filter does that, and a message such as video has strong content near $0$ Hz.'},
@@ -1177,7 +1177,7 @@ window.C2 = [
 {t:'p', text:'For example, take $f_c=20$ kHz and $W=5$ kHz. The term $M(f-2f_c)$ is $M(f)$ moved to $2f_c=40$ kHz, so it fills $35$ to $45$ kHz. The lowpass filter removes it.'},
 {t:'p', text:'A second example: a filter passes the upper band with gain $1$ and has $H(f_c)=0.3$. At $f=0$ the sum is $H(-f_c)+H(f_c)=0.6$, against $1$ elsewhere. So the low frequencies come out at $0.6$ of their proper gain.'},
 
-{t:'ex', hd:'Example 2.4 — a filter after a product modulator', rows:[
+{t:'ex', hd:'Example 3.4 — a filter after a product modulator', rows:[
  ['Given','$m(t)=\\cos(2\\pi\\,200\\,t)+\\cos(2\\pi\\,400\\,t)+\\cos(2\\pi\\,700\\,t)$ multiplies $\\cos(2\\pi\\,5000\\,t)$. An ideal filter then passes $|f|\\ge4.7$ kHz. The receiver multiplies by $4\\cos(2\\pi f_ct)$ and lowpass filters.'],
  ['Find','The kind of AM, the number of output lines for $f>0$, and the demodulated message.'],
  ['Method','Expand the product into lines, one in each sideband for each tone. Keep the lines the filter passes. Then demodulate each line and add the lines of each tone.'],
@@ -1190,8 +1190,8 @@ window.C2 = [
  ['Check','At $200$ Hz both $4.8$ and $5.2$ kHz pass, so $H(f-f_c)+H(f+f_c)=2$. At $400$ Hz only $5.4$ kHz passes, so the sum is $1$. The sum is not constant, so the VSB condition fails.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExVsb(), cap:'Example 2.4: the six product lines for $f>0$, each of weight $\\tfrac14$. The filter keeps $|f|\\ge4.7$ kHz (amber box), so the faint lines at $4.3$ and $4.6$ kHz are removed.'},
- {svg:()=>figExVsbOut(), cap:'Example 2.4: the demodulated output (green) over the message tones (faint, amplitude $1$). The $200$ Hz tone comes out twice as strong as the others.'}
+ {svg:()=>figExVsb(), cap:'Example 3.4: the six product lines for $f>0$, each of weight $\\tfrac14$. The filter keeps $|f|\\ge4.7$ kHz (amber box), so the faint lines at $4.3$ and $4.6$ kHz are removed.'},
+ {svg:()=>figExVsbOut(), cap:'Example 3.4: the demodulated output (green) over the message tones (faint, amplitude $1$). The $200$ Hz tone comes out twice as strong as the others.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Do not call this SSB. One lower line survives, so it is VSB. This sharp filter breaks the VSB condition, so the $200$ Hz tone comes out at amplitude $2$ and the others at $1$.'},
 
@@ -1201,8 +1201,8 @@ window.C2 = [
 ...gallery(GAL_VSB),
 {t:'box', kind:'warn', hd:'Odd symmetry', html:'The filter must pass $\\tfrac12$ at $f_c$ and be odd about that point over the vestige. Otherwise the low frequencies come out with the wrong gain.'},
 
-/* ---------------------------------------------------------------- 2.6 */
-{t:'h2', num:'2.6', text:'Modulators and demodulators'},
+/* ---------------------------------------------------------------- 3.6 */
+{t:'h2', num:'3.6', text:'Modulators and demodulators'},
 
 {t:'h3', text:'The power-law modulator'},
 {t:'p', text:'The product of message and carrier needs a circuit. A <b>nonlinear</b> device, whose output is not proportional to its input, can form it.'},
@@ -1277,7 +1277,7 @@ window.C2 = [
 ]},
 {t:'p', text:'For example, an AM wave with $f_c=500$ kHz and $W=4$ kHz has the limits $1/f_c=2\\,\\mu$s and $1/W=250\\,\\mu$s. Of $1\\,\\mu$s, $20\\,\\mu$s and $1$ ms, only $20\\,\\mu$s lies well inside both.'},
 
-{t:'ex', hd:'Example 2.5 — choosing a detector RC', rows:[
+{t:'ex', hd:'Example 3.5 — choosing a detector RC', rows:[
  ['Given','An AM receiver detects a wave with $f_c=800$ kHz and audio up to $W=4$ kHz. The capacitor is $C=10$ nF.'],
  ['Find','A time constant $RC$ and the resistor $R$.'],
  ['Method','Compute the two limits $1/f_c$ and $1/W$. Read $\\ll$ as a factor of at least ten, which gives a window. Choose $RC$ near the middle of the window in ratio, then divide by $C$.'],
@@ -1288,7 +1288,7 @@ window.C2 = [
  ['Solution','$RC=20\\,\\mu$s and $R=2\\,\\text{k}\\Omega$.'],
  ['Check','$20\\,\\mu$s is $16$ times $1/f_c$ and $1/12.5$ of $1/W$. So both conditions hold by more than a factor of ten.']
 ]},
-{t:'fig', svg:()=>narrow(figExRC(),60), cap:'Example 2.5 on a logarithmic $RC$ axis. The dashed lines are the limits $1/f_c$ and $1/W$, the green box is the window, and the dot is the chosen $RC=20\\,\\mu$s.', short:'Example 2.5: the window for the detector time constant.'},
+{t:'fig', svg:()=>narrow(figExRC(),60), cap:'Example 3.5 on a logarithmic $RC$ axis. The dashed lines are the limits $1/f_c$ and $1/W$, the green box is the window, and the dot is the chosen $RC=20\\,\\mu$s.', short:'Example 3.5: the window for the detector time constant.'},
 {t:'box', kind:'err', hd:'Common error', html:'Do not take $RC$ halfway between the limits, about $126\\,\\mu$s. The limits differ by a factor of $200$, so judge a value by ratios, not by differences.'},
 
 {t:'h3', text:'Demodulating each kind of AM'},
@@ -1304,8 +1304,8 @@ window.C2 = [
 ...gallery(GAL_MOD),
 {t:'box', kind:'warn', hd:'Leftover terms', html:'Every nonlinear modulator also makes terms near $0$, $2f_c$ or $3f_c$. The filter after it must remove them.'},
 
-/* ---------------------------------------------------------------- 2.7 */
-{t:'h2', num:'2.7', text:'Multiplexing'},
+/* ---------------------------------------------------------------- 3.7 */
+{t:'h2', num:'3.7', text:'Multiplexing'},
 
 {t:'h3', text:'Frequency-division multiplexing'},
 {t:'p', text:'<b>Multiplexing</b> sends many messages over one channel. <b>Frequency-division multiplexing</b> (FDM) gives each of $K$ messages of bandwidth $W$ its own carrier.'},
@@ -1339,7 +1339,7 @@ window.C2 = [
 {t:'fig', svg:()=>narrow(figQcmRx(20),60), cap:'The output $y_1(t)$ (green) for $A_c=2$ and a phase error $\\phi=20^\\circ$. The dashed curve is $m_1(t)$, and the red curve is the crosstalk from $m_2(t)$.', short:'Crosstalk in a QCM receiver with a phase error.'},
 {t:'p', text:'For example, take $\\phi=10^\\circ$ and two messages of equal power. The power ratio is $\\tan^2\\phi$, and $10\\log_{10}(\\tan^210^\\circ)=20\\log_{10}0.176=-15.1$ dB.'},
 
-{t:'ex', hd:'Example 2.6 — crosstalk in QCM', rows:[
+{t:'ex', hd:'Example 3.6 — crosstalk in QCM', rows:[
  ['Given','A QCM wave has $A_c=2$, $m_1(t)=3\\cos(2\\pi\\,1000\\,t)$ and $m_2(t)=2\\cos(2\\pi\\,3000\\,t)$. The receiver for $m_1$ multiplies by $\\cos(2\\pi f_ct+\\phi)$ with $\\phi=15^\\circ$ and lowpass filters.'],
  ['Find','The output $y_1(t)$ and the crosstalk ratio in decibels.'],
  ['Method','Use the output of a QCM receiver with a phase error. Put in the values, then compare the amplitudes of the two tones.'],
@@ -1351,8 +1351,8 @@ window.C2 = [
  ['Check','The ratio is $(2\\sin\\phi)/(3\\cos\\phi)=(2/3)\\tan\\phi$. With $\\tan15^\\circ=0.268$ it is $0.667(0.268)=0.179$, the same ratio.']
 ]},
 {t:'figrow', n:2, items:[
- {svg:()=>figExQcm(0), cap:'Example 2.6: the lines of $y_1(t)$ with no phase error. Only the $1$ kHz tone of $m_1(t)$ comes out, at amplitude $3$.'},
- {svg:()=>figExQcm(1), cap:'Example 2.6: the lines of $y_1(t)$ at $\\phi=15^\\circ$. The wanted line drops to $2.90$, and the red line is crosstalk from $m_2(t)$.'}
+ {svg:()=>figExQcm(0), cap:'Example 3.6: the lines of $y_1(t)$ with no phase error. Only the $1$ kHz tone of $m_1(t)$ comes out, at amplitude $3$.'},
+ {svg:()=>figExQcm(1), cap:'Example 3.6: the lines of $y_1(t)$ at $\\phi=15^\\circ$. The wanted line drops to $2.90$, and the red line is crosstalk from $m_2(t)$.'}
 ]},
 {t:'box', kind:'err', hd:'Common error', html:'Do not use $\\tan\\phi$ alone as the crosstalk ratio. That holds only for equal amplitudes. Here the ratio is $(2/3)\\tan\\phi$.'},
 
@@ -1362,8 +1362,8 @@ window.C2 = [
 ...gallery(GAL_MUX),
 {t:'box', kind:'warn', hd:'Carrier phase', html:'A QCM receiver needs the carrier phase. A phase error mixes the two signals, and a colour screen then shows the wrong hue.'},
 
-/* ---------------------------------------------------------------- 2.8 */
-{t:'h2', num:'2.8', text:'AM radio broadcasting'},
+/* ---------------------------------------------------------------- 3.8 */
+{t:'h2', num:'3.8', text:'AM radio broadcasting'},
 
 {t:'h3', text:'The superheterodyne receiver'},
 {t:'p', text:'A radio receiver must pick one station out of many. The <b>superheterodyne</b> receiver first moves the chosen station to one fixed frequency.'},
@@ -1387,7 +1387,7 @@ window.C2 = [
 {t:'fig', svg:()=>narrow(figImage(),60), cap:'A receiver tuned to $1000$ kHz. The IF filter sits at $455$ kHz and the RF filter around the station. The oscillator is at $1455$ kHz and the image at $1910$ kHz, and widths are not to scale.', short:'The image frequency of a superheterodyne receiver.'},
 {t:'p', text:'For example, a receiver tuned to $700$ kHz with $f_{IF}=455$ kHz has its image at $f_c\'=f_c+2f_{IF}=700+910=1610$ kHz. A station at $1610$ kHz would reach the IF together with the wanted one.'},
 
-{t:'ex', hd:'Example 2.7 — planning a receiver', rows:[
+{t:'ex', hd:'Example 3.7 — planning a receiver', rows:[
  ['Given','An AM receiver with $f_{IF}=455$ kHz covers $540$ to $1600$ kHz and is tuned to $1200$ kHz.'],
  ['Find','The oscillator frequency, the image, the RF bandwidth the design rule allows, and the range the oscillator must cover.'],
  ['Method','Put the oscillator $f_{IF}$ above the station. The image is $f_{IF}$ above the oscillator, and the RF filter must stop it. Then compare the two possible oscillator ranges.'],
@@ -1399,7 +1399,7 @@ window.C2 = [
  ['Solution','$f_{LO}=1655$ kHz, the image is at $2110$ kHz and $B_{RF}<910$ kHz. The oscillator spans $995$ to $2055$ kHz, a ratio of $2.07$.'],
  ['Check','$|1200-1655|=455$ and $|2110-1655|=455$ kHz, so both stations land at the IF.']
 ]},
-{t:'fig', svg:()=>narrow(figExSuperhet(),60), cap:'Example 2.7: the oscillator $f_c+455$ kHz (violet), the image $f_c+910$ kHz (red) and the other choice $f_c-455$ kHz (dashed) across the band. The dots mark the station at $1200$ kHz.', short:'Example 2.7: the oscillator and the image across the band.'},
+{t:'fig', svg:()=>narrow(figExSuperhet(),60), cap:'Example 3.7: the oscillator $f_c+455$ kHz (violet), the image $f_c+910$ kHz (red) and the other choice $f_c-455$ kHz (dashed) across the band. The dots mark the station at $1200$ kHz.', short:'Example 3.7: the oscillator and the image across the band.'},
 {t:'box', kind:'err', hd:'Common error', html:'Do not place the oscillator below the station, at $f_{LO}=f_c-455$ kHz. It must then run from $85$ to $1145$ kHz, a ratio of $13.5$ that one tuning capacitor cannot cover.'},
 
 {t:'h3', text:'Radio receivers around us'},
@@ -1408,8 +1408,8 @@ window.C2 = [
 ...gallery(GAL_RADIO),
 {t:'box', kind:'warn', hd:'Image', html:'A strong station at the image frequency comes through the IF filter as if it were the wanted one. Only the RF filter can stop it.'},
 
-/* ---------------------------------------------------------------- 2.9 */
-{t:'h2', num:'2.9', text:'Summary'},
+/* ---------------------------------------------------------------- 3.9 */
+{t:'h2', num:'3.9', text:'Summary'},
 
 {t:'h3', text:'The AM family'},
 {t:'p', text:'One message with $W=5$ kHz can be sent on a carrier at $f_c=20$ kHz in four ways.'},
@@ -1440,7 +1440,7 @@ window.C2 = [
 {t:'q', n:'6', text:'Image frequency. With $f_{IF}=455$ kHz, where is the image of a receiver tuned to $1500$ kHz?', ans:'$2410$ kHz. $f_c\'=f_c+2f_{IF}=1500+910=2410$ kHz.'},
 
 {t:'h3', text:'Summary of results'},
-{t:'table', cap:'Summary of Chapter 2: amplitude modulation.', head:['Question','Result','Anchor'], rows:[
+{t:'table', cap:'Summary of Chapter 3: amplitude modulation.', head:['Question','Result','Anchor'], rows:[
  ['What does multiplying by $\\cos(2\\pi f_ct)$ do to a spectrum?','It moves it to $\\pm f_c$ with half the height: $m(t)\\cos(2\\pi f_ct)\\leftrightarrow\\tfrac12M(f-f_c)+\\tfrac12M(f+f_c)$.','PS CH2.3.2, 3.2.1'],
  ['What are the bandwidth and power of DSB-SC?','$B_T=2W$ and $P_u=A_c^2P_m/2$, for a message of power $P_m$.','PS CH3.2.1'],
  ['What does a phase error do to DSB-SC demodulation?','The output is $\\tfrac{A_c}{2}m(t)\\cos\\phi$. At $\\phi=90^\\circ$ it vanishes.','PS CH3.2.1'],
@@ -1454,7 +1454,7 @@ window.C2 = [
  ['What does a phase error do in QCM?','$y_1=\\tfrac{A_c}{2}[m_1\\cos\\phi-m_2\\sin\\phi]$: the other message leaks in as crosstalk.','PS CH3.4.2'],
  ['Where are the oscillator and the image of a superheterodyne?','$f_{LO}=f_c+f_{IF}$ and $f_c\'=f_c+2f_{IF}$. The RF filter needs $B_{RF}<2f_{IF}$.','PS CH3.5']
 ]},
-{t:'box', kind:'ok', hd:'Method', html:'Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 3 changes the phase or the frequency of the carrier instead.'},
+{t:'box', kind:'ok', hd:'Method', html:'Write the wave, transform it term by term, and read the bandwidth off the spectrum. Find the power from the time average. Check what the receiver needs: a carrier in phase, or only the envelope. Chapter 4 changes the phase or the frequency of the carrier instead.'},
 
 {t:'h3', text:'Projects to try'},
 {t:'p', text:'Four optional projects use the chapter on recorded and computed signals. Each gives an aim, what it practises, a few steps and what to look for.'},

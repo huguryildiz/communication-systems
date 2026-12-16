@@ -1,6 +1,6 @@
-# Section 1.3 (second part): the thirteen properties of the transform, each derived, each with a figure
+# Section 2.3 (second part): the thirteen properties of the transform, each derived, each with a figure
 part(5)
-S = '1.3 · Fourier transform'
+S = '2.3 · Fourier transform'
 
 PROPS = [
  ('1', 'Linearity', '$ax_1(t)+bx_2(t)\\leftrightarrow aX_1(f)+bX_2(f)$'),
@@ -108,7 +108,7 @@ prop('Convolution',
 slide(S, 'An LTI system in frequency',
  cols(p('An LTI system is a convolution with $h(t)$. By the convolution property it is a product in frequency.')
       + eq(r'y(t)=x(t)*h(t)\quad\Longrightarrow\quad Y(f)=X(f)\,H(f)', 'filtering is multiplication by $H(f)$, the transform of $h(t)$', size=36)
-      + p('A frequency where $H(f)=0$ is missing from the output. This is why filters are described in frequency (Section 1.4).')
+      + p('A frequency where $H(f)=0$ is missing from the output. This is why filters are described in frequency (Section 2.4).')
       + p('<b>Example.</b> $X(f)$ fills $|f|<1$ kHz and $H(f)=\\Pi(f/1000)$, $f$ in Hz. $\\Pi(f/1000)$ is zero for $|f|>500$ Hz, so $Y(f)=X(f)H(f)$ fills $\\R{|f|<500\\ \\text{Hz}}$.', 'tx sm f')
       + box('Same result, two domains', '<p>In time: a convolution integral for every $t$. In frequency: one product for every $f$. The second is usually easier.</p>', 'green', f=True),
       fig('ltiF', 780, 560, 'Before: a $1$ ms pulse and its spectrum, with an ideal lowpass $H(f)$ of cutoff $1.5$ kHz (dashed, gain $1$, drawn to fit). After: $Y(f)=X(f)H(f)$ and the output $y(t)$, its corners rounded.'),
@@ -118,7 +118,7 @@ slide(S, 'An LTI system in frequency',
 prop('Integration',
  p('Integrating a signal divides its spectrum by $j2\\pi f$, and half its area, $X(0)/2$, becomes an impulse at $f=0$.')
  + step(1, r'\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau=\int_{-\infty}^{\infty}x(\tau)\,u(t-\tau)\,\mathrm{d}\tau=x(t)*u(t)', '$u(t-\\tau)=1$ for $\\tau\\le t$ and $0$ after.', size=28, mt=2)
- + step(2, r'u(t)=\tfrac12+\tfrac12\operatorname{sgn}(t),\ t\neq0\ \leftrightarrow\ \tfrac12\delta(f)+\frac{1}{j2\pi f}', 'Linearity, $1\\leftrightarrow\\delta(f)$ (duality), and $\\operatorname{sgn}(t)\\leftrightarrow1/(j\\pi f)$ (Example 1.5).', size=28)
+ + step(2, r'u(t)=\tfrac12+\tfrac12\operatorname{sgn}(t),\ t\neq0\ \leftrightarrow\ \tfrac12\delta(f)+\frac{1}{j2\pi f}', 'Linearity, $1\\leftrightarrow\\delta(f)$ (duality), and $\\operatorname{sgn}(t)\\leftrightarrow1/(j\\pi f)$ (Example 2.5).', size=28)
  + step(3, r'X(f)\Big[\tfrac12\delta(f)+\frac{1}{j2\pi f}\Big]=\R{\frac{X(f)}{j2\pi f}+\frac{X(0)}{2}\delta(f)}', 'Convolution property; then $X(f)\\,\\delta(f)=X(0)\\,\\delta(f)$, since the impulse is zero for $f\\neq0$.', size=28)
  + p('<b>Example.</b> $\\int_{-\\infty}^t\\Pi(\\tau)\\,\\mathrm{d}\\tau$ has $\\frac{\\operatorname{sinc}(f)}{j2\\pi f}+\\R{\\tfrac12\\delta(f)}$: the final value $1$ of the ramp is $X(0)=1$.', 'tx sm f', style='margin-top:6px'),
  'pInt', 'Before: $\\Pi(t)$ and $|\\operatorname{sinc}(f)|$. After: its running integral, a ramp from $0$ to $1$, and $|\\operatorname{sinc}(f)/(2\\pi f)|$ with an impulse of weight $\\tfrac12$ at $f=0$.',
@@ -128,12 +128,12 @@ prop('Multiplication',
  p('Multiplication in time is convolution in frequency. Write $x_2$ as its inverse transform, with $\\nu$ as the frequency variable, and swap the order.')
  + eq(r'x_1(t)\,x_2(t)\;\leftrightarrow\;X_1(f)*X_2(f)', size=34)
  + step(1, r'\begin{aligned}\mathcal{F}[x_1x_2]&=\int x_1(t)\Big[\int X_2(\nu)\,e^{j2\pi\nu t}\,\mathrm{d}\nu\Big]e^{-j2\pi ft}\,\mathrm{d}t\\&=\int X_2(\nu)\Big[\int x_1(t)\,e^{-j2\pi(f-\nu)t}\,\mathrm{d}t\Big]\mathrm{d}\nu\\&=\int X_2(\nu)\,X_1(f-\nu)\,\mathrm{d}\nu\end{aligned}', 'All integrals run over $(-\\infty,\\infty)$. The inner integral is the definition of $X_1$ at $f-\\nu$; the result is $X_1*X_2$.', size=25, mt=2)
- + step(2, r'\begin{aligned}x(t)\cos(2\pi f_ct)&\leftrightarrow X(f)*\big[\tfrac12\delta(f-f_c)+\tfrac12\delta(f+f_c)\big]\\&=\R{\tfrac12X(f-f_c)+\tfrac12X(f+f_c)}\end{aligned}', 'By $1\\leftrightarrow\\delta(f)$ and the frequency shift, a cosine transforms to two impulses of weight $\\tfrac12$; convolving with $\\delta(f-f_c)$ moves $X(f)$ to $f_c$. This is the modulation property of Chapter 2.', size=25),
+ + step(2, r'\begin{aligned}x(t)\cos(2\pi f_ct)&\leftrightarrow X(f)*\big[\tfrac12\delta(f-f_c)+\tfrac12\delta(f+f_c)\big]\\&=\R{\tfrac12X(f-f_c)+\tfrac12X(f+f_c)}\end{aligned}', 'By $1\\leftrightarrow\\delta(f)$ and the frequency shift, a cosine transforms to two impulses of weight $\\tfrac12$; convolving with $\\delta(f-f_c)$ moves $X(f)$ to $f_c$. This is the modulation property of Chapter 3.', size=25),
  'pMult', 'Before: $\\Pi(t)$ and $\\operatorname{sinc}(f)$. After: $\\Pi(t)\\cos(2\\pi5t)$ and two half-height copies at $\\pm5$ kHz. $t$ in ms, $f$ in kHz.',
  'PS 2.3.2. Here sinc(x) = sin(πx)/(πx).')
 
 prop("Rayleigh's theorem",
- p('For a signal of finite energy, the energy can be read from its spectrum. Section 1.5 builds on this.')
+ p('For a signal of finite energy, the energy can be read from its spectrum. Section 2.5 builds on this.')
  + eq(r'\int_{-\infty}^{\infty}|x(t)|^2\,\mathrm{d}t=\int_{-\infty}^{\infty}|X(f)|^2\,\mathrm{d}f', size=34)
  + step(1, r'\int_{-\infty}^{\infty}x(t)\,x^*(t)\,\mathrm{d}t=\int_{-\infty}^{\infty}x(t)\Big[\int_{-\infty}^{\infty}X^*(f)\,e^{-j2\pi ft}\,\mathrm{d}f\Big]\mathrm{d}t', 'Write $|x|^2=x\\,x^*$, and $x^*$ as the conjugate of the inverse transform.', size=28, mt=4)
  + step(2, r'\begin{aligned}&=\int_{-\infty}^{\infty}X^*(f)\Big[\int_{-\infty}^{\infty}x(t)\,e^{-j2\pi ft}\,\mathrm{d}t\Big]\mathrm{d}f\\&=\int_{-\infty}^{\infty}X^*(f)\,X(f)\,\mathrm{d}f=\R{\int_{-\infty}^{\infty}|X(f)|^2\,\mathrm{d}f}\end{aligned}', 'Swap the order: the inner integral is $X(f)$.', size=27)
