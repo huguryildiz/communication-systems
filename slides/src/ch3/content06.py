@@ -1,4 +1,4 @@
-# Section 3.6: summary (the angle-modulation chains, AM and FM compared, quick check, results, projects)
+# Section 3.6: summary (the angle-modulation chains, AM and FM compared, results)
 part(6)
 S = '3.6 · Summary'
 opener('3.6', 'Summary', 'Each scheme from message to receiver, AM and FM compared, six quick predictions, and the results the next chapters use.', ['PS 4.1', 'PS 4.2', 'PS 4.3', 'PS 4.4'])
@@ -53,18 +53,6 @@ slide(S, 'AM and FM compared',
         box('Example', '<p>A channel changes the amplitude slowly by up to $\\pm30\\,\\%$. Wideband FM with a limiter removes the change; an envelope detector passes the change to the AM output.</p>', f=True), gap=40, align='start'),
  aside='Summary: AM, narrowband FM and wideband FM by one tone.')
 
-QK = [
- ('Modulation index', 'FM by $m(t)=\\cos(2\\pi\\,1000\\,t)$ with $k_f=4$ kHz per unit of $m$. The index: $0.25$, $4$ or $4000$?', '$4$: $\\beta=k_f\\max|m|/f_m=4000/1000$.'),
- ('Carson bandwidth', 'FM by a tone with $\\beta=3$ and $f_m=10$ kHz occupies about: $60$, $80$ or $160$ kHz?', '$80$ kHz: $B_c=2(\\beta+1)f_m=2\\cdot4\\cdot10$.'),
- ('Zero carrier', 'As $\\beta$ grows from $0$, the carrier line of tone FM first vanishes at: $\\beta=1$, $2.405$ or $3.83$?', '$2.405$: the carrier line is $A_cJ_0(\\beta)$, and $J_0$ first vanishes there.'),
- ('Frequency multiplier', 'FM with $\\Delta f_{\\max}=2$ kHz passes a $\\times8$ multiplier. The new deviation: $2$, $8$ or $16$ kHz?', '$16$ kHz: the whole angle is multiplied by $8$.'),
- ('FM power', 'An FM wave of amplitude $10$ V with $\\beta=5$ drives $1\\ \\Omega$. Its power: $25$, $50$ or $100$ W?', '$50$ W: $P_s=A_c^2/2$ for every $\\beta$.'),
- ('Image frequency', '$f_{IF}=10.7$ MHz, oscillator above, tuned to $90.1$ MHz. The image: $79.4$, $100.8$ or $111.5$ MHz?', '$111.5$ MHz: $f_c+2f_{IF}=90.1+21.4$.')]
-slide(S, 'Quick check',
- p('Predict each answer first; no calculation on paper.', 'tx sm')
- + '<div class="qk">' + ''.join(card(h, f'<p>{q}</p><p class="a f">{a}</p>') for h, q, a in QK) + '</div>',
- aside='Six predictions on the chapter, before the summary.')
-
 RES = [
  ('PM and FM through $\\phi(t)$', 'PM: $\\phi=k_pm(t)$. FM: $\\phi=2\\pi k_f\\int_{-\\infty}^tm(\\tau)\\,\\mathrm{d}\\tau$, so $f_i=f_c+k_fm(t)$', 'PS 4.1'),
  ('FM and PM related', 'FM by $m$ is PM by $\\int m$; PM by $m$ is FM by $m\'$', 'PS 4.1'),
@@ -85,12 +73,3 @@ for k, (a, b) in enumerate([(0, 6), (6, 12)]):
      f'<table class="tbl2" style="font-size:25px"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr>{rows}</table>' + extra,
      aside='Summary of the results of Chapter 3, the same table as the chapter summary in the appendix of the notes.',
      sstyle='justify-content:flex-start;padding-top:8px')
-
-PJ = [
- ('An FM radio in software', 'Send a recording by wideband FM with $\\beta$ near $5$; multiply by a slow random gain; hard-limit, filter, differentiate and detect the envelope.', 'With the limiter the voice is clean however a positive gain moves; without it the gain changes come through as a loud flutter.'),
- ('Find the zeros of the carrier', 'Frequency-modulate a carrier with a $1$ kHz tone, raise the tone amplitude in small steps and record the carrier line from a long FFT; solve for $k_f$.', 'The carrier falls to nothing at separate values of $\\beta$, the zeros of $J_0$; the total power stays the same.'),
- ('A PLL demodulator', 'Build a first-order loop sample by sample; feed it tone FM; lower $K$ toward $f_m$; raise $\\Delta f_{\\max}$.', 'For $K\\gg f_m$ the output follows $m(t)$; near $K=f_m$ it shrinks and lags; too much deviation slips cycles, heard as clicks.'),
- ('A stereo decoder', 'Build $S$, $D$ and the composite with a $19$ kHz pilot from two recordings; decode with the doubled pilot; shift its phase.', 'With the right phase each channel holds one recording; as the phase error grows the other leaks in.')]
-slide(S, 'Projects to try',
- '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">' + ''.join(card(h, f'<p>{a}</p><p><b>Look for:</b> {b}</p>') for h, a, b in PJ) + '</div>',
- aside='Optional projects on recorded and computed signals; the full steps are on the course site.')

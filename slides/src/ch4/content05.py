@@ -36,9 +36,9 @@ example(S, 'Example 4.9: two samples of a Gaussian process', 'Example 4.9 · par
  aside='Example 4.9, part 2. Y ~ N(2, 10.94); the dashed curve leaves out the covariance term.')
 
 slide(S, 'Thermal noise',
- cols(p('The electrons in a resistor move at random with the heat. The voltage they make is <b>thermal noise</b>, and every receiver has it.')
-      + eq(r'S_n(f)=\frac{h|f|}{2\bigl(e^{h|f|/kT}-1\bigr)}', '$h=6.6\\times10^{-34}$ J s (Planck), $k=1.38\\times10^{-23}$ J/K, $T$ in kelvin', size=40)
-      + p('At room temperature and radio frequencies $h|f|$ is far smaller than $kT$. Use $e^x-1\\approx x$ for the small number $x=h|f|/kT$.')
+ cols(p('Electrons in a resistor move at random with the heat: <b>thermal noise</b>. Diodes and transistors add <b>shot noise</b>: charges arrive at random times.')
+      + eq(r'S_n(f)=\frac{h|f|}{2\bigl(e^{h|f|/kT}-1\bigr)}', '$h=6.6\\times10^{-34}$ J s (Planck), $k=1.38\\times10^{-23}$ J/K, $T$ in kelvin', size=34)
+      + p('At radio frequencies $x=h|f|/kT$ is very small, so $e^x-1\\approx x$.')
       + step(1, r'S_n(f)\approx\frac{h|f|}{2\,h|f|/kT}=\frac{kT}{2}', 'The limit for small $x$; the density is even in $f$.', mt=4, size=36)
       + box('The white model', '<p>$S_n(f)=\\dfrac{N_0}{2}$ with $N_0=kT$: the <b>two-sided</b> value. Writing $N_0$ where $N_0/2$ belongs is a $3$ dB error.</p>', 'green'),
       fig('thermal', 720, 340, 'The thermal noise spectrum at $T=300$ K, divided by its flat value $kT/2$. It drops to $90\\,\\%$ only at $1.3\\times10^{12}$ Hz.')

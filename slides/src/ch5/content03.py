@@ -6,6 +6,7 @@ opener('5.3', 'Noise in angle modulation', 'The noise turns the phase of the rec
 slide(S, 'The angle receiver with noise (1/2)',
  cols(p(r'An angle-modulated wave carries the message in its phase $\phi(t)$, with a fixed amplitude $A_c$. Its noise-limiting filter passes the Carson band $B_c=2(\beta+1)W$ (3.3).')
       + p(r'Write the filtered noise by its envelope $V_n=\sqrt{n_I^2+n_Q^2}$ and its phase $\Phi_n$: $n_I=V_n\cos\Phi_n$, $n_Q=V_n\sin\Phi_n$.', 'tx sm')
+      + p(r'For this Gaussian noise, $\Phi_n$ is uniform on $[0,2\pi)$ and $V_n$, independent of it at the same time, is <b>Rayleigh</b>: $f_{V_n}(v)=\frac{v}{P_n}e^{-v^2/2P_n}$, $v\ge0$.', 'tx sm')
       + step(1, r'r(t)=A_c\cos\bigl(2\pi f_ct+\phi\bigr)+V_n\cos\bigl(2\pi f_ct+\Phi_n\bigr)', 'The received signal is the sum of two phasors.', mt=4, size=30)
       + box('The limiter', r'<p>A limiter fixes the amplitude of $r(t)$ (3.5). With a strong carrier, the noise part along the carrier changes the length of the phasor and has no first-order effect on its phase. The detector reads the phase alone.</p>'),
       fig('angRx', 700, 200, r'The receiver: a filter of width $B_c$, a limiter, a discriminator ($\frac{1}{2\pi}\frac{\mathrm{d}}{\mathrm{d}t}$ for FM) and a lowpass filter of width $W$.')
@@ -155,3 +156,15 @@ tryit(S, 'Try it: noise in FM and PM',
   ('Transmitter power for an FM link', 'Example 5.4 in code', r'$B_c=100$ kHz; $(S/N)_b=36.2$ dB; FM $8.33$ W; PM $25.00$ W'),
   ('Noise at an FM discriminator', 'Simulates the discriminator noise', r'theory $P_{n_o}=833$ Hz$^2$; simulation within $5\%$')],
  aside='Laboratory and code pages of Section 5.3 on the course site.')
+
+slide(S, 'The capture effect in FM',
+ cols(p(r'Now a second FM station in the same band replaces the noise. The wanted wave has amplitude $A_1$ and phase $\phi_1$, the other one $A_2$ and $\phi_2$.')
+      + step(1, r'r(t)=A_1\cos\bigl(2\pi f_ct+\phi_1\bigr)+A_2\cos\bigl(2\pi f_ct+\phi_2\bigr)', 'Two phasors add, as for the carrier and the noise.', mt=4, size=30)
+      + step(2, r'\theta=\phi_1+\arctan\frac{\rho\sin\psi}{1+\rho\cos\psi},\qquad\rho=\frac{A_2}{A_1},\ \ \psi=\phi_2-\phi_1', 'The same right triangle as for the noise phasor. The limiter removes the amplitude.', size=30)
+      + step(3, r'\rho\ll1:\quad\theta\approx\phi_1+\rho\sin\psi', 'The weaker station only disturbs the phase slightly. The output follows the stronger message.', size=32),
+      box('Capture effect', r'<p>An FM receiver reproduces the <b>stronger</b> station and suppresses the weaker one. With $\rho>1$ the roles swap, and the output follows $\phi_2$.</p>', 'green')
+      + p(r'When the two are nearly equal, $\rho\approx1$, small changes of the amplitudes move the output from one station to the other, with strong distortion.')
+      + p(r'<b>Example.</b> $\rho=0.1$, a station $20$ dB weaker: the phase error is at most $\arcsin 0.1=0.100$ rad, or $5.7^\circ$.'),
+      '1fr', '620px', 48, 'start'),
+ aside='The capture effect, from the two-phasor picture of the noisy angle receiver.')
+

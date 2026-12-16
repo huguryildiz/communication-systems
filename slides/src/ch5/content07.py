@@ -1,4 +1,4 @@
-# Section 5.7: summary of Chapter 5 (chain, quick check, results, projects)
+# Section 5.7: summary of Chapter 5 (chain, results)
 part(7)
 S = '5.7 · Summary'
 opener('5.7', 'Summary of Chapter 5', 'One chain from the transmitter power to the output SNR, six quick predictions, and the results of the chapter.', ['PS 6.1', 'PS 6.2', 'PS 6.3', 'PS 6.4'])
@@ -15,18 +15,6 @@ slide(S, 'The SNR chain',
       fig('chain5', 700, 330, r'The channel divides $P_T$ by $L$. The receiver noise $N_0W$, with $N_0=kT_0F$, sets $(S/N)_b$. The demodulator multiplies it by the gain $g$ of the modulation.'),
       '1fr', '700px', 44),
  aside='The receiver noise density N_0 = kT_0 F is stated as the link between 5.6 and 5.1.')
-
-QK = [
- ('Baseband', r'$P_R=1\ \mu$W, $N_0=10^{-12}$ W/Hz, $W=10$ kHz. The baseband SNR is: $10$, $20$ or $30$ dB?', r'$20$ dB. $P_R/(N_0W)=10^{-6}/10^{-8}=100$.'),
- ('DSB-SC and SSB', r'Same received power, same noise. The SSB output SNR is: lower, the same or higher than DSB-SC?', r'The same. Both reach $P_R/(N_0W)$; SSB saves bandwidth, not power.'),
- ('AM efficiency', r'A tone by AM with $a=1$. The output SNR is below $(S/N)_b$ by: $3.0$, $4.8$ or $6.0$ dB?', r'$4.8$ dB. $\eta=0.5/1.5=\tfrac13$.'),
- ('FM gain', r'A tone by FM with $\beta_f=3$, above threshold. The gain over baseband is: $6.5$, $9.5$ or $11.3$ dB?', r'$11.3$ dB. $3\times9\times0.5=13.5$.'),
- ('Threshold', r'An FM link uses $\beta=4$. Its threshold $(S/N)_{b,\text{th}}$ is: $13$, $20$ or $26$ dB?', r'$20$ dB. $20(4+1)=100$.'),
- ('Friis', r'$F_1=2$, $G_1=100$, $F_2=11$. The cascade has $F$: $2.1$, $3$ or $13$?', r'$2.1$. $F=2+(11-1)/100$.')]
-slide(S, 'Quick check',
- p('Predict each answer first; no calculation on paper.', 'tx sm')
- + '<div class="qk">' + ''.join(card(h, f'<p>{q}</p><p class="a f">{a}</p>') for h, q, a in QK) + '</div>',
- aside='Six predictions on the whole chapter, before the summary.')
 
 ROWS = [
  ('Baseband SNR', r'$(S/N)_b=P_R/(N_0W)$; every system is compared with it at the same $P_R$.', 'PS 6.1.1'),
@@ -48,13 +36,3 @@ for t, rows in (('Summary of results (1/2)', ROWS), ('Summary of results (2/2)',
           + (box('Method', r'<p>Find $P_R$ from $P_T$ and the loss, and $(S/N)_b$ from $N_0W$ and the noise figure. Multiply by the gain of the modulation. For FM, check the threshold first.</p>', 'green', style='margin-top:18px') if rows is ROWS2 else ''),
           aside='Summary of the results of Chapter 5, the same table as the chapter summary in the appendix of the notes.',
           sstyle='justify-content:flex-start;padding-top:16px')
-
-PROJ = [
- ('Listen to FM noise', r'Tune an FM radio to a weak station and weaken it further. Note where smooth hiss turns into clicks, and how much hiss the treble control removes. <b>Look for:</b> the hiss grows slowly, then clicks appear all at once: the threshold.'),
- ('The AM threshold in software', r'Modulate a tone by AM, add independent $n_I$ and $n_Q$ samples, take the envelope, remove its mean, fit the message and measure the SNR for many $(S/N)_b$. <b>Look for:</b> agreement with $\eta(S/N)_b$ at high SNR, and a sudden fall below it.'),
- ('FM with and without de-emphasis', r'Add noise to a strong unmodulated carrier, differentiate its unwrapped phase, fit the output PSD with $cf^2$, then pass it through $1/(1+jf/f_0)$ and measure both noise powers over $|f|<W$. <b>Look for:</b> the measured noise ratio follows the de-emphasis formula.'),
- ('A link budget', r'Take a satellite downlink or a long cable. Add the losses in dB, find $N_0W$ from $N_0=kT_0F$, and the margin above what the modulation needs. <b>Look for:</b> every product becomes a sum in dB.')]
-slide(S, 'Projects to try',
- '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 34px">' + ''.join(card(h, f'<p>{b}</p>') for h, b in PROJ) + '</div>',
- aside='Four optional projects that use the chapter on real and computed signals.',
- sstyle='justify-content:flex-start;padding-top:16px')

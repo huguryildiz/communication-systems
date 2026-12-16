@@ -2,11 +2,11 @@
 
 - Title: EE 312 · Ch. 3 · Angle Modulation
 - Textbook: Proakis and Salehi, Chapter 4 (PS 4)
-- Slides: 98
+- Slides: 96
 - Built file: `slides/out/c3.html`
 - Footer: EE 312 · Communication Systems I
 - Slug: 6eeee55b-4285-4ce6-bb30-4fb9ce70c362
-- Version: 1797375542-7177 (406 files)
+- Version: 1797386019-f8aa (393 files)
 - URL: https://claude.ai/artifact/EhWmJ9rYYxTT48y3j7N4Vw
 
 ## Build

@@ -1,3 +1,37 @@
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>Power of a speech AM transmitter</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">A speech message has <span class="m">P_{m_n}=0.2</span>. It is sent by conventional AM with <span class="m">A_c=100</span> V and <span class="m">a=0.9</span>, across <span class="m">1\ \Omega</span>.</p>
+   <p class="q on"><b>(a)</b> Find the carrier and sideband powers.</p><p class="q on"><b>(b)</b> Find <span class="m">\eta</span> and compare it with one tone at the same index.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">P_c=\frac{A_c^2}{2}=\frac{100^2}{2}=\R{5000\ \text{W}}</div><p class="ann" style="margin-top:4px">Carrier power does not depend on the message.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">P_s=\frac{A_c^2a^2P_{m_n}}{2}=\frac{10^4(0.81)(0.2)}{2}=\R{810\ \text{W}}</div><p class="ann" style="margin-top:4px">Sideband power.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\eta=\frac{a^2P_{m_n}}{1+a^2P_{m_n}}=\frac{0.162}{1.162}=\R{0.139}</div><p class="ann" style="margin-top:4px">Same as <span class="m">810/5810</span>.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\eta_{\text{tone}}=\frac{0.81}{2.81}=0.288</div><p class="ann" style="margin-top:4px">One tone at <span class="m">a=0.9</span> has <span class="m">P_{m_n}=\tfrac12</span>. Using it for speech would give about twice the true share.</p></div></div></div>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
+<section class="slide tint" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>The index from the transmitter power</h2><p class="st">Extra example</p><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stagex">
+<div class="ex">
+  <div class="panel ctl ">
+   <div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C2A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Open book icon" style="flex:none"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><p class="gt">EXTRA EXAMPLE</p></div>
+   <p class="gx">An AM transmitter delivers <span class="m">40</span> kW with no modulation. With one tone its output power rises to <span class="m">48</span> kW.</p>
+   <p class="q on"><b>(a)</b> Find the index <span class="m">a</span>.</p><p class="q on"><b>(b)</b> Find <span class="m">\eta</span> and the power in each sideband.</p>
+  </div>
+  <div class="solv ctl">
+<div class="srow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Check icon"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><p>SOLUTION</p></div><div class="nstep f" style="margin-top:0px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">P_s=\frac{A_c^2}{2}\Big(1+\frac{a^2}{2}\Big)=P_c\Big(1+\frac{a^2}{2}\Big)</div><p class="ann" style="margin-top:4px">One tone has <span class="m">P_{m_n}=\tfrac12</span>; <span class="m">P_c=A_c^2/2=40</span> kW.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">1+\frac{a^2}{2}=\frac{48}{40}=1.2\ \Rightarrow\ a^2=0.4\ \Rightarrow\ \R{a=0.632}</div><p class="ann" style="margin-top:4px">Divide by <span class="m">P_c</span> and solve.</p></div></div></div><div class="nstep f" style="margin-top:18px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\eta=\frac{48-40}{48}=\R{0.167}=\frac{0.4}{2.4}</div><p class="ann" style="margin-top:4px">The extra <span class="m">8</span> kW is the sideband power; check with <span class="m">a^2/(2+a^2)</span>.</p></div></div></div><p class="tx sm">Each of the two sidebands carries <span class="m">8/2=\R{4}</span> kW.</p>
+  </div>
+ </div>
+ </div>
+ <aside>Extra example, new numbers.</aside>
+</section>
+
 <section class="slide" data-p="">
  <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>The power-law modulator: the device</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
  <div class="stage">
@@ -144,36 +178,4 @@
  </div>
  </div>
  <aside>Extra example, new numbers.</aside>
-</section>
-
-<section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>The square-law demodulator</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="stage" style="justify-content:flex-start;padding-top:12px">
-<div class="ctl grp"><p class="tx">Square the wave, lowpass filter, then take the square root:  <span class="m">s(t)\to(\cdot)^2\to</span> lowpass <span class="m">\to\sqrt{\cdot}\to</span> envelope.</p><div class="nstep" style="margin-top:14px"><span class="n">1</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">s^2(t)=A_c^2\big[1+k_am(t)\big]^2\cos^2(2\pi f_ct)</div></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">2</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">s^2(t)=\frac{A_c^2}{2}\big[1+k_am(t)\big]^2+\frac{A_c^2}{2}\big[1+k_am(t)\big]^2\cos(4\pi f_ct)</div><p class="ann" style="margin-top:4px"><span class="m">\cos^2x=\tfrac12+\tfrac12\cos2x</span>.</p></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">3</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">y(t)=\frac{A_c^2}{2}\big[1+k_am(t)\big]^2</div><p class="ann" style="margin-top:4px">The lowpass filter removes the term at <span class="m">2f_c</span>; it must pass <span class="m">2W</span>, so <span class="m">f_c&gt;2W</span>.</p></div></div></div><div class="nstep" style="margin-top:14px"><span class="n">4</span><div><div class="ctl stepb"><div class="M" style="font-size:34px;margin:0">\sqrt{y(t)}=\R{\frac{A_c}{\sqrt2}\big[1+k_am(t)\big]}</div><p class="ann" style="margin-top:4px">Valid for <span class="m">1+k_am(t)\ge0</span>: the root returns a magnitude.</p></div></div></div></div>
- </div>
- <aside>Square-law demodulation.</aside>
-</section>
-
-<section class="slide" data-p="">
- <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 2 &nbsp;|&nbsp; Amplitude Modulation</p><p class="eb">2.3 · Conventional AM</p></div><h2>Envelope detector and square-law demodulator</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
- <div class="stage" style="justify-content:flex-start;padding-top:12px">
-<div class="ctl grp"><div class="ctl tblw"><table class="tbl2" style="font-size:30px"><tr><th></th><th>Envelope detector</th><th>Square-law demodulator</th></tr><tr><td>Principle</td><td>follows the peaks of the wave</td><td>squares, lowpass filters, takes the root</td></tr><tr><td>Parts</td><td>diode, capacitor, resistor</td><td>squaring device, lowpass filter, square root</td></tr><tr><td>Returns</td><td><span class="m">A_c|1+k_am(t)|</span></td><td><span class="m">A_c|1+k_am(t)|/\sqrt2</span></td></tr><tr><td>Carrier needed</td><td>yes, with <span class="m">k_am(t)\ge-1</span></td><td>yes, with <span class="m">k_am(t)\ge-1</span></td></tr><tr><td>DSB-SC input</td><td>gives <span class="m">|m(t)|</span>: the sign is lost</td><td>gives <span class="m">|m(t)|</span>: the sign is lost</td></tr><tr><td>Typical use</td><td>broadcast AM receivers</td><td>weak signals, where the diode works in its curved region</td></tr></table></div><p class="tx" style="margin-top:20px">Neither needs a local carrier. Neither can demodulate a suppressed-carrier wave.</p></div>
- </div>
- <aside>Comparison of the two demodulators.</aside>
-</section>
-
-<section class="slide dark" data-p="">
- <div class="hd"><p class="eb" style="display:none">Double-sideband suppressed-carrier AM</p></div>
- <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
-  <div>
-   <p class="op-eb">CHAPTER 2 &nbsp;•&nbsp; Amplitude Modulation</p>
-   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
-   <p class="op-n">Section 2.2</p>
-   <p class="op-t" style="margin-top:20px">Double-sideband suppressed-carrier AM</p>
-   <p class="op-s">The message times the carrier: its wave, spectrum, bandwidth, power and coherent receiver.</p>
-   <div class="gvs"><p class="gv">PS 3.2.1</p></div>
-  </div>
-  <p class="bignum">2</p>
- </div>
- <aside>Section 2.2: Double-sideband suppressed-carrier AM.</aside>
 </section>

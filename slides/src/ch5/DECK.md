@@ -3,12 +3,12 @@
 - Title: EE 312 · Ch. 5 · Effect of Noise on Analog Communication Systems
 - Sections: 5.1 to 5.7 (noise in baseband and DSB-SC, SSB and conventional AM, angle modulation, threshold and pre-emphasis, comparison of systems, thermal noise, noise figure and transmission loss, summary)
 - Textbook: Proakis and Salehi, Chapter 6 (PS 6.1 to PS 6.4)
-- Slides: 100
-- Files: 359 (100 slides, 257 drawings, `deck.json`, `deck.css`); the limit is 512
+- Slides: 99
+- Files: 351 (99 slides, 250 drawings, `deck.json`, `deck.css`); the limit is 512
 - Built file: `slides/out/c5.html`
 - Footer: EE 312 · Communication Systems I
 - Slug: dab984d7-ad4f-4da5-8cba-d00232960c48
-- Version: 1797376089-9c09
+- Version: 1797385276-9f9e
 - URL: https://claude.ai/artifact/U1XU1J9jiAZooYnAr7hvbZ
 
 ## Build

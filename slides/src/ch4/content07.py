@@ -15,18 +15,6 @@ slide(S, 'The noise chain',
       '1fr', '1000px', 40, 'start'),
  aside='The noise chain: the results of the chapter in the order Chapter 5 uses them.')
 
-QK = [
- ('Gaussian tail', '$X\\sim\\mathcal N(3,4)$. Is $P(X>7)$ equal to $Q(1)$, $Q(2)$ or $Q(4)$?', '$Q(2)$: $\\sigma=2$, so $P(X>7)=Q\\big((7-3)/2\\big)$.'),
- ('Random phase', '$5\\cos(2\\pi f_0t+\\Theta)$, $\\Theta$ uniform on $[0,2\\pi)$. Is $R_X(0)$ equal to $5$, $12.5$ or $25$?', '$12.5$: $R_X(\\tau)=\\tfrac{25}{2}\\cos(2\\pi f_0\\tau)$.'),
- ('Autocorrelation', 'A WSS process has $R_X(\\tau)=9e^{-|\\tau|}$. What is the largest value of $|R_X(\\tau)|$?', '$9$, at $\\tau=0$: $|R_X(\\tau)|\\le R_X(0)$.'),
- ('Mean through a filter', 'A WSS input with $m_X=4$ passes a filter with $H(0)=0.5$. Is the output mean $2$, $4$ or $8$?', '$2$: $m_Y=m_XH(0)$.'),
- ('Filtered white noise', '$N_0/2=10^{-6}$ W/Hz through an ideal lowpass filter of $W=1$ kHz. Is the power $1$, $2$ or $4$ mW?', '$2$ mW: $P=N_0W=2\\times10^{-6}\\times10^3$ W.'),
- ('Quadrature part', 'Bandpass noise has $P_n=8$ mW. Is the power of $n_Q(t)$ equal to $4$, $8$ or $16$ mW?', '$8$ mW: $P_{n_Q}=P_{n_I}=P_n$.')]
-slide(S, 'Quick check',
- p('Predict each answer first; no calculation on paper.', 'tx sm')
- + '<div class="qk">' + ''.join(card(h, f'<p>{q}</p><p class="a f">{a}</p>') for h, q, a in QK) + '</div>',
- aside='Six predictions on the chapter, before the summary.')
-
 RES = [
  ("Total probability and Bayes' rule", '$P(E)=\\sum_iP(E_i)P(E|E_i)$ over a partition with $P(E_i)>0$; $P(E_j|E)=P(E_j)P(E|E_j)/P(E)$', 'PS 5.1.2'),
  ('A Gaussian probability', 'For $X\\sim\\mathcal N(m,\\sigma^2)$: $P(X>x)=Q\\big((x-m)/\\sigma\\big)$, $Q(-x)=1-Q(x)$', 'PS 5.1.3'),
@@ -47,12 +35,3 @@ for k, (a, b) in enumerate([(0, 6), (6, 12)]):
      f'<table class="tbl2"><tr><th>Question</th><th>Result</th><th>Textbook</th></tr>{rows}</table>' + extra,
      aside='Summary of the results of Chapter 4, the same table as the chapter summary in the appendix of the notes.',
      sstyle='justify-content:flex-start;padding-top:8px')
-
-PJ = [
- ('The central limit theorem with dice', 'Roll one die many times, then sums of two, three and ten dice. Draw each histogram with the Gaussian of the same mean and variance, and count how often a sum passes its mean by two standard deviations.', 'The histogram turns bell-shaped within a few dice; the far tail stays shorter than the Gaussian one.'),
- ('The noise spectrum of a microphone', 'Record ten seconds of silence with the gain fixed. Average the squared FFTs of short blocks, plot in decibels, and integrate.', 'A flat floor with narrow lines at the mains frequency and its multiples; the area matches the mean square.'),
- ('Bandpass noise in software', 'Keep a band of white Gaussian noise about $f_c$, mix with $2\\cos$ and $-2\\sin$, lowpass filter, and compare powers and spectra. Repeat with a one-sided band.', 'The three powers agree; the one-sided band gives spectra of half the height over the same width.'),
- ('The noise bandwidth of a real filter', 'Play white noise through a filter, divide the output spectrum by the input spectrum, integrate and divide by twice the peak.', 'For one RC stage $B_{neq}$ is near $\\pi/2$ times the $3$ dB bandwidth; steeper filters bring the two closer.')]
-slide(S, 'Projects to try',
- '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">' + ''.join(card(h, f'<p>{a}</p><p><b>Look for:</b> {b}</p>') for h, a, b in PJ) + '</div>',
- aside='Optional projects on recorded and computed signals; the full steps are on the course site.')

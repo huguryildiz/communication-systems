@@ -2,13 +2,13 @@
 
 - Title: EE 312 · Ch. 2 · Amplitude Modulation
 - Textbook: Proakis and Salehi, Chapter 3 (PS 3)
-- Slides: 129
+- Slides: 127
 - Files: 410 (136 slides, 272 drawings, `deck.json`, `deck.css`); the limit is 512
 - Section order: 2.1, 2.3, 2.2, 2.4, 2.5, 2.6, then 2.7 onward; section and example numbers are those of the course site
 - Built file: `slides/out/c2.html`
 - Footer: EE 312 · Communication Systems I
 - Slug: c2120399-d1df-4e35-ae82-8a127ba0d23e
-- Version: 1797375449-a327 (389 files)
+- Version: 1797385942-6cea (376 files)
 - URL: https://claude.ai/artifact/Qxx38GQnvDE4Rm1rA8TwKs
 
 ## Build

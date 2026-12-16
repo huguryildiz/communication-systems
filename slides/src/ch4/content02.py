@@ -19,6 +19,7 @@ slide(S, 'Mean and autocorrelation',
       + eq(r'm_X(t)=E[X(t)]=\int_{-\infty}^{\infty}x\,f_{X(t)}(x)\,\mathrm{d}x', 'the mean is a function of $t$, not one number', size=36)
       + p('The mean says nothing about how fast the process changes. The <b>autocorrelation</b> measures how two samples, at $t_1$ and $t_2$, move together.')
       + eq(r'R_X(t_1,t_2)=E[X(t_1)X(t_2)],\qquad R_X(t,t)=E[X^2(t)]', 'at $t_1=t_2=t$ it is the mean square: the power of the process at time $t$', size=36)
+      + p('The <b>autocovariance</b> removes the means: $C_X(t_1,t_2)=R_X(t_1,t_2)-m_X(t_1)\\,m_X(t_2)$.', 'tx sm')
       + p('For many processes $R_X$ falls as the two times move apart: samples far apart stop moving together.', 'tx sm'),
       fig('ensM0', 720, 300, 'Eight sample functions with $\\Theta$ uniform on $[0,2\\pi)$, and the ensemble mean (violet), which is $0$.')
       + fig('ensM1', 720, 300, 'The same with $\\Theta$ uniform on $[0,\\pi)$. The mean now changes with $t$.', style='margin-top:6px'),

@@ -19,8 +19,8 @@ def slide(title, sub=''):
     for i, t in enumerate(TITLES):
         if title in t and sub in SUBS[i]:
             return i + 1
-    if title.startswith('Try it'):
-        return None                              # Try it slides are left out of the deck
+    if title.startswith(('Try it', 'Quick check')):
+        return None                              # Try it and Quick check slides are left out of the deck
     raise KeyError(title)
 
 

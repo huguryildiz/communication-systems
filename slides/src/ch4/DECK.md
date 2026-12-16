@@ -3,12 +3,12 @@
 - Title: EE 312 · Ch. 4 · Probability and Random Processes
 - Sections: 4.1 to 4.7 (review of probability, random processes and their averages, stationary processes and two processes, LTI systems and the power spectrum, Gaussian and white processes, filtered noise and bandpass noise, summary)
 - Textbook: Proakis and Salehi, Chapter 5 (PS 5.1 to PS 5.3)
-- Slides: 97
-- Files: 369 (97 slides, 270 drawings, `deck.json`, `deck.css`); the limit is 512
+- Slides: 95
+- Files: 355 (95 slides, 258 drawings, `deck.json`, `deck.css`); the limit is 512
 - Built file: `slides/out/c4.html`
 - Footer: EE 312 · Communication Systems I
 - Slug: 48c2a414-5664-4614-93b0-aee0a6c291aa
-- Version: 1797376109-1573
+- Version: 1797385232-db52
 - URL: https://claude.ai/artifact/9z7iL54ixTdZmBGXwvFPFf
 
 ## Build
