@@ -1,0 +1,115 @@
+<style>
+/* Chapter 0 deck: text, equation, figure and box sizes on top of the shared academic look */
+.tx{font-size:34px;line-height:1.36;margin:0 0 16px}
+.tx b{color:#1C2A5E}
+.tx.sm{font-size:30px}
+.eqb{margin:6px 0 14px}
+.eqb .M{margin:0}
+.eqb .ann{font-size:28px;line-height:1.3;margin:2px 0 0}
+.nstep .ann{font-size:27px;line-height:1.3}
+.nstep .n{font-size:28px;padding:10px 18px}
+.fg{margin:0}
+.fg .cap{font-size:25px;line-height:1.3;color:#4E5370;margin:6px 0 0}
+.tbox{margin:10px 0 0}
+.tab{font-size:24px;padding:9px 18px}
+.tbody{padding:16px 26px}
+.tbody p{font-size:30px;line-height:1.35}
+.tbox.red .tab{background:#C8102E}
+.tbox.red .tbody{border-color:#C8102E;background:#FDF3F4}
+.card{padding:22px 28px}
+.card h3{font-size:30px;margin:0 0 10px}
+.card p{font-size:29px;line-height:1.35;margin:0 0 8px}
+.stagex{flex:1;display:flex;flex-direction:column}
+.stagex .ex{flex:1;grid-template-columns:640px 1fr;gap:40px}
+.panel .gx{font-size:26px;line-height:1.28}
+.panel .q{font-size:25px;line-height:1.3;margin:6px 0 0}
+.solv{justify-content:flex-start}
+.op-s{font:400 36px/1.3 'Source Sans 3',Arial,sans-serif;color:#4E5370;margin:28px 0 0;max-width:1150px}
+.tbl2{border-collapse:collapse;width:100%;font-size:27px;line-height:1.3}
+.tbl2 th{text-align:left;background:#1C2A5E;color:#fff;padding:10px 14px;font-weight:700}
+.tbl2 td{padding:9px 14px;border-bottom:1.5px solid #D5D9E6;vertical-align:top}
+.tbl2 td:first-child{font-weight:600;color:#1C2A5E}
+.qk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.qk .card p{font-size:27px}
+.qk .card .a{color:#1E7B4F;font-weight:600}
+.svgl text{font-family:'Source Sans 3',Arial,sans-serif}
+.ctl.fg,.ctl.stepb,.ctl.panel,.ctl.eqb{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tbox{display:flex;flex-direction:column;align-items:flex-start;gap:0;flex-wrap:nowrap;margin:10px 0 0}
+.gal .cap{font-size:23px}
+.ctl.card{display:block;gap:0;flex-wrap:nowrap}
+.ctl.tblw{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.ctl.stepb,.ctl.fg{margin:0}
+.ctl.eqb{margin:6px 0 14px}
+.ctl.solv{display:block;gap:0;flex-wrap:nowrap;margin:0}
+.solv div:has(> div:empty){display:block!important}
+.panel .fg{margin:12px 0 0}
+.panel .fg svg{width:100%;height:auto}
+.panel .fg .cap{font-size:23px}
+/* a figure with its caption, a step with its reason, a problem panel and a boxed equation are each one drawing in the converted deck (class ctl) */
+</style>
+
+<section class="slide cover" data-p="">
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="cv-eb">EE 312 &nbsp;•&nbsp; Communication Systems I</p>
+   <svg width="200" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 52px"><rect width="200" height="8" fill="#C8102E"/></svg>
+   <p class="cv-ch">CHAPTER 0</p>
+   <p class="cv-t" style="margin-top:18px">Introduction</p>
+  </div>
+  <p class="bignum">0</p>
+ </div>
+ <div class="cv-band"><p><b>Dr. Huseyin Ugur Yildiz</b> &nbsp;·&nbsp; following Proakis &amp; Salehi, Chapter 1</p></div>
+ <aside>Cover of the Chapter 0 deck. It covers communication systems, carriers, channels and their models, and the course. Textbook Chapter 1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; Introduction</p><p class="eb">Contents</p></div><h2>What this chapter covers</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div class="toc" style="display:grid;grid-template-columns:1fr 1fr;gap:0 80px">
+ <div><p><b>0.1</b>Communication systems</p><p><b>0.2</b>Carrier modulation</p></div>
+ <div><p><b>0.3</b>Communication channels</p><p><b>0.4</b>The course</p></div>
+</div>
+<p class="tx" style="margin-top:30px">This chapter has no new mathematics to prove. It names the parts of a communication system and the questions that Chapters 1 to 5 answer.</p>
+ </div>
+ <aside>Chapter 0: sections 0.1 to 0.4. Textbook: Proakis and Salehi, Chapter 1 (PS 1.1 to PS 1.4).</aside>
+</section>
+
+<section class="slide dark" data-p="">
+ <div class="hd"><p class="eb" style="display:none">Communication systems</p></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr auto;align-items:center">
+  <div>
+   <p class="op-eb">CHAPTER 0 &nbsp;•&nbsp; Introduction</p>
+   <svg width="180" height="8" aria-label="Accent rule" style="display:block;margin:36px 0 48px"><rect width="180" height="8" fill="#C8102E"/></svg>
+   <p class="op-n">Section 0.1</p>
+   <p class="op-t" style="margin-top:20px">Communication systems</p>
+   <p class="op-s">Where electrical communication came from, the blocks of a system, and the problem the course solves.</p>
+   <div class="gvs"><p class="gv">PS 1.1</p><p class="gv">PS 1.2</p></div>
+  </div>
+  <p class="bignum">1</p>
+ </div>
+ <aside>Section 0.1: Communication systems.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; Introduction</p><p class="eb">0.1 · Communication systems</p></div><h2>A short history</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<p class="tx">Electrical communication began on wires. Radio then removed the wire.</p><div class="fg ctl" style=""><svg data-fig="hist" width="1640" height="360" viewBox="0 0 1640 360" style="display:block" aria-label="Ten milestones of electrical communication. The triode amplifier made weak signals usable."></svg><p class="cap">Ten milestones of electrical communication. The triode amplifier made weak signals usable.</p></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start"><div><div class="tbox ctl " style=""><p class="tab">Wires first</p><div class="tbody"><p>The telegraph sent a binary code of dots and dashes. The telephone sent the voice itself as an analog signal on a pair of wires.</p></div></div></div><div><div class="tbox ctl green f" style=""><p class="tab">Radio</p><div class="tbody"><p>AM (amplitude modulation) broadcasting began in <span class="m">1920</span>. The superheterodyne receiver and FM (frequency modulation), both by Armstrong, are still used in broadcast radio. Chapters 2 and 3 study them.</p></div></div></div></div>
+ </div>
+ <aside>PS 1.1.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; Introduction</p><p class="eb">0.1 · Communication systems</p></div><h2>A communication system</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:980px 1fr;gap:44px;align-items:start"><div><div class="fg ctl" style=""><svg data-fig="sys" width="980" height="520" viewBox="0 0 980 520" style="display:block" aria-label="The source gives a message m(t). The receiver gives an estimate \hat m(t) of it to the destination."></svg><p class="cap">The source gives a message <span class="m">m(t)</span>. The receiver gives an estimate <span class="m">\hat m(t)</span> of it to the destination.</p></div></div><div><p class="tx sm">A <b>communication system</b> carries a <b>message</b> from a <b>source</b> to a distant <b>destination</b>. A <b>transducer</b>, such as a microphone, turns it into an electrical signal <span class="m">m(t)</span>.</p><div class="tbox ctl  f" style=""><p class="tab">Three working blocks</p><div class="tbody"><p>The <b>transmitter</b> turns <span class="m">m(t)</span> into a signal <span class="m">s(t)</span> that the channel can carry. The <b>channel</b> is the cable, fibre or radio path. The <b>receiver</b> takes the received signal <span class="m">r(t)</span> and forms an estimate <span class="m">\hat m(t)</span>.</p></div></div><div class="tbox ctl green f" style=""><p class="tab">The channel is given</p><div class="tbody"><p>We design the transmitter and the receiver. The channel and its noise are given. They make <span class="m">\hat m(t)</span> differ from <span class="m">m(t)</span>, and a good receiver keeps the difference small.</p></div></div></div></div>
+ </div>
+ <aside>PS 1.2.</aside>
+</section>
+
+<section class="slide" data-p="">
+ <div class="hd"><div class="crumb"><p>EE 312 &nbsp;|&nbsp; Ch. 0 &nbsp;|&nbsp; Introduction</p><p class="eb">0.1 · Communication systems</p></div><h2>The communication problem</h2><svg class="rule" width="1664" height="8" aria-label="Title rule"><rect y="3" width="1664" height="2" fill="#D5D9E6"/><rect width="180" height="8" fill="#C8102E"/></svg></div>
+ <div class="stage">
+<div style="display:grid;grid-template-columns:820px 1fr;gap:44px;align-items:start"><div><div class="fg ctl" style=""><svg data-fig="prob" width="820" height="610" viewBox="0 0 820 610" style="display:block" aria-label="A message carried by the amplitude of a fast sinusoid, the noise of the channel, the received sum, and the message read back."></svg><p class="cap">A message carried by the amplitude of a fast sinusoid, the noise of the channel, the received sum, and the message read back.</p></div></div><div><p class="tx sm">The channel adds <b>noise</b> <span class="m">n(t)</span>: a random signal that no one sent. The receiver sees the sum and must rebuild <span class="m">m(t)</span> as closely as it can.</p><div class="eqb ctl" style=""><div class="M" style="font-size:40px">r(t)=s(t)+n(t)</div><p class="ann">the received signal: the modulated wave plus noise</p></div><div class="tbox ctl  f" style=""><p class="tab">Three costs</p><div class="tbody"><p>We compare modulation methods by three numbers. They are the <b>bandwidth</b> a method occupies, the <b>power</b> it sends, and the output <b>signal-to-noise ratio</b> (SNR). The SNR is the signal power over the noise power.</p></div></div><div class="tbox ctl green f" style=""><p class="tab">Main result</p><div class="tbody"><p>No method is best in all three. When the received signal is strong enough, FM gives a higher output SNR by using more bandwidth. Chapter 5 computes this trade.</p></div></div></div></div>
+ </div>
+ <aside>PS 1.2. The demodulator in the figure is an envelope detector, the receiver of conventional AM in Chapter 2.</aside>
+</section>
