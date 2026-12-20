@@ -21,6 +21,18 @@
   <a href="https://github.com/huguryildiz/communication-systems/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/huguryildiz/communication-systems/checks.yml?branch=main&style=for-the-badge&label=checks" alt="Checks"></a>
 </p>
 
+<h3 align="center">
+  <a href="#what-this-is">Overview</a>
+  &nbsp;·&nbsp;
+  <a href="#topics">Topics</a>
+  &nbsp;·&nbsp;
+  <a href="#repository-layout">Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="#building">Building</a>
+  &nbsp;·&nbsp;
+  <a href="#checks">Checks</a>
+</h3>
+
 ---
 
 ## What this is
@@ -98,6 +110,27 @@ The numerical checks use a local Python environment:
 cd verify && ../.venv/bin/python verify_scenes.py && ../.venv/bin/python verify_drills.py
 ```
 
+## Python on the site
+
+The site is hosted on Vercel as static files. Vercel runs no Python: the code pages run Python in the
+reader's browser through [Pyodide](https://pyodide.org), a build of CPython compiled to WebAssembly.
+
+1. On Vercel, the build command runs `web/build-site.js`, which calls `web/pyodide.js`. That script downloads Pyodide 0.29.3 from
+   jsDelivr, together with NumPy, Matplotlib and their dependencies, and checks every file against a
+   pinned SHA-256. A mismatch stops the build. This is the one step that uses the network; the artifact
+   and the notes still build offline.
+2. The files are published under `pyodide/v0.29.3/` on the course site itself, so a reader's
+   browser never contacts a third-party server. `vercel.json` serves them with a one-year immutable
+   cache and the `application/wasm` content type.
+3. Nothing is loaded when the page opens. The first press of **Run** loads the runtime and the two
+   packages, which takes a few seconds; later runs reuse it.
+4. Each program runs in a fresh namespace. Printed output appears under the code, and Matplotlib
+   figures are drawn to PNG and shown in place of a window.
+
+The code sent to Python never leaves the reader's browser. A copy of the artifact opened as a local
+file (`file://`) makes no request and offers Copy only. For an offline local build, set
+`SKIP_PYODIDE=1`; the site then has no runtime, and Run reports that Python could not be loaded.
+
 ## Checks
 
 Before a release, the sources pass a chain of checks. Browser checks render every scene and look for
@@ -105,6 +138,13 @@ overflow, damaged mathematics and labels that collide with a drawn curve, and th
 laboratory control in both themes. Python scripts recompute every number the course states. Text
 checks enforce the wording rules. The browser checks run through `build/pw.js`, which locates the local
 Playwright install (set `PW_PATH` if it is elsewhere).
+
+## Reporting errors
+
+If you find a mistake in a scene, a figure, a question or a PDF, please open an issue on
+[GitHub Issues](https://github.com/huguryildiz/communication-systems/issues). Say where it is (the
+scene title or the page number), what is wrong, and, if it is a display problem, which browser and
+theme you used. A screenshot helps.
 
 ## Conventions
 
@@ -152,3 +192,23 @@ gives it in APA and BibTeX. In BibTeX:
 
 Please cite the version you used. When a new version is released, the version number in
 `CITATION.cff` changes with it.
+
+## License
+
+The repository separates original course content from original software.
+
+- **Course content** (scenes, laboratories, code pages, questions, worked solutions, lecture notes,
+  figures and the authored material in the generated files) is licensed under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See `LICENSE-CONTENT`.
+- **Software** (the build pipeline, renderer, plotting code, checks, notes pipeline and public page) is
+  licensed under the MIT License. See `LICENSE`.
+- **Generated HTML files** combine both, plus third-party components, and each part keeps its own
+  license.
+
+KaTeX, the grid shader on the public page and the Pyodide runtime keep their upstream licenses; see
+`THIRD_PARTY_NOTICES.md`. Material in `source/` is third-party and is covered by neither project
+license.
+
+Suggested attribution:
+
+> Hüseyin Uğur Yıldız, *Communication Systems*, https://huguryildiz.com/
