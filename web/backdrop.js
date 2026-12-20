@@ -1,436 +1,175 @@
 /* ==========================================================================
    web/backdrop.js — the cover page's backdrop.
 
-   Radiant Shaders #41, "Signal Decay".
+   Radiant Shaders, "Analog Drift".
 
-       Copyright (c) Paul Bakaus — https://github.com/pbakaus/radiant
-       Released under the MIT licence. This notice travels with the code, which
-       is where the licence asks for it.
+     MIT License. Copyright (c) 2025 Paul Bakaus.
+     Permission is hereby granted, free of charge, to any person obtaining a
+     copy of this software and associated documentation files (the "Software"),
+     to deal in the Software without restriction, including without limitation
+     the rights to use, copy, modify, merge, publish, distribute, sublicense,
+     and/or sell copies of the Software, and to permit persons to whom the
+     Software is furnished to do so, subject to the following conditions:
+     The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+     THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+     DEALINGS IN THE SOFTWARE.
 
-   Ten tracks of clean waveforms, each degrading along its length — phase
-   distortion, clipping, quantisation, and finally noise. It is the course's
-   own chain seen end to end: a transmitted waveform, a channel that damages
-   it, and a receiver left to decide what was sent.
+   An oscilloscope in X–Y mode: two sinusoids drive the beam, one on each
+   axis, and the trace drifts through Lissajous figures as their frequency
+   ratio and phase change, with phosphor persistence behind it. It is the
+   instrument an analog modulation lab reads, so it belongs to this course.
 
-   The code is the Signals and Systems cover's, line for line; only this
-   comment differs. It sits behind the left of the pinned stage, masked out towards the
-   figure and blended into the page by CSS (`#backdrop` in `index.html`).
-
-   Changed from the original: the trace colours are the signal tints (cyan
-   the clean signal, amber the channel at work, slate what is left when it
-   has gone). The standalone page's postMessage parameter channel is gone.
-   One fragment shader, no dependency. It renders at 0.6 of CSS resolution and
-   30 frames a second, starts after the page has loaded, pauses when the tab is
-   hidden or the canvas is off screen, and draws one still frame under reduced
-   motion.
+   Changed from the original: the traces use the signal tints (an amber
+   trace with a cyan highlight, amber harmonics) on the cover's page colour,
+   with fewer points per curve, and the figure
+   sits in the left of the stage, where the CSS mask (`#backdrop` in
+   `index.html`) lets it show. Mouse input and the standalone page's
+   postMessage parameter channel are gone. Canvas 2D, no dependency. It draws
+   at 30 frames a second, starts after the page has loaded, pauses when the
+   tab is hidden or the canvas is off screen, and draws one still frame under
+   reduced motion.
    ========================================================================== */
 (function () {
   var canvas = document.getElementById('backdrop');
   if (!canvas) return;
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-  var gl = canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: false });
-  if (!gl) return;
+  // drift speed through the figures, and where the scope sits on the stage
+  var DRIFT_SPEED = 0.5;
+  var CENTER_X = 0.24, CENTER_Y = 0.5, SCALE = 1.0;
+  // the cover's page colour, the signal tints
+  var BG = '4, 5, 15', CYAN = '79, 190, 206', AMBER = '230, 179, 84';
 
-  var vertSrc = [
-    'attribute vec2 a_pos;',
-    'void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }'
-  ].join('\n');
-
-  var fragSrc = [
-    'precision highp float;',
-    'uniform float u_time;',
-    'uniform vec2 u_res;',
-    'uniform float u_signalSpeed;',
-    'uniform float u_decayIntensity;',
-    'uniform vec2 u_mouse;',
-    '',
-    '#define PI 3.14159265',
-    '#define TAU 6.28318530',
-    '#define NUM_TRACKS 10',
-    '#define NUM_HARMONICS 6',
-    '',
-    '// ── Hash ──',
-    'float hash(vec2 p) {',
-    '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);',
-    '  p3 += dot(p3, p3.yzx + 33.33);',
-    '  return fract((p3.x + p3.y) * p3.z);',
-    '}',
-    '',
-    '// ── Value noise ──',
-    'float vnoise(vec2 p) {',
-    '  vec2 i = floor(p);',
-    '  vec2 f = fract(p);',
-    '  f = f * f * (3.0 - 2.0 * f);',
-    '  float a = hash(i);',
-    '  float b = hash(i + vec2(1.0, 0.0));',
-    '  float c = hash(i + vec2(0.0, 1.0));',
-    '  float d = hash(i + vec2(1.0, 1.0));',
-    '  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);',
-    '}',
-    '',
-    '// ── FBM ──',
-    'float fbm(vec2 p) {',
-    '  float f = 0.0, a = 0.5;',
-    '  for (int i = 0; i < 5; i++) {',
-    '    f += a * vnoise(p);',
-    '    p *= 2.07;',
-    '    a *= 0.5;',
-    '  }',
-    '  return f;',
-    '}',
-    '',
-    '// ── Soft clip (polynomial approximation of tanh) ──',
-    'float softClip(float x, float amt) {',
-    '  float k = mix(1.0, 5.0, amt);',
-    '  float kx = k * x;',
-    '  // rational approximation: tanh(x) ≈ x / (1 + |x| + 0.28 * x^2)',
-    '  float ax = abs(kx);',
-    '  return (kx / (1.0 + ax + 0.28 * kx * kx));',
-    '}',
-    '',
-    '// ── Hard clip ──',
-    'float hardClip(float x, float amt) {',
-    '  float th = mix(1.0, 0.2, amt);',
-    '  return clamp(x, -th, th) / max(th, 0.001);',
-    '}',
-    '',
-    '// ── Bit crush (quantize) ──',
-    'float bitCrush(float x, float amt) {',
-    '  float levels = mix(128.0, 3.0, amt * amt);',
-    '  return floor(x * levels + 0.5) / levels;',
-    '}',
-    '',
-    '// ── Compute one degraded harmonic ──',
-    '// freq: base frequency multiplier',
-    '// ph: phase offset',
-    '// amp: amplitude',
-    '// decay: 0=clean, 1=destroyed',
-    'float degradedWave(float x, float t, float freq, float ph, float amp, float decay) {',
-    '  float speed = u_signalSpeed;',
-    '  float phase = x * freq * TAU + ph + t * speed * (1.5 + freq * 0.2);',
-    '',
-    '  // Phase distortion (increases with decay)',
-    '  float pd = decay * decay * 2.0;',
-    '  phase += pd * sin(phase * 1.7 + t * 0.3) + pd * 0.4 * sin(phase * 3.1);',
-    '',
-    '  // FM synthesis — modulator riding on carrier',
-    '  float fm = decay * 1.2;',
-    '  float w = sin(phase + fm * sin(phase * 2.13 + t * 0.5));',
-    '',
-    '  // AM — beating patterns',
-    '  float am = 1.0 - decay * 0.35 * (0.5 + 0.5 * sin(x * 2.5 + t * speed * 1.3 + ph));',
-    '  w *= am;',
-    '',
-    '  // Progressive degradation chain',
-    '  // Soft clip: onset 0.1-0.4',
-    '  float sc = smoothstep(0.08, 0.35, decay);',
-    '  w = mix(w, softClip(w, sc), sc);',
-    '',
-    '  // Hard clip: onset 0.3-0.6',
-    '  float hc = smoothstep(0.25, 0.55, decay);',
-    '  w = mix(w, hardClip(w, hc), hc);',
-    '',
-    '  // Bit crush: onset 0.5-0.8',
-    '  float bc = smoothstep(0.45, 0.8, decay);',
-    '  w = mix(w, bitCrush(w, bc), bc);',
-    '',
-    '  // Noise injection: onset 0.4+',
-    '  float ni = smoothstep(0.35, 0.9, decay);',
-    '  float noise = (hash(vec2(x * 50.0 + ph, t * 7.0 + freq)) - 0.5) * 2.0;',
-    '  w = mix(w, w + noise * 0.4, ni);',
-    '',
-    '  return w * amp;',
-    '}',
-    '',
-    '// ── Full composite: 6 harmonics ──',
-    'float compositeWave(float x, float t, float decay) {',
-    '  float w = 0.0;',
-    '  // Harmonic 0: fundamental',
-    '  w += degradedWave(x, t, 1.0,   0.0,   0.32, decay);',
-    '  // Harmonic 1: golden ratio',
-    '  w += degradedWave(x, t, 1.618, 1.047, 0.26, decay);',
-    '  // Harmonic 2',
-    '  w += degradedWave(x, t, 2.414, 2.094, 0.20, decay);',
-    '  // Harmonic 3',
-    '  w += degradedWave(x, t, 3.302, 3.665, 0.16, decay);',
-    '  // Harmonic 4',
-    '  w += degradedWave(x, t, 4.236, 0.524, 0.12, decay);',
-    '  // Harmonic 5',
-    '  w += degradedWave(x, t, 5.879, 4.189, 0.09, decay);',
-    '  return w;',
-    '}',
-    '',
-    '// ── Glowing line SDF ──',
-    'float glowLine(float d, float w, float g) {',
-    '  float core = smoothstep(w, 0.0, abs(d));',
-    '  float bloom = exp(-abs(d) / max(g, 0.0001)) * 0.45;',
-    '  return core + bloom;',
-    '}',
-    '',
-    '// ── Glitch horizontal offset ──',
-    'float glitch(float y, float t, float decay) {',
-    '  float amt = smoothstep(0.3, 0.7, decay);',
-    '  float g1 = step(0.96, hash(vec2(floor(y * 60.0), floor(t * 4.0))));',
-    '  float g2 = step(0.93, hash(vec2(floor(y * 30.0), floor(t * 6.0 + 77.0))));',
-    '  float offset = g1 * (hash(vec2(y * 11.0, t * 3.0)) - 0.5) * 0.1;',
-    '  offset += g2 * (hash(vec2(y * 23.0, t * 5.0 + 50.0)) - 0.5) * 0.05;',
-    '  return offset * amt;',
-    '}',
-    '',
-    'void main() {',
-    '  vec2 uv = gl_FragCoord.xy / u_res;',
-    '  float ar = u_res.x / u_res.y;',
-    '  float t = u_time;',
-    '',
-    '',
-    '  // yNorm: 0 at top of screen, 1 at bottom',
-    '  // Mouse Y shifts the decay boundary — cursor high = all corrupted, low = all clean',
-    '  float yNorm = 1.0 - uv.y;',
-    '  float decayShift = 0.0;',
-    '  if (u_mouse.x > 0.0) {',
-    '    float mouseY = 1.0 - u_mouse.y / u_res.y;',
-    '    decayShift = (mouseY - 0.5) * 1.6;',
-    '  }',
-    '  float decay = clamp(pow(max(yNorm + decayShift, 0.0), 0.75) * u_decayIntensity, 0.0, 1.0);',
-    '',
-    '  // Glitch offset for this scanline',
-    '  float gOff = glitch(yNorm, t, decay);',
-    '',
-    '  // ── Accumulate waveform lines ──',
-    '  vec3 col = vec3(0.0);',
-    '',
-    '  // Color palette',
-    '  vec3 colClean    = vec3(0.31, 0.75, 0.81);  // cyan, the clean signal',
-    '  vec3 colDistort  = vec3(0.90, 0.70, 0.33);  // amber, the signal degrading',
-    '  vec3 colHot      = vec3(0.91, 0.96, 1.00);  // the hot core of a trace',
-    '  vec3 colNoise    = vec3(0.56, 0.72, 0.86);  // slate, what is left when it goes',
-    '',
-    '  // Each track is a horizontal band with a waveform line',
-    '  float trackH = 1.0 / float(NUM_TRACKS);',
-    '',
-    '  for (int i = 0; i < NUM_TRACKS; i++) {',
-    '    float fi = float(i);',
-    '    float trackCenter = (fi + 0.5) * trackH;',
-    '',
-    '    // This track s decay based on its vertical position',
-    '    float tYNorm = 1.0 - trackCenter;',
-    '    float tDecay = clamp(pow(tYNorm, 0.75) * u_decayIntensity, 0.0, 1.0);',
-    '',
-    '    // Frequency/phase offset per track (variety)',
-    '    float tOff = fi * 0.391;',
-    '',
-    '    // Horizontal position with glitch and mouse shift',
-    '    float x = (uv.x + gOff) * ar + tOff;',
-    '',
-    '    // Compute degraded composite waveform for this track',
-    '    float wave = compositeWave(x, t + fi * 0.17, tDecay);',
-    '',
-    '    // Map waveform to vertical position',
-    '    float ampScale = trackH * 0.38 * (1.0 + tDecay * 0.6);',
-    '    float waveY = trackCenter + wave * ampScale;',
-    '',
-    '    // SDF distance from pixel to waveform line',
-    '    float dist = uv.y - waveY;',
-    '',
-    '    // Line width: thin when clean, thicker when degraded',
-    '    float lw = mix(0.0006, 0.0025, tDecay);',
-    '    // Glow spread: tight when clean, diffuse when degraded',
-    '    float gw = mix(0.003, 0.014, tDecay * tDecay);',
-    '',
-    '    // ── Dash/fragment mask (chaos zone) ──',
-    '    float fragAmt = smoothstep(0.5, 0.85, tDecay);',
-    '    float dashMask = 1.0;',
-    '    float dashFreq = mix(25.0, 90.0, fragAmt);',
-    '    float dashSeed = hash(vec2(floor(x * dashFreq), fi + floor(t * 2.5)));',
-    '    dashMask = mix(1.0, step(0.28, dashSeed), fragAmt);',
-    '',
-    '    // Line intensity',
-    '    float line = glowLine(dist, lw, gw) * dashMask;',
-    '',
-    '    // ── Color for this track ──',
-    '    vec3 tCol = mix(colClean, colDistort, smoothstep(0.15, 0.5, tDecay));',
-    '    tCol = mix(tCol, colHot, smoothstep(0.45, 0.75, tDecay));',
-    '',
-    '    // ── Warm chromatic aberration (chaos zone) ──',
-    '    // Instead of full RGB split, shift between warm-red and warm-gold',
-    '    float chromaStr = smoothstep(0.45, 0.85, tDecay) * 0.008;',
-    '    vec3 lineCol = tCol * line;',
-    '',
-    '    if (chromaStr > 0.0001) {',
-    '      float xA = x + chromaStr * ar * 8.0;',
-    '      float xB = x - chromaStr * ar * 8.0;',
-    '      float waveA = compositeWave(xA, t + fi * 0.17, tDecay);',
-    '      float waveB = compositeWave(xB, t + fi * 0.17, tDecay);',
-    '      float waveYA = trackCenter + waveA * ampScale;',
-    '      float waveYB = trackCenter + waveB * ampScale;',
-    '      float lineA = glowLine(uv.y - waveYA, lw, gw) * dashMask;',
-    '      float lineBv = glowLine(uv.y - waveYB, lw, gw) * dashMask;',
-    '      // Warm-red channel and warm-gold channel',
-    '      vec3 warmA = vec3(1.0, 0.55, 0.25);  // copper-red',
-    '      vec3 warmB = vec3(1.0, 0.85, 0.4);   // warm gold',
-    '      float chromaMix = smoothstep(0.45, 0.85, tDecay);',
-    '      vec3 monoLine = tCol * line;',
-    '      vec3 chromaLine = warmA * lineA * 0.5 + warmB * lineBv * 0.35 + tCol * line * 0.3;',
-    '      lineCol = mix(monoLine, chromaLine, chromaMix);',
-    '    }',
-    '',
-    '    col += lineCol;',
-    '  }',
-    '',
-    '  // ── Noise floor (bottom 25%) ──',
-    '  float nfAmt = smoothstep(0.65, 1.0, yNorm) * u_decayIntensity;',
-    '  if (nfAmt > 0.001) {',
-    '    float n1 = fbm(gl_FragCoord.xy * 0.012 + vec2(t * 0.4, 0.0));',
-    '    float n2 = vnoise(gl_FragCoord.xy * vec2(0.25, 0.008) + vec2(t * 2.5, 0.0));',
-    '    // Horizontal scan-line banding',
-    '    float band = vnoise(vec2(t * 3.5, gl_FragCoord.y * 0.08)) * 0.5 + 0.5;',
-    '    float nf = n1 * 0.55 + n2 * 0.3 + band * 0.15;',
-    '',
-    '    // Ghost lines — faint echoes of the clean signal',
-    '    float ghostX = uv.x * ar;',
-    '    for (int gi = 0; gi < 3; gi++) {',
-    '      float gfi = float(gi);',
-    '      float gWave = compositeWave(ghostX + gfi * 0.5, t + gfi * 0.3, 0.0);',
-    '      float gCenter = 0.05 + gfi * 0.04;  // near the bottom',
-    '      float gLine = exp(-abs((1.0 - uv.y) - (0.88 + gfi * 0.03) - gWave * 0.015) * 250.0);',
-    '      nf += gLine * 0.12;',
-    '    }',
-    '',
-    '    // Warm noise with slight color variation',
-    '    vec3 nfCol = colNoise + vec3(-0.04, 0.02, 0.10) * vnoise(gl_FragCoord.xy * 0.05 + t);',
-    '    col += nfCol * nf * nfAmt * 0.7;',
-    '  }',
-    '',
-    '  // ── Warm ambient glow increasing with decay ──',
-    '  col += vec3(0.34, 0.24, 0.10) * decay * 0.018;',
-    '',
-    '  // ── Background: very subtle gradient (slightly warmer at bottom) ──',
-    '  vec3 bg = mix(vec3(0.016, 0.020, 0.059), vec3(0.026, 0.030, 0.072), yNorm);',
-    '  col += bg;',
-    '',
-    '  // ── Vignette ──',
-    '  vec2 vc = uv - 0.5;',
-    '  float vig = 1.0 - dot(vc * vec2(0.9, 0.55), vc * vec2(0.9, 0.55)) * 1.4;',
-    '  col *= clamp(0.45 + 0.55 * vig, 0.0, 1.0);',
-    '',
-    '  // ── Film grain ──',
-    '  float grain = (hash(gl_FragCoord.xy + fract(t * 0.07) * 137.0) - 0.5) * 0.022;',
-    '  col += grain;',
-    '',
-    '  // ── Tone map: gentle S-curve ──',
-    '  col = clamp(col, 0.0, 1.0);',
-    '  col = col * col * (3.0 - 2.0 * col);',
-    '',
-    '  gl_FragColor = vec4(col, 1.0);',
-    '}',
-  ].join('\n');
-
-  function compile(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error('Shader compile error:', gl.getShaderInfoLog(s));
-    }
-    return s;
-  }
-
-  var prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    console.error('Program link error:', gl.getProgramInfoLog(prog));
-  }
-  gl.useProgram(prog);
-
-  var buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  var aPos = gl.getAttribLocation(prog, 'a_pos');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  var uTime = gl.getUniformLocation(prog, 'u_time');
-  var uRes = gl.getUniformLocation(prog, 'u_res');
-  var uSignalSpeed = gl.getUniformLocation(prog, 'u_signalSpeed');
-  var uDecayIntensity = gl.getUniformLocation(prog, 'u_decayIntensity');
-  var uMouse = gl.getUniformLocation(prog, 'u_mouse');
-
-  var signalSpeedVal = 0.5;
-  var decayIntensityVal = 1.0;
-
-  var mouseXVal = -1, mouseYVal = -1;
-  canvas.addEventListener('mousemove', function(e) {
-    mouseXVal = e.clientX * dpr;
-    mouseYVal = (canvas.clientHeight - e.clientY) * dpr;
-  });
-  canvas.addEventListener('mouseleave', function() {
-    mouseXVal = -1; mouseYVal = -1;
-  });
-  canvas.addEventListener('touchstart', function(e) {
-    e.preventDefault();
-    var touch = e.touches[0];
-    mouseXVal = touch.clientX * dpr;
-    mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
-  }, { passive: false });
-  canvas.addEventListener('touchmove', function(e) {
-    e.preventDefault();
-    var touch = e.touches[0];
-    mouseXVal = touch.clientX * dpr;
-    mouseYVal = (canvas.clientHeight - touch.clientY) * dpr;
-  }, { passive: false });
-  canvas.addEventListener('touchend', function() {
-    mouseXVal = -1; mouseYVal = -1;
-  });
-
-  var dpr = 0.6;          // a texture at low opacity; full resolution buys nothing
-  var last = 0;
-  var needsResize = true;
-  var running = true;
-
+  var W = 0, H = 0, dpr = 1;
   function resize() {
-    needsResize = false;
-    var w = Math.round(canvas.clientWidth * dpr);
-    var h = Math.round(canvas.clientHeight * dpr);
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-    }
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = 'rgb(' + BG + ')'; ctx.fillRect(0, 0, W, H);
   }
 
+  // waypoints in (a, b, delta): the figure eases from one to the next
+  var waypoints = [
+    { a: 1, b: 1, d: Math.PI / 2 }, { a: 1, b: 2, d: 0 },
+    { a: 2, b: 3, d: Math.PI / 4 }, { a: 3, b: 2, d: Math.PI / 3 },
+    { a: 3, b: 4, d: Math.PI / 6 }, { a: 2, b: 5, d: Math.PI / 2 },
+    { a: 1, b: 3, d: Math.PI / 5 }, { a: 4, b: 3, d: Math.PI / 7 },
+    { a: 3, b: 5, d: Math.PI / 3 }, { a: 1, b: 1, d: 0 }
+  ];
+  function waypoint(t) {
+    var n = waypoints.length, c = ((t % n) + n) % n, i = Math.floor(c), f = c - i;
+    f = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;   // ease in and out
+    var p = waypoints[i], q = waypoints[(i + 1) % n];
+    return { a: p.a + (q.a - p.a) * f, b: p.b + (q.b - p.b) * f, d: p.d + (q.d - p.d) * f };
+  }
+
+  // the graticule, breathing slowly
+  function drawGrid(alpha) {
+    var cx = W * CENTER_X, cy = H * CENTER_Y, s = Math.min(W, H) * 0.4 * SCALE;
+    var div = 8, step = 2 * s / div, i, o;
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = 'rgba(' + AMBER + ',' + alpha * 0.5 + ')';
+    ctx.beginPath(); ctx.moveTo(cx - s, cy); ctx.lineTo(cx + s, cy); ctx.moveTo(cx, cy - s); ctx.lineTo(cx, cy + s); ctx.stroke();
+    ctx.strokeStyle = 'rgba(' + AMBER + ',' + alpha * 0.25 + ')';
+    ctx.beginPath();
+    for (i = 1; i < div; i++) {
+      if (i === div / 2) continue;
+      o = -s + step * i;
+      ctx.moveTo(cx + o, cy - s); ctx.lineTo(cx + o, cy + s);
+      ctx.moveTo(cx - s, cy + o); ctx.lineTo(cx + s, cy + o);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(' + AMBER + ',' + alpha * 0.4 + ')';
+    ctx.strokeRect(cx - s, cy - s, 2 * s, 2 * s);
+  }
+
+  // one Lissajous curve, with an optional glow pass under it
+  var px = new Float64Array(1601), py = new Float64Array(1601);
+  function drawCurve(a, b, delta, scale, rgb, alpha, lw, bloom, n) {
+    var cx = W * CENTER_X, cy = H * CENTER_Y, s = Math.min(W, H) * scale * SCALE;
+    var step = Math.PI * 2 * Math.max(Math.ceil(a), Math.ceil(b)) / n, i, k;
+    for (i = 0; i <= n; i++) { px[i] = cx + Math.sin(a * i * step + delta) * s; py[i] = cy + Math.sin(b * i * step) * s; }
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgb(' + rgb + ')';
+    if (bloom > 0) {
+      ctx.globalAlpha = alpha * 0.15; ctx.lineWidth = lw + bloom;
+      ctx.shadowColor = 'rgb(' + rgb + ')'; ctx.shadowBlur = bloom * 2;
+      ctx.beginPath(); ctx.moveTo(px[0], py[0]);
+      for (i = 1; i <= n; i++) ctx.lineTo(px[i], py[i]);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    // the beam is thicker where it moves slowly, as on a real tube
+    ctx.globalAlpha = alpha;
+    for (i = 0; i < n; i += 20) {
+      var m = Math.min(i + 10, n - 1), dx = px[m + 1] - px[m], dy = py[m + 1] - py[m];
+      ctx.lineWidth = lw * (0.6 + 1.2 / (1 + Math.sqrt(dx * dx + dy * dy) * 0.25));
+      ctx.beginPath(); ctx.moveTo(px[i], py[i]);
+      for (k = i + 1; k <= Math.min(i + 20, n); k++) ctx.lineTo(px[k], py[k]);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // state of the drift
+  var time = 0, drift = 0, A = 1, B = 1, D = Math.PI / 2;
+  function frame(dt, clear) {
+    time += dt;
+    drift += dt * DRIFT_SPEED * 0.06;
+    var w = waypoint(drift);
+    // the figure eases toward the waypoint only while time moves, so a still frame stays still
+    if (dt > 0) { A += (w.a - A) * 0.03; B += (w.b - B) * 0.03; D += (w.d - D) * 0.03; }
+    // phosphor persistence: each frame fades what was drawn before
+    ctx.fillStyle = 'rgba(' + BG + ',' + (clear ? 1 : 0.05) + ')';
+    ctx.fillRect(0, 0, W, H);
+    drawGrid(0.04 + Math.sin(time * 0.3) * 0.02);
+    // harmonics behind, then the main trace in amber with a cyan highlight
+    drawCurve(A * 2, B * 2, D + time * 0.15, 0.32, AMBER, 0.12, 0.8, 0, 800);
+    drawCurve(A * 3, B * 2, D * 1.5 + time * 0.08, 0.28, AMBER, 0.08, 0.6, 0, 800);
+    drawCurve(A * 0.5, B * 0.5, D * 0.7 - time * 0.05, 0.38, AMBER, 0.06, 0.5, 0, 600);
+    drawCurve(A, B, D, 0.35, AMBER, 0.7, 1.5, 0, 1600);
+    drawCurve(A, B, D + 0.01, 0.35, CYAN, 0.35, 1.0, 12, 1600);   // one blurred pass is enough for the glow
+  }
+
+  var last = 0, prev = 0, running = true, needsResize = true, raf = 0;
   function render(now) {
     if (!running) return;
-    if (!prefersReduced && now - last < 33) { requestAnimationFrame(render); return; }
-    last = now;
-    if (needsResize) resize();
-    var t = prefersReduced ? 0.0 : now * 0.001;
-    gl.uniform1f(uTime, t);
-    gl.uniform1f(uSignalSpeed, signalSpeedVal);
-    gl.uniform1f(uDecayIntensity, decayIntensityVal);
-    gl.uniform2f(uMouse, mouseXVal, mouseYVal);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!prefersReduced) requestAnimationFrame(render);
+    if (now - last < 33) { raf = requestAnimationFrame(render); return; }
+    if (needsResize) { resize(); needsResize = false; }
+    var dt = prev ? Math.min((now - prev) / 1000, 0.05) : 0.033;
+    prev = now; last = now;
+    frame(dt, false);
+    raf = requestAnimationFrame(render);
   }
-
   window.addEventListener('resize', function () {
     needsResize = true;
+    if (prefersReduced) { resize(); needsResize = false; frame(0, true); }
   });
 
   var onScreen = true;
   function wake() {
     var want = onScreen && !document.hidden;
-    if (want && !running) { running = true; requestAnimationFrame(render); }
-    else if (!want) running = false;
+    // one pending frame at a time: a pause cancels it, a resume asks for a fresh one
+    if (want && !running) { running = true; prev = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(render); }
+    else if (!want) { running = false; cancelAnimationFrame(raf); }
   }
 
   function start() {
-    resize();
-    requestAnimationFrame(render);
+    resize(); needsResize = false;
     canvas.classList.add('is-on');
+    // under reduced motion one settled figure is drawn and left still
+    if (prefersReduced) { drift = 1.4; A = 2; B = 3; D = Math.PI / 4; frame(0, true); return; }
+    raf = requestAnimationFrame(render);
     document.addEventListener('visibilitychange', wake);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; wake(); })
@@ -439,5 +178,4 @@
   }
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', function () { setTimeout(start, 120); });
-
 })();
