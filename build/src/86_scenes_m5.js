@@ -2351,8 +2351,8 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
-      note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.41254}{0.25119}+\\frac{9}{0.25119\\times100}=3.9811+1.6423+0.3583\\\\&=5.982\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
+      note:'The LNA term is now divided by the mixer gain $0.251$, so it counts four times more. The IF term keeps the same divisor, $G_1G_2$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},
     {t:'reveal', at:2, items:[

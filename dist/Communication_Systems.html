@@ -18652,11 +18652,11 @@ REAL_RADIO,
      learn:['The condition $H(f-f_c)+H(f+f_c)=\\text{constant}$.',
             'Odd symmetry about $f_c$ over the vestige.',
             'The cost in bandwidth of a wider vestige.'],
-     steps:['Write a filter with a straight roll-off of width $2f_a$ and gain $g$ at $f_c$.',
+     steps:['Write a filter whose roll-off is two straight pieces over $f_c\\pm f_a$: from $0$ up to $g$ at $f_c$, then from $g$ up to $1$.',
             'Plot $H(f-f_c)+H(f+f_c)$ for $g=0.5$ and for two other values.',
-            'Filter a DSB-SC wave of a square-wave message and demodulate it coherently.',
+            'Filter a DSB-SC wave of a square-wave message, limited to $W$ and with its fundamental below $f_a$, and demodulate it coherently.',
             'Repeat with a smooth sine-shaped roll-off.'],
-     look:'With $g=0.5$ the square wave comes back with its edges intact. Other values tilt the low frequencies, and the flat tops sag or bulge.'},
+     look:'With $g=0.5$ the square wave comes back undistorted, only scaled. Other values tilt the low frequencies, and the flat tops sag or bulge.'},
     {title:'Two stations and an image', glyph:G2.superhet,
      aim:'Build a superheterodyne receiver in software and watch an image station get through.',
      learn:['The mixer and the choice $f_{LO}=f_c+f_{IF}$.',
@@ -20106,7 +20106,7 @@ REAL_ANGLE,
     {t:'eq', label:'Step 1 · Take the real part', tex:'\\begin{aligned}u(t)&=A_c\\cos\\bigl(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\bigr)\\\\&=\\mathrm{Re}\\bigl[A_c\\,e^{j2\\pi f_ct}\\,e^{j\\beta\\sin(2\\pi f_mt)}\\bigr]\\end{aligned}'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · The exponential is periodic', tex:'e^{j\\beta\\sin(2\\pi f_mt)}=\\sum_{n=-\\infty}^{\\infty}c_n\\,e^{j2\\pi nf_mt}',
-        note:'It repeats every $T_m=1/f_m$. For PM, use a cosine in place of the sine.'}]},
+        note:'It repeats every $T_m=1/f_m$. PM gives $j^nJ_n(\\beta)$ instead.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The coefficients are Bessel functions', tex:'\\begin{aligned}c_n&=f_m\\int_0^{1/f_m}e^{j\\beta\\sin(2\\pi f_mt)}\\,e^{-j2\\pi nf_mt}\\,dt\\\\&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u-nu)}\\,du=J_n(\\beta)\\end{aligned}',
         note:'Substitute $u=2\\pi f_mt$. This integral defines the <b>Bessel function</b> $J_n(\\beta)$.'}]},
@@ -20648,7 +20648,7 @@ REAL_CARSON,
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W. The line has amplitude $16J_2(3)=7.777$, and $7.777^2/2=30.2$ W.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter reaches only $3$ kHz each side of its centre, less than the $5$ kHz line spacing. It keeps one line, and the message is lost.'}]}
   ]}
 ]},
 
@@ -26003,8 +26003,8 @@ REAL_CMP,
     {t:'fig', frame:true, grow:true, svg:()=>figExFriis(1),
       caption:'System noise temperature in the two orders: $232$ K with the LNA first, $1445$ K with the mixer first.'}
   ], right:[
-    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}=3.981+1.642+0.358\\\\&=5.98\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
-      note:'The mixer loses $6$ dB, so the stages after it count four times more.'},
+    {t:'eq', label:'Step 3 · Mixer first', tex:'\\begin{aligned}F&=3.981+\\frac{0.41254}{0.25119}+\\frac{9}{0.25119\\times100}=3.9811+1.6423+0.3583\\\\&=5.982\\ \\ (7.77\\ \\text{dB}),\\qquad T_e=4.982\\times290=1445\\ \\text{K}\\end{aligned}',
+      note:'The LNA term is now divided by the mixer gain $0.251$, so it counts four times more. The IF term keeps the same divisor, $G_1G_2$.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'ok', head:'Result', html:'The LNA first gives $5.2$ dB less noise figure. The first stage needs low noise and high gain.'}]},
     {t:'reveal', at:2, items:[

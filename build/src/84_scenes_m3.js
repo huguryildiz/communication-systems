@@ -1425,7 +1425,7 @@ REAL_ANGLE,
     {t:'eq', label:'Step 1 · Take the real part', tex:'\\begin{aligned}u(t)&=A_c\\cos\\bigl(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\bigr)\\\\&=\\mathrm{Re}\\bigl[A_c\\,e^{j2\\pi f_ct}\\,e^{j\\beta\\sin(2\\pi f_mt)}\\bigr]\\end{aligned}'},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 2 · The exponential is periodic', tex:'e^{j\\beta\\sin(2\\pi f_mt)}=\\sum_{n=-\\infty}^{\\infty}c_n\\,e^{j2\\pi nf_mt}',
-        note:'It repeats every $T_m=1/f_m$. For PM, use a cosine in place of the sine.'}]},
+        note:'It repeats every $T_m=1/f_m$. PM gives $j^nJ_n(\\beta)$ instead.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 3 · The coefficients are Bessel functions', tex:'\\begin{aligned}c_n&=f_m\\int_0^{1/f_m}e^{j\\beta\\sin(2\\pi f_mt)}\\,e^{-j2\\pi nf_mt}\\,dt\\\\&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u-nu)}\\,du=J_n(\\beta)\\end{aligned}',
         note:'Substitute $u=2\\pi f_mt$. This integral defines the <b>Bessel function</b> $J_n(\\beta)$.'}]},
@@ -1967,7 +1967,7 @@ REAL_CARSON,
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Check', html:'The FM part of $y$ has power $16^2/2=128$ W. The filter keeps $128\\,J_2^2(3)=128(0.2363)=30.2$ W. The line has amplitude $16J_2(3)=7.777$, and $7.777^2/2=30.2$ W.'}]},
     {t:'reveal', at:3, items:[
-      {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'}]}
+      {t:'note', kind:'err', head:'Common error', html:'Expect $z(t)$ to carry the message. The filter reaches only $3$ kHz each side of its centre, less than the $5$ kHz line spacing. It keeps one line, and the message is lost.'}]}
   ]}
 ]},
 

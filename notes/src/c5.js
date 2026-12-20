@@ -1427,7 +1427,7 @@ window.C5 = [
  ['Step 1 · Ratios','Each value in dB becomes $10^{x/10}$. $$\\begin{aligned}F_1&=10^{1.5/10}=1.413,&G_1&=10^{20/10}=100\\\\F_2&=10^{6/10}=3.981,&G_2&=10^{-6/10}=0.251\\\\F_3&=10^{10/10}=10\\end{aligned}$$'],
  ['Step 2 · LNA first','The mixer adds little, because the LNA gain divides it. $$\\begin{aligned}F&=1.413+\\frac{2.981}{100}+\\frac{9}{100\\times0.251}\\\\&=1.413+0.030+0.358\\\\&=1.801\\quad(2.55\\,\\text{dB})\\end{aligned}$$'],
  ['Step 3 · Its temperature','$$T_e=(F-1)T_0=0.801\\times290=232\\,\\text{K}$$'],
- ['Step 4 · Mixer first','The mixer loses $6$ dB, so the stages after it count four times more. $$\\begin{aligned}F&=3.981+\\frac{0.4125}{0.2512}+\\frac{9}{0.251\\times100}\\\\&=3.981+1.642+0.358\\\\&=5.98\\quad(7.77\\,\\text{dB})\\end{aligned}$$'],
+ ['Step 4 · Mixer first','The LNA term is now divided by the mixer gain $0.251$, so it counts four times more. The IF term keeps the same divisor, $G_1G_2$. $$\\begin{aligned}F&=3.981+\\frac{0.41254}{0.25119}+\\frac{9}{0.25119\\times100}\\\\&=3.9811+1.6423+0.3583\\\\&=5.982\\quad(7.77\\,\\text{dB})\\end{aligned}$$'],
  ['Step 5 · Its temperature','Keep four figures of $F$ here: $F=5.982$. $$T_e=(F-1)T_0=4.982\\times290=1445\\,\\text{K}$$'],
  ['Solution','LNA first: $F=1.801$, or $2.55$ dB, and $T_e=232$ K. Mixer first: $F=5.98$, or $7.77$ dB, and $T_e=1445$ K.'],
  ['Check','The two orders differ by $7.77-2.55=5.2$ dB. With the LNA first, the three shares of $F-1$ are $0.413+0.030+0.358=0.801$, as Step 2 gives.']

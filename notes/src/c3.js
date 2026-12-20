@@ -932,12 +932,12 @@ window.C3 = [
 {t:'h2', num:'4.2', text:'Angle modulation by a tone'},
 
 {t:'h3', text:'A tone gives lines'},
-{t:'p', text:'A tone makes the angle of the wave periodic, and that makes its spectrum a set of lines. Take the FM form $u(t)=A_c\\cos\\big(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\big)$, with $\\beta=\\beta_f$. For PM the same steps hold with a cosine in place of the sine.'},
+{t:'p', text:'A tone makes the phase deviation periodic, and that makes its spectrum a set of lines. Take the FM form $u(t)=A_c\\cos\\big(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\big)$, with $\\beta=\\beta_f$. For PM by a tone the angle holds a cosine instead. The same steps then give the coefficients $j^nJ_n(\\beta)$ (see the note under Step 2).'},
 {t:'p', text:'First write the cosine as the real part of an exponential. Use $\\cos x=\\mathrm{Re}[e^{jx}]$ and $e^{j(x+y)}=e^{jx}e^{jy}$.'},
 {t:'eqbox', cap:'Step 1 · Take the real part', tex:'\\begin{aligned}u(t)&=A_c\\cos\\big(2\\pi f_ct+\\beta\\sin(2\\pi f_mt)\\big)\\\\&=\\mathrm{Re}\\big[A_c\\,e^{j2\\pi f_ct}\\,e^{j\\beta\\sin(2\\pi f_mt)}\\big]\\end{aligned}'},
 {t:'p', text:'The second exponential repeats every $T_m=1/f_m$, because $\\sin(2\\pi f_mt)$ does. A periodic signal has a Fourier series, with harmonics at $nf_m$.'},
 {t:'eqbox', cap:'Step 2 · The exponential is periodic', tex:'e^{j\\beta\\sin(2\\pi f_mt)}=\\sum_{n=-\\infty}^{\\infty}c_n\\,e^{j2\\pi nf_mt}',
- after:'For PM, use a cosine in place of the sine.'},
+ after:'For PM, write $\\cos x=\\sin(x+\\pi/2)$. Each coefficient becomes $j^nJ_n(\\beta)$: the same magnitudes as for FM, with line $n$ turned by $n\\pi/2$.'},
 {t:'p', text:'The analysis formula of the Fourier series gives each coefficient. Then substitute $u=2\\pi f_mt$. So $\\mathrm{d}u=2\\pi f_m\\,\\mathrm{d}t$, and the limits $0$ and $1/f_m$ become $0$ and $2\\pi$.'},
 {t:'eqbox', cap:'Step 3 · The coefficients are Bessel functions', tex:'\\begin{aligned}c_n&=f_m\\int_0^{1/f_m}e^{j\\beta\\sin(2\\pi f_mt)}\\,e^{-j2\\pi nf_mt}\\,\\mathrm{d}t\\\\&=\\frac{1}{2\\pi}\\int_0^{2\\pi}e^{j(\\beta\\sin u-nu)}\\,\\mathrm{d}u\\\\&=J_n(\\beta)\\end{aligned}',
  after:'The factor $f_m$ times $\\mathrm{d}t=\\mathrm{d}u/(2\\pi f_m)$ leaves $\\tfrac{1}{2\\pi}$. The last integral defines the <b>Bessel function</b> $J_n(\\beta)$ of order $n$. It holds no $f_m$.'},
@@ -1163,7 +1163,7 @@ window.C3 = [
  {svg:()=>figDblA(1), cap:'Example 4.7: the lines of $y(t)$, $16|J_n(3)|$ every $5$ kHz about $3$ MHz.'}
 ]},
 {t:'fig', svg:()=>narrow(figDblB(),60), cap:'Example 4.7: the filter passes $3.007$ to $3.013$ MHz. Only the line $n=2$, at $3.010$ MHz, falls inside.', short:'Example 4.7: the bandpass filter keeps one line.'},
-{t:'box', kind:'err', hd:'Common error', html:'Expect one line in $z(t)$, not the message. The filter is narrower than the line spacing, so it keeps one line and the message is lost.'},
+{t:'box', kind:'err', hd:'Common error', html:'Expect one line in $z(t)$, not the message. The filter reaches only $3$ kHz each side of its centre, less than the $5$ kHz line spacing. It keeps one line, and the message is lost.'},
 
 {t:'h3', text:'FM to AM: the discriminator'},
 {t:'p', text:'A <b>discriminator</b> recovers the message from the frequency. It uses a filter whose gain rises in a straight line across the band of the FM wave.'},

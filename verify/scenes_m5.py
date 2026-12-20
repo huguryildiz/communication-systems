@@ -319,7 +319,7 @@ CHECKS += [
     {"name": "m5-ex-friis LNA first F", "stated": 1.801, "derive": lambda: _friis_stages([(100, 10 ** 0.15), (10 ** -0.6, 10 ** 0.6), (1000, 10)]), "tol": 1e-3},
     {"name": "m5-ex-friis LNA first dB", "stated": 2.55, "derive": lambda: _db(_friis_stages([(100, 10 ** 0.15), (10 ** -0.6, 10 ** 0.6), (1000, 10)])), "tol": 2e-3},
     {"name": "m5-ex-friis LNA first T_e (K)", "stated": 232, "derive": lambda: (_friis_stages([(100, 10 ** 0.15), (10 ** -0.6, 10 ** 0.6), (1000, 10)]) - 1) * T0, "tol": 2e-3},
-    {"name": "m5-ex-friis-b mixer first F", "stated": 5.98, "derive": lambda: _friis_stages([(10 ** -0.6, 10 ** 0.6), (100, 10 ** 0.15), (1000, 10)]), "tol": 1e-3},
+    {"name": "m5-ex-friis-b mixer first F", "stated": 5.982, "derive": lambda: _friis_stages([(10 ** -0.6, 10 ** 0.6), (100, 10 ** 0.15), (1000, 10)]), "tol": 1e-3},
     {"name": "m5-ex-friis-b mixer first dB", "stated": 7.77, "derive": lambda: _db(_friis_stages([(10 ** -0.6, 10 ** 0.6), (100, 10 ** 0.15), (1000, 10)])), "tol": 1e-3},
     {"name": "m5-ex-friis-b mixer first T_e (K)", "stated": 1445, "derive": lambda: (_friis_stages([(10 ** -0.6, 10 ** 0.6), (100, 10 ** 0.15), (1000, 10)]) - 1) * T0, "tol": 1e-3},
     {"name": "m5-ex-friis-b difference (dB)", "stated": 5.2, "derive": lambda: _db(_friis_stages([(10 ** -0.6, 10 ** 0.6), (100, 10 ** 0.15), (1000, 10)]) / _friis_stages([(100, 10 ** 0.15), (10 ** -0.6, 10 ** 0.6), (1000, 10)])), "tol": 5e-3},
